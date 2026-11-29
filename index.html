@@ -1123,7 +1123,7 @@ function viewDay(t){
   {const nl=noteList().filter(n=>dstr(new Date(n.at||0))===today);
    h+='<section class="sec"><div class="sec-h"><h2>Notes du jour</h2><span class="aux">'+(nl.length?plr(nl.length,'note'):'Pour ma mémoire')+'</span></div><div class="panel"><div class="qa"><div class="mf"><textarea class="in" id="nj-new" data-draft="nj-new" rows="2" aria-label="Note du jour" placeholder="Une idée, une pensée, un fait à retenir…">'+esc(dv('nj-new'))+'</textarea>'+micBtn('nj-new')+'</div><button class="btn primary" type="button" data-act="nj-add">Enregistrer la note</button></div>'
     +nl.map(n=>'<div class="nj"><div class="tm">'+hhmm(new Date(n.at||0))+(n.upd?' · modifiée':'')+'</div><div class="tx">'+esc(n.text)+'</div></div>').join('')
-    +'<div class="nj"><button class="link" data-act="notes-open">Toutes mes notes · télécharger en Word ›</button></div></div></section>';}
+    +'<div class="nj" style="display:flex;gap:18px;flex-wrap:wrap"><button class="link" data-act="notes-open">Consulter toutes mes notes ›</button><button class="link" data-act="note-dl-docx">Télécharger en Word</button></div></div></section>';}
   h+='</div><div>';
   const ev=agendaFor(today).slice().sort((a,b)=>String(a.s).localeCompare(String(b.s)));
   const sl=syncedLabel();
