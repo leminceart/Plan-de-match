@@ -402,6 +402,30 @@ body.lock .nfab{display:none}
 .pt .in{flex:1;min-width:0;min-height:36px;padding:6px 8px;border:0;background:transparent}
 .pt .k{font-size:11.5px;font-weight:700;color:var(--li);background:var(--li-l);padding:2px 7px;border-radius:4px;white-space:nowrap}
 .pt .rm{border:0;background:transparent;color:var(--muted);font-size:16px;min-width:32px;min-height:32px}
+.fld{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:50px;text-align:left;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px 12px;color:var(--ink)}
+.fld .ft{min-width:0;flex:1}.fld .ft b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fld .ft small{display:block;color:var(--muted);font-size:12px}.fld .ph{color:var(--muted)}.fld .fc{color:var(--muted)}
+.fld:focus-visible{outline:2px solid var(--li);outline-offset:1px}
+#pk{position:fixed;inset:0;z-index:110}#pk[hidden]{display:none}
+#pk .pkd{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+#pk .pkb{position:absolute;left:0;right:0;bottom:0;top:72px;background:var(--bg);border-radius:10px 10px 0 0;display:flex;flex-direction:column;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
+#pk .pkh{padding:12px 14px 8px;border-bottom:1px solid var(--line);flex:none}
+#pk .pkh .row{display:flex;justify-content:space-between;align-items:center}#pk .pkh h2{font-size:16px;margin:0}
+#pk .pkx{border:0;background:transparent;font-size:20px;min-width:44px;min-height:44px;color:var(--muted)}
+#pk .pks{width:100%;margin-top:6px}
+#pk .pkc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#pk .pkc button{font-size:12px;font-weight:600;padding:4px 10px;border-radius:4px;background:var(--paper);border:1px solid var(--line);color:var(--muted);min-height:32px}
+#pk .pkc button[aria-pressed="true"]{background:var(--li-l);border-color:var(--li);color:var(--li)}
+#pk .pkl{overflow:auto;flex:1;overscroll-behavior:contain;padding-bottom:12px}
+#pk .pkg{position:sticky;top:0;z-index:1;background:var(--bg);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 14px 5px}
+#pk .pko{display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:var(--paper);border-left:4px solid var(--c,transparent);min-height:56px;color:var(--ink)}
+#pk .pko .tt{flex:1;min-width:0}#pk .pko b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pk .pko small{color:var(--muted);font-size:12px}
+#pk .pko .pc{font-size:12px;font-weight:700;color:var(--li)}
+#pk .pko[aria-selected="true"]{background:var(--li-l)}#pk .pko[aria-selected="true"]::after{content:"✓";color:var(--li);font-weight:800;font-size:16px}
+#pk .pko mark{background:#fde68a;color:#1c1c1c;border-radius:2px;padding:0}
+#pk .pkn{padding:12px 14px;background:var(--paper);border:0;border-bottom:1px solid var(--line);width:100%;text-align:left;color:var(--ink);min-height:48px}
+#pk .pkn[aria-selected="true"]{background:var(--li-l);font-weight:600}
+#pk .pke{padding:26px 14px;text-align:center;color:var(--muted)}
+@media (min-width:760px){#pk .pkd{background:transparent}#pk .pkb{left:var(--pl);top:var(--pt);width:var(--pw);right:auto;bottom:auto;max-height:var(--ph);border-radius:4px;border:1px solid var(--li);box-shadow:0 8px 24px rgba(0,0,0,.22)}}
 .winmonth{margin:16px 0 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .nav button{font-size:11.5px}
 .nav .sm{display:none}
@@ -991,6 +1015,44 @@ function parentDefault(level,key){
   const idx=LEVELS.indexOf(level);if(idx<=0)return '';
   const c=parentCands(level,key).filter(x=>x.level===LEVELS[idx-1]);return c.length===1?c[0].id:'';
 }
+const PKC={};
+function pkMeta(c){const d=domainOf(c);return (c.level==='day'?'Tâche'+(ISO.test(c.period)?' · '+fmtDate(c.period):''):c.level==='year'?'Année '+c.period:plabel(c.level,c.period,true))+(d&&d!=='Autre'?' · '+d:'');}
+function pickField(key,cands,cur,cfg){
+  cfg=cfg||{};const seen={};PKC[key]=cands.filter(c=>c&&!seen[c.id]&&(seen[c.id]=1)).map(c=>c.id);
+  const c=cur&&byId.get(cur);
+  return '<button type="button" class="fld" id="'+key+'" data-act="pk-open" data-k="'+key+'" data-cur="'+esc(cur||'')+'" data-ct="'+esc(cfg.commit||'')+'" data-id="'+esc(cfg.id||'')+'" aria-haspopup="dialog" aria-label="'+esc(cfg.aria||'Choisir un objectif')+'"><span class="ft">'+(c?'<b>'+esc(c.title)+'</b><small>'+esc(pkMeta(c))+'</small>':'<span class="ph">'+esc(cfg.ph||'Aucun, hors objectif')+'</span>')+'</span><span class="fc" aria-hidden="true">▾</span></button>';
+}
+function pkHl(t,q){if(!q)return esc(t);const lo=finNorm(t);let o='',i=0,j;while((j=lo.indexOf(q,i))>=0){o+=esc(t.slice(i,j))+'<mark>'+esc(t.slice(j,j+q.length))+'</mark>';i=j+q.length;}return o+esc(t.slice(i));}
+function pkList(){
+  const P=ui.pk;if(!P)return {html:'',n:0};
+  const q=finNorm((P.q||'').trim()),now=new Date(),wk=weekKey(now),mk=keyOf('month',now),qk=keyOf('quarter',now),yk=keyOf('year',now);
+  let L=(PKC[P.k]||[]).map(id=>byId.get(id)).filter(Boolean);
+  if(P.f!=='all')L=L.filter(c=>c.level===P.f);
+  if(q)L=L.filter(c=>finNorm(c.title+' '+(domainOf(c)||'')+' '+LNAME[c.level]+' '+pkMeta(c)).indexOf(q)>=0);
+  const G=[['Cette semaine',c=>c.level==='week'&&c.period===wk],['Ce mois',c=>c.level==='month'&&c.period===mk],['Ce trimestre',c=>c.level==='quarter'&&c.period===qk],['Cette année',c=>c.level==='year'&&c.period===yk],['Tâche d’origine',c=>c.level==='day'],['Autres périodes',c=>true]].map(g=>({t:g[0],f:g[1],l:[]}));
+  L.forEach(c=>{for(const g of G){if(g.f(c)){g.l.push(c);break;}}});
+  let h='';
+  if(!q)h+='<button type="button" class="pkn" data-act="pk-sel" data-v="" role="option" aria-selected="'+(!P.cur)+'">Aucun, hors objectif</button>';
+  G.forEach(g=>{if(!g.l.length)return;h+='<div class="pkg">'+g.t+'</div>'+g.l.sort(ord).map(c=>'<button type="button" class="pko" data-act="pk-sel" data-v="'+c.id+'" role="option" aria-selected="'+(c.id===P.cur)+'" style="--c:'+domColor(domainOf(c))+'"><span class="tt"><b>'+pkHl(c.title,q)+'</b><small>'+esc(pkMeta(c))+'</small></span>'+(c.level==='day'?'':'<span class="pc">'+Math.round(prog(c)*100)+' %</span>')+'</button>').join('');});
+  if(!L.length)h+='<div class="pke">'+(q?'Aucun objectif ne contient « '+esc(P.q.trim())+' ».':'Aucun objectif à choisir pour cette période.')+'</div>';
+  return {html:h,n:L.length};
+}
+function pkRender(){
+  let el=document.getElementById('pk');if(!el){el=document.createElement('div');el.id='pk';document.body.appendChild(el);}
+  const P=ui.pk;if(!P){el.hidden=true;el.innerHTML='';return;}
+  const lv=['week','month','quarter','year'].filter(l=>(PKC[P.k]||[]).some(id=>{const c=byId.get(id);return c&&c.level===l;}));
+  const r=P.rect||{top:80,left:16,width:360},W=window.innerWidth,H=window.innerHeight,pw=Math.min(Math.max(r.width,380),W-24),pl=Math.max(8,Math.min(r.left,W-pw-8)),ph=Math.min(480,H-24),pt=Math.max(8,Math.min(r.top+4,H-ph-12));
+  el.style.setProperty('--pl',pl+'px');el.style.setProperty('--pt',pt+'px');el.style.setProperty('--pw',pw+'px');el.style.setProperty('--ph',ph+'px');
+  const out=pkList();
+  el.hidden=false;
+  el.innerHTML='<div class="pkd" data-act="pk-close"></div><div class="pkb" role="dialog" aria-label="Choisir un objectif"><div class="pkh"><div class="row"><h2>Choisir un objectif</h2><button type="button" class="pkx" data-act="pk-close" aria-label="Fermer">✕</button></div><input class="in pks" id="pk-q" type="search" placeholder="Rechercher un objectif…" autocomplete="off" aria-label="Rechercher un objectif" value="'+esc(P.q||'')+'">'
+   +'<div class="pkc" role="group" aria-label="Niveau">'+(lv.length>1?[['all','Tous']].concat(lv.map(l=>[l,({week:'Semaine',month:'Mois',quarter:'Trimestre',year:'Année'})[l]])).map(x=>'<button type="button" data-act="pk-f" data-v="'+x[0]+'" aria-pressed="'+(P.f===x[0])+'">'+x[1]+'</button>').join(''):'')+'<span id="pk-n" class="hint" style="margin:0;align-self:center">'+(P.q&&P.q.trim()?plr(out.n,'résultat'):'')+'</span></div></div><div class="pkl" id="pk-l" role="listbox">'+out.html+'</div></div>';
+  if(P.focus&&window.matchMedia&&window.matchMedia('(hover:hover)').matches){const q=document.getElementById('pk-q');if(q){q.focus();}}
+  P.focus=false;
+}
+function pkRefresh(){const out=pkList(),l=document.getElementById('pk-l'),n=document.getElementById('pk-n');if(l)l.innerHTML=out.html;if(n)n.textContent=ui.pk&&ui.pk.q&&ui.pk.q.trim()?plr(out.n,'résultat'):'';}
+function pkClose(){ui.pk=null;pkRender();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.pk){e.stopPropagation();e.preventDefault();pkClose();}},true);
 function parentOpts(cands,cur){
   let h='';
   LEVELS.slice().reverse().forEach(l=>{
@@ -1068,7 +1130,7 @@ function quickAdd(goals){
   const par=qaParent(goals),others=parentCands('day',dstr(new Date())).filter(c=>c.level!=='week');
   return '<form class="qa" data-submit="quick"><div class="mf"><input class="in" id="qa-title" data-draft="qa-title" value="'+esc(dv('qa-title'))+'" placeholder="Nouvelle action…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle action">'+micBtn('qa-title')+'</div>'
    +'<div class="qa-row"><div class="chips" role="group" aria-label="Catégorie">'+Object.keys(CAT1).map(k=>'<button type="button" data-act="qa-cat" data-v="'+k+'" aria-pressed="'+(ui.qaCat===k)+'">'+CAT1[k]+'</button>').join('')+'</div>'
-   +'<select class="in" id="qa-parent" data-draft="qa-parent" aria-label="Objectif visé"><option value="">Objectif de la semaine ou plus large…</option>'+goals.map(g=>'<option value="'+g.id+'"'+(g.id===par?' selected':'')+'>'+esc(trunc(g.title,50))+'</option>').join('')+(others.length?parentOpts(others,par):'')+'</select></div>'
+   +pickField('qa-parent',goals.concat(others),par,{aria:'Objectif visé',ph:'Objectif de la semaine ou plus large…'})+'</div>'
    +'<button class="btn primary" type="submit">Ajouter l’action</button><button type="button" class="planbtn" data-act="plan-open">Planifier plusieurs tâches d’un coup</button></form>';
 }
 function agendaFor(day){return (mem.agenda[day]&&mem.agenda[day].events)||[];}
@@ -1388,7 +1450,7 @@ function sheetPlan(){
   const td=dstr(new Date()),goals=parentCands('day',td);
   h+='<p class="hint">Dicte ou colle tout ce que tu veux faire, avec les jours. Je range chaque tâche à sa date. Exemple : « Lundi : appeler le client et envoyer le devis. Du 3 au 5 décembre : préparer l’atelier. »</p>';
   h+='<div class="mf"><textarea class="in" id="pp-text" data-draft="pp-text" rows="7" aria-label="Tâches et dates" placeholder="Lundi : … Mercredi : … Du 3 au 5 décembre : …">'+esc(dv('pp-text'))+'</textarea>'+micBtn('pp-text')+'</div>';
-  h+='<label class="lab" for="pp-parent">Rattacher à un objectif (facultatif)</label><select class="in" id="pp-parent" data-draft="pp-parent"><option value="">Aucun, hors objectif</option>'+parentOpts(goals,dv('pp-parent'))+'</select>';
+  h+='<label class="lab" for="pp-parent">Rattacher à un objectif (facultatif)</label>'+pickField('pp-parent',goals,dv('pp-parent'),{aria:'Objectif à servir'});
   h+='<div class="btns"><button class="btn primary" data-act="plan-check">Voir comment je les range</button></div><p class="hint">Rien n’est enregistré avant ta validation.</p></div>';
   return h;
 }
@@ -2843,7 +2905,7 @@ function sheetItem(){
   if(idx>0){
     const cands=parentCands(lv,it.period),cur=it.parentId;
     let opts=cands;if(cur&&byId.has(cur)&&!cands.some(c=>c.id===cur))opts=[byId.get(cur)].concat(cands);
-    h+='<label class="lab" for="it-parent">Sert l’objectif</label><select class="in" id="it-parent" data-commit="parent" data-id="'+it.id+'"><option value="">Aucun, hors objectif</option>'+parentOpts(opts,cur)+'</select>';
+    h+='<label class="lab" for="it-parent">Sert l’objectif</label>'+pickField('it-parent',opts,cur,{commit:'parent',id:it.id,aria:'Objectif servi'});
     h+=opts.length?'<p class="hint">Tu peux rattacher directement à un objectif de l’année, du trimestre ou du mois, sans passer par les niveaux intermédiaires.</p>':'<p class="hint">Aucun objectif ne couvre cette période. Crée-le d’abord dans l’onglet Objectifs.</p>';
   }
   if(lv!=='day'&&lv!=='year'){
@@ -2898,7 +2960,7 @@ function sheetNew(){
   h+='<div class="pnav"><button type="button" data-act="np-prev" aria-label="Période précédente">‹</button><div class="pl"><b>'+esc(plabel(lv,s.period))+'</b><small>'+LNAME[lv]+'</small></div><button type="button" data-act="np-next" aria-label="Période suivante">›</button></div>';
   h+='<form data-submit="new"><label class="lab" for="new-title">'+(lv==='day'?'Action':'Objectif')+'</label><div class="mf"><input class="in" id="new-title" data-draft="new-title" value="'+esc(dv('new-title'))+'" autocomplete="off" placeholder="'+(lv==='day'?'Ce que je fais':'Ce que je veux atteindre')+'">'+micBtn('new-title')+'</div>';
   if(idx>0){
-    h+='<label class="lab" for="new-parent">Sert l’objectif</label><select class="in" id="new-parent" data-draft="new-parent"><option value="">Aucun, hors objectif</option>'+parentOpts(cands,par)+'</select>';
+    h+='<label class="lab" for="new-parent">Sert l’objectif</label>'+pickField('new-parent',cands,par,{aria:'Objectif servi'});
     h+=cands.length?'<p class="hint">Tu peux choisir directement un objectif de l’année, du trimestre ou du mois.</p>':'<p class="hint">Aucun objectif ne couvre cette période. Tu peux créer celui-ci hors objectif et le rattacher plus tard.</p>';
   }
   if(lv==='year')h+='<label class="lab" for="new-domain">Domaine</label><select class="in" id="new-domain" data-draft="new-domain"><option value="">Autre</option>'+getDomains().map(d=>'<option'+(dv('new-domain')===d?' selected':'')+'>'+d+'</option>').join('')+'</select>';
@@ -3212,6 +3274,10 @@ const handlers={
   'note-edit-cancel':()=>{ui.noteEdit=null;delete ui.draft['note-e'];render();},
   'note-del':b=>{ui.confirmDel=b.dataset.id;render();},
   'note-del-yes':b=>{save('notes',b.dataset.id,null,'delete');ui.confirmDel=null;render();toast('Note supprimée.');},
+  'pk-open':b=>{const r=b.getBoundingClientRect();ui.pk={k:b.dataset.k,cur:b.dataset.cur||'',ct:b.dataset.ct||'',id:b.dataset.id||'',q:'',f:'all',rect:{top:r.top,left:r.left,width:r.width},focus:true};pkRender();},
+  'pk-close':()=>{pkClose();},
+  'pk-f':b=>{if(!ui.pk)return;ui.pk.f=b.dataset.v;pkRender();},
+  'pk-sel':b=>{const P=ui.pk;if(!P)return;const v=b.dataset.v||'';pkClose();if(P.ct&&commits[P.ct])commits[P.ct]({dataset:{id:P.id},value:v});else{ui.draft[P.k]=v;render();}},
   'plan-open':()=>{Object.keys(ui.draft).forEach(k=>{if(k.indexOf('pp-')===0)delete ui.draft[k];});ui.plan={step:'input'};ui.sheet={type:'plan'};render();},
   'plan-check':()=>{
     const t=(ui.draft['pp-text']||'').trim();if(!t){toast('Dicte ou écris d’abord tes tâches.');return;}
@@ -3711,6 +3777,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-submit]');if(!f)return;e.preventDefault();const s=submits[f.dataset.submit];if(s)s(f);});
 function onField(e){
   const el=e.target;if(!el||!el.dataset)return;
+  if(el.id==='pk-q'&&ui.pk){ui.pk.q=el.value;pkRefresh();return;}
   if(el.dataset.draft!==undefined)ui.draft[el.dataset.draft]=el.value;
   if(el.dataset.draft==='fn-new'&&e.type==='input'){const fb=document.getElementById('fu-box');if(fb)fb.innerHTML=fuForm(byId.get(ui.sheet&&ui.sheet.id));}
   if(el.dataset.hf!==undefined&&ui.sheet&&ui.sheet.f){ui.sheet.f[el.dataset.hf]=el.value;if(e.type==='change'&&(el.dataset.hf==='times'||el.dataset.hf==='rtime'))render();}
