@@ -395,6 +395,27 @@ body.lock .nfab{display:none}
 .pseg i{display:block;height:7px;border-radius:2px;background:var(--track);overflow:hidden}
 .pseg i b{display:block;height:100%;background:var(--dc,var(--li))}
 .pyl{font-size:11.5px;color:var(--muted);text-align:center}
+.jl-tl{margin:4px 0 0 6px;padding-left:16px;border-left:2px solid var(--line)}
+.jl-yr{position:relative;font:800 11.5px var(--font);letter-spacing:.06em;color:var(--muted);margin:12px 0 4px}
+.jl-yr:before{content:"";position:absolute;left:-23px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.jl-it{display:block;position:relative;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-top:6px}
+.jl-it:before{content:"";position:absolute;left:-22px;top:15px;width:8px;height:8px;transform:rotate(45deg);background:var(--paper);border:2px solid var(--li)}
+.jl-it.ok:before{background:var(--li)}.jl-it.late:before{border-color:var(--ko)}
+.jl-r1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.jl-r1 b{font-weight:700}
+.jl-r2{display:block;font-size:13px;color:var(--muted);margin-top:3px}.jl-r2 b{color:inherit;font-weight:700}
+.jl-it .bar{margin:7px 0 0}
+.sh-body h3.jl-h,.sh-body>h3{margin:4px 0 12px}
+.jl-att{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.jl-ck{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.jl-ck em{font-style:normal;color:var(--muted);font-size:13px;font-weight:500;text-align:right}
+.jl-ck[aria-pressed="true"]{border-color:var(--li);background:var(--li-l,var(--field))}
+.jl-ck[disabled]{opacity:.5}
+.jl-pv{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.jl-pv>div{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:10px 12px}
+.jl-pv>div em{font-style:normal;color:var(--muted);font-weight:500}.jl-pv>.jl-me{border-color:var(--li)}.jl-pv>.jl-ph{border-style:dashed;color:var(--muted)}
+.jl-hz{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:12px}
+.jl-hz span{color:var(--muted);font-size:13px}.jl-hz .btn{margin:0;text-align:left}
+.chip-b{border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:9px 14px;font-weight:700}.chip-b[aria-pressed="true"]{background:var(--li);border-color:var(--li);color:var(--on-li)}
 .pj{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-bottom:6px}
 .pj .bar{margin:6px 0 2px}
 .planbtn{display:block;width:100%;margin-top:8px;min-height:44px;border:1px dashed var(--li);background:transparent;color:var(--li);font-weight:700;border-radius:4px}
@@ -876,7 +897,7 @@ setTimeout(pull,900);
     <button data-act="tab" data-t="bilan"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16 9.5"/></svg>Bilan</button>
     <button data-act="tab" data-t="victoires"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v1a3 3 0 0 0 4 2.8M16 6h4v1a3 3 0 0 1-4 2.8M12 13v4M8.5 20h7"/></svg>Victoires</button>
   </nav>
-  <button class="me" id="me-btn" data-act="profile" aria-label="Mon profil">•</button>
+  <button class="jl-me" id="me-btn" data-act="profile" aria-label="Mon profil">•</button>
 </div></div>
 <div class="wrap"><div id="main"></div></div>
 
@@ -1134,7 +1155,7 @@ function pkMeta(c){const d=domainOf(c);return (c.level==='day'?'Tâche'+(ISO.tes
 function pickField(key,cands,cur,cfg){
   cfg=cfg||{};const seen={};PKC[key]=cands.filter(c=>c&&!seen[c.id]&&(seen[c.id]=1)).map(c=>c.id);
   const c=cur&&byId.get(cur);
-  return '<button type="button" class="fld" id="'+key+'" data-act="pk-open" data-k="'+key+'" data-cur="'+esc(cur||'')+'" data-ct="'+esc(cfg.commit||'')+'" data-id="'+esc(cfg.id||'')+'" aria-haspopup="dialog" aria-label="'+esc(cfg.aria||'Choisir un objectif')+'"><span class="ft">'+(c?'<b>'+esc(c.title)+'</b><small>'+esc(pkMeta(c))+'</small>':'<span class="ph">'+esc(cfg.ph||'Aucun, hors objectif')+'</span>')+'</span><span class="fc" aria-hidden="true">▾</span></button>';
+  return '<button type="button" class="fld" id="'+key+'" data-act="pk-open" data-k="'+key+'" data-cur="'+esc(cur||'')+'" data-ct="'+esc(cfg.commit||'')+'" data-id="'+esc(cfg.id||'')+'" aria-haspopup="dialog" aria-label="'+esc(cfg.aria||'Choisir un objectif')+'"><span class="ft">'+(c?'<b>'+esc(c.title)+'</b><small>'+esc(pkMeta(c))+'</small>':'<span class="jl-ph">'+esc(cfg.ph||'Aucun, hors objectif')+'</span>')+'</span><span class="fc" aria-hidden="true">▾</span></button>';
 }
 function pkHl(t,q){if(!q)return esc(t);const lo=finNorm(t);let o='',i=0,j;while((j=lo.indexOf(q,i))>=0){o+=esc(t.slice(i,j))+'<mark>'+esc(t.slice(j,j+q.length))+'</mark>';i=j+q.length;}return o+esc(t.slice(i));}
 function pkList(){
@@ -1451,7 +1472,11 @@ function viewGantt(t){
   h+='</div></div><div class="gfoot"><span><i class="k"></i>Partie pleine : avancement</span><span><i class="k late"></i>Rouge : en retard</span>'+(todayX>=0?'<span><i class="k dash"></i>Aujourd’hui</span>':'')+'</div></div>';
   return h;
 }
-function pluriKids(it){return (kids.get(it.id)||[]).filter(c=>!c.dropped).sort((a,b)=>a.period<b.period?-1:a.period>b.period?1:0);}
+function pluriKids(it){return (kids.get(it.id)||[]).filter(c=>!c.dropped).sort((a,b)=>{const da=dueOf(a),db=dueOf(b);return da<db?-1:da>db?1:(a.order||0)-(b.order||0);});}
+function jalonSt(c){if(prog(c)>=1)return{label:'Atteint',cls:'ok',k:'ok'};if(dstr(new Date())>dueOf(c))return{label:'En retard',cls:'ko',k:'late'};return{label:'À venir',cls:'',k:'next'};}
+function isPlaceholder(c,pl){return !c.done&&!c.deliv&&!measures(c).length&&!(kids.get(c.id)||[]).some(x=>!x.dropped)&&c.title.indexOf(pl.title)===0&&/ · \d{4}$/.test(c.title);}
+function jnDefDate(pl){const y=Math.min(Math.max(new Date().getFullYear(),pl.pluri.from),pl.pluri.to);return y+'-12-31';}
+function pluriBounds(pl,y){if(y<pl.pluri.from||y-pl.pluri.from>4)return false;if(y>pl.pluri.to)save('items',pl.id,{pluri:{from:pl.pluri.from,to:y},due:y+'-12-31'},'update');return true;}
 function etapeChip(i){const par=i.parentId&&byId.get(i.parentId);if(!par||!par.pluri)return '';const sk=pluriKids(par),k=sk.findIndex(x=>x.id===i.id);return k<0?'':'<span class="chip">Étape '+(k+1)+'/'+sk.length+'</span>';}
 function lvSeg(lv){return '<div class="seg" style="grid-template-columns:repeat(6,1fr)" role="group" aria-label="Niveau">'+['pluri'].concat(LEVELS).map(l=>'<button data-act="lvl" data-l="'+l+'" aria-pressed="'+(l===lv)+'">'+(l==='pluri'?'Pluri.':LSHORT[l])+'</button>').join('')+'</div>';}
 function pluriCard(it){
@@ -1459,7 +1484,7 @@ function pluriCard(it){
   const k=cy>=a&&cy<=b?cy-a+1:0;
   return '<button class="grow" data-act="open" data-id="'+it.id+'"'+domStyle(it)+'><span class="gt">'+esc(it.title)+'</span><span class="pc">'+p+'%</span>'
    +'<span class="pseg" style="grid-template-columns:repeat('+n+',1fr)">'+sk.map(c=>'<i><b style="width:'+Math.round(prog(c)*100)+'%"></b></i>').join('')+'</span>'
-   +'<span class="pyl" style="grid-template-columns:repeat('+n+',1fr)">'+sk.map(c=>'<span>'+esc(c.period)+'</span>').join('')+'</span>'
+   +'<span class="pyl" style="grid-template-columns:repeat('+n+',1fr)">'+sk.map((c,i)=>'<span>'+(i&&sk[i-1].period===c.period?'':esc(c.period))+'</span>').join('')+'</span>'
    +'<span class="meta"><span class="chip">'+a+' → '+b+'</span>'+(k?'<span class="chip ok">Année '+k+'/'+(b-a+1)+' en cours</span>':'')+paceChips(it,false)+'</span>'
    +'<span class="chain">'+(it.goal?'Résultat visé : '+esc(it.goal):esc(it.domain||''))+'</span></button>';
 }
@@ -1467,7 +1492,7 @@ function viewPluri(t){
   const list=items.filter(i=>i.pluri&&!i.dropped).sort(ord);
   let h=lvSeg('pluri');
   h+='<section class="sec" style="margin-top:14px">';
-  if(!list.length)h+='<div class="panel empty"><p>Un objectif qui dépasse l’année, sur 2 à 5 ans : tu poses le résultat final et un jalon par année. Chaque jalon est un objectif d’année que tu déclines ensuite en trimestres, mois, semaines et jours.</p></div>';
+  if(!list.length)h+='<div class="panel empty"><p>Un objectif qui dépasse l’année, sur 2 à 5 ans : tu poses le résultat final puis des jalons datés, autant que nécessaire. Chaque jalon se décline ensuite en trimestres, mois, semaines et actions.</p></div>';
   else{
     const gr={};list.forEach(i=>{const d=getDomains().includes(i.domain)?i.domain:'Autre';(gr[d]=gr[d]||[]).push(i);});
     getDomains().concat(['Autre']).forEach(d=>{if(gr[d])h+='<div class="dom">'+swatch(d)+esc(d)+'</div><div class="gcards">'+gr[d].map(pluriCard).join('')+'</div>';});
@@ -1577,7 +1602,7 @@ function sheetPluriNew(){
   const ys=[];for(let y=y0-1;y<=y0+6;y++)ys.push(y);
   const opt=(v,cur)=>'<option'+(v===cur?' selected':'')+'>'+v+'</option>';
   let h=head('Nouvel objectif','Objectif pluriannuel');
-  h+='<p class="hint">Un résultat final sur 2 à 5 ans, et un jalon pour chaque année. Les jalons sont créés comme des objectifs d’année.</p>';
+  h+='<p class="hint">Un résultat final sur 2 à 5 ans, avec un premier jalon par année. Tu pourras ensuite ajouter autant de jalons datés que nécessaire.</p>';
   h+='<label class="lab" for="pl-title" style="margin-top:0">Titre</label><input class="in" id="pl-title" data-draft="pl-title" value="'+esc(dv('pl-title'))+'" placeholder="Ex. Constituer un patrimoine de 50 M FCFA">';
   h+='<label class="lab" for="pl-dom">Domaine</label><select class="in" id="pl-dom" data-draft="pl-dom"><option value="">Autre</option>'+getDomains().map(d=>'<option'+(dv('pl-dom')===d?' selected':'')+'>'+esc(d)+'</option>').join('')+'</select>';
   h+='<div class="fgrid"><div><label class="lab" for="pl-from">De</label><select class="in" id="pl-from" data-commit="plfrom">'+ys.map(y=>opt(y,from)).join('')+'</select></div><div><label class="lab" for="pl-to">À</label><select class="in" id="pl-to" data-commit="plto">'+ys.filter(y=>y>=from&&y<=from+4).map(y=>opt(y,to)).join('')+'</select></div></div>';
@@ -1587,6 +1612,58 @@ function sheetPluriNew(){
   h+='<div class="btns"><button class="btn primary" type="button" data-act="pluri-add">Créer l’objectif et ses '+(to-from+1)+' jalons</button></div></div>';
   return h;
 }
+function sheetJalonNew(){
+  const pl=byId.get(ui.sheet.id);if(!pl||!pl.pluri)return head('Jalon','Jalon')+'<p class="hint">Cet objectif n’existe plus.</p></div>';
+  const att=(dv('jn-att')||'').split(',').filter(Boolean),f=pl.pluri.from+'-01-01',t=pl.pluri.to+'-12-31';
+  let h=head('Jalon',pl.title)+'<h3>Ajouter un jalon</h3>';
+  h+='<label class="lab" for="jn-title" style="margin-top:0">Intitulé</label><input class="in" id="jn-title" data-draft="jn-title" value="'+esc(dv('jn-title'))+'" placeholder="Ex. Équipement des salles">';
+  h+='<label class="lab" for="jn-date">Date visée</label><input class="in" type="date" id="jn-date" data-draft="jn-date" value="'+esc(dv('jn-date',jnDefDate(pl)))+'">';
+  h+='<p class="hint">Entre '+pl.pluri.from+' et '+(pl.pluri.from+4)+' au plus. Une date après '+pl.pluri.to+' prolonge le pluriannuel.</p>';
+  h+='<label class="lab" for="jn-deliv">Livrable ou critère de réussite (facultatif)</label><input class="in" id="jn-deliv" data-draft="jn-deliv" value="'+esc(dv('jn-deliv'))+'" placeholder="Ex. Salles équipées et réceptionnées">';
+  const cands=items.filter(i=>!i.dropped&&!i.done&&!i.pluri&&!i.parentId&&i.id!==pl.id&&i.level!=='day'&&overlap(range(i.level,i.period),[f,t])).sort((a,b)=>LEVELS.indexOf(a.level)-LEVELS.indexOf(b.level)||ord(a,b)).slice(0,40);
+  if(cands.length){h+='<label class="lab">Rattacher des éléments existants (facultatif)</label><div class="jl-att">'+cands.map(c=>'<button type="button" class="jl-ck" data-act="jn-tog" data-id="'+c.id+'" aria-pressed="'+(att.indexOf(c.id)>=0)+'"><b>'+esc(trunc(c.title,48))+'</b><em>'+LSHORT[c.level]+' · '+esc(plabel(c.level,c.period))+'</em></button>').join('')+'</div>';}
+  h+='<div class="btns"><button class="btn primary" type="button" data-act="jal-add">Ajouter le jalon</button></div></div>';
+  return h;
+}
+function sheetPluriExt(){
+  const it=byId.get(ui.sheet.id);if(!it)return head('Horizon','Horizon')+'<p class="hint">Cet objectif n’existe plus.</p></div>';
+  const y=+it.period,to=Math.min(Math.max(parseInt(dv('px-to',String(y+2)),10),y+1),y+4),title=dv('px-title',it.title);
+  let h=head('Horizon',it.title)+'<h3>Étendre sur plusieurs années</h3>';
+  h+='<label class="lab" for="px-title" style="margin-top:0">Intitulé de l’objectif pluriannuel</label><input class="in" id="px-title" data-draft="px-title" value="'+esc(title)+'">';
+  h+='<label class="lab">Jusqu’à</label><div class="chips">'+[1,2,3,4].map(n=>'<button type="button" class="chip-b" data-act="px-to" data-y="'+(y+n)+'" aria-pressed="'+(y+n===to)+'">'+(y+n)+'</button>').join('')+'</div>';
+  h+='<label class="lab">Ce qui va se créer</label><div class="jl-pv"><div><b>Pluriannuel · '+y+' → '+to+'</b><em>nouveau</em></div><div class="jl-me"><b>'+y+' · '+esc(it.title)+'</b><em>ton objectif, 1er jalon</em></div>';
+  for(let k=y+1;k<=to;k++)h+='<div class="jl-ph"><b>'+k+' · jalon à préciser</b><em>vide</em></div>';
+  h+='</div><p class="hint">Ton objectif devient un jalon du pluriannuel. Son avancement, ses trimestres et ses actions ne bougent pas. Tu pourras ajouter d’autres jalons datés.</p>';
+  h+='<div class="btns"><button class="btn primary" type="button" data-act="px-do">Créer l’objectif pluriannuel</button></div></div>';
+  return h;
+}
+function sheetPluriAtt(){
+  const it=byId.get(ui.sheet.id);if(!it)return head('Horizon','Horizon')+'<p class="hint">Cet objectif n’existe plus.</p></div>';
+  const y=+it.period,ls=items.filter(i=>i.pluri&&!i.dropped).sort(ord),sel=dv('pa-sel'),cov=l=>l.pluri.from<=y&&y<=l.pluri.to;
+  let h=head('Horizon',it.title)+'<h3>Rattacher à un pluriannuel</h3>';
+  if(!ls.length)return h+'<p class="hint">Aucun objectif pluriannuel pour l’instant. Utilise « Étendre sur plusieurs années » pour en créer un.</p></div>';
+  h+='<div class="jl-att">'+ls.map(l=>'<button type="button" class="jl-ck" data-act="pa-pick" data-id="'+l.id+'" aria-pressed="'+(sel===l.id)+'"'+(cov(l)?'':' disabled')+'><b>'+esc(l.title)+'</b><em>'+l.pluri.from+' → '+l.pluri.to+(cov(l)?(l.domain?' · '+esc(l.domain):''):' · ne couvre pas '+y)+'</em></button>').join('')+'</div>';
+  const pl=sel&&byId.get(sel);
+  if(pl&&pl.pluri&&cov(pl)){
+    const ex=pluriKids(pl).filter(c=>c.period===it.period),ph=ex.find(c=>isPlaceholder(c,pl));
+    h+='<label class="lab">Jalons de '+y+' après rattachement</label><div class="jl-pv">'+ex.filter(c=>c!==ph).map(c=>'<div><b>'+esc(c.title)+'</b><em>déjà là</em></div>').join('')+'<div class="jl-me"><b>'+esc(it.title)+'</b><em>ajouté</em></div>'+(ph?'<div class="jl-ph"><b>'+esc(ph.title)+'</b><em>remplacé (vide)</em></div>':'')+'</div>';
+    h+='<p class="hint">Ton objectif s’ajoute aux jalons de '+y+', sans rien remplacer. Seul un jalon « à préciser » resté vide cède sa place.</p>';
+  }
+  h+='<div class="btns"><button class="btn primary" type="button" data-act="pa-do"'+(pl&&cov(pl)?'':' disabled')+'>Rattacher</button></div></div>';
+  return h;
+}
+function horizonBlock(it){
+  const pl=it.parentId&&byId.get(it.parentId);
+  let h='<div class="sec-h2"><h4>Horizon</h4></div>';
+  if(pl&&pl.pluri){
+    h+='<p class="hint" style="margin:0 0 8px">Jalon du pluriannuel « '+esc(pl.title)+' » ('+pl.pluri.from+' → '+pl.pluri.to+').</p>';
+    h+='<label class="lab" for="it-deliv">Livrable ou critère de réussite</label><input class="in" id="it-deliv" data-commit="deliv" data-id="'+it.id+'" value="'+esc(it.deliv||'')+'" placeholder="Ex. Bail signé">';
+    h+='<div class="btns"><button class="btn" data-act="open" data-id="'+pl.id+'">Voir le pluriannuel</button><button class="btn" data-act="jal-detach" data-id="'+it.id+'">Détacher du pluriannuel</button></div>';
+  }else{
+    h+='<div class="jl-hz"><b>Cet objectif tient sur une seule année</b><span>Il peut faire partie d’une ambition de plusieurs années.</span><button class="btn" data-act="hz-ext" data-id="'+it.id+'">Étendre sur plusieurs années</button><button class="btn" data-act="hz-att" data-id="'+it.id+'">Rattacher à un objectif pluriannuel existant</button></div>';
+  }
+  return h;
+}
 function sheetPluri(it){
   const sk=pluriKids(it),p=Math.round(prog(it)*100),a=it.pluri.from,b=it.pluri.to,n=b-a+1;
   let h=head('Objectif pluriannuel',it.title);
@@ -1594,13 +1671,20 @@ function sheetPluri(it){
   h+='<label class="lab" for="it-title">Intitulé</label><input class="in" id="it-title" data-draft="title:'+it.id+'" data-commit="title" data-id="'+it.id+'" value="'+esc(dv('title:'+it.id,it.title))+'">';
   h+='<p class="hint" style="margin:6px 0 0">'+a+' → '+b+' · '+n+' an'+(n>1?'s':'')+' · échéance '+fmtDate(dueOf(it))+' '+b+'</p>';
   h+='<div class="prog"><span class="bar'+(p===100?' full':'')+'"><i style="width:'+p+'%"></i></span><span class="pc">'+p+'%</span></div><div class="meta" style="margin-top:10px">'+paceChips(it,true)+'</div>';
-  h+='<p class="hint">Moyenne de l’avancement des jalons annuels.</p>';
+  h+='<p class="hint">Moyenne de l’avancement des jalons.</p>';
   h+='<label class="lab" for="it-dom">Domaine</label><select class="in" id="it-dom" data-commit="pdomain" data-id="'+it.id+'"><option value="">Autre</option>'+getDomains().map(d=>'<option'+(it.domain===d?' selected':'')+'>'+esc(d)+'</option>').join('')+'</select>';
   h+='<label class="lab" for="it-goal">Résultat attendu à la fin</label><input class="in" id="it-goal" data-commit="pgoal" data-id="'+it.id+'" value="'+esc(it.goal||'')+'" placeholder="Ex. 50 000 000 FCFA">';
-  h+='<div class="sec-h2"><h4>Jalons annuels</h4></div>';
-  sk.forEach(c=>{const cp=Math.round(prog(c)*100),pc=pace(c);h+='<button class="pj" data-act="open" data-id="'+c.id+'"><span class="row" style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(c.period)+' · '+(c.title.indexOf(it.title)===0?'<em style="font-weight:500;color:var(--muted)">jalon à préciser</em>':esc(c.title))+'</b><span class="pc">'+cp+'%</span></span><span class="bar'+(cp===100?' full':'')+'"><i style="width:'+cp+'%"></i></span><small style="color:var(--li);font-weight:700">'+(pc?esc(pc.label):'')+' ›</small></button>';});
+  {const nOk=sk.filter(c=>prog(c)>=1).length,nx=sk.find(c=>prog(c)<1);
+  h+='<div class="sec-h2"><h4>Jalons</h4></div><p class="hint" style="margin:0 0 8px">'+nOk+' atteint'+(nOk>1?'s':'')+' sur '+sk.length+(nx?' · prochain : '+fmtDate(dueOf(nx))+' '+dueOf(nx).slice(0,4):'')+'</p><div class="jl-tl">';
+  let cy='';
+  sk.forEach(c=>{const d=dueOf(c),y=d.slice(0,4),cp=Math.round(prog(c)*100),st=jalonSt(c),ph=isPlaceholder(c,it);
+    if(y!==cy){cy=y;h+='<div class="jl-yr">'+y+'</div>';}
+    h+='<button class="jl-it '+st.k+'" data-act="open" data-id="'+c.id+'"><span class="jl-r1"><b>'+(ph?'<em style="font-weight:500;color:var(--muted)">jalon à préciser</em>':esc(c.title))+'</b><span class="chip '+st.cls+'">'+st.label+'</span></span>'
+      +'<span class="jl-r2"><b>'+fmtDate(d)+' '+y+'</b>'+(c.deliv?' · Livrable : '+esc(c.deliv):'')+'</span>'
+      +(cp>0&&cp<100?'<span class="bar"><i style="width:'+cp+'%"></i></span>':'')+'</button>';});
+  h+='</div>';}
   if(!sk.length)h+='<p class="hint">Aucun jalon pour l’instant.</p>';
-  if(b-a<4)h+='<div class="btns"><button class="btn" data-act="pluri-addyear" data-id="'+it.id+'">Ajouter une année ('+(b+1)+')</button></div>';
+  h+='<div class="btns"><button class="btn primary" data-act="jal-new" data-id="'+it.id+'">+ Ajouter un jalon</button></div>';
   h+='<p class="hint">Touche un jalon pour le décliner en trimestres, mois, semaines et actions.</p>';
   let hr=suiviBlock(it)+traceBlock(it);
   h+='</div><div class="itr">'+hr+'</div><div class="itb"><div class="btns">';
@@ -3130,6 +3214,7 @@ function sheetItem(){
   }
   if(lv==='year'){const y0=new Date().getFullYear(),ys=[];for(let y=y0-2;y<=y0+6;y++)ys.push(String(y));if(ys.indexOf(it.period)<0)ys.push(it.period);ys.sort();h+='<label class="lab" for="it-year">Année</label><select class="in" id="it-year" data-commit="year" data-id="'+it.id+'">'+ys.map(y=>'<option'+(y===it.period?' selected':'')+'>'+y+'</option>').join('')+'</select><p class="hint">Change l’année de cet objectif sans le supprimer. Les éléments en dessous gardent leurs propres dates.</p>';}
   if(lv==='year')h+='<label class="lab" for="it-dom">Domaine</label><select class="in" id="it-dom" data-commit="domain" data-id="'+it.id+'"><option value="">Autre</option>'+getDomains().map(d=>'<option'+(it.domain===d?' selected':'')+'>'+d+'</option>').join('')+'</select>';
+  if(lv==='year')h+=horizonBlock(it);
   if(lv==='day'){
     h+='<label class="lab" for="it-date">Jour</label><input class="in" type="date" id="it-date" data-commit="date" data-id="'+it.id+'" value="'+esc(ISO.test(it.period)?it.period:'')+'">';
     h+='<label class="lab" for="it-cat">Catégorie</label><select class="in" id="it-cat" data-commit="cat" data-id="'+it.id+'">'+Object.keys(CAT1).map(k=>'<option value="'+k+'"'+((it.cat||'tache')===k?' selected':'')+'>'+CAT1[k]+'</option>').join('')+'</select>';
@@ -3247,7 +3332,7 @@ function wrapSheet(){
 }
 function sheetHtml(){
   const t=ui.sheet.type;
-  return t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='svnext'?sheetSvNext():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='habit'?sheetHabit():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='plan'?sheetPlan():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
+  return t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='svnext'?sheetSvNext():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='habit'?sheetHabit():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='jalon-new'?sheetJalonNew():t==='pluri-ext'?sheetPluriExt():t==='pluri-att'?sheetPluriAtt():t==='plan'?sheetPlan():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
 }
 
 // ---------- rendu ----------
@@ -3536,6 +3621,39 @@ const handlers={
     Object.keys(ui.draft).forEach(k=>{if(k.indexOf('pl-')===0)delete ui.draft[k];});
     ui.level='pluri';ui.sheet={type:'item',id:id,pending:true};render();toast('Objectif pluriannuel créé avec '+(to-from+1)+' jalons.');
   },
+  'hz-ext':b=>{const it=byId.get(b.dataset.id);if(!it)return;delete ui.draft['px-to'];delete ui.draft['px-title'];ui.sheet={type:'pluri-ext',id:it.id};render();},
+  'hz-att':b=>{const it=byId.get(b.dataset.id);if(!it)return;delete ui.draft['pa-sel'];ui.sheet={type:'pluri-att',id:it.id};render();},
+  'px-to':b=>{ui.draft['px-to']=b.dataset.y;render();},
+  'px-do':()=>{
+    const it=byId.get(ui.sheet.id);if(!it)return;const y=+it.period,to=Math.min(Math.max(parseInt(ui.draft['px-to']||String(y+2),10),y+1),y+4),title=(ui.draft['px-title']===undefined?it.title:ui.draft['px-title']).trim();
+    if(!title){toast('Donne un titre à l’objectif pluriannuel.');return;}
+    const dom=it.domain||'',pid=addItem({title:title,level:'year',period:it.period,domain:dom,due:to+'-12-31',extra:{pluri:{from:y,to:to}}});
+    save('items',it.id,{parentId:pid},'update');
+    for(let k=y+1;k<=to;k++)addItem({title:title+' · '+k,level:'year',period:String(k),parentId:pid,domain:dom});
+    Object.keys(ui.draft).forEach(k=>{if(k.indexOf('px-')===0)delete ui.draft[k];});
+    ui.level='pluri';ui.sheet={type:'item',id:pid};render();toast('Objectif pluriannuel '+y+' → '+to+' créé.');
+  },
+  'pa-pick':b=>{ui.draft['pa-sel']=b.dataset.id;render();},
+  'pa-do':()=>{
+    const it=byId.get(ui.sheet.id),pl=byId.get(ui.draft['pa-sel']||'');if(!it||!pl||!pl.pluri)return;const y=+it.period;if(y<pl.pluri.from||y>pl.pluri.to)return;
+    const ph=pluriKids(pl).find(c=>c.period===it.period&&isPlaceholder(c,pl));
+    save('items',it.id,{parentId:pl.id},'update');if(ph)save('items',ph.id,null,'delete');
+    delete ui.draft['pa-sel'];ui.level='pluri';ui.sheet={type:'item',id:pl.id};render();toast('« '+trunc(it.title,30)+' » est maintenant un jalon de '+y+'.');
+  },
+  'jal-new':b=>{const pl=byId.get(b.dataset.id);if(!pl)return;Object.keys(ui.draft).forEach(k=>{if(k.indexOf('jn-')===0)delete ui.draft[k];});ui.sheet={type:'jalon-new',id:pl.id};render();},
+  'jn-tog':b=>{const a=(ui.draft['jn-att']||'').split(',').filter(Boolean),i=a.indexOf(b.dataset.id);if(i<0)a.push(b.dataset.id);else a.splice(i,1);ui.draft['jn-att']=a.join(',');render();},
+  'jal-add':()=>{
+    const pl=byId.get(ui.sheet.id);if(!pl||!pl.pluri)return;
+    const title=(ui.draft['jn-title']||'').trim();if(!title){toast('Donne un intitulé au jalon.');return;}
+    const date=ui.draft['jn-date']===undefined?jnDefDate(pl):ui.draft['jn-date'];
+    if(!ISO.test(date)||+date.slice(0,4)<2000){toast('Date incomplète : tape les 4 chiffres de l’année.');return;}
+    const y=+date.slice(0,4);if(!pluriBounds(pl,y)){toast('La date doit tomber entre '+pl.pluri.from+' et '+(pl.pluri.from+4)+'.');return;}
+    const dl=(ui.draft['jn-deliv']||'').trim(),id=addItem({title:title,level:'year',period:String(y),parentId:pl.id,domain:pl.domain||'',due:date,extra:dl?{deliv:dl}:undefined});
+    (ui.draft['jn-att']||'').split(',').filter(Boolean).forEach(x=>{if(byId.has(x))save('items',x,{parentId:id},'update');});
+    Object.keys(ui.draft).forEach(k=>{if(k.indexOf('jn-')===0)delete ui.draft[k];});
+    ui.sheet={type:'item',id:pl.id};render();toast('Jalon ajouté.');
+  },
+  'jal-detach':b=>{const it=byId.get(b.dataset.id);if(!it)return;const pid=it.parentId;save('items',it.id,{parentId:''},'update');toast('Détaché du pluriannuel.',{label:'Annuler',fn:()=>{save('items',it.id,{parentId:pid},'update');render();}});render();},
   'pluri-addyear':b=>{
     const it=byId.get(b.dataset.id);if(!it||!it.pluri||it.pluri.to-it.pluri.from>=4)return;
     const y=it.pluri.to+1;
@@ -3834,6 +3952,7 @@ const commits={
   ppt:el=>{const P=ui.plan;if(!P||!P.rows)return;const r=P.rows.find(x=>x.id===el.dataset.id),v=el.value.trim();delete ui.draft['pp-r-'+el.dataset.id];if(!r||!v)return;P.rows.forEach(x=>{if(x.id===r.id||(r.rid&&x.rid===r.rid))x.title=v;});render();},
   ppdate:el=>{const P=ui.plan;if(!P)return;P.nd=P.nd||{};if(ISO.test(el.value))P.nd[el.dataset.id]=el.value;render();},
   pgoal:el=>save('items',el.dataset.id,{goal:el.value.trim()},'update'),
+  deliv:el=>save('items',el.dataset.id,{deliv:el.value.trim()},'update'),
   plfrom:el=>{ui.draft['pl-from']=el.value;const f=parseInt(el.value,10),t=parseInt(ui.draft['pl-to']||'0',10);if(!t||t<f)ui.draft['pl-to']=String(f);else if(t>f+4)ui.draft['pl-to']=String(f+4);render();},
   plto:el=>{ui.draft['pl-to']=el.value;render();},
   cat:el=>save('items',el.dataset.id,{cat:el.value},'update'),
@@ -3852,7 +3971,9 @@ const commits={
   target:el=>{const n=parseFloat(String(el.value).replace(/\s/g,'').replace(',','.'));save('items',el.dataset.id,{target:n>0?n:null},'update');},
   current:el=>{const n=parseFloat(String(el.value).replace(/\s/g,'').replace(',','.'));save('items',el.dataset.id,{current:n>=0?n:0},'update');},
   unit:el=>save('items',el.dataset.id,{unit:el.value.trim()},'update'),
-  due:el=>{if(el.value&&(!ISO.test(el.value)||+el.value.slice(0,4)<2000)){toast('Année incomplète : tape les 4 chiffres (ex. 2026).');render();return;}save('items',el.dataset.id,{due:ISO.test(el.value)?el.value:''},'update');},
+  due:el=>{if(el.value&&(!ISO.test(el.value)||+el.value.slice(0,4)<2000)){toast('Année incomplète : tape les 4 chiffres (ex. 2026).');render();return;}const it0=byId.get(el.dataset.id),pl0=it0&&it0.parentId&&byId.get(it0.parentId);
+    if(pl0&&pl0.pluri&&ISO.test(el.value)){const y=+el.value.slice(0,4);if(!pluriBounds(pl0,y)){toast('La date doit tomber entre '+pl0.pluri.from+' et '+(pl0.pluri.from+4)+'.');render();return;}save('items',it0.id,{due:el.value,period:String(y)},'update');return;}
+    save('items',el.dataset.id,{due:ISO.test(el.value)?el.value:''},'update');},
   blabel:el=>{const v=el.value.trim();if(v)save('budget',el.dataset.id,{label:v},'update');else render();},
   bkind:el=>save('budget',el.dataset.id,{kind:el.value==='recette'?'recette':'depense'},'update'),
   bdate:el=>{if(ISO.test(el.value))save('budget',el.dataset.id,{date:el.value},'update');},
@@ -4277,7 +4398,7 @@ function sheetCdAdd(){
   if(s.tab==='free'){
     h+='<p class="hint">Pour une date qui n’est pas dans l’agenda : un nom, puis une date choisie dans le calendrier.</p>';
     h+='<label class="lab" for="cd-label">Nom de l’événement</label><input class="in" id="cd-label" data-draft="cd-label" value="'+esc(dv('cd-label'))+'" placeholder="Ex. Début de la formation" autocomplete="off">';
-    h+='<label class="lab">Date</label><button type="button" class="fld" id="cd-date" data-act="cd-pickdate" aria-label="Choisir la date"><span class="ft">'+(s.date?'<b>'+esc(dayLong(parseD(s.date)))+'</b>':'<span class="ph">Choisir une date</span>')+'</span><span class="fc" aria-hidden="true">'+ico('cal')+'</span></button>';
+    h+='<label class="lab">Date</label><button type="button" class="fld" id="cd-date" data-act="cd-pickdate" aria-label="Choisir la date"><span class="ft">'+(s.date?'<b>'+esc(dayLong(parseD(s.date)))+'</b>':'<span class="jl-ph">Choisir une date</span>')+'</span><span class="fc" aria-hidden="true">'+ico('cal')+'</span></button>';
     h+='<div class="btns"><button class="btn primary" data-act="cd-free-save">Suivre à rebours</button></div>';
   }else{
     h+='<input class="in" id="cd-q" data-draft="cd-q" value="'+esc(dv('cd-q'))+'" placeholder="Rechercher un rendez-vous ou une échéance" autocomplete="off" aria-label="Rechercher" style="margin-top:10px"><div class="sec-h2"><h4>Les 90 prochains jours</h4></div><div id="cd-list">'+cdListHtml()+'</div>';
