@@ -1094,10 +1094,10 @@ function winRow(w){
   return '<button class="win" data-act="open-win" data-id="'+w.id+'"><span class="wt">'+esc(w.text)+'</span><span class="meta"><span class="chip">'+fmtDate(w.date)+'</span>'+(w.domain?'<span class="chip">'+swatch(w.domain)+esc(w.domain)+'</span>':'')+(it?'<span class="chip">→ '+esc(trunc(it.title,36))+'</span>':'')+'</span></button>';
 }
 function ancestors(i){const out=[];let c=i,n=0;while(c&&c.parentId&&byId.has(c.parentId)&&n++<6){c=byId.get(c.parentId);out.push(c);}return out;}
-function parentCands(level,key){
+function parentCands(level,key,wide){
   const idx=LEVELS.indexOf(level);if(idx<=0)return [];
   const r=range(level,key),up=LEVELS.slice(0,idx);
-  return items.filter(i=>up.indexOf(i.level)>=0&&!i.dropped&&!i.pluri&&overlap(range(i.level,i.period),r)).sort((a,b)=>(LEVELS.indexOf(b.level)-LEVELS.indexOf(a.level))||(a.period<b.period?-1:a.period>b.period?1:ord(a,b)));
+  return items.filter(i=>{if(up.indexOf(i.level)<0||i.dropped||i.pluri)return false;const ri=range(i.level,i.period);return overlap(ri,r)||(wide&&ri[1]>=r[0]);}).sort((a,b)=>(LEVELS.indexOf(b.level)-LEVELS.indexOf(a.level))||(a.period<b.period?-1:a.period>b.period?1:ord(a,b)));
 }
 function parentDefault(level,key){
   const idx=LEVELS.indexOf(level);if(idx<=0)return '';
@@ -1216,7 +1216,7 @@ function actRow(i){
 }
 function qaParent(goals){const v=ui.draft['qa-parent'];if(v!==undefined)return v;return goals.length===1?goals[0].id:'';}
 function quickAdd(goals){
-  const par=qaParent(goals),others=parentCands('day',dstr(new Date())).filter(c=>c.level!=='week');
+  const par=qaParent(goals),others=parentCands('day',dstr(new Date()),true).filter(c=>c.level!=='week');
   return '<form class="qa" data-submit="quick"><div class="mf"><input class="in" id="qa-title" data-draft="qa-title" value="'+esc(dv('qa-title'))+'" placeholder="Nouvelle action…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle action">'+micBtn('qa-title')+'</div>'
    +'<div class="qa-row"><div class="chips" role="group" aria-label="Catégorie">'+Object.keys(CAT1).map(k=>'<button type="button" data-act="qa-cat" data-v="'+k+'" aria-pressed="'+(ui.qaCat===k)+'">'+CAT1[k]+'</button>').join('')+'</div>'
    +pickField('qa-parent',goals.concat(others),par,{aria:'Objectif visé',ph:'Objectif de la semaine ou plus large…'})+'</div>'
@@ -3086,10 +3086,10 @@ function sheetItem(){
     h+=qualiBlock(it);
   }
   if(idx>0){
-    const cands=parentCands(lv,it.period),cur=it.parentId;
+    const cands=parentCands(lv,it.period,true),cur=it.parentId;
     let opts=cands;if(cur&&byId.has(cur)&&!cands.some(c=>c.id===cur))opts=[byId.get(cur)].concat(cands);
     h+='<label class="lab" for="it-parent">Sert l’objectif</label>'+pickField('it-parent',opts,cur,{commit:'parent',id:it.id,aria:'Objectif servi'});
-    h+=opts.length?'<p class="hint">Tu peux rattacher directement à un objectif de l’année, du trimestre ou du mois, sans passer par les niveaux intermédiaires.</p>':'<p class="hint">Aucun objectif ne couvre cette période. Crée-le d’abord dans l’onglet Objectifs.</p>';
+    h+=opts.length?'<p class="hint">Tu peux rattacher directement à un objectif de l’année, du trimestre ou du mois, sans passer par les niveaux intermédiaires, y compris à un objectif d’une période à venir (rangé sous « Autres périodes »).</p>':'<p class="hint">Aucun objectif ne couvre cette période. Crée-le d’abord dans l’onglet Objectifs.</p>';
   }
   if(lv!=='day'&&lv!=='year'){
     const par=it.parentId&&byId.get(it.parentId);let ks=[];
@@ -3137,14 +3137,14 @@ function sheetItem(){
   return h+'</div></div></div></div>';
 }
 function sheetNew(){
-  const s=ui.sheet,lv=s.level,idx=LEVELS.indexOf(lv),cands=parentCands(lv,s.period);
+  const s=ui.sheet,lv=s.level,idx=LEVELS.indexOf(lv),cands=parentCands(lv,s.period,true);
   let par=ui.draft['new-parent'];if(par===undefined)par=s.parent||parentDefault(lv,s.period);
   let h=head(lv==='day'?'Nouvelle action':'Nouvel objectif · '+LNAME[lv],'Nouveau');
   h+='<div class="pnav"><button type="button" data-act="np-prev" aria-label="Période précédente">‹</button><div class="pl"><b>'+esc(plabel(lv,s.period))+'</b><small>'+LNAME[lv]+'</small></div><button type="button" data-act="np-next" aria-label="Période suivante">›</button></div>';
   h+='<form data-submit="new"><label class="lab" for="new-title">'+(lv==='day'?'Action':'Objectif')+'</label><div class="mf"><input class="in" id="new-title" data-draft="new-title" value="'+esc(dv('new-title'))+'" autocomplete="off" placeholder="'+(lv==='day'?'Ce que je fais':'Ce que je veux atteindre')+'">'+micBtn('new-title')+'</div>';
   if(idx>0){
     h+='<label class="lab" for="new-parent">Sert l’objectif</label>'+pickField('new-parent',cands,par,{aria:'Objectif servi'});
-    h+=cands.length?'<p class="hint">Tu peux choisir directement un objectif de l’année, du trimestre ou du mois.</p>':'<p class="hint">Aucun objectif ne couvre cette période. Tu peux créer celui-ci hors objectif et le rattacher plus tard.</p>';
+    h+=cands.length?'<p class="hint">Tu peux choisir directement un objectif de l’année, du trimestre ou du mois, y compris d’une période à venir.</p>':'<p class="hint">Aucun objectif ne couvre cette période. Tu peux créer celui-ci hors objectif et le rattacher plus tard.</p>';
   }
   if(lv==='year')h+='<label class="lab" for="new-domain">Domaine</label><select class="in" id="new-domain" data-draft="new-domain"><option value="">Autre</option>'+getDomains().map(d=>'<option'+(dv('new-domain')===d?' selected':'')+'>'+d+'</option>').join('')+'</select>';
   if(lv==='day'){
@@ -3769,7 +3769,7 @@ const handlers={
   'qdel-yes':b=>{save('quotas',b.dataset.id,null,'delete');ui.confirmDel=null;if(!db)render();}
 };
 function fixNewParent(){
-  const s=ui.sheet,c=parentCands(s.level,s.period),keep=ui.draft['new-parent'];
+  const s=ui.sheet,c=parentCands(s.level,s.period,true),keep=ui.draft['new-parent'];
   if(keep&&!c.some(x=>x.id===keep))delete ui.draft['new-parent'];
   if(s.parent&&!c.some(x=>x.id===s.parent))s.parent=null;
 }
