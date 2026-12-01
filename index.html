@@ -3559,13 +3559,14 @@ function openNew(level,period,parent){
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
 const handlers={
+  'rdv-new-day':b=>{const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-edit':b=>{
     const e=agendaFor(b.dataset.d).find(x=>x.gid===b.dataset.g);if(!e||!e.gst)return;
     const st=new Date(e.gst),en=new Date(e.gen),hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
     const last=new Date(en.getTime()-(e.gall?86400000:1)),multi=dstr(st)!==dstr(last)&&!(e.gall&&dstr(st)===dstr(last));
     ui.rdvMsg='';ui.confirmDel=null;
-    ui.sheet={type:'rdv',gid:e.gid,cal:e.gcal||'primary',o:{date:dstr(st)},f:{title:e.title||'',place:e.place||'',date:dstr(st),s:hm(st),e:e.gall?'10:00':hm(en),allDay:!!e.gall,multi:multi}};render();
+    ui.sheet={type:'rdv',back:ui.sheet&&ui.sheet.type==='day'?ui.sheet:null,gid:e.gid,cal:e.gcal||'primary',o:{date:dstr(st)},f:{title:e.title||'',place:e.place||'',date:dstr(st),s:hm(st),e:e.gall?'10:00':hm(en),allDay:!!e.gall,multi:multi}};render();
   },
   'rdv-allday':()=>{ui.sheet.f.allDay=!ui.sheet.f.allDay;render();},
   'rdv-auth':()=>{const G=window.__GSYNC;if(!G)return;G.authorize().then(()=>{ui.rdvMsg='';render();toast('Autorisation reçue. Tu peux réessayer.');},e=>{ui.rdvMsg=rdvErr(e);render();});},
@@ -3581,7 +3582,7 @@ const handlers={
     ui.rdvBusy=true;ui.rdvMsg='';render();
     try{
       if(s.gid){await G.update(s.cal||'primary',s.gid,spec);if(s.o&&s.o.date&&f.date&&f.date>s.o.date)trLog({kind:'reporte',what:'rdv',ref:s.gid,title:f.title.trim(),from:s.o.date,to:f.date});}else await G.create(spec);
-      ui.rdvBusy=false;ui.sheet=null;ui.confirmDel=null;
+      ui.rdvBusy=false;ui.sheet=s.back?Object.assign({},s.back,{d:s.back.d}):null;ui.confirmDel=null;
       const far=await rdvRefresh(f.date);
       toast(far?'Ajouté à Google Agenda. Il apparaîtra ici à l’approche de la date.':(s.gid?'Rendez-vous modifié dans Google Agenda.':'Rendez-vous ajouté à Google Agenda.'));
     }catch(e){ui.rdvBusy=false;ui.rdvMsg=rdvErr(e);render();}
@@ -3590,7 +3591,7 @@ const handlers={
   'rdv-del-yes':async()=>{
     const s=ui.sheet,G=window.__GSYNC;if(!G||!s||!s.gid||ui.rdvBusy)return;
     ui.rdvBusy=true;render();
-    try{await G.remove(s.cal||'primary',s.gid);trLog({kind:'annule',what:'rdv',ref:s.gid,title:(s.f&&s.f.title)||'Rendez-vous',from:(s.f&&s.f.date)||''});ui.rdvBusy=false;ui.sheet=null;ui.confirmDel=null;await rdvRefresh('');toast('Rendez-vous supprimé de Google Agenda.');}
+    try{await G.remove(s.cal||'primary',s.gid);trLog({kind:'annule',what:'rdv',ref:s.gid,title:(s.f&&s.f.title)||'Rendez-vous',from:(s.f&&s.f.date)||''});ui.rdvBusy=false;ui.sheet=s.back||null;ui.confirmDel=null;await rdvRefresh('');toast('Rendez-vous supprimé de Google Agenda.');}
     catch(e){ui.rdvBusy=false;ui.confirmDel=null;ui.rdvMsg=rdvErr(e);render();}
   },
   accent:b=>{save('profile','me',Object.assign({},profile(),{accent:b.dataset.v==='bordeaux'?'bordeaux':''}),'set');},
@@ -4580,7 +4581,7 @@ function sheetDay(){
   let h=head('Jour',dayLong(dt))+dayBanner(d,!!s.prev);
   if(d>=tk){const c=cdRes2(d);h+='<div class="rrow"><div><b>Suivre à rebours</b>'+(c?'<small>'+esc(c.label)+'</small>':'')+'</div><button type="button" class="tgl" data-act="cd-day" data-d="'+d+'" aria-pressed="'+!!c+'" aria-label="Suivre à rebours"></button></div>';}
   const ev=agendaFor(d).slice().sort((a,b)=>String(a.s).localeCompare(String(b.s)));
-  h+='<div class="sec-h2"><h4>Rendez-vous</h4></div><div class="panel">'+(ev.length?ev.map(e=>rdvRow(e,d)).join(''):'<p class="empty-line">Aucun rendez-vous dans la copie de ton agenda.</p>')+'</div>';
+  h+='<div class="sec-h2"><h4>Rendez-vous</h4>'+(window.__GSYNC&&window.__GSYNC.configured()?'<span class="aux"><button class="link" data-act="rdv-new-day" data-d="'+d+'">+ Rendez-vous</button></span>':'')+'</div><div class="panel">'+(ev.length?ev.map(e=>rdvRow(e,d)).join(''):'<p class="empty-line">Aucun rendez-vous dans la copie de ton agenda.</p>')+'</div>';
   const acts=items.filter(i=>i.level==='day'&&i.period===d&&!i.dropped).sort(ord),ck=noteChecksHtml(d);
   h+='<div class="sec-h2"><h4>Actions</h4><span class="aux">'+acts.filter(i=>i.done).length+'/'+acts.length+' faites</span></div><div class="panel">'+(acts.length?acts.map(actRow).join(''):(ck?'':'<p class="empty-line">Aucune action prévue ce jour.</p>'))+ck+'</div>';
   h+='<form class="qa" data-submit="dayadd" style="margin-top:10px"><div class="mf"><input class="in" id="da-title" data-draft="da-title" value="'+esc(dv('da-title'))+'" placeholder="Nouvelle action pour ce jour…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle action pour ce jour">'+micBtn('da-title')+'</div><button class="btn primary" type="submit">Ajouter l’action</button></form>';
