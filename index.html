@@ -171,6 +171,26 @@ h1{font:600 25px/1.15 var(--font);margin:2px 0 2px;text-wrap:balance}
 .pjt{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:12px 0 8px}
 .pjt button{min-height:44px;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:4px;font-weight:700;font-size:14px}
 .pjt button[aria-pressed="true"]{background:#1b2230;color:#fff;border-color:#1b2230}
+.gcards .gw{background:var(--paper);border:1px solid var(--line);border-radius:4px;min-width:0}
+.gcards .gw>.grow{border:0;background:none;border-radius:4px 4px 0 0}
+.osvl{border-top:1px dashed var(--line);padding:6px 10px 8px}
+.osvx{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:8px 4px;min-height:44px;cursor:pointer;border-radius:4px}
+.osvx:hover{background:var(--hover)}
+.osvn{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
+.osvp{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.osvz{margin:4px 4px 6px;color:var(--muted);font-size:13px}
+.osva{display:block;width:100%;text-align:left;border:0;background:none;color:var(--li);font:inherit;font-weight:700;font-size:13.5px;padding:10px 4px;min-height:44px;cursor:pointer}
+.osvr{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.osvr:first-child{border-top:0}
+.osvt{flex:1;min-width:0;display:block}.osvt b{display:block;font-weight:600;overflow-wrap:anywhere}.osvt small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.osvc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;padding:12px 14px;min-height:52px;cursor:pointer}
+.osvc:first-child{border-top:0}
+.osvk{flex:none;width:22px;height:22px;border:2px solid var(--muted);border-radius:4px;position:relative;background:var(--paper)}
+.osvc[aria-checked="true"] .osvk{background:var(--li);border-color:var(--li)}
+.osvc[aria-checked="true"] .osvk::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid var(--on-li);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.osvd{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.osvw{color:var(--warn)}
+
 .pjcr{font-size:13px;color:var(--muted);margin:2px 0 8px}.pjcr b{color:var(--fg)}
 .kvr{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}.kvr:first-child{border-top:0}.kvr span{color:var(--muted)}.kvr b{font-weight:600;text-align:right;overflow-wrap:anywhere}
 .pjo{display:block;width:100%;text-align:left;padding:12px 14px;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;cursor:pointer}.pjo:first-child{border-top:0}
@@ -462,6 +482,7 @@ body.lock .nfab{display:none}
 .donebtn{width:100%;min-height:50px;margin-top:16px;border-radius:4px;border:1px solid var(--li);background:var(--paper);color:var(--li);font-weight:600}
 .donebtn.on{background:var(--ok);border-color:var(--ok);color:var(--paper)}
 .sec-h2{margin-top:20px}
+.sec-h2:has(.aux){display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .sec-h2 h4{margin:0 0 8px;font:600 16px var(--font)}
 .qedit{padding:12px 14px;display:grid;gap:8px}
 .qrow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
@@ -1432,6 +1453,7 @@ function rqGet(){try{const r=localStorage.getItem(RQK);return r&&r!=='[]'?(JSON.
 function rqSet(a){try{localStorage.setItem(RQK,JSON.stringify(a));}catch(e){}}
 // ---------- contextes, rôles, projets ----------
 const CTX={vie:'Vie',emploi:'Emploi',freelance:'Freelance'};
+const ZONE={vie:'Vie personnelle',emploi:'Emploi salarié',freelance:'Freelance / Entrepreneuriat'};
 try{ui.ctx=localStorage.getItem('pdm-ctx')||'tout';}catch(e){ui.ctx='tout';}
 if(ui.ctx!=='tout'&&!CTX[ui.ctx])ui.ctx='tout';
 const DOWN=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
@@ -1450,8 +1472,9 @@ function hasCtx(){return Object.keys(mem.roles).length>0||Object.keys(mem.projet
 function ctxBar(){
   return '<div class="ctxb" role="group" aria-label="Contexte">'+[['tout','Tout'],['vie','Vie'],['emploi','Emploi'],['freelance','Freelance']].map(x=>'<button type="button" data-act="ctx-set" data-v="'+x[0]+'" aria-pressed="'+(ui.ctx===x[0])+'">'+(x[0]!=='tout'?'<i class="cxd cx-'+x[0]+'"></i>':'')+x[1]+'</button>').join('')+'</div>';
 }
-function ctxChips(cur,act,extra){
-  return '<div class="chips wrapc" role="group" aria-label="Contexte">'+Object.keys(CTX).map(k=>'<button type="button" data-act="'+act+'" data-v="'+k+'"'+(extra||'')+' aria-pressed="'+(cur===k)+'"><i class="cxd cx-'+k+'"></i>'+CTX[k]+'</button>').join('')+'</div>';
+function ctxChips(cur,act,extra,full){
+  const LB=full?ZONE:CTX;
+  return '<div class="chips wrapc" role="group" aria-label="'+(full?'Zone d’action':'Contexte')+'">'+Object.keys(CTX).map(k=>'<button type="button" data-act="'+act+'" data-v="'+k+'"'+(extra||'')+' aria-pressed="'+(cur===k)+'"><i class="cxd cx-'+k+'"></i>'+LB[k]+'</button>').join('')+'</div>';
 }
 function hrsLabel(r){
   const h=r.hrs;if(!h||!h.days||!h.days.length)return '';
@@ -1467,6 +1490,83 @@ function pjStatus(p){
 }
 function rpTasks(k,id){return items.filter(i=>i.level==='day'&&!i.dropped&&!i.done&&(k==='role'?i.rid===id:i.pid===id)).sort((a,b)=>String(a.period).localeCompare(String(b.period))||ord(a,b));}
 function rpSet(coll,id,field,arr){const e=mem[coll]&&mem[coll][id];save(coll,id,{[field]:arr},'update');if(db&&e)e[field]=arr;}
+// ---------- objectifs servis (projets et rôles → objectifs du plan) ----------
+const OSVL=['year','quarter','month'];
+function osvList(e){return (e&&Array.isArray(e.serves)?e.serves:[]).filter(id=>{const o=byId.get(id);return o&&!o.dropped&&!o.pluri&&OSVL.indexOf(o.level)>=0;});}
+function osvDoms(e){const r=[];osvList(e).forEach(id=>{const d=domainOf(byId.get(id));if(r.indexOf(d)<0)r.push(d);});return r;}
+function osvBy(oid){
+  const out=[];
+  projList().forEach(p=>{if((p.serves||[]).indexOf(oid)>=0)out.push({k:'projet',e:p});});
+  roleList().forEach(r=>{if((r.serves||[]).indexOf(oid)>=0)out.push({k:'role',e:r});});
+  return out;
+}
+function osvMeta(o){return swatch(domainOf(o))+esc(domainOf(o))+' · '+LNAME[o.level]+' · '+esc(plabel(o.level,o.period));}
+function osvBlock(k,id,e){
+  const L=osvList(e),D=osvDoms(e),nm=k==='role'?'rôle':'projet';
+  let h='<div class="sec-h2"><h4>Sert mes objectifs</h4><span class="aux">'+L.length+'</span></div>';
+  if(L.length)h+='<div class="panel">'+L.map(oid=>{const o=byId.get(oid);return '<div class="osvr"><span class="osvt"><b>'+esc(o.title)+'</b><small>'+osvMeta(o)+'</small></span><button type="button" class="xx" data-act="osv-tog" data-k="'+k+'" data-id="'+id+'" data-o="'+oid+'" aria-label="Ne plus relier à cet objectif">×</button></div>';}).join('')+'</div>';
+  else h+='<p class="hint osvw">Ce '+nm+' ne sert encore aucun objectif. Relie-le à un objectif de ton plan pour qu’il compte dans tes domaines.</p>';
+  h+='<button type="button" class="btn wide" data-act="osv-open" data-k="'+k+'" data-id="'+id+'" style="margin-top:8px">+ Relier à un objectif</button>';
+  h+='<div class="sec-h2"><h4>Domaines servis</h4></div>';
+  h+=D.length?'<div class="osvd">'+D.map(d=>'<span class="chip">'+swatch(d)+esc(d)+'</span>').join('')+'</div><p class="hint">Les domaines viennent des objectifs reliés. Rien à saisir deux fois.</p>':'<p class="hint">Les domaines apparaissent ici dès qu’un objectif est relié.</p>';
+  return h;
+}
+function osvCands(cur){
+  const lim=dstr(addDays(new Date(),-31));
+  const C=items.filter(i=>!i.dropped&&!i.pluri&&OSVL.indexOf(i.level)>=0&&range(i.level,i.period)[1]>=lim);
+  cur.forEach(id=>{const o=byId.get(id);if(o&&!o.dropped&&!o.pluri&&OSVL.indexOf(o.level)>=0&&C.indexOf(o)<0)C.push(o);});
+  return C;
+}
+function osvBack(){const s=ui.sheet;return '<button type="button" class="link" data-act="osv-back">‹ '+(s.k==='role'?'Retour au rôle':'Retour au projet')+'</button>';}
+function sheetOsv(){
+  const s=ui.sheet,k=s.k,e=(k==='role'?mem.roles:mem.projets)[s.id];
+  if(!e)return head('Relier','Relier')+'<p class="hint">Cet élément n’existe plus.</p></div>';
+  const cur=Array.isArray(e.serves)?e.serves:[],C=osvCands(cur),n=osvList(e).length;
+  let h=head('Relier · '+(k==='role'?'rôle':'projet'),e.title)+osvBack()+'<h3>Quels objectifs sert-il ?</h3><p class="hint">Plusieurs choix possibles, à tous les niveaux.</p>';
+  if(!C.length)h+='<p class="hint">Aucun objectif en cours. Crée d’abord un objectif de l’année, du trimestre ou du mois dans l’onglet Objectifs.</p>';
+  OSVL.forEach(lv=>{
+    const L=C.filter(i=>i.level===lv).sort((a,b)=>String(a.period).localeCompare(String(b.period))||ord(a,b));
+    if(!L.length)return;
+    h+='<div class="sec-h2"><h4>'+LNAME[lv]+'</h4></div><div class="panel">'+L.map(o=>{const on=cur.indexOf(o.id)>=0;return '<button type="button" class="osvc" role="checkbox" aria-checked="'+on+'" data-act="osv-tog" data-k="'+k+'" data-id="'+s.id+'" data-o="'+o.id+'"><i class="osvk"></i><span class="osvt"><b>'+esc(o.title)+'</b><small>'+osvMeta(o)+'</small></span></button>';}).join('')+'</div>';
+  });
+  h+='<div class="btns" style="margin-top:14px"><button type="button" class="btn primary" data-act="osv-back">Terminé · '+n+' objectif'+(n>1?'s':'')+'</button></div></div>';
+  return h;
+}
+function sheetOsvR(){
+  const s=ui.sheet,o=byId.get(s.id);
+  if(!o)return head('Relier','Relier')+'<p class="hint">Cet objectif n’existe plus.</p></div>';
+  let h=head('Relier à l’objectif',o.title)+'<button type="button" class="link" data-act="osvr-back">‹ Retour à l’objectif</button><h3>Qui sert cet objectif ?</h3><p class="hint">Projets et rôles. Plusieurs choix possibles.</p>';
+  const P=projList(),R=roleList();
+  if(!P.length&&!R.length)h+='<p class="hint">Aucun projet ni rôle pour l’instant. Crée-les depuis l’onglet Objectifs (« + Projet », « + Rôle »).</p>';
+  const row=(k,e)=>{const on=(e.serves||[]).indexOf(o.id)>=0;return '<button type="button" class="osvc" role="checkbox" aria-checked="'+on+'" data-act="osv-tog" data-k="'+k+'" data-id="'+e.id+'" data-o="'+o.id+'"><i class="osvk"></i><span class="osvt"><b>'+esc(e.title)+'</b><small><span class="cx cx-'+ctxOfE(e)+'">'+CTX[ctxOfE(e)]+'</span> '+(k==='role'?'Rôle':'Projet')+'</small></span></button>';};
+  if(P.length)h+='<div class="sec-h2"><h4>Projets</h4></div><div class="panel">'+P.map(e=>row('projet',e)).join('')+'</div>';
+  if(R.length)h+='<div class="sec-h2"><h4>Rôles</h4></div><div class="panel">'+R.map(e=>row('role',e)).join('')+'</div>';
+  const n=osvBy(o.id).length;
+  h+='<div class="btns" style="margin-top:14px"><button type="button" class="btn primary" data-act="osvr-back">Terminé · '+n+' relié'+(n>1?'s':'')+'</button></div></div>';
+  return h;
+}
+function osvSrow(x){
+  const e=x.e,z=ctxOfE(e);
+  return '<button type="button" class="osvx" data-act="osv-from" data-k="'+x.k+'" data-id="'+e.id+'"><span class="cx cx-'+z+'">'+CTX[z]+'</span><span class="osvn">'+(x.k==='role'?'Rôle':'Projet')+' · '+esc(e.title)+'</span><span class="osvp">'+(x.k==='projet'?pct(pjProg(e))+' %':'en continu')+'</span></button>';
+}
+function osvObjBlock(it){
+  const S=osvBy(it.id);
+  let h='<div class="sec-h2"><h4>Projets et rôles qui le servent</h4><span class="aux">'+S.length+'</span></div>';
+  h+=S.length?'<div class="panel">'+S.map(osvSrow).join('')+'</div>':'<p class="hint osvw">Aucun projet ni rôle ne sert cet objectif.</p>';
+  h+='<button type="button" class="btn wide" data-act="osvr-open" data-id="'+it.id+'" style="margin-top:8px">+ Relier un projet ou un rôle</button>';
+  return h;
+}
+function goalCard(i){
+  if(OSVL.indexOf(i.level)<0||i.pluri)return goalRow(i);
+  const all=osvBy(i.id),S=all.filter(x=>ui.ctx==='tout'||ctxOfE(x.e)===ui.ctx);
+  let b='<div class="osvl">'+(S.length?S.map(osvSrow).join(''):'<p class="osvz">'+(all.length?'Rien dans cette zone ne sert cet objectif.':'Aucun projet ni rôle ne sert cet objectif.')+'</p>')+'<button type="button" class="osva" data-act="osvr-open" data-id="'+i.id+'">+ Relier un projet ou un rôle</button></div>';
+  return '<div class="gw">'+goalRow(i)+b+'</div>';
+}
+function osvUnlinked(){
+  const P=projList().filter(p=>!osvList(p).length&&(ui.ctx==='tout'||ctxOfE(p)===ui.ctx)),R=roleList().filter(r=>!osvList(r).length&&(ui.ctx==='tout'||ctxOfE(r)===ui.ctx));
+  if(!P.length&&!R.length)return '';
+  return '<section class="sec"><div class="sec-h"><h2>Non reliés à un objectif</h2><span class="aux warn">'+(P.length+R.length)+'</span></div><div class="panel">'+P.map(e=>'<button type="button" class="rpr" data-act="rp-open" data-k="projet" data-id="'+e.id+'"><b>'+esc(e.title)+'</b><small><span class="cx cx-'+ctxOfE(e)+'">'+CTX[ctxOfE(e)]+'</span> Projet · ne sert aucun objectif</small></button>').join('')+R.map(e=>'<button type="button" class="rpr" data-act="rp-open" data-k="role" data-id="'+e.id+'"><b>'+esc(e.title)+'</b><small><span class="cx cx-'+ctxOfE(e)+'">'+CTX[ctxOfE(e)]+'</span> Rôle · ne sert aucun objectif</small></button>').join('')+'</div></section>';
+}
 function rpPanel(){
   const R=roleList().filter(r=>ui.ctx==='tout'||ctxOfE(r)===ui.ctx),P=projList().filter(p=>ui.ctx==='tout'||ctxOfE(p)===ui.ctx);
   let h='<section class="sec"><div class="sec-h"><h2>Rôles et projets</h2><span class="aux">'+(R.length+P.length)+'</span></div><div class="panel">';
@@ -1488,10 +1588,10 @@ function ctxItemBlock(it){
 }
 function sheetRpNew(){
   const s=ui.sheet,k=s.k,isP=k==='projet';
-  const cx=ui.draft['rp-ctx']||(ui.ctx==='freelance'?'freelance':'emploi'),R=roleList(),rr=ui.draft['rp-role']||'';
-  let h=head('Nouveau',isP?'Nouveau projet':'Nouveau rôle')+'<h3>'+(isP?'Nouveau projet':'Nouveau rôle')+'</h3><p class="hint">'+(isP?'Un projet a un début, une fin, des objectifs et des jalons. Il appartient à un contexte (ton emploi, ton freelance…), pas à ta vie personnelle.':'Un rôle est une activité continue, sans fin ni pourcentage : « tenir mon poste », « gérer mes clients ».')+'</p>';
+  const cx=ui.draft['rp-ctx']||(ui.ctx!=='tout'?ui.ctx:''),R=roleList(),rr=ui.draft['rp-role']||'';
+  let h=head('Nouveau',isP?'Nouveau projet':'Nouveau rôle')+'<h3>'+(isP?'Nouveau projet':'Nouveau rôle')+'</h3><p class="hint">'+(isP?'Un projet a un début, une fin, des objectifs-projet et des jalons. Il appartient à une zone d’action (ta vie personnelle, ton emploi salarié ou ton freelance / entrepreneuriat) et sert un ou plusieurs de tes objectifs.':'Un rôle est une activité continue, sans fin ni pourcentage : « tenir mon poste », « gérer mes clients ».')+'</p>';
   h+='<form data-submit="rpcreate"><label class="lab" for="rp-title">'+(isP?'Nom du projet':'Nom du rôle')+'</label><div class="mf"><input class="in" id="rp-title" data-draft="rp-title" value="'+esc(dv('rp-title'))+'" autocomplete="off" placeholder="'+(isP?'Ex. Mise en service de l’outil de suivi':'Ex. Poste salarié, Missions freelance')+'">'+micBtn('rp-title')+'</div>';
-  h+='<label class="lab">Contexte</label>'+ctxChips(cx,'rp-ctx-draft');
+  h+='<label class="lab">Zone d’action</label>'+ctxChips(cx,'rp-ctx-draft','',true)+(cx?'':'<p class="hint">Choisis la zone : c’est obligatoire.</p>');
   if(isP&&R.length)h+='<label class="lab">Rattaché au rôle <span class="opt-l">(facultatif)</span></label><div class="chips wrapc" role="group" aria-label="Rôle"><button type="button" data-act="rp-role-draft" data-v="" aria-pressed="'+(!rr)+'">Aucun</button>'+R.map(r=>'<button type="button" data-act="rp-role-draft" data-v="'+r.id+'" aria-pressed="'+(rr===r.id)+'">'+esc(trunc(r.title,26))+'</button>').join('')+'</div>';
   h+='<div class="btns"><button class="btn primary" type="submit">Créer</button></div></form></div>';
   return h;
@@ -1506,8 +1606,10 @@ function sheetRole(){
   const id=ui.sheet.id,r=mem.roles[id];if(!r)return head('Rôle','Rôle')+'<p class="hint">Ce rôle n’existe plus.</p></div>';
   const days=(r.hrs&&r.hrs.days)||[],miss=r.miss||[];
   let h=head('Rôle',r.title);
+  if(ui.back&&ui.back.sheet)h+='<button type="button" class="link" data-act="back-go">‹ '+esc(ui.back.label)+'</button>';
   h+='<label class="lab" for="rl-title">Nom du rôle</label><input class="in" id="rl-title" data-commit="rptitle" data-k="role" data-id="'+id+'" value="'+esc(r.title)+'">';
-  h+='<label class="lab">Contexte</label>'+ctxChips(ctxOfE(r),'rp-ctx',' data-k="role" data-id="'+id+'"');
+  h+='<label class="lab">Zone d’action</label>'+ctxChips(ctxOfE(r),'rp-ctx',' data-k="role" data-id="'+id+'"',true);
+  h+=osvBlock('role',id,r);
   h+='<div class="sec-h2"><h4>Horaires</h4></div><div class="dow" role="group" aria-label="Jours">'+DOWN.map((n,i)=>'<button type="button" data-act="rh-day" data-id="'+id+'" data-d="'+i+'" aria-pressed="'+days.includes(i)+'">'+n.charAt(0)+'</button>').join('')+'</div>';
   h+='<div class="fgrid"><div><label class="lab" for="rl-s">Début</label><input class="in" type="time" id="rl-s" data-commit="rhs" data-id="'+id+'" value="'+esc((r.hrs&&r.hrs.s)||'')+'"></div><div><label class="lab" for="rl-e">Fin</label><input class="in" type="time" id="rl-e" data-commit="rhe" data-id="'+id+'" value="'+esc((r.hrs&&r.hrs.e)||'')+'"></div></div><p class="hint">Facultatif. Sert à situer ce rôle dans ta journée.</p>';
   h+='<div class="sec-h2"><h4>Missions</h4></div>'+(miss.length?'<div class="panel">'+miss.map((m,i)=>'<div class="rpms"><span class="mt">'+esc(m)+'</span><button type="button" class="xx" data-act="rm-del" data-id="'+id+'" data-i="'+i+'" aria-label="Retirer cette mission">×</button></div>').join('')+'</div>':'<p class="hint">Ce que ce rôle te demande, en quelques lignes.</p>');
@@ -1556,7 +1658,8 @@ function pjFiche(p,id){
   const R=roleList();let h='';
   h+=pjIn('code',id,p,'Code du projet','Ex. PX-2026-01');
   h+='<label class="lab">Statut</label><div class="chips wrapc" role="group" aria-label="Statut">'+Object.keys(PJST).map(k=>'<button type="button" data-act="pj-st" data-id="'+id+'" data-v="'+k+'" aria-pressed="'+((p.statut||'cadrage')===k)+'">'+PJST[k]+'</button>').join('')+'</div>';
-  h+='<label class="lab">Contexte</label>'+ctxChips(ctxOfE(p),'rp-ctx',' data-k="projet" data-id="'+id+'"');
+  h+='<label class="lab">Zone d’action</label>'+ctxChips(ctxOfE(p),'rp-ctx',' data-k="projet" data-id="'+id+'"',true);
+  h+=osvBlock('projet',id,p);
   if(R.length)h+='<label class="lab">Rattaché au rôle <span class="opt-l">(facultatif)</span></label><div class="chips wrapc" role="group" aria-label="Rôle"><button type="button" data-act="pj-role" data-id="'+id+'" data-v="" aria-pressed="'+(!p.roleId)+'">Aucun</button>'+R.map(r=>'<button type="button" data-act="pj-role" data-id="'+id+'" data-v="'+r.id+'" aria-pressed="'+(p.roleId===r.id)+'">'+esc(trunc(r.title,26))+'</button>').join('')+'</div>';
   h+='<div class="fgrid"><div>'+pjIn('chef',id,p,'Chef de projet','Ex. Moi')+'</div><div>'+pjIn('client',id,p,'Commanditaire','Ex. Direction')+'</div></div>';
   h+='<div class="fgrid"><div><label class="lab" for="pj-s">Début</label><input class="in" type="date" id="pj-s" data-commit="pjs" data-id="'+id+'" value="'+esc(p.start||'')+'"></div><div><label class="lab" for="pj-e">Fin</label><input class="in" type="date" id="pj-e" data-commit="pje" data-id="'+id+'" value="'+esc(p.end||'')+'"></div></div>';
@@ -1578,14 +1681,14 @@ function actRowP(p,a){
 }
 function pjPlan(p,id){
   const O=pjObj(p),A=pjAct(p),J=(p.jal||[]).slice().sort((a,b)=>String(a.d||'9').localeCompare(String(b.d||'9')));
-  let h='<div class="sec-h2"><h4>Objectifs</h4><span class="aux">'+O.length+'</span></div>';
-  h+=O.length?'<div class="panel">'+O.map(o=>{const pr=objProg(p,o),n=A.filter(a=>a.oid===o.id).length;return '<button type="button" class="pjo" data-act="pobj-open" data-pid="'+id+'" data-o="'+o.id+'"><b>'+esc(o.t)+'</b><small>'+(Number(o.tgt)>0?esc(o.ind||'Indicateur')+' · '+(Number(o.cur)||0)+' / '+Number(o.tgt):n+' activité'+(n>1?'s':'')+' · '+pct(pr)+' %')+'</small>'+barH(pr)+'</button>';}).join('')+'</div>':'<p class="hint">Un objectif dit ce que le projet doit atteindre, avec un indicateur si tu en as un (« sites équipés 4 / 10 »).</p>';
-  h+='<form class="qa" data-submit="pjoadd" data-id="'+id+'" style="margin-top:8px"><div class="mf"><input class="in" id="pj-on" data-draft="pj-on" value="'+esc(dv('pj-on'))+'" placeholder="Nouvel objectif…" autocomplete="off" aria-label="Nouvel objectif">'+micBtn('pj-on')+'</div><button class="btn wide" type="submit">Ajouter l’objectif</button></form>';
+  let h='<div class="sec-h2"><h4>Objectifs-projet</h4><span class="aux">'+O.length+'</span></div>';
+  h+=O.length?'<div class="panel">'+O.map(o=>{const pr=objProg(p,o),n=A.filter(a=>a.oid===o.id).length;return '<button type="button" class="pjo" data-act="pobj-open" data-pid="'+id+'" data-o="'+o.id+'"><b>'+esc(o.t)+'</b><small>'+(Number(o.tgt)>0?esc(o.ind||'Indicateur')+' · '+(Number(o.cur)||0)+' / '+Number(o.tgt):n+' activité'+(n>1?'s':'')+' · '+pct(pr)+' %')+'</small>'+barH(pr)+'</button>';}).join('')+'</div>':'<p class="hint">Un objectif-projet dit ce que le projet doit atteindre, avec un indicateur si tu en as un (« sites équipés 4 / 10 »). Il est distinct de tes objectifs de plan.</p>';
+  h+='<form class="qa" data-submit="pjoadd" data-id="'+id+'" style="margin-top:8px"><div class="mf"><input class="in" id="pj-on" data-draft="pj-on" value="'+esc(dv('pj-on'))+'" placeholder="Nouvel objectif-projet…" autocomplete="off" aria-label="Nouvel objectif-projet">'+micBtn('pj-on')+'</div><button class="btn wide" type="submit">+ Objectif-projet</button></form>';
   h+='<div class="sec-h2"><h4>Activités</h4><span class="aux">'+A.length+'</span></div>';
   if(A.length){
     h+='<div class="panel">';
     O.forEach(o=>{const L=A.filter(a=>a.oid===o.id);if(!L.length)return;h+='<div class="pjg"><span>'+esc(trunc(o.t,34))+'</span><small>'+L.length+'</small></div>'+L.map(a=>actRowP(p,a)).join('');});
-    const N=A.filter(a=>!O.some(o=>o.id===a.oid));if(N.length)h+='<div class="pjg no"><span>Sans objectif</span><small>'+N.length+'</small></div>'+N.map(a=>actRowP(p,a)).join('');
+    const N=A.filter(a=>!O.some(o=>o.id===a.oid));if(N.length)h+='<div class="pjg no"><span>Sans objectif-projet</span><small>'+N.length+'</small></div>'+N.map(a=>actRowP(p,a)).join('');
     h+='</div>';
   }
   const orph=pjTasksAll(id).filter(i=>!i.aid||!A.some(a=>a.id===i.aid)).filter(i=>!i.sup||!pjTasksAll(id).some(x=>x.id===i.sup));
@@ -1600,6 +1703,7 @@ function sheetProjet(){
   const id=ui.sheet.id,p=mem.projets[id]&&Object.assign({id:id},mem.projets[id]);if(!p)return head('Projet','Projet')+'<p class="hint">Ce projet n’existe plus.</p></div>';
   const tab=ui.pjTab==='plan'?'plan':'fiche';
   let h=head('Projet',p.title);
+  if(ui.back&&ui.back.sheet)h+='<button type="button" class="link" data-act="back-go">‹ '+esc(ui.back.label)+'</button>';
   h+='<label class="lab" for="pj-title">Nom du projet</label><input class="in" id="pj-title" data-commit="rptitle" data-k="projet" data-id="'+id+'" value="'+esc(p.title)+'">';
   h+=pjHeader(p,id);
   h+='<div class="pjt" role="group" aria-label="Sections du projet"><button type="button" data-act="pj-tab" data-v="fiche" aria-pressed="'+(tab==='fiche')+'">Fiche</button><button type="button" data-act="pj-tab" data-v="plan" aria-pressed="'+(tab==='plan')+'">Plan</button></div>';
@@ -1632,16 +1736,16 @@ function sheetAct(){
 }
 function sheetPobj(){
   const pid=ui.sheet.pid,id=ui.sheet.id,p=mem.projets[pid]&&Object.assign({id:pid},mem.projets[pid]),o=p&&pjObj(p).find(x=>x.id===id);
-  if(!o)return head('Objectif','Objectif')+'<p class="hint">Cet objectif n’existe plus.</p></div>';
+  if(!o)return head('Objectif-projet','Objectif-projet')+'<p class="hint">Cet objectif-projet n’existe plus.</p></div>';
   const A=pjAct(p).filter(a=>a.oid===id),pr=objProg(p,o);
-  let h=head('Objectif du projet',o.t)+pjBack();
-  h+='<label class="lab" for="po-t">Objectif</label><input class="in" id="po-t" data-commit="pobjt" data-pid="'+pid+'" data-id="'+id+'" value="'+esc(o.t)+'">';
+  let h=head('Objectif-projet',o.t)+pjBack();
+  h+='<label class="lab" for="po-t">Objectif-projet</label><input class="in" id="po-t" data-commit="pobjt" data-pid="'+pid+'" data-id="'+id+'" value="'+esc(o.t)+'">';
   h+='<div class="prog" style="margin-top:10px">'+barH(pr)+'<span class="pc">'+pct(pr)+' %</span></div>';
   h+='<label class="lab" for="po-i">Indicateur <span class="opt-l">(facultatif)</span></label><input class="in" id="po-i" data-commit="pobji" data-pid="'+pid+'" data-id="'+id+'" value="'+esc(o.ind||'')+'" placeholder="Ex. sites équipés">';
   h+='<div class="fgrid"><div><label class="lab" for="po-c">Valeur actuelle</label><input class="in" id="po-c" inputmode="decimal" data-commit="pobjc" data-pid="'+pid+'" data-id="'+id+'" value="'+esc(o.cur===undefined?'':o.cur)+'"></div><div><label class="lab" for="po-g">Cible</label><input class="in" id="po-g" inputmode="decimal" data-commit="pobjg" data-pid="'+pid+'" data-id="'+id+'" value="'+esc(o.tgt===undefined?'':o.tgt)+'"></div></div>';
   h+='<p class="hint">'+(Number(o.tgt)>0?'L’avancement vient de l’indicateur.':'Sans cible, l’avancement est la moyenne de ses activités.')+'</p>';
   h+='<div class="sec-h2"><h4>Activités liées</h4><span class="aux">'+A.length+'</span></div>'+(A.length?'<div class="panel">'+A.map(a=>actRowP(p,a)).join('')+'</div>':'<p class="hint">Aucune activité ne vise cet objectif. Choisis-le depuis la fiche d’une activité.</p>');
-  h+='<div class="btns" style="margin-top:14px">'+(ui.confirmDel==='po'+id?'<button class="btn danger" data-act="pobj-del-yes" data-pid="'+pid+'" data-id="'+id+'">Confirmer la suppression</button>':'<button class="btn" data-act="pobj-del" data-id="'+id+'">Supprimer cet objectif</button>')+'</div>';
+  h+='<div class="btns" style="margin-top:14px">'+(ui.confirmDel==='po'+id?'<button class="btn danger" data-act="pobj-del-yes" data-pid="'+pid+'" data-id="'+id+'">Confirmer la suppression</button>':'<button class="btn" data-act="pobj-del" data-id="'+id+'">Supprimer cet objectif-projet</button>')+'</div>';
   return h+'</div>';
 }
 function pjTaskBlock(it){
@@ -1687,10 +1791,10 @@ function tkPjBody(p){
   };
   O.forEach(o=>{
     let part='';A.filter(a=>a.oid===o.id).forEach(a=>{const L=top.filter(i=>i.aid===a.id);if(L.length)part+=grp(a,L);});
-    if(part)h+='<div class="tksub">Objectif · '+esc(trunc(o.t,34))+'</div>'+part;
+    if(part)h+='<div class="tksub">Objectif-projet · '+esc(trunc(o.t,34))+'</div>'+part;
   });
   let part='';A.filter(a=>!O.some(o=>o.id===a.oid)).forEach(a=>{const L=top.filter(i=>i.aid===a.id);if(L.length)part+=grp(a,L);});
-  if(part)h+='<div class="tksub">Sans objectif</div>'+part;
+  if(part)h+='<div class="tksub">Sans objectif-projet</div>'+part;
   const free=top.filter(i=>!i.aid||!A.some(a=>a.id===i.aid));
   if(free.length){h+='<div class="tksub">Sans activité</div>';free.forEach(i=>{h+=tkRow(i);subs.filter(x=>x.sup===i.id).forEach(x=>{h+=tkRow(x,{sub:1});});});}
   return{h:h||'<p class="tke">Aucune tâche pour ce projet.</p>',n:T.length};
@@ -2209,11 +2313,12 @@ function viewGoals(t){
     h+='<div class="panel">'+list.map(actRow).join('')+'</div>';
   }else if(lv==='year'){
     const gr={};list.forEach(i=>{const d=getDomains().includes(i.domain)?i.domain:'Autre';(gr[d]=gr[d]||[]).push(i);});
-    getDomains().concat(['Autre']).forEach(d=>{if(gr[d])h+='<div class="dom">'+swatch(d)+esc(d)+'</div><div class="gcards">'+gr[d].map(goalRow).join('')+'</div>';});
+    getDomains().concat(['Autre']).forEach(d=>{if(gr[d])h+='<div class="dom">'+swatch(d)+esc(d)+'</div><div class="gcards">'+gr[d].map(goalCard).join('')+'</div>';});
   }else{
-    h+='<div class="gcards">'+list.map(goalRow).join('')+'</div>';
+    h+='<div class="gcards">'+list.map(goalCard).join('')+'</div>';
   }
   h+='<button class="btn primary wide" data-act="new" data-l="'+lv+'" data-p="'+key+'">+ Ajouter '+(lv==='day'?'une action':'un objectif')+'</button>'+(lv==='day'?'<button type="button" class="planbtn" data-act="plan-open">Planifier plusieurs tâches d’un coup</button>':'')+'</section>';
+  if(OSVL.indexOf(lv)>=0)h+=osvUnlinked();
   if(dropped.length){
     h+='<section class="sec"><div class="sec-h"><h2>Abandonnés</h2></div><div class="panel">'+dropped.map(i=>'<button class="grow" data-act="open" data-id="'+i.id+'"><span class="gt"><s>'+esc(i.title)+'</s></span><span class="chain">'+(i.dropReason?esc(i.dropReason)+' · ':'')+'Toucher pour reprendre</span></button>').join('')+'</div></section>';
   }
@@ -3741,6 +3846,7 @@ function sheetItem(){
       +'<p class="hint">Sans date, l’échéance est la fin de la période ('+fmtDate(range(lv,it.period)[1])+'). Sans indicateur, l’avancement vient des actions en dessous.</p>'+cdItemRow(it);
     h+=qualiBlock(it);
   }
+  if(OSVL.indexOf(lv)>=0)h+=osvObjBlock(it);
   if(idx>0){
     const cands=parentCands(lv,it.period,true),cur=it.parentId;
     let opts=cands;if(cur&&byId.has(cur)&&!cands.some(c=>c.id===cur))opts=[byId.get(cur)].concat(cands);
@@ -3881,7 +3987,7 @@ function wrapSheet(){
 }
 function sheetHtml(){
   const t=ui.sheet.type;
-  return t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='svnext'?sheetSvNext():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='inbox'?sheetInbox():t==='aff'?sheetAff():t==='rpnew'?sheetRpNew():t==='role'?sheetRole():t==='projet'?sheetProjet():t==='act'?sheetAct():t==='pobj'?sheetPobj():t==='prev'?sheetPrev():t==='habit'?sheetHabit():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='jalon-new'?sheetJalonNew():t==='pluri-ext'?sheetPluriExt():t==='pluri-att'?sheetPluriAtt():t==='plan'?sheetPlan():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
+  return t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='osv'?sheetOsv():t==='osvr'?sheetOsvR():t==='svnext'?sheetSvNext():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='inbox'?sheetInbox():t==='aff'?sheetAff():t==='rpnew'?sheetRpNew():t==='role'?sheetRole():t==='projet'?sheetProjet():t==='act'?sheetAct():t==='pobj'?sheetPobj():t==='prev'?sheetPrev():t==='habit'?sheetHabit():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='jalon-new'?sheetJalonNew():t==='pluri-ext'?sheetPluriExt():t==='pluri-att'?sheetPluriAtt():t==='plan'?sheetPlan():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
 }
 
 // ---------- rendu ----------
@@ -4681,7 +4787,7 @@ const commits={
 const submits={
   rpcreate:()=>{
     const k=ui.sheet&&ui.sheet.k,t=(ui.draft['rp-title']||'').trim();if(!t){toast('Donne un nom.');return;}
-    const cx=ui.draft['rp-ctx']||(ui.ctx==='freelance'?'freelance':'emploi'),id=newId(k==='role'?'r':'p'),d={title:t,ctx:cx,order:Date.now(),createdAt:Date.now()};
+    const cx=ui.draft['rp-ctx']||(ui.ctx!=='tout'?ui.ctx:'');if(!cx){toast('Choisis d’abord la zone d’action.');return;}const id=newId(k==='role'?'r':'p'),d={title:t,ctx:cx,order:Date.now(),createdAt:Date.now()};
     if(k==='role')d.hrs={days:[0,1,2,3,4],s:'',e:''};else{const rr=ui.draft['rp-role'];if(rr)d.roleId=rr;d.jal=[];}
     save(k==='role'?'roles':'projets',id,d,'set');
     delete ui.draft['rp-title'];delete ui.draft['rp-ctx'];delete ui.draft['rp-role'];
@@ -5503,6 +5609,23 @@ Object.assign(submits,{
   pjpadd:f=>{const id=f.dataset.id,p=mem.projets[id],n=(ui.draft['pj-pn']||'').trim();if(!p)return;if(!n){toast('Écris le nom.');return;}rpSet('projets',id,'par',pjPar(p).concat([{id:newId('q'),n:n,r:(ui.draft['pj-pr']||'').trim()}]));ui.draft['pj-pn']='';ui.draft['pj-pr']='';},
   acttask:f=>{const t=(ui.draft['act-new']||'').trim();if(!t){toast('Écris la tâche.');return;}addItem({title:t,level:'day',period:'backlog',cat:'tache',extra:{pid:f.dataset.pid,aid:f.dataset.a||''}});ui.draft['act-new']='';if(!db)render();},
   subtask:f=>{const par=byId.get(f.dataset.id),t=(ui.draft['sub-new']||'').trim();if(!par)return;if(!t){toast('Écris la sous-tâche.');return;}addItem({title:t,level:'day',period:par.period&&ISO.test(par.period)?par.period:'backlog',cat:'tache',extra:{pid:par.pid,aid:par.aid||'',sup:par.id}});if(par.done)save('items',par.id,{done:false,doneAt:null},'update');ui.draft['sub-new']='';if(!db)render();}
+});
+Object.assign(handlers,{
+  'osv-open':b=>{ui.sheet={type:'osv',k:b.dataset.k,id:b.dataset.id};render();},
+  'osv-back':()=>{const s=ui.sheet;ui.sheet={type:s.k==='role'?'role':'projet',id:s.id};ui.pjTab='fiche';render();},
+  'osv-tog':b=>{
+    const k=b.dataset.k,coll=k==='role'?'roles':'projets',e=mem[coll][b.dataset.id];if(!e)return;
+    const cur=Array.isArray(e.serves)?e.serves:[],o=b.dataset.o;
+    rpSet(coll,b.dataset.id,'serves',cur.indexOf(o)>=0?cur.filter(x=>x!==o):cur.concat([o]));render();
+  },
+  'osvr-open':b=>{ui.sheet={type:'osvr',id:b.dataset.id};render();},
+  'osvr-back':()=>{const s=ui.sheet;ui.sheet={type:'item',id:s.id};render();},
+  'osv-from':b=>{
+    const cur=ui.sheet;
+    if(cur&&cur.type==='item')ui.back={label:'Retour à l’objectif',sheet:{type:'item',id:cur.id},prev:null};else ui.back=null;
+    ui.sheet={type:b.dataset.k==='role'?'role':'projet',id:b.dataset.id};ui.pjTab='fiche';ui.confirmDel=null;
+    render();
+  }
 });
 function sheetSearch(){
   const S=srState(),b=srBody();
