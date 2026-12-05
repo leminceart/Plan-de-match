@@ -787,6 +787,70 @@ body.lock .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}
 .cdc.r .bar i{background:var(--ko)}.cdc.a .bar i{background:var(--warn)}
 .cdc .x{flex:none;width:44px;min-height:0;border:0;background:none;color:var(--muted);font-size:20px}
 .cdbig .cdc .j{width:84px;font-size:26px}
+/* v69 : page Jour pliable sur téléphone */
+.vfall,.vsum,.vfb{display:none}
+[data-vf]{--vw:#8a3b00}
+[data-vf="rdv"]{--vbg:#dbe8fb;--vfg:#14305c;--vac:#2f6fcf}
+[data-vf="act"]{--vbg:#dcf0e3;--vfg:#123d2a;--vac:#2f7d5b}
+[data-vf="hab"]{--vbg:#fde9d3;--vfg:#5a2f05;--vac:#d27a1f}
+[data-vf="cap"]{--vbg:#e6e0f7;--vfg:#2c1d63;--vac:#6a4fc0}
+[data-vf="quo"]{--vbg:#d6eef0;--vfg:#0c3f47;--vac:#1f8a99}
+[data-vf="bud"]{--vbg:#f6efc9;--vfg:#4a3d02;--vac:#b39512}
+[data-vf="cd"]{--vbg:#f8dde6;--vfg:#5a1633;--vac:#c2417a}
+[data-vf="sv"]{--vbg:#e1e5ee;--vfg:#1f2a44;--vac:#5b6b8a}
+[data-vf="nt"]{--vbg:#ece6dc;--vfg:#3d3523;--vac:#8a7a5c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-vf]{--vw:#ffb86b}
+:root:not([data-theme="light"]) [data-vf="rdv"]{--vbg:#16294a;--vfg:#d3e3fc;--vac:#6aa3f0}
+:root:not([data-theme="light"]) [data-vf="act"]{--vbg:#12301f;--vfg:#cdeedb;--vac:#5bbf93}
+:root:not([data-theme="light"]) [data-vf="hab"]{--vbg:#3a2410;--vfg:#fbe0c3;--vac:#e0a84f}
+:root:not([data-theme="light"]) [data-vf="cap"]{--vbg:#271f4a;--vfg:#e1d9fb;--vac:#a78bfa}
+:root:not([data-theme="light"]) [data-vf="quo"]{--vbg:#0f2f35;--vfg:#cfeef2;--vac:#4fc3d8}
+:root:not([data-theme="light"]) [data-vf="bud"]{--vbg:#35300f;--vfg:#f3eab8;--vac:#d9b24a}
+:root:not([data-theme="light"]) [data-vf="cd"]{--vbg:#3a1426;--vfg:#f8d4e2;--vac:#f06fa6}
+:root:not([data-theme="light"]) [data-vf="sv"]{--vbg:#1d2536;--vfg:#d9dfec;--vac:#94a3b8}
+:root:not([data-theme="light"]) [data-vf="nt"]{--vbg:#2a261c;--vfg:#e8e0d0;--vac:#b3a07a}
+}
+:root[data-theme="dark"] [data-vf]{--vw:#ffb86b}
+:root[data-theme="dark"] [data-vf="rdv"]{--vbg:#16294a;--vfg:#d3e3fc;--vac:#6aa3f0}
+:root[data-theme="dark"] [data-vf="act"]{--vbg:#12301f;--vfg:#cdeedb;--vac:#5bbf93}
+:root[data-theme="dark"] [data-vf="hab"]{--vbg:#3a2410;--vfg:#fbe0c3;--vac:#e0a84f}
+:root[data-theme="dark"] [data-vf="cap"]{--vbg:#271f4a;--vfg:#e1d9fb;--vac:#a78bfa}
+:root[data-theme="dark"] [data-vf="quo"]{--vbg:#0f2f35;--vfg:#cfeef2;--vac:#4fc3d8}
+:root[data-theme="dark"] [data-vf="bud"]{--vbg:#35300f;--vfg:#f3eab8;--vac:#d9b24a}
+:root[data-theme="dark"] [data-vf="cd"]{--vbg:#3a1426;--vfg:#f8d4e2;--vac:#f06fa6}
+:root[data-theme="dark"] [data-vf="sv"]{--vbg:#1d2536;--vfg:#d9dfec;--vac:#94a3b8}
+:root[data-theme="dark"] [data-vf="nt"]{--vbg:#2a261c;--vfg:#e8e0d0;--vac:#b3a07a}
+@media (max-width:899px){
+.cols.dayv{display:flex;flex-direction:column;gap:0}
+.cols.dayv>div{display:contents}
+.cols.dayv .ess{order:1}
+.vfall{display:flex;order:1;justify-content:space-between;align-items:center;margin:6px 2px 0;font-size:13px;color:var(--muted)}
+.vfall .link{min-height:44px}
+.cols.dayv [data-vf="rdv"]{order:2}
+.cols.dayv [data-vf="act"]{order:3}
+.cols.dayv [data-vf="hab"]{order:4}
+.cols.dayv [data-vf="cap"]{order:5}
+.cols.dayv [data-vf="quo"]{order:6}
+.cols.dayv [data-vf="bud"]{order:7}
+.cols.dayv [data-vf="cd"]{order:8}
+.cols.dayv [data-vf="sv"]{order:9}
+.cols.dayv [data-vf="nt"]{order:10}
+.sec.vf{margin-top:8px}
+.vf>.sec-h{align-items:center;gap:8px;min-height:52px;margin-bottom:0;padding:0 12px 0 6px;background:var(--vbg);color:var(--vfg);border-radius:6px;cursor:pointer}
+.vf.vo>.sec-h{border-radius:6px 6px 0 0;margin-bottom:6px;padding-top:6px;padding-bottom:6px}
+.vf>.sec-h h2{display:flex;align-items:center;gap:4px;margin:0;font-size:16px;color:inherit;flex:none;white-space:nowrap}
+.vfb{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:44px;background:none;border:0;padding:0;color:inherit;cursor:pointer}
+.vfb svg{transition:transform .2s}
+.vf.vo .vfb svg{transform:rotate(90deg)}
+.fx-off .vfb svg{transition:none}
+.vsum{display:inline;margin-left:auto;font-size:12.5px;text-align:right;opacity:.85;flex:1 1 auto;min-width:0}
+.vf.vo>.sec-h .aux{flex:1 1 auto;min-width:0;text-align:right;font-size:12.5px;line-height:1.35}
+.vsum.al{color:var(--vw);font-weight:700;opacity:1}
+.vf.vo .vsum{display:none}
+.vf:not(.vo)>:not(.sec-h){display:none}
+.vf:not(.vo)>.sec-h>:not(h2):not(.vsum){display:none}
+.vf.vo>.sec-h .aux{color:inherit}
+}
 .cdb-d{display:none}
 @media (min-width:900px){.cdb-d{display:block}.cdb-m{display:none}}
 .cdo{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2)}.cdo .tt{flex:1;min-width:0}.cdo .tt b{display:block;font-weight:600}.cdo .tt small{color:var(--muted);font-size:12px}
@@ -2057,12 +2121,34 @@ async function rdvRefresh(dateStr){
   const hz=parseInt(ui.draft['ics-h']||'14',10)||14;
   return dateStr&&dateStr>=dstr(addDays(new Date(),hz));
 }
+const VFK=['rdv','act','hab','cap','quo','bud','cd','sv','nt'];
+const VFARR='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+function vfLoad(){if(!ui.vf){let o={};try{o=JSON.parse(localStorage.getItem('pdm-vf')||'{}')||{};}catch(e){}ui.vf=o;}return ui.vf;}
+function vfSave(){try{localStorage.setItem('pdm-vf',JSON.stringify(ui.vf||{}));}catch(e){}}
+function vfOpen(k){const o=vfLoad();return !!(o['*']||o[k]);}
+function vfSec(k,html,sum,al){
+  if(!html)return html;
+  const o=vfOpen(k);
+  html=html.replace(/^<section class="sec([^"]*)"/,'<section class="sec$1 vf'+(o?' vo':'')+'" data-vf="'+k+'"');
+  html=html.replace(/<div class="sec-h">([\s\S]*?)<\/div>/,function(m,inn){
+    let t=sum;
+    if(t==null){const x=/<span class="aux">([\s\S]*?)<\/span>/.exec(inn);t=x?x[1].replace(/<[^>]*>/g,'').trim():'';}
+    const btn='<button type="button" class="vfb" data-act="vf" data-k="'+k+'" aria-expanded="'+o+'" aria-label="Déplier ou replier">'+VFARR+'</button>';
+    inn=inn.replace(/(<h2[^>]*>)/,'$1'+btn);
+    return '<div class="sec-h" data-act="vf" data-k="'+k+'">'+inn+'<span class="vsum'+(al?' al':'')+'">'+esc(t)+'</span></div>';
+  });
+  return html;
+}
+function vfAllLine(present){
+  const n=present.filter(vfOpen).length;
+  return '<div class="vfall"><span>'+(n?n+' section'+(n>1?'s':'')+' ouverte'+(n>1?'s':''):'Tout le reste est replié')+'</span><button type="button" class="link" data-act="vf-all" data-v="'+(n?'close':'open')+'">'+(n?'Tout replier':'Tout déplier')+'</button></div>';
+}
 function viewDay(t){
   const today=dstr(t),wk=weekKey(t);
   const goals=items.filter(i=>i.level==='week'&&i.period===wk&&!i.dropped&&ctxOK(i)).sort(ord);
   const acts=items.filter(i=>i.level==='day'&&i.period===today&&!i.dropped&&ctxOK(i));
   const done=acts.filter(i=>i.done).length;
-  let h=yBanner(t)+dueBanner(t)+excuseBanner(t)+fuLine()+'<div class="cols"><div>'+cdBlock('cdb-m');
+  const P={},present=[];
   let cap='<section class="sec"><div class="sec-h"><h2>'+ico('target')+'Cap de la semaine</h2><span class="aux">'+esc(plabel('week',wk))+'</span></div>';
   if(!goals.length){
     cap+='<div class="panel empty"><p>Aucun objectif pour cette semaine. Fixe ce qui doit être vrai dimanche soir.</p><button class="btn primary" data-act="new" data-l="week" data-p="'+wk+'">Ajouter un objectif de semaine</button></div>';
@@ -2070,45 +2156,67 @@ function viewDay(t){
     cap+='<div class="panel">'+goals.map(goalRow).join('')+'</div>'+paceSummary(goals)+'<button class="link" data-act="new" data-l="week" data-p="'+wk+'">+ Objectif de semaine</button>';
   }
   cap+='</section>';
+  P.cap=vfSec('cap',cap,goals.length?goals.filter(g=>g.done).length+'/'+goals.length+' objectif'+(goals.length>1?'s':''):'aucun');
   const dl=(a,b)=>((a.done?1:0)-(b.done?1:0))||ord(a,b);
   const tops=acts.filter(i=>i.top).sort(dl),rest=acts.filter(i=>!i.top);
-  h+='<section class="sec"><div class="sec-h"><h2>'+ico('star')+'Les 3 essentiels</h2><span class="aux">'+tops.filter(i=>i.done).length+'/'+tops.length+' faits</span></div><div class="panel">'+(tops.length?tops.map(actRow).join(''):'<p class="empty-line">Touche l’étoile d’une action pour la faire monter ici. Trois au maximum.</p>')+'</div></section>';
+  P.ess='<section class="sec ess"><div class="sec-h"><h2>'+ico('star')+'Les 3 essentiels</h2><span class="aux">'+tops.filter(i=>i.done).length+'/'+tops.length+' faits</span></div><div class="panel">'+(tops.length?tops.map(actRow).join(''):'<p class="empty-line">Touche l’étoile d’une action pour la faire monter ici. Trois au maximum.</p>')+'</div></section>';
   const hab=habitsToday(t);
-  h+='<section class="sec"><div class="sec-h"><h2>'+ico('list')+(ui.focus?'Autres actions':'Actions du jour')+'</h2><span class="aux">'+done+'/'+acts.length+' faites</span></div>'+loadBlock(today)+'<div class="panel">';
+  let a2='<section class="sec"><div class="sec-h"><h2>'+ico('list')+(ui.focus?'Autres actions':'Actions du jour')+'</h2><span class="aux">'+done+'/'+acts.length+' faites</span></div>'+loadBlock(today)+'<div class="panel">';
   if(ui.focus){
-    h+='<p class="empty-line">Mode focus : '+rest.length+' autre'+(rest.length>1?'s':'')+' action'+(rest.length>1?'s':'')+' masquée'+(rest.length>1?'s':'')+'.</p><div class="pad"><button class="btn primary wide" data-act="focus">Tout afficher</button></div>';
+    a2+='<p class="empty-line">Mode focus : '+rest.length+' autre'+(rest.length>1?'s':'')+' action'+(rest.length>1?'s':'')+' masquée'+(rest.length>1?'s':'')+'.</p><div class="pad"><button class="btn primary wide" data-act="focus">Tout afficher</button></div>';
   }else{
     Object.keys(CATS).forEach(c=>{
       const g=rest.filter(i=>(i.cat||'tache')===c).sort((a,b)=>(a.done-b.done)||((a.prio==='haute'?0:1)-(b.prio==='haute'?0:1))||ord(a,b));
-      if(g.length)h+='<div class="grp">'+ico(c==='appel'?'phone':c==='budget'?'wallet':'task')+CATS[c]+'</div>'+g.map(actRow).join('');
+      if(g.length)a2+='<div class="grp">'+ico(c==='appel'?'phone':c==='budget'?'wallet':'task')+CATS[c]+'</div>'+g.map(actRow).join('');
     });
     const nck=noteChecksHtml(today);
-    if(!acts.length&&!nck)h+='<p class="empty-line">Rien de prévu pour l’instant. Ajoute la première action.</p>';
-    h+=nck;
+    if(!acts.length&&!nck)a2+='<p class="empty-line">Rien de prévu pour l’instant. Ajoute la première action.</p>';
+    a2+=nck;
   }
-  h+=quickAdd(goals)+'</div></section>';
-  h+=svToday();
+  a2+=quickAdd(goals)+'</div></section>';
+  P.act=vfSec('act',a2,acts.length?done+'/'+acts.length+' faites':'aucune');
+  P.sv=svToday();
+  if(P.sv){const al=/à revoir/.test(P.sv.slice(0,400));P.sv=vfSec('sv',P.sv,null,al);}
   {const nl=noteList().filter(n=>dstr(new Date(n.at||0))===today);
-   h+='<section class="sec"><div class="sec-h"><h2>Notes du jour</h2><span class="aux">'+(nl.length?plr(nl.length,'note'):'Pour ma mémoire')+'</span></div><div class="panel"><div class="qa">'+fmField('nj-new','nj-new',2,'Une idée, une pensée, un fait à retenir…','Note du jour')+'<button class="btn primary" type="button" data-act="nj-add">Enregistrer la note</button></div>'
+   P.nt=vfSec('nt','<section class="sec"><div class="sec-h"><h2>Notes du jour</h2><span class="aux">'+(nl.length?plr(nl.length,'note'):'Pour ma mémoire')+'</span></div><div class="panel"><div class="qa">'+fmField('nj-new','nj-new',2,'Une idée, une pensée, un fait à retenir…','Note du jour')+'<button class="btn primary" type="button" data-act="nj-add">Enregistrer la note</button></div>'
     +nl.map(n=>'<div class="nj"><div class="tm">'+hhmm(new Date(n.at||0))+(n.upd?' · modifiée':'')+'</div><div class="tx fm">'+fmHtml(n.text,{id:n.id})+'</div></div>').join('')
-    +'<div class="nj" style="display:flex;gap:18px;flex-wrap:wrap"><button class="link" data-act="notes-open">Consulter toutes mes notes ›</button><button class="link" data-act="note-dl-docx">Télécharger en Word</button></div></div></section>';}
-  h+='</div><div>'+cdBlock('cdb-d');
+    +'<div class="nj" style="display:flex;gap:18px;flex-wrap:wrap"><button class="link" data-act="notes-open">Consulter toutes mes notes ›</button><button class="link" data-act="note-dl-docx">Télécharger en Word</button></div></div></section>',nl.length?plr(nl.length,'note'):'aucune note');}
+  const A=cdActive();
+  const cdSum=A.length?(A[0].days===0?'Aujourd’hui':'J-'+A[0].days)+' · '+trunc(A[0].label||'',22):'aucune';
+  const cdm=vfSec('cd',cdBlock('cdb-m'),cdSum),cdd=vfSec('cd',cdBlock('cdb-d'),cdSum);
   const ev=agendaFor(today).slice().sort((a,b)=>String(a.s).localeCompare(String(b.s)));
   const sl=syncedLabel();
-  h+='<section class="sec"><div class="sec-h"><h2>'+ico('cal')+'Rendez-vous</h2><span class="aux">'+(sl?esc(sl)+' · ':'')+(window.__GSYNC&&window.__GSYNC.configured()?'<button class="link" data-act="rdv-new">+ Rendez-vous</button> · <button class="link" data-act="g-sync">Synchroniser</button> · <button class="link" data-act="agenda">Réglages</button>':'<button class="link" data-act="agenda">Mettre à jour</button>')+'</span></div><div class="panel">';
-  if(ev.length)h+=ev.map(e=>rdvRow(e,today)).join('');
-  else h+='<p class="empty-line">Aucun rendez-vous dans la copie de ton agenda pour aujourd’hui.</p>';
-  h+='</div></section>';
-  h+=hab+cap;
+  let rv='<section class="sec"><div class="sec-h"><h2>'+ico('cal')+'Rendez-vous</h2><span class="aux">'+(sl?esc(sl)+' · ':'')+(window.__GSYNC&&window.__GSYNC.configured()?'<button class="link" data-act="rdv-new">+ Rendez-vous</button> · <button class="link" data-act="g-sync">Synchroniser</button> · <button class="link" data-act="agenda">Réglages</button>':'<button class="link" data-act="agenda">Mettre à jour</button>')+'</span></div><div class="panel">';
+  if(ev.length)rv+=ev.map(e=>rdvRow(e,today)).join('');
+  else rv+='<p class="empty-line">Aucun rendez-vous dans la copie de ton agenda pour aujourd’hui.</p>';
+  rv+='</div></section>';
+  let rsum='aucun',ral=false;
+  if(ev.length){
+    const nw=new Date(),nm=nw.getHours()*60+nw.getMinutes(),isT=today===dstr(nw);
+    const tm=e=>{const m=/^(\d{1,2}):(\d{2})/.exec(String(e.s||''));return m?(+m[1])*60+(+m[2]):null;};
+    const nx=isT?ev.find(e=>{const x=tm(e);return x!=null&&x>=nm;}):ev.find(e=>tm(e)!=null);
+    if(nx&&isT&&tm(nx)-nm<=60){const d=tm(nx)-nm;rsum=(d<=0?'maintenant':'dans '+d+' min')+' · '+nx.s;ral=true;}
+    else if(nx)rsum=ev.length+' · prochain '+nx.s;
+    else if(ev.some(e=>tm(e)!=null))rsum=ev.length+' · terminés';
+    else rsum=ev.length+' · toute la journée';
+  }
+  P.rdv=vfSec('rdv',rv,rsum,ral);
+  {const hA=hAll(),hL=hA.filter(h=>hPlanned(h,today)),nd=hL.filter(h=>hSet(h.id).has(today)).length;
+   P.hab=vfSec('hab',hab,!hA.length?'à créer':hL.length?nd+'/'+hL.length+' faites':'jour de repos');}
   const qs=quotaList();
-  h+='<section class="sec"><div class="sec-h"><h2>'+ico('bars')+'Quotas de la semaine</h2><button class="link" data-act="quotas">Gérer</button></div><div class="panel">';
-  if(!qs.length)h+='<p class="empty-line">Aucun quota. Ajoute tes heures d’anglais, de marche ou tes pages à écrire.</p>';
+  let qh='<section class="sec"><div class="sec-h"><h2>'+ico('bars')+'Quotas de la semaine</h2><button class="link" data-act="quotas">Gérer</button></div><div class="panel">';
+  if(!qs.length)qh+='<p class="empty-line">Aucun quota. Ajoute tes heures d’anglais, de marche ou tes pages à écrire.</p>';
   qs.forEach(q=>{
     const v=(q.values&&q.values[wk])||0,p=Math.min(100,Math.round(v/(q.target||1)*100));
-    h+='<div class="quota"><div class="qh"><span class="qt">'+esc(q.title)+' '+qChip(q,v)+'</span><span class="qv">'+fmt(v)+' / '+fmt(q.target||0)+' '+unitLabel(q.unit)+'</span></div><div class="qb"><span class="bar'+(v>=q.target?' full':'')+'"><i style="width:'+p+'%"></i></span><button class="mini" data-act="qminus" data-id="'+q.id+'" aria-label="Retirer">−</button><button class="mini plus" data-act="qplus" data-id="'+q.id+'">'+stepLabel(q)+'</button></div></div>';
+    qh+='<div class="quota"><div class="qh"><span class="qt">'+esc(q.title)+' '+qChip(q,v)+'</span><span class="qv">'+fmt(v)+' / '+fmt(q.target||0)+' '+unitLabel(q.unit)+'</span></div><div class="qb"><span class="bar'+(v>=q.target?' full':'')+'"><i style="width:'+p+'%"></i></span><button class="mini" data-act="qminus" data-id="'+q.id+'" aria-label="Retirer">−</button><button class="mini plus" data-act="qplus" data-id="'+q.id+'">'+stepLabel(q)+'</button></div></div>';
   });
-  h+='</div></section>';
-  {const bl=bIn('day',today),bt=bTot(bl);h+='<section class="sec"><div class="sec-h"><h2>'+ico('wallet')+'Budget du jour</h2><button class="link" data-act="tab" data-t="budget">Ouvrir</button></div><div class="panel">'+(bl.length?budgetTable(bt):'<p class="empty-line">Aucune ligne de budget aujourd’hui.</p>')+'</div></section>';}
+  qh+='</div></section>';
+  P.quo=vfSec('quo',qh,qs.length?plr(qs.length,'quota'):'aucun');
+  {const bl=bIn('day',today),bt=bTot(bl);P.bud=vfSec('bud','<section class="sec"><div class="sec-h"><h2>'+ico('wallet')+'Budget du jour</h2><button class="link" data-act="tab" data-t="budget">Ouvrir</button></div><div class="panel">'+(bl.length?budgetTable(bt):'<p class="empty-line">Aucune ligne de budget aujourd’hui.</p>')+'</div></section>',bl.length?plr(bl.length,'ligne'):'aucune ligne');}
+  VFK.forEach(k=>{if(P[k])present.push(k);});
+  if(cdm)present.push('cd');
+  let h=yBanner(t)+dueBanner(t)+excuseBanner(t)+fuLine()+'<div class="cols dayv"><div>'+cdm+P.ess+vfAllLine(present.filter((k,i,a)=>a.indexOf(k)===i))+P.act+P.sv+P.nt;
+  h+='</div><div>'+cdd+P.rdv+P.hab+P.cap+P.quo+P.bud;
   h+='</div></div>';
   h+='<button class="btn wide" data-act="tab" data-t="bilan">Faire mon bilan du soir</button>';
   return h;
@@ -4423,6 +4531,8 @@ const handlers={
   new:b=>openNew(b.dataset.l,b.dataset.p),
   'add-action':b=>{const it=byId.get(b.dataset.id);if(!it)return;const r=range(it.level,it.period),t=dstr(new Date());openNew('day',t<r[0]?r[0]:t>r[1]?r[1]:t,it.id);},
   fold:b=>{ui.fold=ui.fold||{};ui.fold[b.dataset.k]=!ui.fold[b.dataset.k];render();},
+  vf:b=>{if(!window.matchMedia('(max-width:899px)').matches)return;const o=vfLoad(),k=b.dataset.k;if(o['*']){delete o['*'];VFK.forEach(x=>{o[x]=1;});}o[k]=o[k]?0:1;vfSave();render();},
+  'vf-all':b=>{const o=vfLoad();delete o['*'];VFK.forEach(x=>{o[x]=b.dataset.v==='open'?1:0;});vfSave();render();},
   'asuivre-open':()=>{ui.sheet={type:'notes'};ui.nTab='asuivre';ui.confirmDel=null;ui.noteEdit=null;render();},
   'fn-fut':b=>{ui.fnFuT=b.dataset.v;ui.fnFu=true;render();},
   'fn-fud':b=>{ui.fnFuD=b.dataset.v;ui.fnFu=true;render();},
