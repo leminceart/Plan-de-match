@@ -4750,7 +4750,7 @@ function dthHero(t){
   return '<header class="dthero">'+cdLine()+'<div class="dthn" aria-hidden="true">'+d+'</div><h1 class="dthw">'+cap(DAYS[t.getDay()])+' '+(d===1?'1<sup>er</sup>':d)+' '+MONTHS[t.getMonth()]+'</h1>'
     +'<div class="dths">Semaine '+n+' · '+t.getFullYear()+(p.devise?' · <i>'+esc(p.devise)+'</i>':'')+'</div><div class="dtht">'+dthSub(t)+'</div>'
     +'<div class="dthnv"><button type="button" class="dtha" data-act="day-open" data-d="'+pv+'" aria-label="Voir hier">‹</button><button type="button" class="dtha" data-act="day-open" data-d="'+nx+'" aria-label="Voir demain">›</button></div>'
-    +'<div class="dthr"><button type="button" class="btn dthf" data-act="pv-open">Prévision du jour</button>'+(ui.tMode==='day'?'<button type="button" class="btn dthf" data-act="focus" aria-pressed="'+!!ui.focus+'">Mode focus</button>':'')+'<button type="button" class="btn calbtn" data-act="cal-open">'+ico('cal')+'Calendrier</button>'+srchBtn()+'</div></header>';
+    +'<div class="dthr"><button type="button" class="btn dthf" data-act="pv-open">Prévision du jour</button>'+(ui.tMode==='day'?'<button type="button" class="btn dthf" data-act="focus" aria-pressed="'+!!ui.focus+'">Mode focus</button>':'')+(ui.tMode==='day'?'<button type="button" class="btn dthf" data-act="tb-open" data-d="'+dstr(new Date())+'">'+ico('list')+'Ma journée en blocs</button>':'')+'<button type="button" class="btn calbtn" data-act="cal-open">'+ico('cal')+'Calendrier</button>'+srchBtn()+'</div></header>';
 }
 function headerHtml0(t){
   const n=isoWeek(t).w,nm=nameShort(),p=profile();
@@ -6555,7 +6555,7 @@ function sheetTb(){
   P.left.forEach(g=>rows.push({s:g[0],e:g[1],k:'gp',t:'Libre : '+fmtMin(g[1]-g[0])+' de marge',sub:''}));
   P.short.forEach(g=>rows.push({s:g[0],e:g[1],k:'gp',t:'Trop court : tampon',sub:''}));
   rows.sort((a,b)=>a.s-b.s||a.e-b.e);
-  h+=rows.map(r=>'<div class="tbk"><div class="hr">'+hmS(r.s)+'<br>'+hmS(r.e)+'</div><div class="bl'+(r.k==='rv'?' rv':r.k==='gp'?' gp':r.k==='st'?' st':'')+'">'+esc(r.t)+(r.sub?'<small>'+esc(r.sub)+'</small>':'')+'</div></div>').join('')||'<p class="hint">Aucun créneau libre.</p>';
+  h+=rows.map(r=>'<div class="tbk"><div class="hr">'+hmS(r.s)+'<br>'+hmS(r.e)+'</div><div class="bl'+(r.k==='rv'?' rv':r.k==='gp'?' gp':r.k==='st'?' st':'')+'">'+esc(r.t)+(r.sub?'<small>'+esc(r.sub)+'</small>':'')+'</div></div>').join('')||'<p class="hint">'+(dayTasks(P.day).length?'Plus aucun créneau libre '+(P.day===dstr(new Date())?'aujourd’hui':'ce jour-là')+' : la plage de ta journée est pleine ou terminée. Tu peux la modifier dans Mon profil, ou reporter des tâches.':'Aucune tâche à placer pour ce jour.')+'</p>';
   if(P.nofit.length){const ns=P.nofit.map(id=>byId.get(id)).filter(Boolean);h+='<div class="nof"><b>Ne rentre pas aujourd’hui · '+fmtMin(ns.reduce((a,i)=>a+effDur(i),0))+'</b>'+ns.map(i=>esc(i.title)).join(' · ')+'</div>';}
   h+='<div class="btns"><button class="btn primary" data-act="tb-ok"'+(P.plan.length?'':' disabled')+'>Valider ce planning</button>'+(P.nofit.length?'<button class="btn" data-act="tb-rest">Reporter le reste</button>':'')+'</div><p class="hint">Valider inscrit l’heure de début sur chaque tâche placée. Elle apparaît ensuite dans « Actions du jour ».</p></div>';
   return h;
