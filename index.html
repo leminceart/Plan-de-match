@@ -729,6 +729,7 @@ body.lock .nfab{display:none}
 @media (prefers-reduced-motion:reduce){.toast,.fx-pop *{animation:none!important}.nfab:active{transform:none}}
 .gb{transform-origin:left center}
 .exrow{display:grid;gap:6px;padding:10px 14px;border-top:1px solid var(--line2)}.exh{display:grid;gap:1px}.exh small{color:var(--muted);font-size:12px}.exrow .link{justify-self:start}
+.rdvw{display:flex;align-items:stretch}.rdvw>.rdv,.rdvw>.rdv-b{flex:1;min-width:0;width:auto}.rdvw.mnrun{background:var(--li-l)}.rdv .mnst{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 .rdv-b{width:100%;text-align:left;border:0;background:none;font:inherit;color:inherit;min-height:44px;cursor:pointer}.rdv-b:active{background:var(--hover)}
 .hnote{background:var(--li-l);color:var(--li-d);border-radius:4px;padding:12px 14px;font-size:13px;line-height:1.4;margin-top:14px}
 .rrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:14px}
@@ -2380,10 +2381,18 @@ function stepLabel(q){const s=q.step||1;if(q.unit==='h')return s===0.5?'+30 min'
 function unitLabel(u){return u==='h'?'h':u==='pages'?'pages':'fois';}
 
 function rdvRow(e,ds){
-  const tv=rvTrav(ds,e),inner='<span class="hr">'+esc(e.s)+(e.e?'–'+esc(e.e):'')+'</span><span class="rt">'+esc(e.title)+(e.place?'<small>'+esc(e.place)+'</small>':'')+(tv?'<small>+ '+tv+' min de déplacement</small>':'')+'</span>';
+  const tv=rvTrav(ds,e),st=rvSt(ds,e),key=rvKey(ds,e),run=ui.tmr&&ui.tmr.id==='rv:'+key;
+  const a=toMin(e.s),z=toMin(e.e),canPlay=!e.pending&&ds===dstr(new Date())&&a!=null&&z!=null&&z>a;
+  let sub='';
+  if(run)sub='<small class="mnst"><span class="mnlive" data-tl="rv:'+esc(key)+'"><i></i><span>'+tmrClock(tmrMs())+'</span></span> · commencé à '+esc(ui.tmr.at0)+'</small>';
+  else if(st){const late=toMin(st.a)-toMin(st.ps);sub='<small class="mnst">Tenu · '+esc(st.a)+' · '+fmtMin(st.m)+(late>=5?' · '+fmtMin(late)+' de retard':'')+'</small>';}
+  const inner='<span class="hr">'+esc(e.s)+(e.e?'–'+esc(e.e):'')+'</span><span class="rt">'+esc(e.title)+(e.place?'<small>'+esc(e.place)+'</small>':'')+(tv?'<small>+ '+tv+' min de déplacement</small>':'')+sub+'</span>';
   if(e.pending)return '<div class="rdv rdv-p"><span class="hr">'+esc(e.s)+(e.e?'–'+esc(e.e):'')+'</span><span class="rt">'+esc(e.title)+'<small class="pd">En attente de connexion</small></span></div>';
-  if(e.gid&&window.__GSYNC&&window.__GSYNC.configured())return '<button class="rdv rdv-b" data-act="rdv-edit" data-d="'+ds+'" data-g="'+esc(e.gid)+'">'+inner+'</button>';
-  return '<div class="rdv">'+inner+'</div>';
+  let x;
+  if(e.gid&&window.__GSYNC&&window.__GSYNC.configured())x='<button class="rdv rdv-b" data-act="rdv-edit" data-d="'+ds+'" data-g="'+esc(e.gid)+'">'+inner+'</button>';
+  else x='<div class="rdv">'+inner+'</div>';
+  if(!canPlay)return x;
+  return '<div class="rdvw'+(run?' mnrun':'')+'">'+x+'<button type="button" class="mnp" data-act="rv-play" data-d="'+ds+'" data-k="'+esc(key)+'" aria-label="'+(run&&ui.tmr.run?'Mettre en pause le rendez-vous':run?'Reprendre le rendez-vous':st?'Relancer le rendez-vous':'Démarrer le rendez-vous')+'">'+ico(run&&ui.tmr.run?'pause':'play')+'</button></div>';
 }
 function rdvDefaults(){const n=new Date();let h=n.getHours()+1,d=dstr(n);if(h>20){h=9;d=dstr(addDays(n,1));}return{title:'',place:'',note:'',date:d,s:pad(h)+':00',e:pad(h+1)+':00',allDay:false,rem:'default',trav:''};}
 function rdvErr(e){
@@ -6904,6 +6913,16 @@ function tmrSet(o){try{if(o)localStorage.setItem(TMK,JSON.stringify(o));else loc
 ui.tmr=tmrGet();ui.tmDrop=false;
 const tmrMs=()=>{const o=ui.tmr;return o?o.acc+(o.run?Date.now()-o.t0:0):0;};
 function tmrClock(ms){const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return (h?h+':'+pad(m):pad(m))+':'+pad(r);}
+function tmObj(id){const o=ui.tmr;if(o&&o.k==='rv'&&o.id===id)return{id:id,title:o.title,dur:o.est,rv:true,done:false};return byId.get(id);}
+function rvSt(day,e){const m=profile().rvs;return m&&m[rvKey(day,e)]||null;}
+function rvSesSave(o,m){
+  const map=Object.assign({},profile().rvs||{}),lim=dstr(addDays(new Date(),-120));
+  Object.keys(map).forEach(k=>{if(map[k].d<lim)delete map[k];});
+  map[o.key]={d:o.day,a:o.at0,m:m,ps:o.s,pe:o.e};
+  save('profile','me',Object.assign({},profile(),{rvs:map}),'set');
+}
+function tmrFlush(){const o=ui.tmr;if(!o)return;const m=Math.round(tmrMs()/60000),pv=tmObj(o.id);if(m<1||!pv)return;
+  if(o.k==='rv'){rvSesSave(o,m);toast('Rendez-vous « '+trunc(pv.title,28)+' » : '+fmtMin(m)+' enregistrées.');}else{tmrSave(o.id,m);toast('Session de '+fmtMin(m)+' enregistrée sur « '+trunc(pv.title,28)+' ».');}}
 const sesOf=i=>Array.isArray(i.ses)?i.ses:[];
 const sesMin=i=>sesOf(i).reduce((a,x)=>a+(Number(x.m)||0),0);
 const tmrEst=i=>(Number(i.dur)>0?Number(i.dur):0)+trvOf(i);
@@ -6953,38 +6972,45 @@ function tmBlock(it){
   return h;
 }
 function tmrBarHtml(){
-  const o=ui.tmr,it=o&&byId.get(o.id);if(!it)return '';
+  const o=ui.tmr,it=o&&tmObj(o.id);if(!it)return '';
   const est=tmrEst(it),ms=tmrMs(),over=est>0&&ms>est*60000;
-  return '<div class="mnb-in"><div class="mnh"><div class="mnt"><small>'+(o.run?'En cours':'En pause')+(it.top?' · Essentiel du jour':'')+'</small><b>'+esc(it.title)+'</b></div><div class="mnc" data-tmc>'+tmrClock(ms)+'</div></div>'
+  return '<div class="mnb-in"><div class="mnh"><div class="mnt"><small>'+(o.run?'En cours':'En pause')+(it.rv?' · Rendez-vous':it.top?' · Essentiel du jour':'')+'</small><b>'+esc(it.title)+'</b></div><div class="mnc" data-tmc>'+tmrClock(ms)+'</div></div>'
    +(est>0?'<div class="mng'+(over?' ov':'')+'" data-tmg><i style="width:'+Math.min(100,Math.round(ms/(est*600))).toString()+'%"></i></div>':'')
    +'<div class="mnm"><span>'+(est>0?'Estimé <b>'+fmtMin(est)+'</b>':'Pas d’estimation')+'</span><span data-tmr>'+(est>0?(over?'Dépasse de <b>'+fmtMin(Math.ceil((ms-est*60000)/60000))+'</b>':'Reste <b>'+tmrClock(est*60000-ms)+'</b>'):'')+'</span></div>'
    +'<div class="mnk"><button type="button" class="btn" data-act="tmr-play" data-id="'+it.id+'">'+ico(o.run?'pause':'play')+(o.run?'Pause':'Reprendre')+'</button><button type="button" class="btn primary" data-act="tmr-end">'+ico('ck')+'Terminer</button><button type="button" class="btn ko" data-act="tmr-drop">'+ico('stop')+(ui.tmDrop?'Confirmer':'Arrêter')+'</button></div></div>';
 }
 function tmrBarSync(){
   let el=document.getElementById('tmbar');
-  const on=ui.tmr&&byId.get(ui.tmr.id)&&!ui.sheet&&ui.status==='ok';
+  const on=ui.tmr&&tmObj(ui.tmr.id)&&!ui.sheet&&ui.status==='ok';
   if(!on){if(el)el.remove();document.body.classList.remove('has-tmr');return;}
   if(!el){el=document.createElement('div');el.id='tmbar';el.className='mnb';el.setAttribute('role','region');el.setAttribute('aria-label','Minuteur de concentration');document.body.appendChild(el);}
   el.innerHTML=tmrBarHtml();document.body.classList.add('has-tmr');
 }
 function tmrTick(){
-  const o=ui.tmr;if(!o||!o.run)return;const it=byId.get(o.id);if(!it)return;
+  const o=ui.tmr;if(!o||!o.run)return;const it=tmObj(o.id);if(!it)return;
   const est=tmrEst(it),ms=tmrMs(),over=est>0&&ms>est*60000;
   const c=document.querySelector('#tmbar [data-tmc]');if(c)c.textContent=tmrClock(ms);
   const g=document.querySelector('#tmbar [data-tmg]');if(g){g.classList.toggle('ov',over);const b=g.firstElementChild;if(b)b.style.width=Math.min(100,Math.round(ms/(est*600)))+'%';}
   const r=document.querySelector('#tmbar [data-tmr]');if(r&&est>0)r.innerHTML=over?'Dépasse de <b>'+fmtMin(Math.ceil((ms-est*60000)/60000))+'</b>':'Reste <b>'+tmrClock(est*60000-ms)+'</b>';
-  document.querySelectorAll('[data-tl="'+o.id+'"]').forEach(e=>{e.lastChild.textContent=tmrClock(ms);});
+  document.querySelectorAll('[data-tl]').forEach(e=>{if(e.getAttribute('data-tl')===o.id)e.lastChild.textContent=tmrClock(ms);});
 }
 setInterval(tmrTick,1000);
 window.__pdmT={D:()=>dstr(new Date()),effDur:i=>effDur(i),liveInfo:d=>liveInfo(d),freeSlots:d=>freeSlots(d),rvKey:rvKey,rvTrav:rvTrav,rvTravSet:rvTravSet};
 function tmEndInfo(){
-  const o=ui.tmr,it=o&&byId.get(o.id);if(!it)return null;
+  const o=ui.tmr,it=o&&tmObj(o.id);if(!it)return null;
   const m=Math.max(1,Math.ceil(tmrMs()/60000)),est=tmrEst(it),tot=sesMin(it)+m,nd=Math.max(5,Math.ceil((tot-trvOf(it))/5)*5);
-  return{it:it,m:m,est:est,tot:tot,nd:nd,sug:Math.abs(tot-trvOf(it)-(Number(it.dur)||0))>=5};
+  return{it:it,m:m,est:est,tot:tot,nd:nd,rv:!!it.rv,sug:!it.rv&&Math.abs(tot-trvOf(it)-(Number(it.dur)||0))>=5};
 }
 function sheetTmEnd(){
   const E=tmEndInfo();
   if(!E)return head('Minuteur','Minuteur')+'<p class="hint">Aucun minuteur en cours.</p></div>';
+  if(E.rv){
+    const o=ui.tmr,late=toMin(o.at0)-toMin(o.s),over=E.est>0&&E.m>E.est;
+    let r=head('Minuteur','Rendez-vous terminé')+'<h3>'+esc(E.it.title)+'</h3><div class="mnbig"><span class="c">Durée réelle</span><span class="n">'+fmtMin(E.m)+'</span>'+(E.est>0?'<span class="d'+(over?'':' okk')+'">'+(E.m===E.est?'Pile dans le temps prévu':over?'+'+fmtMin(E.m-E.est)+' par rapport au prévu':fmtMin(E.est-E.m)+' de moins que prévu')+'</span>':'')+'</div>'
+     +'<div class="panel"><div class="mnsr"><span>Prévu</span><b>'+esc(o.s)+(o.e?'–'+esc(o.e):'')+'</b></div><div class="mnsr"><span>Commencé à</span><b>'+esc(o.at0)+(late>=5?' · '+fmtMin(late)+' de retard':late<=-5?' · '+fmtMin(-late)+' d’avance':'')+'</b></div></div>'
+     +'<div class="btns2" style="margin-top:18px"><button class="btn" data-act="close">Reprendre</button><button class="btn primary" data-act="tm-save">Enregistrer</button></div>';
+    return r+'</div>';
+  }
   const T=ui.tm||{fin:'done',adj:false},d=E.est>0?E.m-E.est:0,over=E.est>0&&E.m>E.est;
   let h=head('Minuteur','Session terminée')+'<h3>'+esc(E.it.title)+'</h3>'
    +'<div class="mnbig"><span class="c">Session terminée</span><span class="n">'+fmtMin(E.m)+'</span>'+(E.est>0?'<span class="d'+(over?'':' okk')+'">'+(over?'+'+fmtMin(d)+' par rapport à l’estimation':d===0?'Pile dans l’estimation':fmtMin(-d)+' de moins que prévu')+'</span>':'<span class="c">Pas d’estimation sur cette tâche</span>')+'</div>';
@@ -6999,14 +7025,22 @@ function sheetTmEnd(){
 }
 Object.assign(handlers,{
   'tmr-play':b=>{
-    const id=b.dataset.id,it=byId.get(id);if(!it||it.done)return;const o=ui.tmr;ui.tmDrop=false;
-    if(o&&o.id===id){if(o.run)tmrSet({id:id,acc:tmrMs(),t0:0,run:false});else tmrSet({id:id,acc:o.acc,t0:Date.now(),run:true});render();return;}
-    if(o){const m=Math.round(tmrMs()/60000),pv=byId.get(o.id);if(m>=1&&pv){tmrSave(o.id,m);toast('Session de '+fmtMin(m)+' enregistrée sur « '+trunc(pv.title,28)+' ».');}}
+    const id=b.dataset.id,it=tmObj(id);if(!it||it.done)return;const o=ui.tmr;ui.tmDrop=false;
+    if(o&&o.id===id){if(o.run)tmrSet(Object.assign({},o,{acc:tmrMs(),t0:0,run:false}));else tmrSet(Object.assign({},o,{acc:o.acc,t0:Date.now(),run:true}));render();return;}
+    if(o)tmrFlush();
     tmrSet({id:id,acc:0,t0:Date.now(),run:true});render();
+  },
+  'rv-play':b=>{
+    const d=b.dataset.d,key=b.dataset.k,e=agendaFor(d).find(x=>rvKey(d,x)===key);if(!e)return;
+    const id='rv:'+key,o=ui.tmr;ui.tmDrop=false;
+    if(o&&o.id===id){handlers['tmr-play']({dataset:{id:id}});return;}
+    if(o)tmrFlush();
+    const a=toMin(e.s),z=toMin(e.e),n=new Date();
+    tmrSet({id:id,k:'rv',key:key,day:d,title:e.title||'Rendez-vous',s:e.s,e:e.e||'',est:a!=null&&z!=null&&z>a?z-a:0,at0:pad(n.getHours())+':'+pad(n.getMinutes()),acc:0,t0:Date.now(),run:true});render();
   },
   'tmr-end':()=>{
     const o=ui.tmr;if(!o)return;ui.tmDrop=false;
-    if(o.run)tmrSet({id:o.id,acc:tmrMs(),t0:0,run:false});
+    if(o.run)tmrSet(Object.assign({},o,{acc:tmrMs(),t0:0,run:false}));
     if(tmrMs()<60000){toast('Moins d’une minute : rien à enregistrer.');tmrSet(null);render();return;}
     ui.tm={fin:'done',adj:false};ui.sheet={type:'tmend'};render();
   },
@@ -7014,7 +7048,9 @@ Object.assign(handlers,{
   'tm-fin':b=>{ui.tm=Object.assign({fin:'done',adj:false},ui.tm,{fin:b.dataset.v});render();},
   'tm-adj':()=>{ui.tm=Object.assign({fin:'done',adj:false},ui.tm);ui.tm.adj=!ui.tm.adj;render();},
   'tm-save':()=>{
-    const E=tmEndInfo();if(!E){ui.sheet=null;render();return;}const T=ui.tm||{fin:'done',adj:false},id=E.it.id;
+    const E=tmEndInfo();if(!E){ui.sheet=null;render();return;}
+    if(E.rv){rvSesSave(ui.tmr,E.m);tmrSet(null);ui.sheet=null;ui.tm=null;render();toast('Rendez-vous enregistré : '+fmtMin(E.m)+'.');return;}
+    const T=ui.tm||{fin:'done',adj:false},id=E.it.id;
     tmrSave(id,E.m);if(T.adj&&E.sug)save('items',id,{dur:E.nd},'update');
     tmrSet(null);ui.sheet=null;ui.tm=null;
     if(T.fin==='done'&&!E.it.done&&byId.get(id)&&!byId.get(id).done)handlers.toggle({dataset:{id:id}});else render();
