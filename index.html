@@ -1241,20 +1241,22 @@ var db={collection:function(c){
 // ---- dictée (Web Speech)
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition,dictation=null;
 if(SR){(function(){
-  var rec=null,P=function(){},F=function(){},S=function(){};
+  var rec=null,P=function(){},F=function(){},S=function(){},E=function(){},busy=false;
+  function perm(){try{return navigator.permissions&&navigator.permissions.query?navigator.permissions.query({name:'microphone'}).then(function(r){return r.state;},function(){return '';}):Promise.resolve('');}catch(e){return Promise.resolve('');}}
   dictation={
-    onPartial:function(f){P=f;},onFinal:function(f){F=f;},onState:function(f){S=f;},
-    start:function(){return new Promise(function(res,rej){
+    onPartial:function(f){P=f;},onFinal:function(f){F=f;},onState:function(f){S=f;},onError:function(f){E=f;},
+    start:function(){return perm().then(function(st){return new Promise(function(res,rej){
+      if(st==='denied'){E('denied');rej({code:'not_granted'});return;}
       try{
         rec=new SR();rec.lang='fr-FR';rec.interimResults=true;rec.continuous=true;
-        var started=false;
+        var started=false,heard=false;
         rec.onstart=function(){started=true;S({state:'listening'});res();};
-        rec.onresult=function(e){for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i],t=r[0].transcript;if(r.isFinal)F({text:t});else P({text:t});}};
-        rec.onerror=function(e){if(!started){rej({code:(e.error==='not-allowed'||e.error==='service-not-allowed')?'not_granted':'unavailable'});}};
+        rec.onresult=function(e){heard=true;for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i],t=r[0].transcript;if(r.isFinal)F({text:t});else P({text:t});}};
+        rec.onerror=function(e){var c=e&&e.error||'unknown';E(c);if(!started)rej({code:(c==='not-allowed'||c==='service-not-allowed')?'not_granted':'unavailable'});};
         rec.onend=function(){S({state:'idle',reason:'stopped'});};
         rec.start();
-      }catch(e){rej({code:'unavailable'});}
-    });},
+      }catch(e){E('start');rej({code:'unavailable'});}
+    });});},
     stop:function(){try{if(rec)rec.stop();}catch(e){}return Promise.resolve();}
   };
 })();}
@@ -4132,8 +4134,20 @@ function micPill(){
   if(micState!=='listening'){el.hidden=true;return;}
   el.hidden=false;el.querySelector('.tx').textContent=micLive||'Je t’écoute… Parle, puis touche Arrêter.';
 }
+function dictMsg(c){
+  const br=!!(navigator.brave);
+  if(c==='denied'||c==='not-allowed')return 'Le micro est bloqué pour ce site. Touche l’icône à gauche de l’adresse, autorise le micro, puis recharge la page.';
+  if(c==='service-not-allowed')return 'Le navigateur refuse la dictée. Sur Mac : Réglages Système › Clavier › Dictée, active-la. Sinon essaie avec Chrome.';
+  if(c==='audio-capture')return 'Aucun micro détecté. Vérifie que ton ordinateur a un micro actif, puis réessaie.';
+  if(c==='no-speech')return 'Je n’ai rien entendu. Touche le micro, puis parle tout de suite.';
+  if(c==='network')return br?'Brave bloque la dictée vocale. Utilise Chrome ou Safari pour dicter.':'La dictée a besoin d’internet et du service vocal du navigateur. Vérifie la connexion, ou essaie avec Chrome.';
+  if(c==='language-not-supported')return 'Le français n’est pas disponible pour la dictée dans ce navigateur.';
+  if(c==='aborted')return '';
+  return 'La dictée n’a pas démarré. Réessaie, ou utilise Chrome ou Safari.';
+}
 function setupDict(){
   if(!dict)return;
+  if(dict.onError)dict.onError(c=>{const m=dictMsg(c);if(m){micKey=micState==='listening'?micKey:null;toast(m);}});
   dict.onPartial(r=>{micLive=(r&&r.text)||'';micPill();});
   dict.onFinal(r=>{
     const t=((r&&r.text)||'').trim();micLive='';
@@ -5378,7 +5392,7 @@ const handlers={
     if(!dict)return;
     if(micState==='listening'){dict.stop().catch(()=>{});return;}
     micKey=b.dataset.k;micLive='';
-    dict.start().catch(e=>{micKey=null;if(e&&e.code==='not_granted')toast('Micro refusé. Tu peux continuer au clavier.');else if(e&&e.code!=='dismissed')toast('La dictée n’a pas démarré. Réessaie.');render();});
+    dict.start().catch(e=>{micKey=null;if(!dict.onError){if(e&&e.code==='not_granted')toast('Micro refusé. Tu peux continuer au clavier.');else if(e&&e.code!=='dismissed')toast('La dictée n’a pas démarré. Réessaie.');}render();});
   },
   micstop:()=>{if(dict)dict.stop().catch(()=>{});},
   export:()=>{exportData();},
