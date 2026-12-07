@@ -751,6 +751,10 @@ body.lock .nfab{display:none}
 .wide-btn{display:none;flex:none;border:1px solid var(--line);background:var(--paper);color:var(--li);font-weight:700;font-size:12.5px;border-radius:4px;padding:7px 10px;margin-left:6px;cursor:pointer;white-space:nowrap;min-height:36px}
 .wide-btn[aria-pressed="true"]{background:var(--li);color:var(--on-li);border-color:var(--li)}
 @media (min-width:1000px){.wide-btn{display:inline-flex;align-items:center}body.wide-on .wrap,body.wide-on .top-in{max-width:none}body.wide-on .sheet.wide{max-width:min(1500px,96vw)}}
+.rpg{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
+.rpch{display:flex;align-items:center;gap:10px;margin:0 2px 8px;min-height:28px}.rpch .cx{font-size:13.5px;padding:3px 9px}.rpcn{color:var(--muted);font-size:13px;font-weight:600}
+.rpg .pjr .cx{display:none}.rpgp+.rpgp{border-top:1px solid var(--line)}.rpsr{padding:10px 14px 0;color:var(--muted);font-size:12.5px;font-weight:700}
+@media (min-width:900px){.rpg[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}.rpg[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pjr{border-top:1px solid var(--line);padding:12px 14px 12px}.pjr:first-child{border-top:0}
 .pjrh{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:0 0 8px;cursor:pointer}.pjrh b{display:block;font-weight:700;font-size:16.5px;overflow-wrap:anywhere}.pjrh small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
 .pjrb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pjrb button{min-height:44px;border:1px solid var(--li);background:var(--paper);color:var(--li);border-radius:4px;font-weight:700;font-size:14px;cursor:pointer}.pjrb .pjrf{background:var(--li);color:var(--on-li)}
@@ -2056,11 +2060,23 @@ function pjPage(){
 }
 function rpPanel(){
   const R=roleList().filter(r=>ui.ctx==='tout'||ctxOfE(r)===ui.ctx),P=projList().filter(p=>ui.ctx==='tout'||ctxOfE(p)===ui.ctx);
-  let h='<section class="sec"><div class="sec-h"><h2>Rôles et projets</h2><span class="aux">'+(R.length+P.length)+'</span></div><div class="panel">';
-  if(!R.length&&!P.length)h+='<p class="empty-line">Un rôle, c’est une activité continue (« tenir mon poste »). Un projet a un début, une fin et des jalons.</p>';
-  P.forEach(p=>{h+=pjRowCard(p);});
-  R.forEach(r=>{const n=rpTasks('role',r.id).length;h+='<button type="button" class="rpr" data-act="rp-open" data-k="role" data-id="'+r.id+'"><b>'+esc(r.title)+'</b><small><span class="cx cx-'+ctxOfE(r)+'">'+CTX[ctxOfE(r)]+'</span> Rôle'+(hrsLabel(r)?' · '+esc(hrsLabel(r)):'')+(n?' · '+n+' tâche'+(n>1?'s':'')+' à faire':'')+'</small></button>';});
-  h+='</div><div class="btns" style="margin-top:8px"><button class="btn" data-act="rp-new" data-k="projet">+ Projet</button><button class="btn" data-act="rp-new" data-k="role">+ Rôle</button></div></section>';
+  let h='<section class="sec"><div class="sec-h"><h2>Rôles et projets</h2><span class="aux">'+(R.length+P.length)+'</span></div>';
+  if(!R.length&&!P.length)h+='<div class="panel"><p class="empty-line">Un rôle, c’est une activité continue (« tenir mon poste »). Un projet a un début, une fin et des jalons.</p></div>';
+  else{
+    const ks=Object.keys(CTX).filter(k=>ui.ctx==='tout'||k===ui.ctx);
+    h+='<div class="rpg" data-n="'+ks.length+'">'+ks.map(k=>{
+      const pk=P.filter(p=>ctxOfE(p)===k),rk=R.filter(r=>ctxOfE(r)===k);
+      let c='<div class="rpc"><div class="rpch"><span class="cx cx-'+k+'">'+CTX[k]+'</span><span class="rpcn">'+(pk.length?plr(pk.length,'projet'):'Aucun projet')+(rk.length?' · '+plr(rk.length,'rôle'):'')+'</span></div><div class="panel">';
+      if(!pk.length&&!rk.length)c+='<p class="empty-line">Rien dans « '+CTX[k]+' » pour l’instant.</p>';
+      const used={};
+      rk.forEach(r=>{const n=rpTasks('role',r.id).length,mine=pk.filter(x=>x.roleId===r.id);mine.forEach(x=>{used[x.id]=1;});
+        c+='<div class="rpgp"><button type="button" class="rpr" data-act="rp-open" data-k="role" data-id="'+r.id+'"><b>'+esc(r.title)+'</b><small>Rôle'+(hrsLabel(r)?' · '+esc(hrsLabel(r)):'')+(n?' · '+n+' tâche'+(n>1?'s':'')+' à faire':'')+'</small></button>'+mine.map(pjRowCard).join('')+'</div>';});
+      const rest=pk.filter(x=>!used[x.id]);
+      if(rest.length)c+='<div class="rpgp">'+(rk.length?'<div class="rpsr">Sans rôle précis</div>':'')+rest.map(pjRowCard).join('')+'</div>';
+      return c+'</div></div>';
+    }).join('')+'</div>';
+  }
+  h+='<div class="btns" style="margin-top:8px"><button class="btn" data-act="rp-new" data-k="projet">+ Projet</button><button class="btn" data-act="rp-new" data-k="role">+ Rôle</button></div></section>';
   return h;
 }
 function rpLinkChips(it){
@@ -3065,7 +3081,7 @@ function viewBilan(t){
     h+='<div class="pad">'+qs.map(q=>{const v=(q.values&&q.values[wk])||0;return '<div class="qh"><span class="qt">'+esc(q.title)+' '+qChip(q,v)+'</span><span class="qv">'+fmt(v)+' / '+fmt(q.target||0)+' '+unitLabel(q.unit)+'</span></div>';}).join('')+'</div>';
   }
   h+='</div></section>';
-  return h+'</div></div>'+pieSection(today,today)+gapSection();
+  return h+'</div></div>'+pieSection(today,today)+rvSection()+gapSection();
 }
 
 const numF=n=>{const v=Math.round(Number(n)||0);return (v<0?'−':'')+String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');};
@@ -6954,6 +6970,35 @@ function gapSection(){
   if(!ks.length)return h+'<div class="panel"><p class="empty-line">Pas encore de mesure. Lance le minuteur sur des tâches qui ont une durée estimée : une fois terminées, tu verras ici l’écart entre l’estimé et le réel.</p></div></section>';
   h+='<div class="panel">'+ks.map(k=>{const e=s[k],p=Math.round((e.real/e.est-1)*100);return '<div class="mnfx"><span>'+esc(CAT1[k])+'<small>'+plr(e.n,'tâche')+'</small></span><span class="e">'+fmtMin(e.est)+' → '+fmtMin(e.real)+'</span><span class="p'+(p<=10?' g':'')+'">'+(p>0?'+':p<0?'−':'')+Math.abs(p)+' %</span></div>';}).join('')+'</div>';
   h+='<p class="hint">'+(A.pct>10?'En moyenne, tu sous-estimes de '+A.pct+' %.':A.pct<-10?'En moyenne, tu surestimes de '+Math.abs(A.pct)+' %.':'Tes estimations sont plutôt justes.')+' Le déplacement est compté dans l’estimé. Dans Mon profil, tu peux demander à la Prévision du jour de tenir compte de ces écarts.</p></section>';
+  return h;
+}
+
+// statistiques des rendez-vous (v80) : ponctualité, reports, annulations
+function rvStats(days){
+  const lim=dstr(addDays(new Date(),-days)),tod=dstr(new Date()),ts=Date.now()-days*86400000,R=profile().rvs||{};
+  const held=Object.keys(R).map(k=>R[k]).filter(x=>x&&x.m>0&&x.d>=lim&&x.d<=tod);
+  let ont=0,lateSum=0,lateN=0,lateMax=0,durSum=0,durN=0;
+  held.forEach(x=>{const l=toMin(x.a)-toMin(x.ps);if(l<=5)ont++;else{lateSum+=l;lateN++;if(l>lateMax)lateMax=l;}const pl=toMin(x.pe)-toMin(x.ps);if(pl>0){durSum+=x.m-pl;durN++;}});
+  const T=trList().filter(x=>x.what==='rdv'&&(x.at||0)>=ts),rep=T.filter(x=>x.kind==='reporte'),ann=T.filter(x=>x.kind==='annule'),cnt={};
+  rep.forEach(x=>{const e=cnt[x.ref]=cnt[x.ref]||{n:0,t:x.title};e.n++;});
+  const top=Object.keys(cnt).map(k=>cnt[k]).sort((a,b)=>b.n-a.n)[0]||null;
+  return{n:held.length,ont:ont,lateN:lateN,lateAvg:lateN?Math.round(lateSum/lateN):0,lateMax:lateMax,durAvg:durN?Math.round(durSum/durN):0,durN:durN,rep:rep.length,repRdv:Object.keys(cnt).length,ann:ann.length,top:top&&top.n>1?top:null};
+}
+function rvSection(){
+  const S=rvStats(30);
+  let h='<section class="sec"><div class="sec-h"><h2>'+ico('cal')+'Rendez-vous : ponctualité</h2><span class="aux">30 derniers jours</span></div>';
+  if(!S.n&&!S.rep&&!S.ann)return h+'<div class="panel"><p class="empty-line">Pas encore de mesure. Touche ▶ sur un rendez-vous quand il commence et « Terminer » quand il finit : tu verras ici ta ponctualité. Les reports et les annulations sont repérés automatiquement.</p></div></section>';
+  const row=(a,sub,b,chip,cls)=>'<div class="mnfx"><span>'+a+(sub?'<small>'+sub+'</small>':'')+'</span><span class="e">'+(b||'')+'</span><span class="p'+(cls?' '+cls:'')+'">'+chip+'</span></div>';
+  const pct=S.n?Math.round(S.ont/S.n*100):0;
+  h+='<div class="panel">';
+  if(S.n){
+    h+=row('Ponctualité',S.n+' rendez-vous suivi'+(S.n>1?'s':''),S.ont+' à l’heure sur '+S.n,pct+' %',pct>=80?'g':'');
+    h+=row('Retard moyen',S.lateN?S.lateN+' en retard · le plus long : '+fmtMin(S.lateMax):'Aucun retard de plus de 5 min','',S.lateN?'+'+fmtMin(S.lateAvg):'0',S.lateN?'':'g');
+    if(S.durN)h+=row('Durée réelle',S.durAvg>=5?'plus longs que prévu':S.durAvg<=-5?'plus courts que prévu':'proches du prévu','',(S.durAvg>0?'+':S.durAvg<0?'−':'')+fmtMin(Math.abs(S.durAvg))+' en moyenne',Math.abs(S.durAvg)<5?'g':'');
+  }
+  h+=row('Reports',S.rep?S.repRdv+' rendez-vous'+(S.top?' · le plus déplacé : « '+esc(trunc(S.top.t,26))+' » ('+S.top.n+' fois)':''):'Aucun report','',String(S.rep),S.rep?'':'g');
+  h+=row('Annulations',S.ann?'rendez-vous supprimés de l’agenda':'Aucune annulation','',String(S.ann),S.ann?'':'g');
+  h+='</div><p class="hint">Un rendez-vous est à l’heure si tu le démarres au plus 5 minutes après l’heure prévue. Les reports et les annulations sont repérés quand tu modifies ou supprimes un rendez-vous, ou quand ton agenda change.</p></section>';
   return h;
 }
 function tmBlock(it){
