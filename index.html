@@ -5705,6 +5705,7 @@ const commits={
   mprio:el=>syncModel(el.dataset.id,{prio:el.value}),
   mdur:el=>{const n=parseInt(el.value,10);syncModel(el.dataset.id,{dur:n>0?n:0});},
   mdom:el=>syncModel(el.dataset.id,{domain:el.value}),
+  tmmo:el=>{ui.tm=Object.assign({fin:'done',adj:false},ui.tm,{mo:parseDurMin(el.value)});clearTimeout(ui.tmoT);ui.tmoT=setTimeout(()=>{if(ui.sheet&&ui.sheet.type==='tmend')render();},900);},
   pjapct:el=>{const n=parseInt(el.value,10);save('projets',el.dataset.id,{alertPct:n>0?Math.min(100,n):null},'update');},
   pjagen:el=>{const n=parseInt(el.value,10);save('profile','me',Object.assign({},profile(),{pjaPct:n>0?Math.min(100,n):PJA_DEF}),'set');},
   pf:el=>{const cur=Object.assign({},profile());cur[el.dataset.field]=el.value.trim();save('profile','me',cur,'set');},
@@ -7185,7 +7186,8 @@ function tmrAdopt(first){
   toast(was?'Le minuteur a changé sur un autre appareil.':'Un minuteur tourne sur un autre appareil : « '+trunc(r.title||((byId.get(r.id)||{}).title)||'tâche',30)+' ».');
 }
 ui.tmr=tmrGet();ui.tmDrop=false;
-const tmrMs=()=>{const o=ui.tmr;return o?o.acc+(o.run?Date.now()-o.t0:0):0;};
+const tmrMsOf=o=>o?o.acc+(o.run?Date.now()-o.t0:0):0;
+const tmrMs=()=>tmrMsOf(ui.tmr);
 function tmrClock(ms){const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return (h?h+':'+pad(m):pad(m))+':'+pad(r);}
 function tmObj(id){const o=ui.tmr;if(o&&o.k==='rv'&&o.id===id)return{id:id,title:o.title,dur:o.est,rv:true,done:false};return byId.get(id);}
 function rvSt(day,e){const m=profile().rvs;return m&&m[rvKey(day,e)]||null;}
@@ -7200,6 +7202,23 @@ function tmrFlush(){const o=ui.tmr;if(!o)return;const m=Math.round(tmrMs()/60000
 const sesOf=i=>Array.isArray(i.ses)?i.ses:[];
 const sesMin=i=>sesOf(i).reduce((a,x)=>a+(Number(x.m)||0),0);
 const tmrEst=i=>(Number(i.dur)>0?Number(i.dur):0)+trvOf(i);
+// durée saisie à la main : « 90 », « 1h30 », « 1 h 30 », « 1:30 », « 2h », « 45 min », « 1,5 h »
+function parseDurMin(s){
+  s=String(s==null?'':s).toLowerCase().replace(/\u00a0/g,' ').trim();if(!s)return 0;
+  let m=s.match(/^(\d{1,2})\s*(?:h|:)\s*(\d{1,2})?\s*(?:min|m)?$/);if(m)return Math.min(720,(+m[1])*60+(+(m[2]||0)));
+  m=s.match(/^(\d+(?:[.,]\d+)?)\s*h(?:eures?)?$/);if(m)return Math.min(720,Math.round(parseFloat(m[1].replace(',','.'))*60));
+  m=s.match(/^(\d+)\s*(?:min|mn|minutes?|m)?$/);if(m)return Math.min(720,+m[1]);
+  return 0;
+}
+function tmrSaveOn(id,m,d){
+  const it=byId.get(id);if(!it||!(m>0))return;
+  if(!d||d===dstr(new Date())){tmrSave(id,m);return;}
+  save('items',id,{ses:sesOf(it).concat([{d:d,m:m}])},'update');
+}
+function tmrReopen(o){
+  if(!o)return;tmrSet(Object.assign({},o,{acc:Math.max(tmrMsOf(o),60000),t0:0,run:false}));
+  ui.tm={fin:'done',adj:false,mo:0};ui.sheet={type:'tmend'};render();
+}
 function tmrSave(id,m){
   const it=byId.get(id);if(!it||!(m>0))return;
   const st=new Date(Date.now()-m*60000);
@@ -7268,7 +7287,7 @@ function tmBlock(it){
     h+='</div>';
   }
   h+=ses.map((x,k)=>'<div class="mnsr"><span>'+esc(x.d===dstr(new Date())?'Auj.':dShort(x.d)+' '+fmtDate(x.d))+(x.at?' · '+esc(x.at):'')+'</span><b>'+fmtMin(x.m)+'</b><button type="button" class="mnx" data-act="tm-del" data-id="'+it.id+'" data-i="'+k+'" aria-label="Supprimer cette session">'+ico('x')+'</button></div>').join('');
-  h+='<div class="mnadd"><input class="in" type="number" inputmode="numeric" min="1" step="5" id="tm-add" data-draft="tm-add" value="'+esc(dv('tm-add'))+'" placeholder="Minutes oubliées" aria-label="Ajouter une session, en minutes"><button type="button" class="btn" data-act="tm-add" data-id="'+it.id+'">Ajouter</button></div></div>';
+  h+='<div class="pad"><label class="lab" for="tm-add">Temps passé non chronométré</label><p class="hint" style="margin:0 0 8px">Le chrono s’est arrêté par erreur, ou tu as oublié de le lancer ? Saisis le temps réellement passé.</p><div class="mnadd" style="padding:0;border:0"><input class="in" type="text" inputmode="text" id="tm-add" data-draft="tm-add" value="'+esc(dv('tm-add'))+'" placeholder="Ex. 1 h 30 ou 45" aria-label="Durée passée, par exemple 1 h 30 ou 45 minutes" autocomplete="off"><button type="button" class="btn" data-act="tm-add" data-id="'+it.id+'">Ajouter</button></div><label class="lab" for="tm-add-d" style="margin-top:8px">Le</label><input class="in" type="date" id="tm-add-d" data-draft="tm-add-d" max="'+dstr(new Date())+'" value="'+esc(dv('tm-add-d')||dstr(new Date()))+'"></div></div>';
   if(!it.done&&!run)h+='<button type="button" class="planbtn" data-act="tmr-play" data-id="'+it.id+'" style="margin-top:10px">Démarrer le minuteur</button>';
   const g=gapPct(CAT1[it.cat]?it.cat:'tache');
   if(g!==null&&Math.abs(g)>=10)h+='<p class="hint">Pour les tâches de ce type, tu mets en moyenne '+Math.abs(g)+' % '+(g>0?'de plus':'de moins')+' que prévu.</p>';
@@ -7309,8 +7328,8 @@ setInterval(tmrTick,1000);
 window.__pdmT={D:()=>dstr(new Date()),effDur:i=>effDur(i),liveInfo:d=>liveInfo(d),freeSlots:d=>freeSlots(d),rvKey:rvKey,rvTrav:rvTrav,rvTravSet:rvTravSet};
 function tmEndInfo(){
   const o=ui.tmr,it=o&&tmObj(o.id);if(!it)return null;
-  const m=Math.max(1,Math.ceil(tmrMs()/60000)),est=tmrEst(it),tot=sesMin(it)+m,nd=Math.max(5,Math.ceil((tot-trvOf(it))/5)*5);
-  return{it:it,m:m,est:est,tot:tot,nd:nd,rv:!!it.rv,sug:!it.rv&&Math.abs(tot-trvOf(it)-(Number(it.dur)||0))>=5};
+  const mc=Math.max(1,Math.ceil(tmrMs()/60000)),mo=ui.tm&&ui.tm.mo>0?ui.tm.mo:0,m=mo||mc,est=tmrEst(it),tot=sesMin(it)+m,nd=Math.max(5,Math.ceil((tot-trvOf(it))/5)*5);
+  return{it:it,m:m,mc:mc,mo:mo,est:est,tot:tot,nd:nd,rv:!!it.rv,sug:!it.rv&&Math.abs(tot-trvOf(it)-(Number(it.dur)||0))>=5};
 }
 function tmEndLinkedList(){
   const o=ui.tmr;if(!o||o.k!=='rv')return [];
@@ -7324,6 +7343,9 @@ function tmEndLinked(){
   if(op.length)h+='<div class="mnch">'+op.map(i=>'<button type="button" class="mnopt'+(rp[i.id]?' on':'')+'" data-act="tm-rp" data-id="'+i.id+'" aria-pressed="'+!!rp[i.id]+'">'+ico('clk')+'<span><b>'+esc(i.title)+'</b><small>'+(rp[i.id]?'Reportée à demain':'Pas faite : je la reporte à demain')+'</small></span></button>').join('')+'</div>';
   return h;
 }
+function tmoField(E){
+  return '<div class="sec-h2" style="margin-top:16px"><h4>Durée réelle</h4></div><p class="hint" style="margin:0 0 8px">'+(E.mo?'Chrono : '+fmtMin(E.mc)+'. C’est la durée saisie qui sera enregistrée.':'Le chrono s’est arrêté trop tôt, ou trop tard ? Saisis le temps réellement passé.')+'</p><input class="in" type="text" inputmode="text" id="tm-mo" data-commit="tmmo" value="'+(E.mo?esc(fmtMin(E.mo)):'')+'" placeholder="Ex. 1 h 30 ou 45" aria-label="Durée réelle" autocomplete="off">';
+}
 function sheetTmEnd(){
   const E=tmEndInfo();
   if(!E)return head('Minuteur','Minuteur')+'<p class="hint">Aucun minuteur en cours.</p></div>';
@@ -7331,7 +7353,7 @@ function sheetTmEnd(){
     const o=ui.tmr,late=toMin(o.at0)-toMin(o.s),over=E.est>0&&E.m>E.est;
     let r=head('Minuteur','Rendez-vous terminé')+'<h3>'+esc(E.it.title)+'</h3><div class="mnbig"><span class="c">Durée réelle</span><span class="n">'+fmtMin(E.m)+'</span>'+(E.est>0?'<span class="d'+(over?'':' okk')+'">'+(E.m===E.est?'Pile dans le temps prévu':over?'+'+fmtMin(E.m-E.est)+' par rapport au prévu':fmtMin(E.est-E.m)+' de moins que prévu')+'</span>':'')+'</div>'
      +'<div class="panel"><div class="mnsr"><span>Prévu</span><b>'+esc(o.s)+(o.e?'–'+esc(o.e):'')+'</b></div><div class="mnsr"><span>Commencé à</span><b>'+esc(o.at0)+(late>=5?' · '+fmtMin(late)+' de retard':late<=-5?' · '+fmtMin(-late)+' d’avance':'')+'</b></div></div>'
-     +tmEndLinked()
+     +tmoField(E)+tmEndLinked()
      +'<div class="btns2" style="margin-top:18px"><button class="btn" data-act="close">Reprendre</button><button class="btn primary" data-act="tm-save">Enregistrer</button></div>';
     return r+'</div>';
   }
@@ -7340,7 +7362,7 @@ function sheetTmEnd(){
    +'<div class="mnbig"><span class="c">Session terminée</span><span class="n">'+fmtMin(E.m)+'</span>'+(E.est>0?'<span class="d'+(over?'':' okk')+'">'+(over?'+'+fmtMin(d)+' par rapport à l’estimation':d===0?'Pile dans l’estimation':fmtMin(-d)+' de moins que prévu')+'</span>':'<span class="c">Pas d’estimation sur cette tâche</span>')+'</div>';
   if(E.est>0)h+='<div class="mncmp"><div class="mnrow"><span>Estimé</span><span class="bar"><i style="width:'+Math.round(Math.min(E.est,E.m)/Math.max(E.est,E.m)*100)+'%;background:var(--line)"></i></span><b>'+fmtMin(E.est)+'</b></div><div class="mnrow"><span>Réel</span><span class="bar"><i style="width:'+Math.round(Math.min(E.est,E.m)===E.m?E.m/Math.max(E.est,E.m)*100:100)+'%;'+(over?'background:var(--warn)':'')+'"></i></span><b>'+fmtMin(E.m)+'</b></div></div>';
   const opt=(act,v,on,ic,t,sm)=>'<button type="button" class="mnopt'+(on?' on':'')+'" data-act="'+act+'" data-v="'+v+'" role="radio" aria-checked="'+on+'">'+ico(ic)+'<span><b>'+t+'</b><small>'+sm+'</small></span></button>';
-  h+='<div class="sec-h2"><h4>Et la tâche ?</h4></div><div class="mnch" role="radiogroup" aria-label="Et la tâche ?">'
+  h+=tmoField(E)+'<div class="sec-h2" style="margin-top:16px"><h4>Et la tâche ?</h4></div><div class="mnch" role="radiogroup" aria-label="Et la tâche ?">'
    +opt('tm-fin','done',T.fin==='done','ck','Tâche terminée','Je la coche et j’enregistre '+fmtMin(E.m))
    +opt('tm-fin','later',T.fin==='later','clk','Pas terminée, je continue plus tard','Je garde '+fmtMin(E.m)+' et je pourrai relancer')+'</div>';
   if(E.sug)h+='<div class="sec-h2" style="margin-top:16px"><h4>Pour la prochaine fois</h4></div><div class="mnch"><button type="button" class="mnopt'+(T.adj?' on':'')+'" data-act="tm-adj" aria-pressed="'+!!T.adj+'">'+ico('tup')+'<span><b>'+(E.it.dur>0?'Passer l’estimation de '+E.it.dur+' à '+E.nd+' min':'Fixer l’estimation à '+E.nd+' min')+'</b><small>Total réel de la tâche : '+fmtMin(E.tot)+(trvOf(E.it)?', dont '+trvOf(E.it)+' min de déplacement':'')+'</small></span></button></div>';
@@ -7365,14 +7387,15 @@ Object.assign(handlers,{
   'tmr-end':()=>{
     const o=ui.tmr;if(!o)return;ui.tmDrop=false;
     if(o.run)tmrSet(Object.assign({},o,{acc:tmrMs(),t0:0,run:false}));
-    if(tmrMs()<60000){toast('Moins d’une minute : rien à enregistrer.');tmrSet(null);render();return;}
+    if(tmrMs()<60000){const o2=ui.tmr;tmrSet(null);render();toast('Moins d’une minute : rien à enregistrer.',{label:'Saisir le temps',fn:()=>tmrReopen(o2)});return;}
     ui.tm={fin:'done',adj:false};ui.sheet={type:'tmend'};render();
   },
   'tmr-min':()=>{const o=ui.tmr;if(!o)return;ui.tmMin=ui.tmMin===o.id?null:o.id;tmrBarSync();},
-  'tmr-drop':()=>{if(!ui.tmr)return;if(!ui.tmDrop){ui.tmDrop=true;render();setTimeout(()=>{if(ui.tmDrop){ui.tmDrop=false;tmrBarSync();}},4000);return;}ui.tmDrop=false;tmrSet(null);toast('Minuteur abandonné, rien n’est enregistré.');render();},
+  'tmr-drop':()=>{if(!ui.tmr)return;if(!ui.tmDrop){ui.tmDrop=true;render();setTimeout(()=>{if(ui.tmDrop){ui.tmDrop=false;tmrBarSync();}},4000);return;}ui.tmDrop=false;const o3=ui.tmr;tmrSet(null);render();toast('Minuteur abandonné, rien n’est enregistré.',{label:'Saisir le temps',fn:()=>tmrReopen(o3)});},
   'tm-fin':b=>{ui.tm=Object.assign({fin:'done',adj:false},ui.tm,{fin:b.dataset.v});render();},
   'tm-adj':()=>{ui.tm=Object.assign({fin:'done',adj:false},ui.tm);ui.tm.adj=!ui.tm.adj;render();},
   'tm-save':()=>{
+    const f=document.getElementById('tm-mo');if(f&&f.value.trim()){const v=parseDurMin(f.value);if(v>0)ui.tm=Object.assign({fin:'done',adj:false},ui.tm,{mo:v});}
     const E=tmEndInfo();if(!E){ui.sheet=null;render();return;}
     if(E.rv){const rp=(ui.tm&&ui.tm.rp)||{},nx=dstr(addDays(parseD(ui.tmr.day),1)),mv=tmEndLinkedList().filter(i=>!i.done&&rp[i.id]);mv.forEach(i=>{trMove(i,nx);save('items',i.id,{period:nx,at:null,rvl:null},'update');});rvSesSave(ui.tmr,E.m);tmrSet(null);ui.sheet=null;ui.tm=null;render();nextOpen('');toast('Rendez-vous enregistré : '+fmtMin(E.m)+'.');return;}
     const T=ui.tm||{fin:'done',adj:false},id=E.it.id;
@@ -7381,7 +7404,7 @@ Object.assign(handlers,{
     if(T.fin==='done'&&!E.it.done&&byId.get(id)&&!byId.get(id).done)handlers.toggle({dataset:{id:id}});else render();
     nextOpen(id);toast(fmtMin(E.m)+' enregistrées.');
   },
-  'tm-add':b=>{const n=parseInt(ui.draft['tm-add'],10);if(!(n>0)){toast('Indique les minutes à ajouter.');return;}tmrSave(b.dataset.id,Math.min(n,720));delete ui.draft['tm-add'];render();},
+  'tm-add':b=>{const n=parseDurMin(ui.draft['tm-add']);if(!(n>0)){toast('Indique la durée, par exemple 1 h 30 ou 45.');return;}const d=ui.draft['tm-add-d']||dstr(new Date());tmrSaveOn(b.dataset.id,n,d>dstr(new Date())?dstr(new Date()):d);delete ui.draft['tm-add'];delete ui.draft['tm-add-d'];render();toast(fmtMin(n)+' ajoutées.');},
   'tm-del':b=>{const it=byId.get(b.dataset.id);if(!it)return;const a=sesOf(it).slice();a.splice(parseInt(b.dataset.i,10),1);save('items',it.id,{ses:a},'update');},
   'gap-tgl':()=>{save('profile','me',Object.assign({},profile(),{useGap:!gapOn()}),'set');}
 });
