@@ -164,6 +164,8 @@ h1{font:600 25px/1.15 var(--font);margin:2px 0 2px;text-wrap:balance}
 .sheet.nan{animation:none!important}
 #offb{background:#fff1c9;color:#5a4300;font:600 12.5px/1.4 system-ui,sans-serif;padding:7px max(14px,env(safe-area-inset-left,0px));text-align:center;border-bottom:1px solid #ecd48a}#offb[hidden]{display:none}
 #offb .offbtn{font:700 12.5px system-ui,sans-serif;border:1px solid #5a4300;background:none;color:#5a4300;border-radius:4px;padding:5px 10px;margin-left:8px;min-height:32px;cursor:pointer}
+.ins{display:flex;gap:12px;align-items:flex-start;margin:0 0 10px}.ins>span{flex:none;width:24px;height:24px;border:1px solid var(--li);border-radius:4px;color:var(--li);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}.ins>div{min-width:0;flex:1}
+.rdv.is-past,.bl.is-past,.mini-rdv .is-past{opacity:.62}.is-past .tt{text-decoration:line-through;text-decoration-thickness:1.5px}.rdv.is-past .hr{color:var(--muted)}
 .rdv-p{opacity:.85}.rdv-p small.pd{color:#8a6a00;font-weight:600}
 .act.sq .chk::before{left:14px;width:16px;height:16px;margin-top:-8px;border-radius:3px}
 .act.sq .chk[aria-pressed="true"]::after{left:20px;margin-top:-6px;width:4px;height:8px}
@@ -2497,17 +2499,23 @@ function quotaList(){return Object.keys(mem.quotas).map(id=>Object.assign({id:id
 function stepLabel(q){const s=q.step||1;if(q.unit==='h')return s===0.5?'+30 min':'+'+fmt(s)+' h';return '+'+fmt(s);}
 function unitLabel(u){return u==='h'?'h':u==='pages'?'pages':'fois';}
 
+// un rendez-vous est « exécuté » seulement quand tu l’as terminé avec le minuteur (bouton Terminer, puis Enregistrer)
+function rvPast(e,ds){
+  if(!e||e.pending)return false;
+  if(ui.tmr&&ui.tmr.k==='rv'&&ui.tmr.id==='rv:'+rvKey(ds,e))return false;
+  return !!rvSt(ds,e);
+}
 function rdvRow(e,ds){
   const tv=rvTrav(ds,e),st=rvSt(ds,e),key=rvKey(ds,e),run=ui.tmr&&ui.tmr.id==='rv:'+key;
   const a=toMin(e.s),z=toMin(e.e),canPlay=!e.pending&&ds===dstr(new Date())&&a!=null&&z!=null&&z>a;
   let sub='';
   if(run)sub='<small class="mnst"><span class="mnlive" data-tl="rv:'+esc(key)+'"><i></i><span>'+tmrClock(tmrMs())+'</span></span> · commencé à '+esc(ui.tmr.at0)+'</small>';
   else if(st){const late=toMin(st.a)-toMin(st.ps);sub='<small class="mnst">Tenu · '+esc(st.a)+' · '+fmtMin(st.m)+(late>=5?' · '+fmtMin(late)+' de retard':'')+'</small>';}
-  const inner='<span class="hr">'+esc(e.s)+(e.e?'–'+esc(e.e):'')+'</span><span class="rt">'+esc(e.title)+(e.place?'<small>'+esc(e.place)+'</small>':'')+(tv?'<small>+ '+tv+' min de déplacement</small>':'')+sub+'</span>';
+  const pc=rvPast(e,ds)?' is-past':'',inner='<span class="hr">'+esc(e.s)+(e.e?'–'+esc(e.e):'')+'</span><span class="rt"><span class="tt">'+esc(e.title)+'</span>'+(e.place?'<small>'+esc(e.place)+'</small>':'')+(tv?'<small>+ '+tv+' min de déplacement</small>':'')+sub+'</span>';
   if(e.pending)return '<div class="rdv rdv-p"><span class="hr">'+esc(e.s)+(e.e?'–'+esc(e.e):'')+'</span><span class="rt">'+esc(e.title)+'<small class="pd">'+(e.pendEdit?'Modification en attente de connexion':'En attente de connexion')+'</small></span></div>';
   let x;
-  if(e.gid&&window.__GSYNC&&window.__GSYNC.configured())x='<button class="rdv rdv-b" data-act="rdv-edit" data-d="'+ds+'" data-g="'+esc(e.gid)+'">'+inner+'</button>';
-  else x='<div class="rdv">'+inner+'</div>';
+  if(e.gid&&window.__GSYNC&&window.__GSYNC.configured())x='<button class="rdv rdv-b'+pc+'" data-act="rdv-edit" data-d="'+ds+'" data-g="'+esc(e.gid)+'">'+inner+'</button>';
+  else x='<div class="rdv'+pc+'">'+inner+'</div>';
   if(!canPlay)return x+rvBlock(e,ds);
   return '<div class="rdvw'+(run?' mnrun':'')+'">'+x+'<button type="button" class="mnp" data-act="rv-play" data-d="'+ds+'" data-k="'+esc(key)+'" aria-label="'+(run&&ui.tmr.run?'Mettre en pause le rendez-vous':run?'Reprendre le rendez-vous':st?'Relancer le rendez-vous':'Démarrer le rendez-vous')+'">'+ico(run&&ui.tmr.run?'pause':'play')+'</button></div>'+rvBlock(e,ds);
 }
@@ -3517,7 +3525,7 @@ function viewPlan(t){
     const d=parseD(ds),list=items.filter(i=>i.level==='day'&&i.period===ds&&!i.dropped).sort(sorter);
     const ev=agendaFor(ds).slice().sort((a,b)=>String(a.s).localeCompare(String(b.s)));
     h+='<div class="panel wd'+(ds===today?' now':'')+'"><div class="pad"><div class="qh"><b>'+cap(DAYS[d.getDay()])+' '+d.getDate()+'</b>'+(ds===today?'<span class="chip am">Aujourd’hui</span>':'')+'</div><div class="meta">'+loadChips(ds,true)+'</div>'
-      +(ev.length?'<div class="mini-rdv">'+ev.map(e=>'<span><b>'+esc(e.s)+'</b> '+esc(trunc(e.title,34))+'</span>').join('')+'</div>':'')+'</div>'
+      +(ev.length?'<div class="mini-rdv">'+ev.map(e=>'<span class="'+(rvPast(e,ds)?'is-past':'')+'"><b>'+esc(e.s)+'</b> <span class="tt">'+esc(trunc(e.title,34))+'</span></span>').join('')+'</div>':'')+'</div>'
       +list.map(i=>planRow(i,opts)).join('')+form(ds,'+ Action pour ce jour')+'</div>';
   });
   return h+'</div>';
@@ -6287,9 +6295,17 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 setInterval(()=>{if(rqGet().length)rqFlush();},60000);
 setTimeout(offUpd,60);
 setTimeout(()=>{offUpd();rqFlush();},2500);
+function swProbe(){
+  try{if(!window.caches)return;
+    caches.keys().then(ks=>{const k=ks.filter(x=>x.indexOf('pdm-shell-')===0)[0]||'';
+      if(!k){ui.swInfo={cached:false,ver:''};return null;}
+      return caches.open(k).then(c=>c.keys()).then(r=>{ui.swInfo={cached:r.length>0,ver:k.replace('pdm-shell-','')};});
+    }).then(()=>{if(ui.sheet&&ui.sheet.type==='profile')render();}).catch(()=>{});
+  }catch(e){}
+}
 try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){
   navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='pdm-update'&&!ui.updAsked){ui.updAsked=true;toast('Une nouvelle version est prête.',{label:'Plus tard',fn:()=>{},alt:{label:'Recharger',fn:()=>location.reload()}});}});
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{ui.swOk=true;if(ui.sheet&&ui.sheet.type==='profile')render();}).catch(()=>{ui.swOk=false;});});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{ui.swOk=true;setTimeout(swProbe,2500);if(ui.sheet&&ui.sheet.type==='profile')render();}).catch(()=>{ui.swOk=false;});});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&navigator.onLine!==false&&navigator.serviceWorker.controller)try{navigator.serviceWorker.controller.postMessage({type:'pdm-check'});}catch(e){}});
 }}catch(e){}
 function pvAuto(){
@@ -6692,13 +6708,22 @@ function dataSafety(){
   let h='<div class="sec-h2"><h4>Mes données</h4></div><p class="hint" style="margin:0 0 8px">Où se trouve ton plan, et s’il est en sécurité.</p><div class="panel">';
   h+=row(safe?'':'w','phone','Sur cet appareil',safe?'Stockage protégé : le navigateur ne l’efface pas.':'Le navigateur peut effacer les données d’un site peu utilisé. Sur iPhone, ajoute l’outil à l’écran d’accueil (Partager, puis Sur l’écran d’accueil).',safe?'Protégé':'À protéger',safe?'':'w');
   {const sw=('serviceWorker' in navigator)&&/^https?:/.test(location.protocol),ctl=sw&&!!navigator.serviceWorker.controller,pq=rqGet().length,pend=Y&&Y.configured()&&Y.pending&&Y.pending();
-    h+=row(ctl?'':'w','phone','Hors connexion',ctl?'Prêt : l’outil s’ouvre et fonctionne sans réseau. Tout est enregistré sur cet appareil'+((pq||pend)?'. En attente d’envoi : '+(pq?pvPl(pq,'changement de rendez-vous','changements de rendez-vous')+' pour Google Agenda':'')+(pq&&pend?' et ':'')+(pend?'des modifications à synchroniser':'')+'.':'.'):(sw?'Pas encore prêt : ouvre l’outil une fois avec du réseau, puis recharge-le.':'Non disponible dans ce navigateur : ouvre l’outil depuis son adresse en ligne (https).'),ctl?'Prêt':'À préparer',ctl?'':'w');}
+    const si=ui.swInfo,okc=ctl&&si&&si.cached,msg=okc?'Prêt : l’outil s’ouvre et fonctionne sans réseau (copie gardée'+(si.ver?', moteur '+esc(si.ver):'')+'). Tout est enregistré sur cet appareil'+((pq||pend)?'. En attente d’envoi : '+(pq?pvPl(pq,'changement de rendez-vous','changements de rendez-vous')+' pour Google Agenda':'')+(pq&&pend?' et ':'')+(pend?'des modifications à synchroniser':'')+'.':'.'):!sw?'Non disponible dans ce navigateur : ouvre l’outil depuis son adresse en ligne (https).':ui.swOk===false?'Le fichier sw.js est introuvable : ajoute-le dans le dépôt GitHub, au même endroit que index.html, puis recharge.':ctl?'Le moteur est actif mais la copie de l’outil n’est pas encore gardée : recharge une fois avec du réseau.':'Pas encore prêt : ouvre l’outil une fois avec du réseau, puis recharge-le.';
+    h+=row(okc?'':'w','phone','Hors connexion',msg,okc?'Prêt':'À préparer',okc?'':'w');}
   if(Y&&Y.configured()){const st=Y.status(),lo=Y.lastOk(),fs=Y.failSince();
     if(fs&&st.state==='err')h+=row('k','cycle','Synchronisation','Interrompue '+agoFr(fs)+'. '+esc(st.msg||''),'Interrompue','k');
     else h+=row('','cycle','Synchronisation',lo?'À jour · '+agoFr(lo):'En cours de première synchronisation…','Actif','');
   }else h+=row('n','cycle','Synchronisation','Non reliée : ton plan reste sur cet appareil. Renseigne l’adresse et la clé plus bas pour relier ton ordinateur et ton téléphone.','Inactive','n');
   h+=row(late?'w':(o.last?'':'n'),'list','Sauvegarde en fichier',o.last?'Dernière copie : '+agoFr(o.last):'Aucune copie en fichier pour l’instant.',late?'À faire':(o.last?'À jour':'Jamais'),late?'w':(o.last?'':'n'));
   h+='</div>';
+  if(!storageSafe()){
+    const st=(n,t)=>'<div class="ins"><span>'+n+'</span><div>'+t+'</div></div>';
+    h+='<div class="sec-h2"><h4>Installer comme une application</h4></div><div class="panel"><div class="pad">'
+      +st(1,'Ouvre l’outil dans <b>Safari</b> (pas dans Chrome ni dans une autre application), à son adresse habituelle, sans « ?v= » à la fin.')
+      +st(2,'Touche <b>Partager</b> (le carré avec une flèche vers le haut), puis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.')
+      +st(3,'Ouvre l’outil depuis sa nouvelle icône : il s’affiche plein écran, sans barre du navigateur, et iOS ne vide plus ses données.')
+      +'<p class="hint" style="margin:10px 0 0">Attention : l’application installée a sa propre mémoire, séparée de Safari. Avant d’installer, fais une <b>sauvegarde en fichier</b> (ou relie la synchronisation). Puis, dans l’application installée, importe cette sauvegarde ou saisis l’adresse et la clé de synchronisation.</p></div></div>';
+  }
   if(dl)h+='<div class="btns"><button class="btn primary" type="button" data-act="bk-now">Sauvegarder maintenant</button></div>';else h+='<p class="hint">L’export est disponible dans un navigateur compatible ou l’application Claude.</p>';
   h+=impBlock();
   h+='<label class="lab" for="bk-every">Rappel de sauvegarde</label><select class="in" id="bk-every" data-commit="bkevery">'+[[0,'Jamais'],[7,'Toutes les semaines'],[14,'Toutes les 2 semaines'],[30,'Tous les mois']].map(x=>'<option value="'+x[0]+'"'+(x[0]===ev?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>';
@@ -6806,12 +6831,12 @@ function sheetTb(){
   if(!P)return h+'<p class="hint">Rien à placer.</p></div>';
   h+='<h3 style="margin:4px 0">Ma journée en blocs</h3><p class="hint">Proposition à partir de '+hmS(P.from)+'. Les rendez-vous restent fixes, les tâches se glissent dans les trous.</p>';
   const rows=[];
-  P.busy.forEach(e=>rows.push({s:toMin(e.s),e:toMin(e.e),k:'rv',t:e.title,sub:'Rendez-vous'+(e.place?' · '+e.place:''),nest:rvTasks(P.day,e).filter(i=>!i.done)}));
+  P.busy.forEach(e=>rows.push({s:toMin(e.s),e:toMin(e.e),k:'rv',past:rvPast(e,P.day),t:e.title,sub:'Rendez-vous'+(e.place?' · '+e.place:''),nest:rvTasks(P.day,e).filter(i=>!i.done)}));
   P.plan.forEach(x=>{const i=byId.get(x.id);if(i)rows.push({s:x.s,e:x.e,k:i.top?'st':'tk',t:(i.top?'★ ':'')+i.title,sub:fmtMin(x.e-x.s)+(Number(i.dur)>0?'':' (estimée)')});});
   P.left.forEach(g=>rows.push({s:g[0],e:g[1],k:'gp',t:'Libre : '+fmtMin(g[1]-g[0])+' de marge',sub:''}));
   P.short.forEach(g=>rows.push({s:g[0],e:g[1],k:'gp',t:'Trop court : tampon',sub:''}));
   rows.sort((a,b)=>a.s-b.s||a.e-b.e);
-  h+=rows.map(r=>'<div class="tbk"><div class="hr">'+hmS(r.s)+'<br>'+hmS(r.e)+'</div><div class="bl'+(r.k==='rv'?' rv':r.k==='gp'?' gp':r.k==='st'?' st':'')+'">'+(r.nest&&r.nest.length?'<div class="blc">'+esc(r.t)+(r.sub?'<small>'+esc(r.sub)+'</small>':'')+r.nest.map(i=>'<span class="nst">'+esc(i.title)+'<em>'+fmtMin(rvTDur(i))+'</em></span>').join('')+'<small class="nsn">Fait pendant le rendez-vous : aucun temps libre utilisé</small></div>':esc(r.t)+(r.sub?'<small>'+esc(r.sub)+'</small>':''))+'</div></div>').join('')||'<p class="hint">'+(dayTasks(P.day).length?'Plus aucun créneau libre '+(P.day===dstr(new Date())?'aujourd’hui':'ce jour-là')+' : la plage de ta journée est pleine ou terminée. Tu peux la modifier dans Mon profil, ou reporter des tâches.':'Aucune tâche à placer pour ce jour.')+'</p>';
+  h+=rows.map(r=>'<div class="tbk"><div class="hr">'+hmS(r.s)+'<br>'+hmS(r.e)+'</div><div class="bl'+(r.k==='rv'?' rv':r.k==='gp'?' gp':r.k==='st'?' st':'')+(r.past?' is-past':'')+'">'+(r.nest&&r.nest.length?'<div class="blc"><span class="tt">'+esc(r.t)+'</span>'+(r.sub?'<small>'+esc(r.sub)+'</small>':'')+r.nest.map(i=>'<span class="nst">'+esc(i.title)+'<em>'+fmtMin(rvTDur(i))+'</em></span>').join('')+'<small class="nsn">Fait pendant le rendez-vous : aucun temps libre utilisé</small></div>':'<span class="tt">'+esc(r.t)+'</span>'+(r.sub?'<small>'+esc(r.sub)+'</small>':''))+'</div></div>').join('')||'<p class="hint">'+(dayTasks(P.day).length?'Plus aucun créneau libre '+(P.day===dstr(new Date())?'aujourd’hui':'ce jour-là')+' : la plage de ta journée est pleine ou terminée. Tu peux la modifier dans Mon profil, ou reporter des tâches.':'Aucune tâche à placer pour ce jour.')+'</p>';
   if(P.nofit.length){const ns=P.nofit.map(id=>byId.get(id)).filter(Boolean);h+='<div class="nof"><b>Ne rentre pas aujourd’hui · '+fmtMin(ns.reduce((a,i)=>a+effDur(i),0))+'</b>'+ns.map(i=>esc(i.title)).join(' · ')+'</div>';}
   h+='<div class="btns"><button class="btn primary" data-act="tb-ok"'+(P.plan.length?'':' disabled')+'>Valider ce planning</button>'+(P.nofit.length?'<button class="btn" data-act="tb-rest">Reporter le reste</button>':'')+'</div><p class="hint">Valider inscrit l’heure de début sur chaque tâche placée. Elle apparaît ensuite dans « Actions du jour ».</p></div>';
   return h;
