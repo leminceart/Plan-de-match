@@ -181,7 +181,8 @@ h1{font:600 25px/1.15 var(--font);margin:2px 0 2px;text-wrap:balance}
 .dlic{width:34px;height:34px;min-height:34px;padding:0;border:1px solid var(--li);border-radius:var(--rd,4px);background:var(--paper);color:var(--li);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.dlic .ti{width:16px;height:16px}
 .dlrow.sel{background:var(--hover);border-radius:4px;padding:9px 8px}.dlnone{font-size:13px;color:var(--muted);padding:10px 0}
 .dlft{padding:0 14px 12px;text-align:right}.dlall{background:none;border:0;color:var(--li);font:inherit;font-weight:600;font-size:13.5px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}.dlall .ti{width:15px;height:15px}
-@media (min-width:900px){.dlg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.dlsvg svg{max-width:270px}}
+#dlcard .tbk{margin:0 0 6px}#dlcard .tbk .bl.hasp{display:flex;align-items:center;gap:10px}#dlcard .blw{min-width:0;flex:1}#dlcard .tbk .bl.dlcur{border-color:var(--li);box-shadow:inset 0 0 0 1px var(--li)}#dlcard .tbk .bl .dlic{margin-left:auto;flex:none}#dlcard .dlsh{margin-bottom:8px}
+@media (min-width:900px){.dlg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.dlsvg svg{max-width:270px}}
 @media (max-width:420px){.dlband{grid-template-columns:1fr}.dlbt .btn{flex:1;justify-content:center}}
 .rdv.is-past,.bl.is-past,.mini-rdv .is-past{opacity:.62}.is-past .tt{text-decoration:line-through;text-decoration-thickness:1.5px}.rdv.is-past .hr{color:var(--muted)}
 .rdv-p{opacity:.85}.rdv-p small.pd{color:#8a6a00;font-weight:600}
@@ -903,6 +904,8 @@ body.lock .nfab{display:none}
 .dthr{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .dthero .dthr .btn{margin:0;min-height:44px;background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff;font-weight:600}
 .dthero .dthr .btn.dthf{background:#fff;color:#1b2230;border-color:#fff}
+.dthero .dthq{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1 1 100%;width:100%}.dthero .dthq .btn{justify-content:center;padding:0 8px}
+.hubl{display:grid;gap:8px;margin:4px 0 0}.hubb{display:grid;grid-template-columns:28px minmax(0,1fr) 20px;gap:12px;align-items:center;width:100%;min-height:60px;padding:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:var(--rd,4px);color:var(--fg);font:inherit;text-align:left;cursor:pointer}.hubb:hover{background:var(--hover)}.hubb .ti{width:22px;height:22px;margin:0;opacity:1;color:var(--li)}.hubb b{display:block;font-size:14.5px}.hubb small{display:block;font-size:12.5px;color:var(--muted);font-weight:500;margin-top:1px}.hubb .hc{width:16px;height:16px;color:var(--muted)}
 .dthero .dthr .btn[aria-pressed="true"]{background:#fff;color:#1b2230;border-color:#fff}
 .dthero .dthr .btn .ti,.dthero .dthr .btn svg{stroke:currentColor}
 .dtm{min-width:0}
@@ -1616,6 +1619,7 @@ const DEFAULT_DOMAINS=['Investissements','Patrimoine','Santé','Famille','Vie pr
 function getDomains(){const d=(mem.profile.me||{}).domains;return Array.isArray(d)&&d.length?d:DEFAULT_DOMAINS;}
 const CATS={tache:'Tâches',appel:'Appels',budget:'Budget'};
 const ICO={
+  sliders:'<path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/>',
   play:'<path d="M8 5.5v13l10.5-6.5L8 5.5Z"/>',
   pause:'<path d="M9 5.5v13M15 5.5v13"/>',
   warn:'<path d="M12 4 3 19h18L12 4Z"/><path d="M12 10v4M12 17h.01"/>',
@@ -2598,6 +2602,20 @@ function rdvErr(e){
   if(c==='notfound')return 'Ce rendez-vous n’existe plus dans Google Agenda. Touche « Synchroniser » sur l’onglet Jour.';
   return 'Impossible pour le moment ('+(c||'erreur')+').';
 }
+function sheetNewTk(){
+  const wk=weekKey(new Date()),goals=items.filter(i=>i.level==='week'&&i.period===wk&&!i.dropped).sort(ord);
+  return head('Tâche','Nouvelle tâche')+quickAdd(goals)+'</div>';
+}
+function sheetRvHub(){
+  const gs=window.__GSYNC&&window.__GSYNC.configured();
+  const B=(act,ic,t,s)=>'<button type="button" class="hubb" data-act="'+act+'">'+ico(ic)+'<span><b>'+t+'</b><small>'+s+'</small></span>'+ico('chr')+'</button>';
+  return head('Rendez-vous','Programmer un rendez-vous')+'<div class="hubl">'
+    +B('rdv-new','cal','Nouveau rendez-vous','Un seul : titre, date, heure, lieu et rappel.')
+    +B('rl-open','list','Plusieurs rendez-vous d’un coup','Colle ou dicte une liste, je la classe pour toi.')
+    +(gs?B('g-sync','cycle','Synchroniser mon agenda','Récupère les rendez-vous de ton agenda Google.'):'')
+    +B('agenda','sliders','Réglages de l’agenda','Connexion Google, import de fichier .ics, calendriers suivis.')
+    +'</div></div>';
+}
 function sheetRdv(){
   const s=ui.sheet,f=s.f,G=window.__GSYNC;
   let h=head('Rendez-vous',s.gid?'Modifier le rendez-vous':'Nouveau rendez-vous')+'<h3>'+(s.gid?'Modifier le rendez-vous':'Nouveau rendez-vous')+'</h3>';
@@ -2674,10 +2692,10 @@ function viewDay(t){
       if(g.length)a2+='<div class="grp">'+ico(c==='appel'?'phone':c==='budget'?'wallet':'task')+CATS[c]+'</div>'+g.map(i=>actTree(i,acts)).join('');
     });
     const nck=noteChecksHtml(today);
-    if(!acts.length&&!nck)a2+='<p class="empty-line">Rien de prévu pour l’instant. Ajoute la première action.</p>';
+    if(!acts.length&&!nck)a2+='<p class="empty-line">Rien de prévu pour l’instant.</p>';
     a2+=nck;
   }
-  a2+=quickAdd(goals)+'</div></section>';
+  a2+='</div></section>';
   P.act=vfSec('act',a2,acts.length?done+'/'+acts.length+' faites':'aucune');
   P.sv=svToday();
   if(P.sv){const al=/à revoir/.test(P.sv.slice(0,400));P.sv=vfSec('sv',P.sv,null,al);}
@@ -4920,7 +4938,7 @@ function wrapSheet(){
 }
 function sheetHtml(){
   const t=ui.sheet.type;
-  return t==='tmend'?sheetTmEnd():t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='osv'?sheetOsv():t==='osvr'?sheetOsvR():t==='svnext'?sheetSvNext():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='inbox'?sheetInbox():t==='aff'?sheetAff():t==='rpnew'?sheetRpNew():t==='role'?sheetRole():t==='projet'?sheetProjet():t==='act'?sheetAct():t==='pobj'?sheetPobj():t==='prev'?sheetPrev():t==='habit'?sheetHabit():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='jalon-new'?sheetJalonNew():t==='pluri-ext'?sheetPluriExt():t==='pluri-att'?sheetPluriAtt():t==='plan'?sheetPlan():t==='rit'?sheetRit():t==='ld'?sheetLd():t==='tb'?sheetTb():t==='next'?sheetNext():t==='rvl'?sheetRvl():t==='rdvlot'?sheetRdvLot():t==='ibmulti'?sheetIbMulti():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
+  return t==='newtk'?sheetNewTk():t==='rvhub'?sheetRvHub():t==='tmend'?sheetTmEnd():t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='osv'?sheetOsv():t==='osvr'?sheetOsvR():t==='svnext'?sheetSvNext():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='inbox'?sheetInbox():t==='aff'?sheetAff():t==='rpnew'?sheetRpNew():t==='role'?sheetRole():t==='projet'?sheetProjet():t==='act'?sheetAct():t==='pobj'?sheetPobj():t==='prev'?sheetPrev():t==='habit'?sheetHabit():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='jalon-new'?sheetJalonNew():t==='pluri-ext'?sheetPluriExt():t==='pluri-att'?sheetPluriAtt():t==='plan'?sheetPlan():t==='rit'?sheetRit():t==='ld'?sheetLd():t==='tb'?sheetTb():t==='next'?sheetNext():t==='rvl'?sheetRvl():t==='rdvlot'?sheetRdvLot():t==='ibmulti'?sheetIbMulti():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
 }
 
 // ---------- rendu ----------
@@ -4977,7 +4995,7 @@ function dthHero(t){
   return '<header class="dthero">'+cdLine()+'<div class="dthn" aria-hidden="true">'+d+'</div><h1 class="dthw">'+cap(DAYS[t.getDay()])+' '+(d===1?'1<sup>er</sup>':d)+' '+MONTHS[t.getMonth()]+'</h1>'
     +'<div class="dths">Semaine '+n+' · '+t.getFullYear()+(p.devise?' · <i>'+esc(p.devise)+'</i>':'')+'</div><div class="dtht">'+dthSub(t)+'</div>'
     +'<div class="dthnv"><button type="button" class="dtha" data-act="day-open" data-d="'+pv+'" aria-label="Voir hier">‹</button><button type="button" class="dtha" data-act="day-open" data-d="'+nx+'" aria-label="Voir demain">›</button></div>'
-    +'<div class="dthr"><button type="button" class="btn dthf" data-act="pv-open">Prévision du jour</button>'+(ui.tMode==='day'?'<button type="button" class="btn dthf" data-act="focus" aria-pressed="'+!!ui.focus+'">Mode focus</button>':'')+(ui.tMode==='day'?'<button type="button" class="btn dthf" data-act="tb-open" data-d="'+dstr(new Date())+'">'+ico('list')+'Ma journée en blocs</button>':'')+'<button type="button" class="btn calbtn" data-act="cal-open">'+ico('cal')+'Calendrier</button>'+srchBtn()+'</div></header>';
+    +'<div class="dthr"><div class="dthq"><button type="button" class="btn dthf" data-act="tk-new">+ Tâche</button><button type="button" class="btn dthf" data-act="rv-hub">+ RDV</button></div><button type="button" class="btn dthf" data-act="pv-open">Prévision du jour</button>'+(ui.tMode==='day'?'<button type="button" class="btn dthf" data-act="focus" aria-pressed="'+!!ui.focus+'">Mode focus</button>':'')+(ui.tMode==='day'?'<button type="button" class="btn dthf" data-act="tb-open" data-d="'+dstr(new Date())+'">'+ico('list')+'Ma journée en blocs</button>':'')+'<button type="button" class="btn calbtn" data-act="cal-open">'+ico('cal')+'Calendrier</button>'+srchBtn()+'</div></header>';
 }
 function headerHtml0(t){
   const n=isoWeek(t).w,nm=nameShort(),p=profile();
@@ -5780,7 +5798,9 @@ const submits={
     if(!title){toast('Écris ce que tu veux faire.');return;}
     const kd=ui.qaKind||'obj',lk=ui.qaLink||'',ex=kd==='pj'&&lk.charAt(0)==='p'&&mem.projets[lk.slice(2)]?{pid:lk.slice(2)}:kd==='rl'&&lk.charAt(0)==='r'&&mem.roles[lk.slice(2)]?{rid:lk.slice(2)}:null;
     addItem({title:title,level:'day',period:dstr(t),parentId:kd==='obj'?qaParent(goals):'',cat:ui.qaCat,dur:Math.max(0,parseInt(ui.draft['qa-dur'],10)||0),trav:Math.max(0,parseInt(ui.draft['qa-trav'],10)||0),extra:ex||undefined});
-    delete ui.draft['qa-title'];delete ui.draft['qa-dur'];delete ui.draft['qa-trav'];render();
+    delete ui.draft['qa-title'];delete ui.draft['qa-dur'];delete ui.draft['qa-trav'];
+    if(ui.sheet&&ui.sheet.type==='newtk'){ui.sheet=null;render();toast('Action ajoutée.');return;}
+    render();
     setTimeout(()=>{const e=document.getElementById('qa-title');if(e)e.focus();},30);
   },
   new:(f,more)=>{
@@ -6847,17 +6867,21 @@ function tbCompute(day){
   T.forEach(i=>{const d=effDur(i),sl=slots.find(g=>g.e-g.cur>=d);if(!sl){nofit.push(i.id);return;}plan.push({id:i.id,s:sl.cur,e:sl.cur+d});sl.cur+=d;});
   return{day:day,plan:plan,nofit:nofit,left:slots.filter(g=>g.e-g.cur>=5).map(g=>[g.cur,g.e]),short:F.short,busy:agendaFor(day).filter(e=>{const a=toMin(e.s),b=toMin(e.e);return a!=null&&b!=null&&b>a&&b>F.from;}),from:F.from};
 }
+function tbBlocks(P,o){
+  o=o||{};
+  const rows=[];
+  P.busy.forEach(e=>rows.push({id:'rv:'+rvKey(P.day,e),key:rvKey(P.day,e),s:toMin(e.s),e:toMin(e.e),k:'rv',past:rvPast(e,P.day),t:e.title,sub:'Rendez-vous'+(e.place?' · '+e.place:''),nest:rvTasks(P.day,e).filter(i=>!i.done)}));
+  P.plan.forEach(x=>{const i=byId.get(x.id);if(i)rows.push({id:i.id,s:x.s,e:x.e,k:i.top?'st':'tk',t:(i.top?'★ ':'')+i.title,sub:fmtMin(x.e-x.s)+(Number(i.dur)>0?'':' (estimée)')});});
+  P.left.forEach(g=>rows.push({s:g[0],e:g[1],k:'gp',t:'Libre : '+fmtMin(g[1]-g[0])+' de marge',sub:''}));
+  P.short.forEach(g=>rows.push({s:g[0],e:g[1],k:'gp',t:'Trop court : tampon',sub:''}));
+  rows.sort((a,b)=>a.s-b.s||a.e-b.e);
+  return rows.map(r=>'<div class="tbk"><div class="hr">'+hmS(r.s)+'<br>'+hmS(r.e)+'</div><div class="bl'+(r.k==='rv'?' rv':r.k==='gp'?' gp':r.k==='st'?' st':'')+(r.past?' is-past':'')+(o.cur&&r.id===o.cur?' dlcur':'')+((o.play&&r.id&&!r.past&&r.id!==o.cur)?' hasp':'')+'">'+((o.play&&r.id&&!r.past&&r.id!==o.cur)?'<div class="blw">':'')+(r.nest&&r.nest.length?'<div class="blc"><span class="tt">'+esc(r.t)+'</span>'+(r.sub?'<small>'+esc(r.sub)+'</small>':'')+r.nest.map(i=>'<span class="nst">'+esc(i.title)+'<em>'+fmtMin(rvTDur(i))+'</em></span>').join('')+'<small class="nsn">Fait pendant le rendez-vous : aucun temps libre utilisé</small></div>':'<span class="tt">'+esc(r.t)+'</span>'+(r.sub?'<small>'+esc(r.sub)+'</small>':''))+((o.play&&r.id&&!r.past&&r.id!==o.cur)?'</div><button type="button" class="dlic" data-act="'+(r.k==='rv'?'rv-play" data-d="'+P.day+'" data-k="'+esc(r.key):'tmr-play" data-id="'+esc(r.id))+'" aria-label="Démarrer : '+esc(r.t)+'">'+ico('play')+'</button>':'')+'</div></div>').join('')||'<p class="hint">'+(dayTasks(P.day).length?'Plus aucun créneau libre '+(P.day===dstr(new Date())?'aujourd’hui':'ce jour-là')+' : la plage de ta journée est pleine ou terminée. Tu peux la modifier dans Mon profil, ou reporter des tâches.':'Aucune tâche à placer pour ce jour.')+'</p>';
+}
 function sheetTb(){
   const P=ui.tb;let h=head('Ma journée','Ma journée en blocs');
   if(!P)return h+'<p class="hint">Rien à placer.</p></div>';
   h+='<h3 style="margin:4px 0">Ma journée en blocs</h3><p class="hint">Proposition à partir de '+hmS(P.from)+'. Les rendez-vous restent fixes, les tâches se glissent dans les trous.</p>';
-  const rows=[];
-  P.busy.forEach(e=>rows.push({s:toMin(e.s),e:toMin(e.e),k:'rv',past:rvPast(e,P.day),t:e.title,sub:'Rendez-vous'+(e.place?' · '+e.place:''),nest:rvTasks(P.day,e).filter(i=>!i.done)}));
-  P.plan.forEach(x=>{const i=byId.get(x.id);if(i)rows.push({s:x.s,e:x.e,k:i.top?'st':'tk',t:(i.top?'★ ':'')+i.title,sub:fmtMin(x.e-x.s)+(Number(i.dur)>0?'':' (estimée)')});});
-  P.left.forEach(g=>rows.push({s:g[0],e:g[1],k:'gp',t:'Libre : '+fmtMin(g[1]-g[0])+' de marge',sub:''}));
-  P.short.forEach(g=>rows.push({s:g[0],e:g[1],k:'gp',t:'Trop court : tampon',sub:''}));
-  rows.sort((a,b)=>a.s-b.s||a.e-b.e);
-  h+=rows.map(r=>'<div class="tbk"><div class="hr">'+hmS(r.s)+'<br>'+hmS(r.e)+'</div><div class="bl'+(r.k==='rv'?' rv':r.k==='gp'?' gp':r.k==='st'?' st':'')+(r.past?' is-past':'')+'">'+(r.nest&&r.nest.length?'<div class="blc"><span class="tt">'+esc(r.t)+'</span>'+(r.sub?'<small>'+esc(r.sub)+'</small>':'')+r.nest.map(i=>'<span class="nst">'+esc(i.title)+'<em>'+fmtMin(rvTDur(i))+'</em></span>').join('')+'<small class="nsn">Fait pendant le rendez-vous : aucun temps libre utilisé</small></div>':'<span class="tt">'+esc(r.t)+'</span>'+(r.sub?'<small>'+esc(r.sub)+'</small>':''))+'</div></div>').join('')||'<p class="hint">'+(dayTasks(P.day).length?'Plus aucun créneau libre '+(P.day===dstr(new Date())?'aujourd’hui':'ce jour-là')+' : la plage de ta journée est pleine ou terminée. Tu peux la modifier dans Mon profil, ou reporter des tâches.':'Aucune tâche à placer pour ce jour.')+'</p>';
+  h+=tbBlocks(P);
   if(P.nofit.length){const ns=P.nofit.map(id=>byId.get(id)).filter(Boolean);h+='<div class="nof"><b>Ne rentre pas aujourd’hui · '+fmtMin(ns.reduce((a,i)=>a+effDur(i),0))+'</b>'+ns.map(i=>esc(i.title)).join(' · ')+'</div>';}
   h+='<div class="btns"><button class="btn primary" data-act="tb-ok"'+(P.plan.length?'':' disabled')+'>Valider ce planning</button>'+(P.nofit.length?'<button class="btn" data-act="tb-rest">Reporter le reste</button>':'')+'</div><p class="hint">Valider inscrit l’heure de début sur chaque tâche placée. Elle apparaît ensuite dans « Actions du jour ».</p></div>';
   return h;
@@ -6933,10 +6957,9 @@ function dlCard(){
   const sel=ui.dlSel&&M.blocks.find(b=>b.id===ui.dlSel&&(!M.cur||b.id!==M.cur.id));
   const rw=(b,c)=>'<div class="dlrow'+(c?' sel':'')+'"><span class="dlh"><b>'+hmS(b.s)+'</b>'+hmS(b.e)+'</span><span class="dln">'+esc(b.t)+'<small>'+(b.k==='rv'?'<i class="dld rv"></i>Rendez-vous'+(b.sub?' · '+esc(b.sub):''):'<i class="dld tk"></i>Tâche · '+fmtMin(b.e-b.s))+(b.done?' · terminé':'')+'</small></span>'+(b.done?'<span></span>':'<button type="button" class="dlic" data-act="'+act(b)+'" aria-label="Démarrer : '+esc(b.t)+'">'+ico('play')+'</button>')+'</div>';
   h+='<div class="dlg"><div class="dlsvg">'+dlDial(M)+'<div class="dlleg"><span><i style="background:var(--li)"></i>Rendez-vous</span><span><i style="background:var(--b5)"></i>Tâches</span><span><i style="background:var(--track)"></i>Fait</span></div></div>'
-    +'<div class="dlls"><div class="dlsh"><span class="dlk">À SUIVRE</span>'+(M.doneN?'<span class="dldone">'+ico('ck')+plr(M.doneN,'bloc fait','blocs faits')+'</span>':'')+'</div>'
-    +(sel?rw(sel,1):'')+M.rows.filter(r=>!(sel&&r.b.id===sel.id)).map(r=>rw(r.b)).join('')
-    +(!sel&&!M.rows.length?'<div class="dlnone">Rien d’autre de prévu aujourd’hui.</div>':'')+'</div></div>'
-    +'<div class="dlft"><button type="button" class="dlall" data-act="dl-all">Voir toute la journée '+ico('arrow')+'</button></div></section>';
+    +'<div class="dlls"><div class="dlsh"><span class="dlk">MA JOURNÉE EN BLOCS</span>'+(M.doneN?'<span class="dldone">'+ico('ck')+plr(M.doneN,'bloc fait','blocs faits')+'</span>':'')+'</div>'
+    +tbBlocks(tbCompute(day),{play:1,cur:ui.dlSel||(M.cur&&M.cur.id)||''})+'</div></div>'
+    +'<div class="dlft"><button type="button" class="dlall" data-act="dl-all">Ouvrir le planning '+ico('arrow')+'</button></div></section>';
   return h;
 }
 function dlRefresh(){
@@ -6945,6 +6968,8 @@ function dlRefresh(){
 }
 setInterval(dlRefresh,30000);
 Object.assign(handlers,{
+  'tk-new':()=>{ui.sheet={type:'newtk'};render();setTimeout(()=>{const e=document.getElementById('qa-title');if(e)e.focus();},60);},
+  'rv-hub':()=>{ui.sheet={type:'rvhub'};render();},
   'dl-min':()=>{try{localStorage.setItem('pdm-dlmin',dlMin()?'0':'1');}catch(e){}dlRefresh();},
   'dl-sel':b=>{ui.dlSel=ui.dlSel===b.dataset.id?null:b.dataset.id;dlRefresh();},
   'dl-all':()=>{handlers['tb-open']({dataset:{d:dstr(new Date())}});},
