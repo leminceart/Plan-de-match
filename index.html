@@ -2555,8 +2555,8 @@ function rdvRow(e,ds){
   let x;
   if(e.gid&&window.__GSYNC&&window.__GSYNC.configured())x='<button class="rdv rdv-b'+pc+'" data-act="rdv-edit" data-d="'+ds+'" data-g="'+esc(e.gid)+'">'+inner+'</button>';
   else x='<div class="rdv'+pc+'">'+inner+'</div>';
-  const lnk=rvCand(ds)?'<button type="button" class="mnp mnl" data-act="rvl-open" data-d="'+ds+'" data-k="'+esc(rvLid(ds,e))+'" aria-label="Lier une tâche à ce rendez-vous" title="Lier une tâche à ce rendez-vous">'+ico('link')+'</button>':'';
-  if(!canPlay)return (lnk?'<div class="rdvw">'+x+lnk+'</div>':x)+rvBlock(e,ds);
+  const lnk='<button type="button" class="mnp mnl" data-act="rvl-open" data-d="'+ds+'" data-k="'+esc(rvLid(ds,e))+'" aria-label="Lier une tâche à ce rendez-vous" title="Lier une tâche à ce rendez-vous">'+ico('link')+'</button>';
+  if(!canPlay)return '<div class="rdvw">'+x+lnk+'</div>'+rvBlock(e,ds);
   return '<div class="rdvw'+(run?' mnrun':'')+'">'+x+lnk+'<button type="button" class="mnp" data-act="rv-play" data-d="'+ds+'" data-k="'+esc(key)+'" aria-label="'+(run&&ui.tmr.run?'Mettre en pause le rendez-vous':run?'Reprendre le rendez-vous':st?'Relancer le rendez-vous':'Démarrer le rendez-vous')+'">'+ico(run&&ui.tmr.run?'pause':'play')+'</button></div>'+rvBlock(e,ds);
 }
 function rvCand(ds){return items.filter(i=>i.level==='day'&&i.period===ds&&!i.dropped&&!i.done&&!i.rvl).length;}
