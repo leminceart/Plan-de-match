@@ -522,6 +522,7 @@ span.cx{display:inline-block;font-size:11px;font-weight:700;border-radius:3px;pa
 .qa{padding:12px 14px;display:grid;gap:10px;background:var(--paper)}
 .mnp{flex:none;width:44px;display:grid;place-items:center;background:none;border:0;color:var(--muted);padding:0}
 .mnp .ti{width:20px;height:20px}
+.mnl{width:36px}.mnl .ti{width:18px;height:18px}.rdvw.mnrun .mnl{color:var(--muted)}
 .mnp:hover{color:var(--li)}
 .act.mnrun{background:var(--li-l)}
 .act.mnrun .mnp{color:var(--li)}
@@ -1630,6 +1631,7 @@ const ICO={
   play:'<path d="M8 5.5v13l10.5-6.5L8 5.5Z"/>',
   pause:'<path d="M9 5.5v13M15 5.5v13"/>',
   warn:'<path d="M12 4 3 19h18L12 4Z"/><path d="M12 10v4M12 17h.01"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
   up2:'<path d="m6 11 6-6 6 6M6 19l6-6 6 6"/>',
   down:'<path d="m6 9 6 6 6-6"/>',
   up:'<path d="m6 15 6-6 6 6"/>',
@@ -2553,20 +2555,21 @@ function rdvRow(e,ds){
   let x;
   if(e.gid&&window.__GSYNC&&window.__GSYNC.configured())x='<button class="rdv rdv-b'+pc+'" data-act="rdv-edit" data-d="'+ds+'" data-g="'+esc(e.gid)+'">'+inner+'</button>';
   else x='<div class="rdv'+pc+'">'+inner+'</div>';
-  if(!canPlay)return x+rvBlock(e,ds);
-  return '<div class="rdvw'+(run?' mnrun':'')+'">'+x+'<button type="button" class="mnp" data-act="rv-play" data-d="'+ds+'" data-k="'+esc(key)+'" aria-label="'+(run&&ui.tmr.run?'Mettre en pause le rendez-vous':run?'Reprendre le rendez-vous':st?'Relancer le rendez-vous':'Démarrer le rendez-vous')+'">'+ico(run&&ui.tmr.run?'pause':'play')+'</button></div>'+rvBlock(e,ds);
+  const lnk=rvCand(ds)?'<button type="button" class="mnp mnl" data-act="rvl-open" data-d="'+ds+'" data-k="'+esc(rvLid(ds,e))+'" aria-label="Lier une tâche à ce rendez-vous" title="Lier une tâche à ce rendez-vous">'+ico('link')+'</button>':'';
+  if(!canPlay)return (lnk?'<div class="rdvw">'+x+lnk+'</div>':x)+rvBlock(e,ds);
+  return '<div class="rdvw'+(run?' mnrun':'')+'">'+x+lnk+'<button type="button" class="mnp" data-act="rv-play" data-d="'+ds+'" data-k="'+esc(key)+'" aria-label="'+(run&&ui.tmr.run?'Mettre en pause le rendez-vous':run?'Reprendre le rendez-vous':st?'Relancer le rendez-vous':'Démarrer le rendez-vous')+'">'+ico(run&&ui.tmr.run?'pause':'play')+'</button></div>'+rvBlock(e,ds);
 }
+function rvCand(ds){return items.filter(i=>i.level==='day'&&i.period===ds&&!i.dropped&&!i.done&&!i.rvl).length;}
 function rvBlock(e,ds){
   if(e.pending)return '';
-  const T=rvTasks(ds,e),cand=items.filter(i=>i.level==='day'&&i.period===ds&&!i.dropped&&!i.done&&!i.rvl).length;
-  if(!T.length&&!cand)return '';
+  const T=rvTasks(ds,e);
+  if(!T.length)return '';
   const d=rvDur(e),m=rvLinkedMin(ds,e);let h='<div class="rvb'+(T.length?'':' rvb-e')+'">';
   if(T.length){
     h+='<div class="rvbh"><span>Pendant ce rendez-vous</span><b>'+fmtMin(m)+(d?' sur '+fmtMin(d):'')+'</b></div>';
     h+=T.map(i=>'<div class="rvbt'+(i.done?' is-done':'')+'"><button class="chk" data-act="toggle" data-id="'+i.id+'" aria-pressed="'+!!i.done+'" aria-label="'+(i.done?'Marquer non fait':'Marquer fait')+'"></button><button type="button" class="atx" data-act="open" data-id="'+i.id+'"><span class="t">'+esc(i.title)+'</span><span class="m">'+fmtMin(rvTDur(i))+'</span></button><button type="button" class="rvx" data-act="rvl-set" data-id="'+i.id+'" data-v="" data-keep="1" aria-label="Détacher « '+esc(i.title)+' » du rendez-vous">'+ico('x')+'</button></div>').join('');
     if(d&&m>d)h+='<p class="rvw">Les tâches liées ('+fmtMin(m)+') dépassent le rendez-vous ('+fmtMin(d)+').</p>';
   }
-  if(cand)h+='<button type="button" class="link rvadd" data-act="rvl-open" data-d="'+ds+'" data-k="'+esc(rvLid(ds,e))+'">+ Lier une tâche à ce rendez-vous</button>';
   return h+'</div>';
 }
 function sheetRvl(){
