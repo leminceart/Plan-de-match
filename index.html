@@ -3535,7 +3535,8 @@ function loadInfo(day){
   const planned=a.reduce((x,i)=>x+(Number(i.dur)||0),0),nod=a.filter(i=>!(Number(i.dur)>0)).length;
   const ratio=free>0?planned/free:(planned>0?9:0);
   const st=!planned?null:ratio<=0.7?{c:'ok',l:'Réaliste'}:ratio<=1?{c:'warn',l:'Serré'}:{c:'ko',l:'Surchargé'};
-  return{free:free,planned:planned,nod:nod,st:st,synced:!!mem.agenda[day]};
+  const lk=a.filter(i=>!i.done&&rvEvOf(i));
+  return{free:free,planned:planned,nod:nod,st:st,synced:!!mem.agenda[day],lk:lk,lkMin:lk.reduce((x,i)=>x+rvTDur(i),0)};
 }
 function loadChips(day,compact){
   const L=loadInfo(day);
