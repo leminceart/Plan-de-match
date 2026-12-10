@@ -170,6 +170,7 @@ h1{font:600 25px/1.15 var(--font);margin:2px 0 2px;text-wrap:balance}
 .dlfa{background:repeating-linear-gradient(45deg,var(--dlst) 0 2px,var(--track) 2px 5px)}
 .dlc{margin:0 0 14px}.dlhb{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:10px 14px;background:none;border:0;color:var(--fg);font:inherit;text-align:left;cursor:pointer}.dlhb b{font-size:12px;letter-spacing:.06em;color:var(--li)}.dlhb .ti{width:18px;height:18px;flex:none}.dlup{margin-left:auto;color:var(--muted);font-size:12px}
 .dlg{display:grid;gap:14px;padding:14px}.dlsvg svg{display:block;width:100%;max-width:360px;margin:0 auto}.dlsvg path{cursor:pointer}.dlsvg path:focus-visible{outline:2px solid var(--li)}
+.dlc .lvb{margin:12px 0 0;border:0;box-shadow:none;background:transparent}.dlc .lvb .pad{padding:10px 0 0}.dlc .lvb .pad:first-child{border-top:1px solid var(--line)}
 .dlleg{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:11.5px;color:var(--muted);margin-top:2px}.dlleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px;box-sizing:border-box}.dlleg{font-size:12.5px;gap:6px 14px}
 .dlband{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--li-l);border-top:1px solid var(--line);padding:12px 14px}.dlfree{background:var(--hover)}.dlbi{min-width:0}
 .dlk{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--li)}.dlt{font-weight:600;font-size:15px;margin:2px 0 4px;overflow-wrap:anywhere}
@@ -776,7 +777,8 @@ body.lock .nfab{display:none}
 .exrow{display:grid;gap:6px;padding:10px 14px;border-top:1px solid var(--line2)}.exh{display:grid;gap:1px}.exh small{color:var(--muted);font-size:12px}.exrow .link{justify-self:start}
 .rvc{color:var(--li-d);font-weight:700}
 .qak button{display:flex;align-items:center;justify-content:center;gap:7px}.qak .ti{width:18px;height:18px}
-.qlk{max-height:230px;overflow:auto;margin-top:8px}.lko.lkn .lkr.plus{border-style:dashed;display:grid;place-items:center;color:var(--li);font-weight:700;line-height:1}.lko.lkn b{color:var(--li-d)}
+.qlk{max-height:230px;overflow:auto;margin-top:8px}
+.lks-w{margin:8px 0 6px}.lks{width:100%}.lkl [hidden],.jl-att [hidden]{display:none!important}.lke{padding:14px 12px;color:var(--muted);font-size:13.5px}.lko.lkn .lkr.plus{border-style:dashed;display:grid;place-items:center;color:var(--li);font-weight:700;line-height:1}.lko.lkn b{color:var(--li-d)}
 .qanone{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:4px}.qanone .btn{display:inline-flex;align-items:center;gap:7px}.qanone .ti{width:18px;height:18px}
 .cdl{display:flex;align-items:center;justify-content:space-between;gap:10px}.cdl>div{min-width:0}.cdv{font-size:17px;letter-spacing:.02em;display:block}.cds{color:var(--muted);font-size:12.5px}.cdl .btn{flex:none}
 .nxw{display:grid;gap:8px}.nxs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 6px;scrollbar-width:none}.nxs::-webkit-scrollbar{display:none}
@@ -1933,7 +1935,7 @@ function qaKindBlock(goals,others,par){
   if(k==='obj')return h+pickField('qa-parent',goals.concat(others),par,{aria:'Objectif visé',ph:'Objectif de la semaine ou plus large…'});
   const isP=k==='pj',L=isP?projList():roleList(),cur=ui.qaLink||'',pre=isP?'p:':'r:';
   if(!L.length)return h+'<div class="qanone"><p class="hint" style="margin:0">'+(isP?'Aucun projet pour l’instant.':'Aucun rôle pour l’instant.')+'</p><button type="button" class="btn" data-act="qa-new" data-k="'+(isP?'projet':'role')+'">'+ico('folder')+(isP?'Nouveau projet':'Nouveau rôle')+'</button></div>';
-  return h+'<div class="lkl qlk" role="radiogroup" aria-label="'+(isP?'Projet':'Rôle')+'"><button type="button" class="lko" data-act="qa-link" data-v="" role="radio" aria-checked="'+(!cur)+'"><span class="lkr" aria-hidden="true"></span><span class="lkt"><b>Aucun</b><small>Pas de rattachement</small></span></button>'
+  return h+lkBox('qalk-'+k,L.length)+'<div class="lkl qlk" data-lkl="qalk-'+k+'" role="radiogroup" aria-label="'+(isP?'Projet':'Rôle')+'"><button type="button" class="lko" data-act="qa-link" data-v="" role="radio" aria-checked="'+(!cur)+'"><span class="lkr" aria-hidden="true"></span><span class="lkt"><b>Aucun</b><small>Pas de rattachement</small></span></button>'
    +L.map(e=>'<button type="button" class="lko" data-act="qa-link" data-v="'+pre+e.id+'" role="radio" aria-checked="'+(cur===pre+e.id)+'"><span class="lkr" aria-hidden="true"></span><span class="lkt"><b>'+esc(e.title)+'</b><small>'+(isP&&e.code?esc(e.code)+' · ':'')+esc(CTX[ctxOfE(e)]||'')+'</small></span></button>').join('')
    +'<button type="button" class="lko lkn" data-act="qa-new" data-k="'+(isP?'projet':'role')+'"><span class="lkr plus" aria-hidden="true">+</span><span class="lkt"><b>'+(isP?'Nouveau projet':'Nouveau rôle')+'</b></span></button></div>';
 }
@@ -2199,7 +2201,7 @@ function rpLinkChips(it){
   const cur=it.rid&&mem.roles[it.rid]?'r:'+it.rid:(it.pid&&mem.projets[it.pid]?'p:'+it.pid:'');
   const row=(v,t,sub)=>'<button type="button" class="lko" data-act="rp-link" data-id="'+it.id+'" data-v="'+v+'" role="radio" aria-checked="'+(cur===v)+'" aria-pressed="'+(cur===v)+'"><span class="lkr" aria-hidden="true"></span><span class="lkt"><b>'+esc(t)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>';
   const sub=e=>CTX[ctxOfE(e)]||'';
-  return '<label class="lab">Rôle ou projet <span class="opt-l">(facultatif)</span></label><div class="lkl" role="radiogroup" aria-label="Rôle ou projet">'+row('','Aucun','Pas de rattachement')
+  return '<label class="lab">Rôle ou projet <span class="opt-l">(facultatif)</span></label>'+lkBox('rplk',R.length+P.length)+'<div class="lkl" data-lkl="rplk" role="radiogroup" aria-label="Rôle ou projet">'+row('','Aucun','Pas de rattachement')
     +(R.length?'<div class="grp">'+ico('user')+'Rôles</div>'+R.map(r=>row('r:'+r.id,r.title,sub(r))).join(''):'')
     +(P.length?'<div class="grp">'+ico('folder')+'Projets</div>'+P.map(p=>row('p:'+p.id,p.title,sub(p))).join(''):'')+'</div>';
 }
@@ -2579,7 +2581,7 @@ function sheetRvl(){
   const L=items.filter(i=>i.level==='day'&&i.period===P.d&&!i.dropped&&!i.done&&i.rvl!==P.k).map(i=>({i:i,w:rvCommon(i.title,e.title+' '+(e.place||''))})).sort((a,b)=>(a.w?0:1)-(b.w?0:1)||ord(a.i,b.i));
   h+='<h3 style="margin:4px 0">Lier une tâche</h3><p class="hint">'+esc(e.s)+(e.e?'–'+esc(e.e):'')+' · '+esc(e.title||'Rendez-vous')+'. La tâche se fera pendant ce rendez-vous et n’occupera aucun créneau libre.</p>';
   if(!L.length)return h+'<p class="hint">Aucune autre tâche ce jour-là.</p></div>';
-  h+='<div class="lkl" role="list">'+L.map(x=>'<button type="button" class="lko" data-act="rvl-set" data-id="'+x.i.id+'" data-v="'+esc(P.k)+'"><span class="lkt"><b>'+esc(x.i.title)+'</b><small>'+(x.w?'Suggéré : « '+esc(x.w)+' » en commun · ':'')+fmtMin(rvTDur(x.i))+(x.i.rvl?' · déjà liée à un autre rendez-vous':'')+'</small></span></button>').join('')+'</div>';
+  h+=lkBox('rvl',L.length)+'<div class="lkl" data-lkl="rvl" role="list">'+L.map(x=>'<button type="button" class="lko" data-act="rvl-set" data-id="'+x.i.id+'" data-v="'+esc(P.k)+'"><span class="lkt"><b>'+esc(x.i.title)+'</b><small>'+(x.w?'Suggéré : « '+esc(x.w)+' » en commun · ':'')+fmtMin(rvTDur(x.i))+(x.i.rvl?' · déjà liée à un autre rendez-vous':'')+'</small></span></button>').join('')+'</div>';
   return h+'</div>';
 }
 const nextOn=()=>profile().useNext!==false;
@@ -2658,6 +2660,36 @@ function sheetRdv(){
   if(s.gid)h+='<div class="btns" style="margin-top:12px">'+(ui.confirmDel==='rdv'?'<button class="btn danger" data-act="rdv-del-yes">Confirmer la suppression</button>':'<button class="btn" data-act="rdv-del">Supprimer ce rendez-vous</button>')+'</div>';
   return h+'</div>';
 }
+const RPK='pdm-rdvpend';
+function rpSetP(o){try{if(o){o.t=Date.now();localStorage.setItem(RPK,JSON.stringify(o));}else localStorage.removeItem(RPK);}catch(e){}}
+function rpGetP(){try{const o=JSON.parse(localStorage.getItem(RPK)||'null');return o&&o.t&&Date.now()-o.t<1800000?o:null;}catch(e){return null;}}
+// Retour de Google (iPhone) : ce qui était en cours d'envoi part tout seul, sans retaper
+async function rdvResume(gr){
+  const P=rpGetP();rpSetP(null);if(!P){gSync(false);return;}
+  const G=window.__GSYNC;
+  const back=function(msg){
+    if(P.k==='one'){ui.rdvBusy=false;ui.rdvMsg=msg;ui.sheet={type:'rdv',gid:P.gid||null,cal:P.cal||'primary',f:P.f,o:P.o||{date:P.f&&P.f.date},tk:P.tk||'',back:P.back||null};render();}
+    else{ui.rlMsg=msg;render();toast(msg);}
+  };
+  if(!G||!gr||!gr.ok||!gr.w){back('Autorisation Google non reçue : rien n’a été envoyé. Touche « Autoriser Google », puis réessaie.');gSync(false);return;}
+  try{
+    if(P.k==='lot'){
+      for(const sp of P.specs)await G.create(sp);
+      await rdvRefresh('');toast(plr(P.specs.length,'rendez-vous','rendez-vous')+' ajouté'+(P.specs.length>1?'s':'')+' à Google Agenda.');return;
+    }
+    const sp=P.spec;
+    if(P.gid){await G.update(P.cal||'primary',P.gid,sp);if(P.from&&sp.date&&sp.date>P.from)trLog({kind:'reporte',what:'rdv',ref:P.gid,title:sp.title,from:P.from,to:sp.date});}
+    else await G.create(sp);
+    const far=await rdvRefresh(sp.date);
+    toast(far?'Ajouté à Google Agenda. Il apparaîtra ici à l’approche de la date.':(P.gid?'Rendez-vous modifié dans Google Agenda.':'Rendez-vous ajouté à Google Agenda.'));
+  }catch(e){
+    if(e&&(e.code==='offline'||!navigator.onLine)&&P.k==='one'){
+      const q=rqGet();q.push(P.gid?{id:newId('q'),op:'update',cal:P.cal||'primary',gid:P.gid,spec:P.spec}:{id:newId('q'),spec:P.spec});rqSet(q);offUpd();render();
+      toast('Hors connexion : rendez-vous gardé sur ton appareil. Il partira dans Google Agenda dès que le réseau revient.');return;
+    }
+    back(rdvErr(e));gSync(false);
+  }
+}
 async function rdvRefresh(dateStr){
   await gSync(false);
   const hz=parseInt(ui.draft['ics-h']||'14',10)||14;
@@ -2703,7 +2735,7 @@ function viewDay(t){
   const nst=subNested(acts),tops=acts.filter(i=>i.top&&!nst.has(i.id)).sort(dl),rest=acts.filter(i=>!i.top&&!nst.has(i.id));
   P.ess='<section class="sec ess"><div class="sec-h"><h2>'+ico('star')+'Les 3 essentiels</h2><span class="aux">'+tops.filter(i=>i.done).length+'/'+tops.length+' faits</span></div><div class="panel">'+(tops.length?tops.map(i=>actTree(i,acts)).join(''):'<p class="empty-line">Touche l’étoile d’une action pour la faire monter ici. Trois au maximum.</p>')+'</div></section>';
   const hab=habitsToday(t);
-  let a2='<section class="sec"><div class="sec-h"><h2>'+ico('list')+(ui.focus?'Autres actions':'Actions du jour')+'</h2><span class="aux">'+done+'/'+acts.length+' faites</span></div>'+liveBlock(today)+'<div class="panel">';
+  let a2='<section class="sec"><div class="sec-h"><h2>'+ico('list')+(ui.focus?'Autres actions':'Actions du jour')+'</h2><span class="aux">'+done+'/'+acts.length+' faites</span></div>'+(dlLive(today)?'':liveBlock(today))+'<div class="panel">';
   if(ui.focus){
     a2+='<p class="empty-line">Mode focus : '+rest.length+' autre'+(rest.length>1?'s':'')+' action'+(rest.length>1?'s':'')+' masquée'+(rest.length>1?'s':'')+'.</p><div class="pad"><button class="btn primary wide" data-act="focus">Tout afficher</button></div>';
   }else{
@@ -3145,7 +3177,7 @@ function sheetJalonNew(){
   h+='<p class="hint">Entre '+pl.pluri.from+' et '+(pl.pluri.from+4)+' au plus. Une date après '+pl.pluri.to+' prolonge le pluriannuel.</p>';
   h+='<label class="lab" for="jn-deliv">Livrable ou critère de réussite (facultatif)</label><input class="in" id="jn-deliv" data-draft="jn-deliv" value="'+esc(dv('jn-deliv'))+'" placeholder="Ex. Salles équipées et réceptionnées">';
   const cands=items.filter(i=>!i.dropped&&!i.done&&!i.pluri&&!i.parentId&&i.id!==pl.id&&i.level!=='day'&&overlap(range(i.level,i.period),[f,t])).sort((a,b)=>LEVELS.indexOf(a.level)-LEVELS.indexOf(b.level)||ord(a,b)).slice(0,40);
-  if(cands.length){h+='<label class="lab">Rattacher des éléments existants (facultatif)</label><div class="jl-att">'+cands.map(c=>'<button type="button" class="jl-ck" data-act="jn-tog" data-id="'+c.id+'" aria-pressed="'+(att.indexOf(c.id)>=0)+'"><b>'+esc(trunc(c.title,48))+'</b><em>'+LSHORT[c.level]+' · '+esc(plabel(c.level,c.period))+'</em></button>').join('')+'</div>';}
+  if(cands.length){h+='<label class="lab">Rattacher des éléments existants (facultatif)</label>'+lkBox('jnlk',cands.length)+'<div class="jl-att" data-lkl="jnlk">'+cands.map(c=>'<button type="button" class="jl-ck" data-act="jn-tog" data-id="'+c.id+'" aria-pressed="'+(att.indexOf(c.id)>=0)+'"><b>'+esc(trunc(c.title,48))+'</b><em>'+LSHORT[c.level]+' · '+esc(plabel(c.level,c.period))+'</em></button>').join('')+'</div>';}
   h+='<div class="btns"><button class="btn primary" type="button" data-act="jal-add">Ajouter le jalon</button></div></div>';
   return h;
 }
@@ -3166,7 +3198,7 @@ function sheetPluriAtt(){
   const y=+it.period,ls=items.filter(i=>i.pluri&&!i.dropped).sort(ord),sel=dv('pa-sel'),cov=l=>l.pluri.from<=y&&y<=l.pluri.to;
   let h=head('Horizon',it.title)+'<h3>Rattacher à un pluriannuel</h3>';
   if(!ls.length)return h+'<p class="hint">Aucun objectif pluriannuel pour l’instant. Utilise « Étendre sur plusieurs années » pour en créer un.</p></div>';
-  h+='<div class="jl-att">'+ls.map(l=>'<button type="button" class="jl-ck" data-act="pa-pick" data-id="'+l.id+'" aria-pressed="'+(sel===l.id)+'"'+(cov(l)?'':' disabled')+'><b>'+esc(l.title)+'</b><em>'+l.pluri.from+' → '+l.pluri.to+(cov(l)?(l.domain?' · '+esc(l.domain):''):' · ne couvre pas '+y)+'</em></button>').join('')+'</div>';
+  h+=lkBox('palk',ls.length)+'<div class="jl-att" data-lkl="palk">'+ls.map(l=>'<button type="button" class="jl-ck" data-act="pa-pick" data-id="'+l.id+'" aria-pressed="'+(sel===l.id)+'"'+(cov(l)?'':' disabled')+'><b>'+esc(l.title)+'</b><em>'+l.pluri.from+' → '+l.pluri.to+(cov(l)?(l.domain?' · '+esc(l.domain):''):' · ne couvre pas '+y)+'</em></button>').join('')+'</div>';
   const pl=sel&&byId.get(sel);
   if(pl&&pl.pluri&&cov(pl)){
     const ex=pluriKids(pl).filter(c=>c.period===it.period),ph=ex.find(c=>isPlaceholder(c,pl));
@@ -3374,6 +3406,36 @@ function qualiBlock(it){
 }
 const FIN_VERB=/\b(depens\w*|paye\w*|achete\w*|regle\w*|verse\w*|debourse\w*|recu\w*|encaiss\w*|vendu\w*|touche\w*|gagne\w*|prevoi\w*|prevu\w*|a payer|a encaisser|a recevoir|a toucher|dois payer|doit payer|vais payer|vais recevoir)\b/g;
 const finNorm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const LKMIN=5;
+function lkBox(id,n){
+  if(n<LKMIN)return '';
+  const v=ui.lksSig===JSON.stringify(ui.sheet||null)&&ui.lks&&ui.lks[id]||'';
+  return '<div class="lks-w"><input class="in lks" type="search" data-lks="'+id+'" value="'+esc(v)+'" placeholder="Rechercher…" aria-label="Rechercher dans la liste" autocomplete="off" enterkeyhint="search"></div>';
+}
+function lkApply(inp){
+  const id=inp.dataset.lks,box=document.querySelector('[data-lkl="'+id+'"]');if(!box)return;
+  const toks=finNorm(inp.value.trim()).split(/\s+/).filter(Boolean);
+  let any=false,grp=null,grpAny=false;
+  const flush=()=>{if(grp)grp.hidden=toks.length>0&&!grpAny;};
+  Array.prototype.slice.call(box.children).forEach(c=>{
+    if(c.classList.contains('lke'))return;
+    if(c.classList.contains('grp')){flush();grp=c;grpAny=false;return;}
+    const keep=c.classList.contains('lkn')||c.getAttribute('data-v')==='';
+    const ok=!toks.length||keep||toks.every(t=>finNorm(c.textContent).indexOf(t)>=0);
+    c.hidden=!ok;
+    if(ok&&!keep){any=true;grpAny=true;}
+  });
+  flush();
+  let e=box.querySelector('.lke');
+  if(!e){e=document.createElement('div');e.className='lke';e.textContent='Aucun résultat.';e.hidden=true;box.appendChild(e);}
+  e.hidden=!(toks.length&&!any);
+}
+(function(){
+  let q=false;
+  const run=()=>{q=false;document.querySelectorAll('[data-lks]').forEach(lkApply);};
+  document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.lks!==undefined){ui.lks=ui.lks||{};ui.lks[t.dataset.lks]=t.value;ui.lksSig=JSON.stringify(ui.sheet||null);lkApply(t);}},true);
+  new MutationObserver(()=>{if(!q&&document.querySelector('[data-lks]')){q=true;(window.requestAnimationFrame||setTimeout)(run);}}).observe(document.documentElement,{childList:true,subtree:true});
+})();
 function finBlank(o,n,i,len){const b=' '.repeat(len);return [o.slice(0,i)+b+o.slice(i+len),n.slice(0,i)+b+n.slice(i+len)];}
 function finDate(o,n,base,same){
   const add=k=>dstr(addDays(base,k));let m,date='',r;
@@ -4488,7 +4550,10 @@ async function gSync(interactive){
 function gAuto(){
   const G=window.__GSYNC;if(!G||ui.gAuto||ui.status!=='ok')return;
   ui.gAuto=true;
-  const gr=window.__GRET;if(gr){window.__GRET=null;toast(gr.ok?(gr.w?'Écriture autorisée. Tu peux créer des rendez-vous.':'Google connecté. Synchronisation…'):'Connexion Google refusée ou annulée ('+gr.error+').');}
+  const gr=window.__GRET;
+  if(!gr)rpSetP(null);
+  if(gr&&rpGetP()){window.__GRET=null;rdvResume(gr);return;}
+  if(gr){window.__GRET=null;toast(gr.ok?(gr.w?'Écriture autorisée. Tu peux créer des rendez-vous.':'Google connecté. Synchronisation…'):'Connexion Google refusée ou annulée ('+gr.error+').');}
   if(G.configured())gSync(false);
 }
 function gSection(){
@@ -5150,12 +5215,14 @@ const handlers={
     if(!s.gid){spec.note=(f.note||'').trim();spec.rem=f.rem||'default';}
     {const tv=Math.max(0,parseInt(f.trav,10)||0);rvTravSet(rvKey(f.date,{title:f.title.trim(),s:f.allDay?'Journée':f.s}),s.tk||'',tv);}
     ui.rdvBusy=true;ui.rdvMsg='';render();
+    rpSetP({k:'one',gid:s.gid||'',cal:s.cal||'primary',spec:spec,f:Object.assign({},f),o:s.o||null,tk:s.tk||'',back:(s.back&&s.back.type==='day')?{type:'day',d:s.back.d}:null,from:(s.o&&s.o.date)||''});
     try{
       if(s.gid){await G.update(s.cal||'primary',s.gid,spec);if(s.o&&s.o.date&&f.date&&f.date>s.o.date)trLog({kind:'reporte',what:'rdv',ref:s.gid,title:f.title.trim(),from:s.o.date,to:f.date});}else await G.create(spec);
-      ui.rdvBusy=false;ui.sheet=s.back?Object.assign({},s.back,{d:s.back.d}):null;ui.confirmDel=null;
+      rpSetP(null);ui.rdvBusy=false;ui.sheet=s.back?Object.assign({},s.back,{d:s.back.d}):null;ui.confirmDel=null;
       const far=await rdvRefresh(f.date);
       toast(far?'Ajouté à Google Agenda. Il apparaîtra ici à l’approche de la date.':(s.gid?'Rendez-vous modifié dans Google Agenda.':'Rendez-vous ajouté à Google Agenda.'));
     }catch(e){
+      rpSetP(null);
       if(e&&(e.code==='offline'||!navigator.onLine)){
         const q=rqGet().filter(x=>!(s.gid&&x.op==='update'&&x.gid===s.gid));
         if(s.gid){q.push({id:newId('q'),op:'update',cal:s.cal||'primary',gid:s.gid,spec});if(s.o&&s.o.date&&f.date&&f.date>s.o.date)trLog({kind:'reporte',what:'rdv',ref:s.gid,title:f.title.trim(),from:s.o.date,to:f.date});}
@@ -6722,15 +6789,16 @@ Object.assign(handlers,{
     if(!todo.length)return;
     const mk=r=>({title:r.title.trim(),place:(r.place||'').trim(),date:r.date,s:r.allDay?'':r.s,e:r.allDay?'':r.e,allDay:!!r.allDay,keepTime:false,cal:'primary',note:'',rem:P.rem||'default'});
     ui.rlBusy=true;ui.rlMsg='';ui.rlProg=0;render();
+    rpSetP({k:'lot',specs:todo.map(mk),rem:P.rem||'default'});
     for(let i=0;i<todo.length;i++){
       const r=todo[i],spec=mk(r);
       try{const res=await G.create(spec);P.created.push(Object.assign({gid:(res&&res.id)||'',cal:'primary'},spec));r.sent=true;ui.rlProg=i+1;}
       catch(e){
         if(e&&(e.code==='offline'||!navigator.onLine)){const q=rqGet();for(let j=i;j<todo.length;j++){const sp=mk(todo[j]),id=newId('q');q.push({id:id,spec:sp});P.created.push(Object.assign({queued:id},sp));todo[j].sent=true;}rqSet(q);break;}
-        ui.rlBusy=false;ui.rlMsg=rdvErr(e);render();return;
+        rpSetP(null);ui.rlBusy=false;ui.rlMsg=rdvErr(e);render();return;
       }
     }
-    ui.rlBusy=false;
+    rpSetP(null);ui.rlBusy=false;
     const days=new Set(P.created.map(c=>c.date)).size,queued=P.created.filter(c=>c.queued).length;
     P.step='done';P.done={n:P.created.length,days:days,queued:queued,rows:P.created.map(c=>({title:c.title,place:c.place,date:c.date,s:c.s,e:c.e,allDay:c.allDay}))};
     try{await rdvRefresh('');}catch(e){}
@@ -6834,7 +6902,7 @@ function rvField(it){
   if(!evs.length)return '';
   const cur=rvEvOf(it),curId=cur?rvLid(it.period,cur):'',sg=!cur&&rvSugFor(it,it.period);
   const row=(v,t,sub)=>'<button type="button" class="lko" data-act="rvl-set" data-id="'+it.id+'" data-v="'+esc(v)+'" data-keep="1" role="radio" aria-checked="'+(curId===v)+'"><span class="lkr" aria-hidden="true"></span><span class="lkt"><b>'+esc(t)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>';
-  return '<label class="lab">Pendant un rendez-vous <span class="opt-l">(facultatif)</span></label><div class="lkl" role="radiogroup" aria-label="Pendant un rendez-vous">'+row('','Aucun','Tâche à faire dans mes créneaux libres')
+  return '<label class="lab">Pendant un rendez-vous <span class="opt-l">(facultatif)</span></label>'+lkBox('rvlk',evs.length)+'<div class="lkl" data-lkl="rvlk" role="radiogroup" aria-label="Pendant un rendez-vous">'+row('','Aucun','Tâche à faire dans mes créneaux libres')
    +evs.map(e=>row(rvLid(it.period,e),e.s+(e.e?'–'+e.e:'')+' · '+(e.title||'Rendez-vous'),(sg&&sg.e===e?'Suggéré : « '+sg.w+' » en commun · ':'')+(rvDur(e)?fmtMin(rvDur(e)):''))).join('')+'</div>'
    +(cur?'<p class="hint">Elle se fait pendant le rendez-vous : elle n’occupe aucun de tes créneaux libres.</p>':'');
 }
@@ -6939,6 +7007,7 @@ Object.assign(handlers,{
 
 // ---- Aperçu « Ma journée » : cadran de 24 h + blocs, recalculé chaque minute ----
 const dlOn=()=>!profile().dlOff;
+const dlLive=d=>d===dstr(new Date())&&ui.tMode!=='week'&&dlOn()&&!dlMin();
 const dlMin=()=>{try{return localStorage.getItem('pdm-dlmin')==='1';}catch(e){return false;}};
 function dlModel(day){
   const n=new Date(),nm=n.getHours()*60+n.getMinutes(),tb=tbCompute(day),blocks=[];
@@ -7004,7 +7073,7 @@ function dlCard(){
   }
   const sel=ui.dlSel&&M.blocks.find(b=>b.id===ui.dlSel&&(!M.cur||b.id!==M.cur.id));
   const rw=(b,c)=>'<div class="dlrow'+(c?' sel':'')+'"><span class="dlh"><b>'+hmS(b.s)+'</b>'+hmS(b.e)+'</span><span class="dln">'+esc(b.t)+'<small>'+(b.k==='rv'?'<i class="dld rv"></i>Rendez-vous'+(b.sub?' · '+esc(b.sub):''):'<i class="dld tk"></i>Tâche · '+fmtMin(b.e-b.s))+(b.done?' · terminé':'')+'</small></span>'+(b.done?'<span></span>':'<button type="button" class="dlic" data-act="'+act(b)+'" aria-label="Démarrer : '+esc(b.t)+'">'+ico('play')+'</button>')+'</div>';
-  h+='<div class="dlg"><div class="dlsvg">'+dlDial(M)+'<div class="dlleg"><span><i style="background:var(--li)"></i>Rendez-vous</span><span><i style="background:var(--dltk)"></i>Tâches</span><span><i class="dlfa"></i>Fait</span><span><i style="background:var(--paper);border:1px solid var(--line)"></i>Libre</span><span><i style="background:var(--dlnt)"></i>Nuit</span><span><i style="background:var(--gred);height:4px;border-radius:2px;vertical-align:2px"></i>Maintenant</span></div></div>'
+  h+='<div class="dlg"><div class="dlsvg">'+dlDial(M)+'<div class="dlleg"><span><i style="background:var(--li)"></i>Rendez-vous</span><span><i style="background:var(--dltk)"></i>Tâches</span><span><i class="dlfa"></i>Fait</span><span><i style="background:var(--paper);border:1px solid var(--line)"></i>Libre</span><span><i style="background:var(--dlnt)"></i>Nuit</span><span><i style="background:var(--gred);height:4px;border-radius:2px;vertical-align:2px"></i>Maintenant</span></div>'+liveBlock(day)+'</div>'
     +'<div class="dlls"><div class="dlsh"><span class="dlk">MA JOURNÉE EN BLOCS</span>'+(M.doneN?'<span class="dldone">'+ico('ck')+plr(M.doneN,'bloc fait','blocs faits')+'</span>':'')+'</div>'
     +tbBlocks(tbCompute(day),{play:1,cur:ui.dlSel||(M.cur&&M.cur.id)||''})+'</div></div>'
     +'<div class="dlft"><button type="button" class="dlall" data-act="dl-all">Ouvrir le planning '+ico('arrow')+'</button></div></section>';
