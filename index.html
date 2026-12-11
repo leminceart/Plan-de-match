@@ -188,7 +188,7 @@ h1{font:600 25px/1.15 var(--font);margin:2px 0 2px;text-wrap:balance}
 @media (min-width:900px){.dlg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.dlsvg svg{max-width:430px}}
 @media (max-width:420px){.dlband{grid-template-columns:1fr}.dlbt .btn{flex:1;justify-content:center}}
 .rdv.is-past,.bl.is-past,.mini-rdv .is-past{opacity:.62}.is-past .tt{text-decoration:line-through;text-decoration-thickness:1.5px}.rdv.is-past .hr{color:var(--muted)}
-.rdv-p{opacity:.85}.rdv-p small.pd{color:#8a6a00;font-weight:600}
+.rdv-x{color:var(--muted)}.rdv-x .hr,.rdv-x .tt{text-decoration:line-through}.rdv-x small{display:block;color:var(--muted)}.rdv-x small.xl{font-weight:500}.rdv-p{opacity:.85}.rdv-p small.pd{color:#8a6a00;font-weight:600}
 .act.sq .chk::before{left:14px;width:16px;height:16px;margin-top:-8px;border-radius:3px}
 .act.sq .chk[aria-pressed="true"]::after{left:20px;margin-top:-6px;width:4px;height:8px}
 .act.sub{background:rgba(127,127,127,.06)}.act.sub .chk{margin-left:22px}
@@ -2580,8 +2580,9 @@ function sheetRvl(){
   if(!e)return h+'<p class="hint">Ce rendez-vous n’existe plus.</p></div>';
   const L=items.filter(i=>i.level==='day'&&i.period===P.d&&!i.dropped&&!i.done&&i.rvl!==P.k).map(i=>({i:i,w:rvCommon(i.title,e.title+' '+(e.place||''))})).sort((a,b)=>(a.w?0:1)-(b.w?0:1)||ord(a.i,b.i));
   h+='<h3 style="margin:4px 0">Lier une tâche</h3><p class="hint">'+esc(e.s)+(e.e?'–'+esc(e.e):'')+' · '+esc(e.title||'Rendez-vous')+'. La tâche se fera pendant ce rendez-vous et n’occupera aucun créneau libre.</p>';
-  if(!L.length)return h+'<p class="hint">Aucune autre tâche ce jour-là.</p></div>';
-  h+=lkBox('rvl',L.length)+'<div class="lkl" data-lkl="rvl" role="list">'+L.map(x=>'<button type="button" class="lko" data-act="rvl-set" data-id="'+x.i.id+'" data-v="'+esc(P.k)+'"><span class="lkt"><b>'+esc(x.i.title)+'</b><small>'+(x.w?'Suggéré : « '+esc(x.w)+' » en commun · ':'')+fmtMin(rvTDur(x.i))+(x.i.rvl?' · déjà liée à un autre rendez-vous':'')+'</small></span></button>').join('')+'</div>';
+  h+='<form class="qa" data-submit="rvlnew" style="margin:0 0 6px;padding:0"><div class="lab" style="margin-top:6px">Créer une tâche pour ce rendez-vous</div><div class="mf"><input class="in" id="rvl-title" data-draft="rvl-title" value="'+esc(dv('rvl-title'))+'" placeholder="Nouvelle tâche…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle tâche pour ce rendez-vous"></div><div class="qa-tm"><label><span>Durée (min)</span><input class="in" id="rvl-dur" data-draft="rvl-dur" type="number" inputmode="numeric" min="0" step="5" value="'+esc(dv('rvl-dur'))+'" placeholder="30"></label></div><button class="btn primary" type="submit">Créer et lier</button></form>';
+  if(!L.length)return h+'<p class="hint">Aucune autre tâche ce jour-là à lier.</p></div>';
+  h+='<div class="lab" style="margin-top:12px">Ou lier une tâche existante</div>'+lkBox('rvl',L.length)+'<div class="lkl" data-lkl="rvl" role="list">'+L.map(x=>'<button type="button" class="lko" data-act="rvl-set" data-id="'+x.i.id+'" data-v="'+esc(P.k)+'"><span class="lkt"><b>'+esc(x.i.title)+'</b><small>'+(x.w?'Suggéré : « '+esc(x.w)+' » en commun · ':'')+fmtMin(rvTDur(x.i))+(x.i.rvl?' · déjà liée à un autre rendez-vous':'')+'</small></span></button>').join('')+'</div>';
   return h+'</div>';
 }
 const nextOn=()=>profile().useNext!==false;
@@ -2638,8 +2639,19 @@ function sheetRvHub(){
     +B('agenda','sliders','Réglages de l’agenda','Connexion Google, import de fichier .ics, calendriers suivis.')
     +'</div></div>';
 }
+function sheetRdvRep(){
+  const s=ui.sheet,f=s.f,o0=s.o0||{},od=(s.o&&s.o.date)||f.date;
+  let h=head('Rendez-vous','Reporter le rendez-vous')+'<h3>Reporter le rendez-vous</h3>';
+  h+='<p class="hint" style="margin:0 0 6px"><b>'+esc(f.title)+'</b><br>'+esc(fmtDate(od))+(o0.allDay?' · toute la journée':' · '+esc(o0.s||'')+'–'+esc(o0.e||''))+'</p>';
+  h+='<label class="lab" for="rv-rpd">Nouvelle date</label><input class="in" type="date" id="rv-rpd" data-hf="rpd" value="'+esc(f.rpd||'')+'">';
+  if(!f.allDay)h+='<div class="fgrid"><div><label class="lab" for="rv-rps">Début</label><input class="in" type="time" id="rv-rps" data-hf="rps" value="'+esc(f.rps||'')+'"></div><div><label class="lab" for="rv-rpe">Fin</label><input class="in" type="time" id="rv-rpe" data-hf="rpe" value="'+esc(f.rpe||'')+'"></div></div>';
+  h+='<p class="hint">Le rendez-vous est déplacé dans Google Agenda. Ici, il reste sur son ancienne date, barré, avec « Reporté au … ».</p>';
+  if(ui.rdvMsg)h+='<p class="hint" role="alert" style="color:var(--ko)">'+esc(ui.rdvMsg)+'</p><div class="btns"><button class="btn" data-act="rdv-auth">Autoriser Google</button></div>';
+  return h+'</div>';
+}
 function sheetRdv(){
   const s=ui.sheet,f=s.f,G=window.__GSYNC;
+  if(s.rep)return sheetRdvRep();
   let h=head('Rendez-vous',s.gid?'Modifier le rendez-vous':'Nouveau rendez-vous')+'<h3>'+(s.gid?'Modifier le rendez-vous':'Nouveau rendez-vous')+'</h3>';
   h+='<label class="lab" for="rv-title">Titre</label><input class="in" id="rv-title" data-hf="title" value="'+esc(f.title)+'" placeholder="Ex. Réunion avec l’équipe" autocomplete="off">';
   if(f.multi)h+='<p class="hint">Ce rendez-vous s’étend sur plusieurs jours : change les dates dans Google Agenda. Ici, tu peux modifier le titre et le lieu.</p>';
@@ -2657,7 +2669,11 @@ function sheetRdv(){
   h+='<p class="hint">Enregistré dans ton Google Agenda principal. Il apparaît sur ton téléphone et ton ordinateur.</p>';
   if(!s.gid&&G&&G.configured())h+='<button type="button" class="planbtn" data-act="rl-open">Planifier plusieurs rendez-vous d’un coup</button>';
   if(ui.rdvMsg)h+='<p class="hint" role="alert" style="color:var(--ko)">'+esc(ui.rdvMsg)+'</p><div class="btns"><button class="btn" data-act="rdv-auth">Autoriser Google</button></div>';
-  if(s.gid)h+='<div class="btns" style="margin-top:12px">'+(ui.confirmDel==='rdv'?'<button class="btn danger" data-act="rdv-del-yes">Confirmer la suppression</button>':'<button class="btn" data-act="rdv-del">Supprimer ce rendez-vous</button>')+'</div>';
+  if(s.gid){
+    h+='<div class="lab" style="margin-top:14px">Ce rendez-vous</div><div class="btns2">'+(f.multi?'':'<button type="button" class="btn" data-act="rdv-rep-open">Reporter</button>')+'<button type="button" class="btn" data-act="rdv-ann">Annuler</button></div>';
+    if(ui.confirmDel==='rdvann')h+='<p class="hint">Il sera retiré de Google Agenda et restera barré ici, « Annulé, sans suite ».</p><div class="btns"><button class="btn danger" data-act="rdv-ann-yes">Confirmer l’annulation</button></div>';
+    h+='<div class="btns" style="margin-top:8px">'+(ui.confirmDel==='rdv'?'<button class="btn danger" data-act="rdv-del-yes">Confirmer la suppression</button>':'<button class="btn" data-act="rdv-del">Supprimer (créé par erreur)</button>')+'</div>';
+  }
   return h+'</div>';
 }
 const RPK='pdm-rdvpend';
@@ -2678,7 +2694,7 @@ async function rdvResume(gr){
       await rdvRefresh('');toast(plr(P.specs.length,'rendez-vous','rendez-vous')+' ajouté'+(P.specs.length>1?'s':'')+' à Google Agenda.');return;
     }
     const sp=P.spec;
-    if(P.gid){await G.update(P.cal||'primary',P.gid,sp);if(P.from&&sp.date&&sp.date>P.from)trLog({kind:'reporte',what:'rdv',ref:P.gid,title:sp.title,from:P.from,to:sp.date});}
+    if(P.gid){await G.update(P.cal||'primary',P.gid,sp);if(P.ghost)rvGhostAdd(P.ghost);if(P.ghost||(P.from&&sp.date&&sp.date>P.from))trLog({kind:'reporte',what:'rdv',ref:P.gid,title:sp.title,from:P.from,to:sp.date});}
     else await G.create(sp);
     const far=await rdvRefresh(sp.date);
     toast(far?'Ajouté à Google Agenda. Il apparaîtra ici à l’approche de la date.':(P.gid?'Rendez-vous modifié dans Google Agenda.':'Rendez-vous ajouté à Google Agenda.'));
@@ -2762,7 +2778,8 @@ function viewDay(t){
   const sl=syncedLabel();
   let rv='<section class="sec"><div class="sec-h"><h2>'+ico('cal')+'Rendez-vous</h2><span class="aux rva">'+(sl?'<span class="rvm">'+esc(sl)+'</span>':'')+'<span class="rvl">'+(window.__GSYNC&&window.__GSYNC.configured()?'<button class="link" data-act="rdv-new">+ Rendez-vous</button><button class="link" data-act="g-sync">Synchroniser</button><button class="link" data-act="agenda">Réglages</button>':'<button class="link" data-act="agenda">Mettre à jour</button>')+'</span></span></div><div class="panel">';
   if(ev.length)rv+=ev.map(e=>rdvRow(e,today)).join('');
-  else rv+='<p class="empty-line">Aucun rendez-vous dans la copie de ton agenda pour aujourd’hui.</p>';
+  else if(!rvGhosts(today).length)rv+='<p class="empty-line">Aucun rendez-vous dans la copie de ton agenda pour aujourd’hui.</p>';
+  rv+=rvGhostRows(today);
   if(window.__GSYNC&&window.__GSYNC.configured())rv+='<div class="pad"><button type="button" class="planbtn" data-act="rl-open">Planifier plusieurs rendez-vous d’un coup</button></div>';
   rv+='</div></section>';
   let rsum='aucun',ral=false;
@@ -4820,6 +4837,7 @@ function sheetProfile(){
    +'<div class="sec-h2"><h4>Prévision du jour</h4></div><div class="seg" style="grid-template-columns:repeat(2,1fr);margin-top:0" role="group" aria-label="Prévision du jour"><button type="button" data-act="pv-set" data-v="on" aria-pressed="'+(p.prev!=='off')+'">Automatique</button><button type="button" data-act="pv-set" data-v="off" aria-pressed="'+(p.prev==='off')+'">Sur demande</button></div><p class="hint" style="margin:6px 0 0">Automatique : elle s’ouvre à la première ouverture de la journée. Sur demande : touche « Prévision du jour » en haut de Aujourd’hui.</p>'
    +'<div class="sec-h2"><h4>Ma journée de travail</h4></div><p class="hint" style="margin:0 0 8px">Sert à calculer ton temps libre : la plage de la journée moins tes rendez-vous.</p><div class="fgrid"><div><label class="lab" for="pf-ws" style="margin-top:0">Début</label><input class="in" type="time" id="pf-ws" data-commit="pf" data-field="workStart" value="'+esc(p.workStart||'06:00')+'"></div><div><label class="lab" for="pf-we" style="margin-top:0">Fin</label><input class="in" type="time" id="pf-we" data-commit="pf" data-field="workEnd" value="'+esc(p.workEnd||'22:00')+'"></div></div><label class="lab" for="pf-dd">Durée comptée pour une tâche sans durée</label><select class="in" id="pf-dd" data-commit="pf" data-field="defDur">'+[15,30,45,60,90].map(n=>'<option value="'+n+'"'+(n===defDur()?' selected':'')+'>'+fmtMin(n)+'</option>').join('')+'</select>'
    +'<div class="rrow"><div><b>Tenir compte de mes écarts habituels</b><small>La Prévision du jour compte tes durées avec l’écart mesuré par le minuteur, par catégorie (au moins 5 tâches mesurées).</small></div><button type="button" class="tgl" data-act="gap-tgl" aria-pressed="'+gapOn()+'" aria-label="Tenir compte de mes écarts habituels"></button></div>'
+   +'<div class="rrow"><div><b>Minuteur sur l’écran verrouillé</b><small>Pendant une tâche, ton iPhone affiche son nom et son décompte dans « Lecture en cours », avec pause et reprise. L’appli joue un son silencieux : ta musique sera mise en pause. À essayer, selon la version d’iOS.</small></div><button type="button" class="tgl" data-act="ls-tgl" aria-pressed="'+lsOn()+'" aria-label="Minuteur sur l’écran verrouillé"></button></div>'
    +'<div class="rrow"><div><b>Aperçu de la journée</b><small>Un cadran de 24 heures et ta journée en blocs sur Aujourd’hui, mis à jour automatiquement.</small></div><button type="button" class="tgl" data-act="dl-tgl" aria-pressed="'+dlOn()+'" aria-label="Aperçu de la journée"></button></div>'
    +(dlOn()?'<div class="seg" style="grid-template-columns:repeat(2,1fr);margin:0 0 10px" role="group" aria-label="Forme du cadran"><button type="button" data-act="dl-shape" data-v="ci" aria-pressed="'+(dlShape()==='ci')+'">Cadran rond</button><button type="button" data-act="dl-shape" data-v="sq" aria-pressed="'+(dlShape()==='sq')+'">Cadran carré arrondi</button></div>':'')
    +'<div class="rrow"><div><b>Suite de la journée</b><small>Quand tu termines un minuteur, je te montre en carrousel les prochains rendez-vous et tâches, avec un bouton pour les démarrer.</small></div><button type="button" class="tgl" data-act="nx-tgl" aria-pressed="'+nextOn()+'" aria-label="Suite de la journée"></button></div>'
@@ -5006,7 +5024,8 @@ function sheetDirty(){
 function sheetFoot(){
   const s=ui.sheet,t=s.type;
   if(t==='habit')return '<div class="btns2"><button class="btn" data-act="close">Annuler</button><button class="btn primary" data-act="hf-save">'+(s.id?'Enregistrer':'Créer l’habitude')+'</button></div>';
-  if(t==='rdv')return '<div class="btns2"><button class="btn" data-act="close">Annuler</button><button class="btn primary" data-act="rdv-save"'+(ui.rdvBusy?' disabled':'')+'>'+(ui.rdvBusy?'Envoi…':(s.gid?'Enregistrer':'Ajouter à Google Agenda'))+'</button></div>';
+  if(t==='rdv'&&s.rep)return '<div class="btns2"><button class="btn" data-act="rdv-rep-back">Retour</button><button class="btn primary" data-act="rdv-rep-go"'+(ui.rdvBusy?' disabled':'')+'>'+(ui.rdvBusy?'Envoi…':'Reporter')+'</button></div>';
+  if(t==='rdv')return '<div class="btns2"><button class="btn" data-act="close">'+(s.gid?'Fermer':'Annuler')+'</button><button class="btn primary" data-act="rdv-save"'+(ui.rdvBusy?' disabled':'')+'>'+(ui.rdvBusy?'Envoi…':(s.gid?'Enregistrer':'Ajouter à Google Agenda'))+'</button></div>';
   if(t==='tmend')return '';
   if(t==='new'||t==='decline'||t==='sv'||t==='svnext'||t==='search')return '';
   if(s.snap)return (sheetDirty()?'<div class="dirty"><i></i>Modifications faites. Annuler les défait.</div>':'')+'<div class="btns2"><button class="btn" data-act="sh-cancel">Annuler</button><button class="btn primary" data-act="sh-ok">Valider</button></div>';
@@ -5202,6 +5221,38 @@ const handlers={
     ui.rdvMsg='';ui.confirmDel=null;
     ui.sheet={type:'rdv',back:ui.sheet&&ui.sheet.type==='day'?ui.sheet:null,gid:e.gid,cal:e.gcal||'primary',o:{date:dstr(st)},f:{title:e.title||'',place:e.place||'',date:dstr(st),s:hm(st),e:e.gall?'10:00':hm(en),allDay:!!e.gall,multi:multi,trav:String(rvTrav(dstr(st),{title:e.title||'',s:hm(st)})||'')},tk:rvKey(dstr(st),{title:e.title||'',s:hm(st)})};render();
   },
+  'rdv-rep-open':()=>{const s=ui.sheet,f=s.f;s.rep=true;s.o0={s:f.s,e:f.e,allDay:!!f.allDay,title:f.title,place:f.place};f.rpd='';f.rps=f.s;f.rpe=f.e;ui.rdvMsg='';ui.confirmDel=null;render();},
+  'rdv-rep-back':()=>{ui.sheet.rep=false;ui.rdvMsg='';render();},
+  'rdv-ann':()=>{ui.confirmDel='rdvann';render();},
+  'rdv-ann-yes':()=>handlers['rdv-del-yes'](ui.sheet.annul=true),
+  'rdv-rep-go':async()=>{
+    const s=ui.sheet,f=s.f,G=window.__GSYNC;if(!G||ui.rdvBusy||!s.gid)return;
+    const od=(s.o&&s.o.date)||f.date,t=/^\d\d:\d\d$/;
+    if(!/^\d{4}-\d\d-\d\d$/.test(f.rpd||'')){ui.rdvMsg='Choisis la nouvelle date.';render();return;}
+    if(f.rpd===od){ui.rdvMsg='Choisis un autre jour que celui du rendez-vous.';render();return;}
+    if(!f.allDay&&(!t.test(f.rps||'')||!t.test(f.rpe||'')||f.rpe<=f.rps)){ui.rdvMsg='L’heure de fin doit être après le début.';render();return;}
+    const o0=s.o0||{s:f.s,e:f.e,allDay:!!f.allDay,title:f.title,place:f.place};
+    const spec={title:(f.title||'').trim(),place:(f.place||'').trim(),date:f.rpd,s:f.rps,e:f.rpe,allDay:!!f.allDay,keepTime:false,cal:s.cal||'primary'};
+    const ghost={d:od,s:o0.allDay?'Journée':o0.s,e:o0.allDay?'':o0.e,title:spec.title,place:spec.place,k:'rep',to:f.rpd,at:Date.now()};
+    {const tv=Math.max(0,parseInt(f.trav,10)||0);rvTravSet(rvKey(f.rpd,{title:spec.title,s:f.allDay?'Journée':f.rps}),s.tk||'',tv);}
+    ui.rdvBusy=true;ui.rdvMsg='';render();
+    rpSetP({k:'one',gid:s.gid,cal:s.cal||'primary',spec:spec,f:Object.assign({},f),o:s.o||null,tk:s.tk||'',back:(s.back&&s.back.type==='day')?{type:'day',d:s.back.d}:null,from:od,ghost:ghost});
+    const done=()=>{ui.rdvBusy=false;ui.sheet=s.back?Object.assign({},s.back,{d:s.back.d}):null;ui.confirmDel=null;};
+    try{
+      await G.update(s.cal||'primary',s.gid,spec);rpSetP(null);
+      trLog({kind:'reporte',what:'rdv',ref:s.gid,title:spec.title,from:od,to:f.rpd});rvGhostAdd(ghost);
+      done();const far=await rdvRefresh(f.rpd);
+      toast(far?'Reporté au '+fmtDate(f.rpd)+'. Il apparaîtra ici à l’approche de la date.':'Reporté au '+fmtDate(f.rpd)+'.');
+    }catch(e){
+      rpSetP(null);
+      if(e&&(e.code==='offline'||!navigator.onLine)){
+        const q=rqGet().filter(x=>!(x.op==='update'&&x.gid===s.gid));q.push({id:newId('q'),op:'update',cal:s.cal||'primary',gid:s.gid,spec});rqSet(q);
+        trLog({kind:'reporte',what:'rdv',ref:s.gid,title:spec.title,from:od,to:f.rpd});rvGhostAdd(ghost);
+        done();ui.rqErr='';offUpd();render();toast('Hors connexion : report gardé sur ton appareil. Il partira dans Google Agenda dès que le réseau revient.');return;
+      }
+      ui.rdvBusy=false;ui.rdvMsg=rdvErr(e);render();
+    }
+  },
   'rdv-allday':()=>{ui.sheet.f.allDay=!ui.sheet.f.allDay;render();},
   'rdv-auth':()=>{const G=window.__GSYNC;if(!G)return;G.authorize().then(()=>{ui.rdvMsg='';render();toast('Autorisation reçue. Tu peux réessayer.');},e=>{ui.rdvMsg=rdvErr(e);render();});},
   'rdv-save':async()=>{
@@ -5254,11 +5305,12 @@ const handlers={
   'rdv-del-yes':async()=>{
     const s=ui.sheet,G=window.__GSYNC;if(!G||!s||!s.gid||ui.rdvBusy)return;
     ui.rdvBusy=true;render();
-    try{await G.remove(s.cal||'primary',s.gid);trLog({kind:'annule',what:'rdv',ref:s.gid,title:(s.f&&s.f.title)||'Rendez-vous',from:(s.f&&s.f.date)||''});ui.rdvBusy=false;ui.sheet=s.back||null;ui.confirmDel=null;await rdvRefresh('');toast('Rendez-vous supprimé de Google Agenda.');}
+    const gh=()=>{if(s.annul&&s.f)rvGhostAdd({d:(s.o&&s.o.date)||s.f.date,s:s.f.allDay?'Journée':s.f.s,e:s.f.allDay?'':s.f.e,title:(s.f.title||'Rendez-vous').trim(),place:(s.f.place||'').trim(),k:'ann',at:Date.now()});};
+    try{await G.remove(s.cal||'primary',s.gid);trLog({kind:'annule',what:'rdv',ref:s.gid,title:(s.f&&s.f.title)||'Rendez-vous',from:(s.f&&s.f.date)||''});gh();ui.rdvBusy=false;ui.sheet=s.back||null;ui.confirmDel=null;await rdvRefresh('');toast(s.annul?'Rendez-vous annulé. Il reste barré dans ta journée.':'Rendez-vous supprimé de Google Agenda.');}
     catch(e){
       if(e&&(e.code==='offline'||!navigator.onLine)){
         const q=rqGet().filter(x=>!(x.gid===s.gid));q.push({id:newId('q'),op:'remove',cal:s.cal||'primary',gid:s.gid});rqSet(q);
-        trLog({kind:'annule',what:'rdv',ref:s.gid,title:(s.f&&s.f.title)||'Rendez-vous',from:(s.f&&s.f.date)||''});
+        trLog({kind:'annule',what:'rdv',ref:s.gid,title:(s.f&&s.f.title)||'Rendez-vous',from:(s.f&&s.f.date)||''});gh();
         ui.rdvBusy=false;ui.sheet=s.back||null;ui.confirmDel=null;ui.rqErr='';offUpd();render();toast('Hors connexion : suppression gardée sur ton appareil. Elle partira dans Google Agenda dès que le réseau revient.');return;
       }
       ui.rdvBusy=false;ui.confirmDel=null;ui.rdvMsg=rdvErr(e);render();}
@@ -5864,6 +5916,13 @@ const commits={
   qunit:el=>save('quotas',el.dataset.id,{unit:el.value,step:el.value==='h'?0.5:1},'update')
 };
 const submits={
+  rvlnew:()=>{
+    const P=ui.sheet;if(!P||P.type!=='rvl')return;
+    const t=(ui.draft['rvl-title']||'').trim();if(!t){toast('Écris le nom de la tâche.');return;}
+    const du=parseInt(ui.draft['rvl-dur'],10)||0;
+    addItem({title:t,level:'day',period:P.d,cat:'tache',dur:du>0?du:0,extra:{rvl:P.k}});
+    delete ui.draft['rvl-title'];delete ui.draft['rvl-dur'];ui.sheet=null;render();toast('Tâche créée et liée au rendez-vous.');
+  },
   rpcreate:()=>{
     const k=ui.sheet&&ui.sheet.k,t=(ui.draft['rp-title']||'').trim();if(!t){toast('Donne un nom.');return;}
     const cx=ui.draft['rp-ctx']||(ui.ctx!=='tout'?ui.ctx:'');if(!cx){toast('Choisis d’abord la zone d’action.');return;}const id=newId(k==='role'?'r':'p'),d={title:t,ctx:cx,order:Date.now(),createdAt:Date.now()};if(k!=='role')d.code=pjNextCode();
@@ -6330,7 +6389,7 @@ function sheetDay(){
   let h=head('Jour',dayLong(dt))+dayBanner(d,!!s.prev);
   if(d>=tk){const c=cdRes2(d);h+='<div class="rrow"><div><b>Suivre à rebours</b>'+(c?'<small>'+esc(c.label)+'</small>':'')+'</div><button type="button" class="tgl" data-act="cd-day" data-d="'+d+'" aria-pressed="'+!!c+'" aria-label="Suivre à rebours"></button></div>';}
   const ev=agendaFor(d).slice().sort((a,b)=>String(a.s).localeCompare(String(b.s)));
-  h+='<div class="sec-h2"><h4>Rendez-vous</h4>'+(window.__GSYNC&&window.__GSYNC.configured()?'<span class="aux"><button class="link" data-act="rdv-new-day" data-d="'+d+'">+ Rendez-vous</button></span>':'')+'</div><div class="panel">'+(ev.length?ev.map(e=>rdvRow(e,d)).join(''):'<p class="empty-line">Aucun rendez-vous dans la copie de ton agenda.</p>')+'</div>';
+  h+='<div class="sec-h2"><h4>Rendez-vous</h4>'+(window.__GSYNC&&window.__GSYNC.configured()?'<span class="aux"><button class="link" data-act="rdv-new-day" data-d="'+d+'">+ Rendez-vous</button></span>':'')+'</div><div class="panel">'+(ev.length?ev.map(e=>rdvRow(e,d)).join(''):(rvGhosts(d).length?'':'<p class="empty-line">Aucun rendez-vous dans la copie de ton agenda.</p>'))+rvGhostRows(d)+'</div>';
   const acts=items.filter(i=>i.level==='day'&&i.period===d&&!i.dropped&&ctxOK(i)).sort(ord),ck=noteChecksHtml(d);
   h+='<div class="sec-h2"><h4>Actions'+(ui.ctx!=='tout'?' · '+CTX[ui.ctx]:'')+'</h4><span class="aux">'+(ui.ctx!=='tout'?'<button class="link" data-act="ctx-set" data-v="tout">Tout afficher</button> · ':'')+acts.filter(i=>i.done).length+'/'+acts.length+' faites</span></div><div class="panel">'+(acts.length?acts.map(actRow).join(''):(ck?'':'<p class="empty-line">Aucune action prévue ce jour.</p>'))+ck+'</div>';
   h+='<form class="qa" data-submit="dayadd" style="margin-top:10px"><div class="mf"><input class="in" id="da-title" data-draft="da-title" value="'+esc(dv('da-title'))+'" placeholder="Nouvelle action pour ce jour…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle action pour ce jour">'+micBtn('da-title')+'</div><button class="btn primary" type="submit">Ajouter l’action</button></form>';
@@ -6883,6 +6942,9 @@ const trvOf=i=>Number(i.trav)>0?Number(i.trav):0;
 const effDur=i=>(Number(i.dur)>0?(gapOn()?Math.round(Number(i.dur)*gapFactor(CAT1[i.cat]?i.cat:'tache')):Number(i.dur)):defDur())+trvOf(i);
 function rvKey(day,e){return day+'#'+(e.title||'')+'#'+(e.s||'');}
 function rvTrav(day,e){const m=profile().trv;const n=m&&Number(m[rvKey(day,e)]);return n>0?n:0;}
+function rvGhosts(ds){const m=profile().rvg||{};return Object.keys(m).map(k=>m[k]).filter(g=>g&&g.d===ds).sort((a,b)=>String(a.s).localeCompare(String(b.s)));}
+function rvGhostAdd(g){const m=Object.assign({},profile().rvg||{}),lim=dstr(addDays(new Date(),-120));Object.keys(m).forEach(k=>{if((m[k].d||'')<lim)delete m[k];});m[g.d+'#'+g.title+'#'+g.s]=g;save('profile','me',Object.assign({},profile(),{rvg:m}),'set');}
+function rvGhostRows(ds){return rvGhosts(ds).map(g=>'<div class="rdv rdv-x"><span class="hr">'+esc(g.s)+(g.e?'–'+esc(g.e):'')+'</span><span class="rt"><span class="tt">'+esc(g.title)+'</span>'+(g.place?'<small>'+esc(g.place)+'</small>':'')+'<small class="xl">'+(g.k==='rep'?'Reporté au '+esc(ISO.test(g.to||'')?fmtDate(g.to):(g.to||'')):'Annulé, sans suite')+'</small></span></div>').join('');}
 function rvTravSet(key,old,min){const m=Object.assign({},profile().trv||{});if(old&&old!==key)delete m[old];if(min>0)m[key]=min;else delete m[key];save('profile','me',Object.assign({},profile(),{trv:m}),'set');}
 const hmS=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 function dayTasks(day){return items.filter(i=>i.level==='day'&&i.period===day&&!i.dropped&&!i.done&&!rvEvOf(i));}
@@ -7096,6 +7158,7 @@ Object.assign(handlers,{
   'qa-prio':b=>{ui.qaPrio=b.dataset.v;render();},
   'prio-pick':b=>{save('items',b.dataset.id,{prio:b.dataset.v},'update');ui.sheet=null;render();toast(PRN[b.dataset.v==='haute'||b.dataset.v==='basse'?b.dataset.v:'normale']+'.');},
   'dl-shape':b=>{save('profile','me',Object.assign({},profile(),{dlShape:b.dataset.v==='sq'?'sq':'ci'}),'set');},
+  'ls-tgl':()=>{const v=!profile().ls;save('profile','me',Object.assign({},profile(),{ls:v}),'set');setTimeout(()=>{lsSync();render();},0);toast(v?'Activé. Lance une tâche pour voir la fiche sur l’écran verrouillé.':'Désactivé.');},
   'dl-tgl':()=>{save('profile','me',Object.assign({},profile(),{dlOff:dlOn()}),'set');}
 });
 
@@ -7442,6 +7505,7 @@ function tmrGet(){try{const o=JSON.parse(localStorage.getItem(TMK)||'null');retu
 function tmrSet(o,noShare){
   if(o)o=Object.assign({},o,{rev:Date.now()});
   try{if(o)localStorage.setItem(TMK,JSON.stringify(o));else localStorage.removeItem(TMK);}catch(e){}ui.tmr=o;
+  try{lsSync();}catch(e){}
   if(noShare||!db)return;
   ui.tmrPend=(ui.tmrPend||0)+1;
   const done=()=>{ui.tmrPend=Math.max(0,(ui.tmrPend||1)-1);};
@@ -7588,7 +7652,49 @@ function tmrBarHtml(){
    +tmrLinked(o)
    +'<div class="mnk"><button type="button" class="btn" data-act="tmr-play" data-id="'+it.id+'">'+ico(o.run?'pause':'play')+(o.run?'Pause':'Reprendre')+'</button><button type="button" class="btn primary" data-act="tmr-end">'+ico('ck')+'Terminer</button><button type="button" class="btn ko" data-act="tmr-drop">'+ico('stop')+(ui.tmDrop?'Confirmer':'Arrêter')+'</button></div></div>';
 }
+// ---- Écran verrouillé : fiche « Lecture en cours » (son silencieux + Media Session)
+const LS={au:null,sig:'',art:null,h:false};
+function lsOn(){return !!profile().ls&&('mediaSession' in navigator)&&typeof Audio!=='undefined';}
+function lsWav(){
+  const n=16000,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i);};
+  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
+}
+function lsArt(){
+  if(LS.art!==null)return LS.art;
+  try{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#2f6fe4';x.fillRect(0,0,256,256);x.strokeStyle='#fff';x.lineWidth=14;[88,52].forEach(r=>{x.beginPath();x.arc(128,128,r,0,7);x.stroke();});x.fillStyle='#fff';x.beginPath();x.arc(128,128,16,0,7);x.fill();LS.art=c.toDataURL('image/png');}catch(e){LS.art='';}
+  return LS.art;
+}
+function lsPlay(){try{if(!LS.au){LS.au=new Audio(lsWav());LS.au.loop=true;LS.au.setAttribute('playsinline','');}const r=LS.au.play();if(r&&r.catch)r.catch(()=>{});}catch(e){}}
+function lsSync(){
+  const S=navigator.mediaSession;if(!S)return;
+  const o=ui.tmr,it=o&&tmObj(o.id);
+  if(!lsOn()||!o||!it){
+    if(LS.sig){LS.sig='';try{if(LS.au)LS.au.pause();S.metadata=null;S.playbackState='none';}catch(e){}}
+    return;
+  }
+  const est=it.rv?(Number(o.est)||0):tmrEst(it),ms=tmrMs(),over=est>0&&ms>est*60000;
+  const sig=[o.id,o.run?1:0,o.acc,o.t0,it.title,est,over?1:0].join('|');
+  if(sig===LS.sig){if(o.run&&LS.au&&LS.au.paused)lsPlay();return;}
+  LS.sig=sig;
+  try{
+    if(!LS.h){LS.h=true;
+      ['play','pause'].forEach(a=>{try{S.setActionHandler(a,()=>{const t=ui.tmr;if(!t)return;if((a==='play')!==!!t.run)handlers['tmr-play']({dataset:{id:t.id}});});}catch(e){}});
+      ['previoustrack','nexttrack','seekbackward','seekforward','seekto','stop'].forEach(a=>{try{S.setActionHandler(a,null);}catch(e){}});
+      document.addEventListener('pointerdown',()=>{if(LS.sig&&ui.tmr&&ui.tmr.run&&LS.au&&LS.au.paused)lsPlay();},true);
+    }
+    const rp=it.rv?null:rpOf(it),ctx=it.rv?'Rendez-vous':(rp&&rp.e&&rp.e.title)||'Plan de match';
+    const sub=over?'Dépasse de '+fmtMin(Math.ceil((ms-est*60000)/60000))+' · '+ctx:(o.run?ctx:'En pause · '+ctx);
+    const a=lsArt();
+    S.metadata=new MediaMetadata({title:it.title||'Tâche',artist:sub,album:'Plan de match',artwork:a?[{src:a,sizes:'256x256',type:'image/png'}]:[]});
+    const dur=est>0?est*60:10800,pos=Math.max(0,Math.min(dur,ms/1000));
+    try{S.setPositionState({duration:dur,position:pos,playbackRate:(o.run&&!over)?1:0.0001});}catch(e){}
+    if(o.run){lsPlay();S.playbackState='playing';}
+    else{try{if(LS.au)LS.au.pause();}catch(e){}S.playbackState='paused';}
+  }catch(e){}
+}
 function tmrBarSync(){
+  try{lsSync();}catch(e){}
   let el=document.getElementById('tmbar');
   const on=ui.tmr&&tmObj(ui.tmr.id)&&!ui.sheet&&ui.status==='ok';
   if(!on){if(el)el.remove();document.body.classList.remove('has-tmr','tmr-min');return;}
@@ -7598,6 +7704,7 @@ function tmrBarSync(){
 function tmrTick(){
   const o=ui.tmr;if(!o||!o.run)return;const it=tmObj(o.id);if(!it)return;
   const est=tmrEst(it),ms=tmrMs(),over=est>0&&ms>est*60000;
+  if(LS.sig)try{lsSync();}catch(e){}
   const c=document.querySelector('#tmbar [data-tmc]');if(c)c.textContent=tmrClock(ms);
   const g=document.querySelector('#tmbar [data-tmg]');if(g){g.classList.toggle('ov',over);const b=g.firstElementChild;if(b)b.style.width=Math.min(100,Math.round(ms/(est*600)))+'%';}
   const r=document.querySelector('#tmbar [data-tmr]');if(r&&est>0)r.innerHTML=over?'Dépasse de <b>'+fmtMin(Math.ceil((ms-est*60000)/60000))+'</b>':'Reste <b>'+tmrClock(est*60000-ms)+'</b>';
