@@ -2645,7 +2645,7 @@ function sheetRdvRep(){
   h+='<p class="hint" style="margin:0 0 6px"><b>'+esc(f.title)+'</b><br>'+esc(fmtDate(od))+(o0.allDay?' · toute la journée':' · '+esc(o0.s||'')+'–'+esc(o0.e||''))+'</p>';
   h+='<label class="lab" for="rv-rpd">Nouvelle date</label><input class="in" type="date" id="rv-rpd" data-hf="rpd" value="'+esc(f.rpd||'')+'">';
   if(!f.allDay)h+='<div class="fgrid"><div><label class="lab" for="rv-rps">Début</label><input class="in" type="time" id="rv-rps" data-hf="rps" value="'+esc(f.rps||'')+'"></div><div><label class="lab" for="rv-rpe">Fin</label><input class="in" type="time" id="rv-rpe" data-hf="rpe" value="'+esc(f.rpe||'')+'"></div></div>';
-  h+='<p class="hint">Le rendez-vous est déplacé dans Google Agenda. Ici, il reste sur son ancienne date, barré, avec « Reporté au … ».</p>';
+  h+='<p class="hint">Change la date, l’heure, ou les deux. Le rendez-vous est déplacé dans Google Agenda ; ici, l’ancien créneau reste barré avec « Reporté à … » ou « Reporté au … ».</p>';
   if(ui.rdvMsg)h+='<p class="hint" role="alert" style="color:var(--ko)">'+esc(ui.rdvMsg)+'</p><div class="btns"><button class="btn" data-act="rdv-auth">Autoriser Google</button></div>';
   return h+'</div>';
 }
@@ -4253,7 +4253,7 @@ const traceOf=ref=>trList().filter(x=>x.ref===ref).sort((a,b)=>(a.at||0)-(b.at||
 const trCount=ref=>traceOf(ref).filter(x=>x.kind==='reporte').length;
 function trWhen(x){
   const f=p=>ISO.test(p)?fmtDate(p):p;
-  if(x.kind==='reporte')return 'du '+f(x.from)+' au '+f(x.to);
+  if(x.kind==='reporte')return x.from===x.to&&x.ts?'le '+f(x.from)+', de '+x.fs+' à '+x.ts:'du '+f(x.from)+' au '+f(x.to);
   return (x.from?f(x.from)+' · ':'')+(x.kind==='annule'?'annulé':'abandonné');
 }
 function trDiffAgenda(days,hz){
@@ -5221,7 +5221,7 @@ const handlers={
     ui.rdvMsg='';ui.confirmDel=null;
     ui.sheet={type:'rdv',back:ui.sheet&&ui.sheet.type==='day'?ui.sheet:null,gid:e.gid,cal:e.gcal||'primary',o:{date:dstr(st)},f:{title:e.title||'',place:e.place||'',date:dstr(st),s:hm(st),e:e.gall?'10:00':hm(en),allDay:!!e.gall,multi:multi,trav:String(rvTrav(dstr(st),{title:e.title||'',s:hm(st)})||'')},tk:rvKey(dstr(st),{title:e.title||'',s:hm(st)})};render();
   },
-  'rdv-rep-open':()=>{const s=ui.sheet,f=s.f;s.rep=true;s.o0={s:f.s,e:f.e,allDay:!!f.allDay,title:f.title,place:f.place};f.rpd='';f.rps=f.s;f.rpe=f.e;ui.rdvMsg='';ui.confirmDel=null;render();},
+  'rdv-rep-open':()=>{const s=ui.sheet,f=s.f;s.rep=true;s.o0={s:f.s,e:f.e,allDay:!!f.allDay,title:f.title,place:f.place};f.rpd=(s.o&&s.o.date)||f.date;f.rps=f.s;f.rpe=f.e;ui.rdvMsg='';ui.confirmDel=null;render();},
   'rdv-rep-back':()=>{ui.sheet.rep=false;ui.rdvMsg='';render();},
   'rdv-ann':()=>{ui.confirmDel='rdvann';render();},
   'rdv-ann-yes':()=>handlers['rdv-del-yes'](ui.sheet.annul=true),
@@ -5229,20 +5229,20 @@ const handlers={
     const s=ui.sheet,f=s.f,G=window.__GSYNC;if(!G||ui.rdvBusy||!s.gid)return;
     const od=(s.o&&s.o.date)||f.date,t=/^\d\d:\d\d$/;
     if(!/^\d{4}-\d\d-\d\d$/.test(f.rpd||'')){ui.rdvMsg='Choisis la nouvelle date.';render();return;}
-    if(f.rpd===od){ui.rdvMsg='Choisis un autre jour que celui du rendez-vous.';render();return;}
     if(!f.allDay&&(!t.test(f.rps||'')||!t.test(f.rpe||'')||f.rpe<=f.rps)){ui.rdvMsg='L’heure de fin doit être après le début.';render();return;}
     const o0=s.o0||{s:f.s,e:f.e,allDay:!!f.allDay,title:f.title,place:f.place};
+    if(f.rpd===od&&(f.allDay||(f.rps===o0.s&&f.rpe===o0.e))){ui.rdvMsg='Choisis une autre date ou une autre tranche horaire.';render();return;}
     const spec={title:(f.title||'').trim(),place:(f.place||'').trim(),date:f.rpd,s:f.rps,e:f.rpe,allDay:!!f.allDay,keepTime:false,cal:s.cal||'primary'};
-    const ghost={d:od,s:o0.allDay?'Journée':o0.s,e:o0.allDay?'':o0.e,title:spec.title,place:spec.place,k:'rep',to:f.rpd,at:Date.now()};
+    const ghost={d:od,s:o0.allDay?'Journée':o0.s,e:o0.allDay?'':o0.e,title:spec.title,place:spec.place,k:'rep',to:f.rpd,ts:f.allDay?'':f.rps,te:f.allDay?'':f.rpe,at:Date.now()};
     {const tv=Math.max(0,parseInt(f.trav,10)||0);rvTravSet(rvKey(f.rpd,{title:spec.title,s:f.allDay?'Journée':f.rps}),s.tk||'',tv);}
     ui.rdvBusy=true;ui.rdvMsg='';render();
     rpSetP({k:'one',gid:s.gid,cal:s.cal||'primary',spec:spec,f:Object.assign({},f),o:s.o||null,tk:s.tk||'',back:(s.back&&s.back.type==='day')?{type:'day',d:s.back.d}:null,from:od,ghost:ghost});
     const done=()=>{ui.rdvBusy=false;ui.sheet=s.back?Object.assign({},s.back,{d:s.back.d}):null;ui.confirmDel=null;};
     try{
       await G.update(s.cal||'primary',s.gid,spec);rpSetP(null);
-      trLog({kind:'reporte',what:'rdv',ref:s.gid,title:spec.title,from:od,to:f.rpd});rvGhostAdd(ghost);
+      trLog({kind:'reporte',what:'rdv',ref:s.gid,title:spec.title,from:od,to:f.rpd,fs:o0.s,ts:f.rps});rvGhostAdd(ghost);
       done();const far=await rdvRefresh(f.rpd);
-      toast(far?'Reporté au '+fmtDate(f.rpd)+'. Il apparaîtra ici à l’approche de la date.':'Reporté au '+fmtDate(f.rpd)+'.');
+      toast(far?'Reporté au '+fmtDate(f.rpd)+'. Il apparaîtra ici à l’approche de la date.':(f.rpd===od?'Reporté à '+f.rps+'.':'Reporté au '+fmtDate(f.rpd)+'.'));
     }catch(e){
       rpSetP(null);
       if(e&&(e.code==='offline'||!navigator.onLine)){
@@ -6944,7 +6944,7 @@ function rvKey(day,e){return day+'#'+(e.title||'')+'#'+(e.s||'');}
 function rvTrav(day,e){const m=profile().trv;const n=m&&Number(m[rvKey(day,e)]);return n>0?n:0;}
 function rvGhosts(ds){const m=profile().rvg||{};return Object.keys(m).map(k=>m[k]).filter(g=>g&&g.d===ds).sort((a,b)=>String(a.s).localeCompare(String(b.s)));}
 function rvGhostAdd(g){const m=Object.assign({},profile().rvg||{}),lim=dstr(addDays(new Date(),-120));Object.keys(m).forEach(k=>{if((m[k].d||'')<lim)delete m[k];});m[g.d+'#'+g.title+'#'+g.s]=g;save('profile','me',Object.assign({},profile(),{rvg:m}),'set');}
-function rvGhostRows(ds){return rvGhosts(ds).map(g=>'<div class="rdv rdv-x"><span class="hr">'+esc(g.s)+(g.e?'–'+esc(g.e):'')+'</span><span class="rt"><span class="tt">'+esc(g.title)+'</span>'+(g.place?'<small>'+esc(g.place)+'</small>':'')+'<small class="xl">'+(g.k==='rep'?'Reporté au '+esc(ISO.test(g.to||'')?fmtDate(g.to):(g.to||'')):'Annulé, sans suite')+'</small></span></div>').join('');}
+function rvGhostRows(ds){return rvGhosts(ds).map(g=>'<div class="rdv rdv-x"><span class="hr">'+esc(g.s)+(g.e?'–'+esc(g.e):'')+'</span><span class="rt"><span class="tt">'+esc(g.title)+'</span>'+(g.place?'<small>'+esc(g.place)+'</small>':'')+'<small class="xl">'+(g.k==='rep'?(g.to===g.d&&g.ts?'Reporté à '+esc(g.ts)+(g.te?'–'+esc(g.te):''):'Reporté au '+esc(ISO.test(g.to||'')?fmtDate(g.to):(g.to||''))+(g.ts?' à '+esc(g.ts):'')):'Annulé, sans suite')+'</small></span></div>').join('');}
 function rvTravSet(key,old,min){const m=Object.assign({},profile().trv||{});if(old&&old!==key)delete m[old];if(min>0)m[key]=min;else delete m[key];save('profile','me',Object.assign({},profile(),{trv:m}),'set');}
 const hmS=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 function dayTasks(day){return items.filter(i=>i.level==='day'&&i.period===day&&!i.dropped&&!i.done&&!rvEvOf(i));}
@@ -7656,7 +7656,7 @@ function tmrBarHtml(){
 const LS={au:null,sig:'',art:null,h:false};
 function lsOn(){return !!profile().ls&&('mediaSession' in navigator)&&typeof Audio!=='undefined';}
 function lsWav(){
-  const n=16000,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i);};
+  const n=480000,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i);};
   w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
   return URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
 }
@@ -7665,12 +7665,22 @@ function lsArt(){
   try{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#2f6fe4';x.fillRect(0,0,256,256);x.strokeStyle='#fff';x.lineWidth=14;[88,52].forEach(r=>{x.beginPath();x.arc(128,128,r,0,7);x.stroke();});x.fillStyle='#fff';x.beginPath();x.arc(128,128,16,0,7);x.fill();LS.art=c.toDataURL('image/png');}catch(e){LS.art='';}
   return LS.art;
 }
-function lsPlay(){try{if(!LS.au){LS.au=new Audio(lsWav());LS.au.loop=true;LS.au.setAttribute('playsinline','');}const r=LS.au.play();if(r&&r.catch)r.catch(()=>{});}catch(e){}}
+function lsPush(){
+  const S=navigator.mediaSession,o=ui.tmr,it=o&&tmObj(o.id);if(!S||!o||!it||!LS.sig||!S.setPositionState)return;
+  const est=it.rv?(Number(o.est)||0):tmrEst(it),ms=tmrMs(),over=est>0&&ms>est*60000,dur=est>0?est*60:10800,pos=Math.max(0,Math.min(dur,ms/1000));
+  try{S.setPositionState({duration:dur,position:pos,playbackRate:(o.run&&!over)?1:0.0001});}catch(e){}
+}
+function lsPlay(){try{if(!LS.au){LS.au=new Audio(lsWav());LS.au.loop=true;LS.au.setAttribute('playsinline','');
+    let lt=0;const re=()=>{const n=Date.now();if(n-lt>1500){lt=n;lsPush();}};
+    ['timeupdate','seeked','seeking','play','playing','pause','ended','waiting'].forEach(ev=>LS.au.addEventListener(ev,re));
+    document.addEventListener('visibilitychange',lsPush);window.addEventListener('pageshow',lsPush);
+  }
+  if(!LS.iv)LS.iv=setInterval(lsPush,4000);const r=LS.au.play();if(r&&r.catch)r.catch(()=>{});}catch(e){}}
 function lsSync(){
   const S=navigator.mediaSession;if(!S)return;
   const o=ui.tmr,it=o&&tmObj(o.id);
   if(!lsOn()||!o||!it){
-    if(LS.sig){LS.sig='';try{if(LS.au)LS.au.pause();S.metadata=null;S.playbackState='none';}catch(e){}}
+    if(LS.sig){LS.sig='';if(LS.iv){clearInterval(LS.iv);LS.iv=0;}try{if(LS.au)LS.au.pause();S.metadata=null;S.playbackState='none';}catch(e){}}
     return;
   }
   const est=it.rv?(Number(o.est)||0):tmrEst(it),ms=tmrMs(),over=est>0&&ms>est*60000;
@@ -7687,10 +7697,10 @@ function lsSync(){
     const sub=over?'Dépasse de '+fmtMin(Math.ceil((ms-est*60000)/60000))+' · '+ctx:(o.run?ctx:'En pause · '+ctx);
     const a=lsArt();
     S.metadata=new MediaMetadata({title:it.title||'Tâche',artist:sub,album:'Plan de match',artwork:a?[{src:a,sizes:'256x256',type:'image/png'}]:[]});
-    const dur=est>0?est*60:10800,pos=Math.max(0,Math.min(dur,ms/1000));
-    try{S.setPositionState({duration:dur,position:pos,playbackRate:(o.run&&!over)?1:0.0001});}catch(e){}
+    lsPush();
     if(o.run){lsPlay();S.playbackState='playing';}
     else{try{if(LS.au)LS.au.pause();}catch(e){}S.playbackState='paused';}
+    lsPush();
   }catch(e){}
 }
 function tmrBarSync(){
