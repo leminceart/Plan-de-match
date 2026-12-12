@@ -4923,7 +4923,7 @@ function sheetProfile(){
    +'<div class="rrow"><div><b>Tenir compte de mes écarts habituels</b><small>La Prévision du jour compte tes durées avec l’écart mesuré par le minuteur, par catégorie (au moins 5 tâches mesurées).</small></div><button type="button" class="tgl" data-act="gap-tgl" aria-pressed="'+gapOn()+'" aria-label="Tenir compte de mes écarts habituels"></button></div>'
    +'<div class="rrow"><div><b>Minuteur sur l’écran verrouillé</b><small>Pendant une tâche, ton iPhone affiche son nom et son décompte dans « Lecture en cours », avec pause et reprise. L’appli joue un son silencieux : ta musique sera mise en pause. À essayer, selon la version d’iOS.</small></div><button type="button" class="tgl" data-act="ls-tgl" aria-pressed="'+lsOn()+'" aria-label="Minuteur sur l’écran verrouillé"></button></div>'
    +'<div class="rrow"><div><b>Aperçu de la journée</b><small>Un cadran de 24 heures et ta journée en blocs sur Aujourd’hui, mis à jour automatiquement.</small></div><button type="button" class="tgl" data-act="dl-tgl" aria-pressed="'+dlOn()+'" aria-label="Aperçu de la journée"></button></div>'
-   +(dlOn()?'<div class="seg" style="grid-template-columns:repeat(2,1fr);margin:0 0 10px" role="group" aria-label="Forme du cadran"><button type="button" data-act="dl-shape" data-v="ci" aria-pressed="'+(dlShape()==='ci')+'">Cadran rond</button><button type="button" data-act="dl-shape" data-v="sq" aria-pressed="'+(dlShape()==='sq')+'">Cadran carré arrondi</button></div>':'')
+   +(dlOn()?'<div class="seg" style="grid-template-columns:repeat(2,1fr);margin:0 0 10px" role="group" aria-label="Forme du cadran"><button type="button" data-act="dl-shape" data-v="ci" aria-pressed="'+(dlShape()==='ci')+'">Cadran rond</button><button type="button" data-act="dl-shape" data-v="sq" aria-pressed="'+(dlShape()==='sq')+'">Cadran carré arrondi</button></div><div class="lab" style="margin:0 0 4px">Couloir des 12 prochaines heures</div><div class="seg" style="grid-template-columns:repeat(3,1fr);margin:0 0 10px" role="group" aria-label="Couloir des 12 prochaines heures"><button type="button" data-act="dl-ring" data-v="off" aria-pressed="'+(dlRingMode()==='off')+'">Aucun</button><button type="button" data-act="dl-ring" data-v="a" aria-pressed="'+(dlRingMode()==='a')+'">Zoom</button><button type="button" data-act="dl-ring" data-v="b" aria-pressed="'+(dlRingMode()==='b')+'">Halo</button></div>':'')
    +'<div class="rrow"><div><b>Suite de la journée</b><small>Quand tu termines un minuteur, je te montre en carrousel les prochains rendez-vous et tâches, avec un bouton pour les démarrer.</small></div><button type="button" class="tgl" data-act="nx-tgl" aria-pressed="'+nextOn()+'" aria-label="Suite de la journée"></button></div>'
    +dataSafety()
    +'<div class="sec-h2"><h4>Mes domaines</h4></div><p class="hint" style="margin:0 0 8px">Les grands domaines de ta vie, utilisés dans les objectifs, la synthèse, les victoires. Renommer un domaine met à jour tout ce qui l’utilise.</p>'
@@ -7180,6 +7180,7 @@ function dlModel(day){
   return{day:day,nm:nm,blocks:blocks,cur:cur,rows:rows,doneN:doneN,W:dayWindow(),free:tb.left};
 }
 const dlShape=()=>profile().dlShape==='sq'?'sq':'ci';
+const dlRingMode=()=>{const v=profile().dlRing;return v==='a'||v==='b'?v:'off';};
 function dlGeom(sq){
   const g=dlGeom0(sq);
   if(!sq)g.lane=o=>{const r=148+o;return{d:'M200 '+(200-r)+'A'+r+' '+r+' 0 1 1 200 '+(200+r)+'A'+r+' '+r+' 0 1 1 200 '+(200-r),pl:24,u:t=>t};};
@@ -7207,12 +7208,13 @@ function dlGeom0(sq){
 }
 function dlDial(M){
   const sq=dlShape()==='sq',G=dlGeom(sq),W=46,f1=x=>x.toFixed(1),pid='dlh'+(sq?'s':'c');
-  let s='<svg viewBox="-16 -8 432 424" role="group" aria-label="Cadran de la journée sur 24 heures"><defs><pattern id="'+pid+'" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--track)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--dlst)" stroke-width="2.4"/></pattern></defs>';
+  const rg=dlRingMode(),LW=14,dlP=dlLanes(M.blocks),gx=rg!=='off'&&dlP.groups.length?Math.max.apply(null,Object.keys(dlP.map).map(k=>dlP.map[k].n))*5.5+2:0,ro=(rg==='a'?LW+4:rg==='b'?12:0)+gx;
+  let s='<svg viewBox="'+(rg==='off'?'-16 -8 432 424':(-26-gx)+' '+(-22-gx)+' '+(452+2*gx)+' '+(448+2*gx))+'" role="group" aria-label="Cadran de la journée sur 24 heures"><defs><pattern id="'+pid+'" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--track)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--dlst)" stroke-width="2.4"/></pattern></defs>';
   const ring=(c,w,x)=>'<path d="'+G.d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" pathLength="24"'+(x||'')+'/>';
   const dlL=dlLanes(M.blocks),lanes=dlL.map;ui._dlCl=dlL.groups.map(g=>g.ids);
   s+=ring('var(--line)',W+2)+ring('var(--paper)',W);
-  const seg=(h1,h2,col,w,at,o)=>{const ln=G.lane(o||0),p=((h1-12)%24+24)%24,l=h2-h1,g=(p+l>24)?0:.05,
-    one=(a0,len)=>{const u0=ln.u(a0+g/2),d=Math.max(.01,ln.u(a0+len-g/2)-u0);return '<path d="'+ln.d+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"'+(ln.pl?' pathLength="24"':'')+' stroke-dasharray="'+f1(d)+' 99999" stroke-dashoffset="'+f1(-u0)+'"'+(at||'')+'/>';};
+  const seg=(h1,h2,col,w,at,o,op)=>{const ln=G.lane(o||0),p=((h1-12)%24+24)%24,l=h2-h1,g=(p+l>24)?0:.05,
+    one=(a0,len)=>{const u0=ln.u(a0+g/2),d=Math.max(.01,ln.u(a0+len-g/2)-u0);return '<path d="'+ln.d+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"'+(ln.pl?' pathLength="24"':'')+' stroke-dasharray="'+f1(d)+' 99999" stroke-dashoffset="'+f1(-u0)+'"'+(op!=null?' stroke-opacity="'+op+'"':'')+(at||'')+'/>';};
     return p+l>24?one(p,24-p)+one(0,p+l-24):one(p,l);};
   const Wd=M.W;
   if(Wd.s>0&&Wd.e<1440)s+=seg(Wd.e/60,24+Wd.s/60,'var(--dlnt)',W);
@@ -7240,11 +7242,34 @@ function dlDial(M){
       s+=seg(a1,a2,col,(cur||sel)?4:4.5,at,lo);
     });
   });
-  for(let h=0;h<24;h++){const q=G.at(((h-12)%24+24)%24),big=h%3===0,o=W/2+3,i=o+(big?9:5);
+  if(rg!=='off'){
+    const nowH=M.nm/60,endH=nowH+12,Wd2=M.W,list=[];
+    const T=endH>24?dlModel(dstr(addDays(new Date(),1))):null;
+    M.blocks.forEach(b=>{if(!b.done)list.push({b:b,off:0,own:true});});
+    if(T)T.blocks.forEach(b=>{if(!b.done)list.push({b:b,off:24,own:false});});
+    const win=(a,z)=>{const x=Math.max(a,nowH),y=Math.min(z,endH);return y>x?[x,y]:null;};
+    const atOf=b=>' data-act="dl-sel" data-id="'+esc(b.id)+'" tabindex="0" role="button" aria-label="'+esc(b.t)+', '+hmS(b.s)+' à '+hmS(b.e)+'"';
+    const bc=b=>b.k==='rv'?'var(--li)':'var(--dltk)';
+    const nights=[];[0,24].forEach(off=>{if(Wd2.s>0)nights.push([off,off+Wd2.s/60]);if(Wd2.e<1440)nights.push([off+Wd2.e/60,off+24]);});
+    if(rg==='a'){
+      const lc=W/2+4+gx+LW/2,rel=h=>12+2*(h-nowH);
+      s+=seg(12,36,'var(--line)',LW,' style="pointer-events:none"',lc,.5);
+      nights.forEach(n=>{const w=win(n[0],n[1]);if(w)s+=seg(rel(w[0]),rel(w[1]),'var(--dlnt)',LW,' style="pointer-events:none"',lc,.7);});
+      list.forEach(x=>{const w=win(x.b.s/60+x.off,x.b.e/60+x.off);if(w)s+=seg(rel(w[0]),rel(w[1]),bc(x.b),LW-1,x.own?atOf(x.b):' style="pointer-events:none"',lc,x.b.k==='rv'?.8:.5);});
+      [0,3,6,9].forEach(k=>{const q=G.at(2*k),a=lc-LW/2-1,z=lc+LW/2+1;s+='<line x1="'+f1(q.x+q.nx*a)+'" y1="'+f1(q.y+q.ny*a)+'" x2="'+f1(q.x+q.nx*z)+'" y2="'+f1(q.y+q.ny*z)+'" stroke="var(--fg)" stroke-opacity="'+(k?.35:.9)+'" stroke-width="'+(k?1:2)+'" style="pointer-events:none"/>';});
+    }else{
+      s+=seg(nowH,endH,'var(--paper)',W+3,' style="pointer-events:none"',0,.0);
+      s+=seg(endH,nowH+24,'var(--paper)',W+3,' style="pointer-events:none"',0,.68);
+      const lc=W/2+4+gx+3;
+      s+=seg(nowH,endH,'var(--li)',6,' style="pointer-events:none"',lc,.3);
+      list.forEach(x=>{const w=win(x.b.s/60+x.off,x.b.e/60+x.off);if(w)s+=seg(w[0],w[1],bc(x.b),6,x.own?atOf(x.b):' style="pointer-events:none"',lc,x.b.k==='rv'?1:.6);});
+    }
+  }
+  for(let h=0;h<24;h++){const q=G.at(((h-12)%24+24)%24),big=h%3===0,o=W/2+3+ro,i=o+(big?9:5);
     s+='<line x1="'+f1(q.x+q.nx*o)+'" y1="'+f1(q.y+q.ny*o)+'" x2="'+f1(q.x+q.nx*i)+'" y2="'+f1(q.y+q.ny*i)+'" stroke="var(--muted)" stroke-width="'+(big?1.6:1)+'"/>';
     if(big)s+='<text x="'+f1(q.x+q.nx*(i+13))+'" y="'+f1(q.y+q.ny*(i+13)+5)+'" text-anchor="middle" font-size="13" fill="var(--muted)">'+pad(h)+'</text>';}
   const nh=(((M.nm/60-12)%24)+24)%24,n=G.at(nh);
-  s+='<line x1="'+f1(n.x-n.nx*(W/2+6))+'" y1="'+f1(n.y-n.ny*(W/2+6))+'" x2="'+f1(n.x+n.nx*(W/2+14))+'" y2="'+f1(n.y+n.ny*(W/2+14))+'" stroke="var(--gred)" stroke-width="3.5" stroke-linecap="round"/><circle cx="'+f1(n.x+n.nx*(W/2+14))+'" cy="'+f1(n.y+n.ny*(W/2+14))+'" r="5" fill="var(--gred)" stroke="var(--paper)" stroke-width="1.5"/>';
+  s+='<line x1="'+f1(n.x-n.nx*(W/2+6))+'" y1="'+f1(n.y-n.ny*(W/2+6))+'" x2="'+f1(n.x+n.nx*(W/2+14+ro))+'" y2="'+f1(n.y+n.ny*(W/2+14+ro))+'" stroke="var(--gred)" stroke-width="3.5" stroke-linecap="round"/><circle cx="'+f1(n.x+n.nx*(W/2+14+ro))+'" cy="'+f1(n.y+n.ny*(W/2+14+ro))+'" r="5" fill="var(--gred)" stroke="var(--paper)" stroke-width="1.5"/>';
   const sel=ui.dlSel&&M.blocks.find(b=>b.id===ui.dlSel&&(!M.cur||b.id!==M.cur.id));
   const tx=(y,sz,wt,fill,t)=>'<text x="200" y="'+y+'" text-anchor="middle" font-size="'+sz+'" font-weight="'+wt+'" fill="'+fill+'">'+esc(t)+'</text>';
   if(sel)return s+tx(176,12,600,'var(--li)',hmS(sel.s)+' – '+hmS(sel.e))+tx(222,40,600,'var(--fg)',hmS(M.nm))+tx(250,14,500,'var(--fg)',trunc(sel.t,24))+tx(270,13,400,'var(--muted)',fmtMin(sel.e-sel.s))+'</svg>';
@@ -7265,7 +7290,7 @@ function dlCard(){
   }
   const sel=ui.dlSel&&M.blocks.find(b=>b.id===ui.dlSel&&(!M.cur||b.id!==M.cur.id));
   const rw=(b,c)=>'<div class="dlrow'+(c?' sel':'')+'"><span class="dlh"><b>'+hmS(b.s)+'</b>'+hmS(b.e)+'</span><span class="dln">'+esc(b.t)+'<small>'+(b.k==='rv'?'<i class="dld rv"></i>Rendez-vous'+(b.sub?' · '+esc(b.sub):''):'<i class="dld tk"></i>Tâche · '+fmtMin(b.e-b.s))+(b.done?' · terminé':'')+'</small></span>'+(b.done?'<span></span>':'<button type="button" class="dlic" data-act="'+act(b)+'" aria-label="Démarrer : '+esc(b.t)+'">'+ico('play')+'</button>')+'</div>';
-  h+='<div class="dlg"><div class="dlsvg">'+dlDial(M)+'<div class="dlleg"><span><i style="background:var(--li)"></i>Rendez-vous</span><span><i style="background:var(--dltk)"></i>Tâches</span><span><i class="dlfa"></i>Fait</span><span><i style="background:var(--paper);border:1px solid var(--line)"></i>Libre</span><span><i style="background:var(--dlnt)"></i>Nuit</span><span><i style="background:var(--gred);height:4px;border-radius:2px;vertical-align:2px"></i>Maintenant</span></div>'+liveBlock(day)+'</div>'
+  h+='<div class="dlg"><div class="dlsvg">'+dlDial(M)+'<div class="dlleg"><span><i style="background:var(--li)"></i>Rendez-vous</span><span><i style="background:var(--dltk)"></i>Tâches</span><span><i class="dlfa"></i>Fait</span><span><i style="background:var(--paper);border:1px solid var(--line)"></i>Libre</span><span><i style="background:var(--dlnt)"></i>Nuit</span><span><i style="background:var(--gred);height:4px;border-radius:2px;vertical-align:2px"></i>Maintenant</span></div>'+(dlRingMode()==='a'?'<p class="hint" style="margin:6px 0 0">Couloir extérieur : de maintenant à +12 h, sur un tour complet (le haut est maintenant, le bas est dans 6 h). Les repères marquent +3 h, +6 h et +9 h.</p>':dlRingMode()==='b'?'<p class="hint" style="margin:6px 0 0">Ce qui est hors des 12 prochaines heures est estompé. Le fin couloir extérieur souligne la fenêtre active.</p>':'')+liveBlock(day)+'</div>'
     +'<div class="dlls"><div class="dlsh"><span class="dlk">MA JOURNÉE EN BLOCS</span>'+(M.doneN?'<span class="dldone">'+ico('ck')+plr(M.doneN,'bloc fait','blocs faits')+'</span>':'')+'</div>'
     +tbBlocks(tbCompute(day),{play:1,cur:ui.dlSel||(M.cur&&M.cur.id)||''})+'</div></div>'
     +'<div class="dlft"><button type="button" class="dlall" data-act="dl-all">Ouvrir le planning '+ico('arrow')+'</button></div></section>';
@@ -7290,6 +7315,7 @@ Object.assign(handlers,{
   'mprio-set':b=>{syncModel(b.dataset.id,{prio:b.dataset.v});render();},
   'qa-prio':b=>{ui.qaPrio=b.dataset.v;render();},
   'prio-pick':b=>{save('items',b.dataset.id,{prio:b.dataset.v},'update');ui.sheet=null;render();toast(PRN[b.dataset.v==='haute'||b.dataset.v==='basse'?b.dataset.v:'normale']+'.');},
+  'dl-ring':b=>{const v=b.dataset.v==='a'||b.dataset.v==='b'?b.dataset.v:'off';save('profile','me',Object.assign({},profile(),{dlRing:v}),'set');},
   'dl-shape':b=>{save('profile','me',Object.assign({},profile(),{dlShape:b.dataset.v==='sq'?'sq':'ci'}),'set');},
   'ls-tgl':()=>{const v=!profile().ls;save('profile','me',Object.assign({},profile(),{ls:v}),'set');setTimeout(()=>{lsSync();render();},0);toast(v?'Activé. Lance une tâche pour voir la fiche sur l’écran verrouillé.':'Désactivé.');},
   'dl-tgl':()=>{save('profile','me',Object.assign({},profile(),{dlOff:dlOn()}),'set');}
