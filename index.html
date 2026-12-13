@@ -5297,6 +5297,15 @@ function fxAfter(fx,pos){
     fxFloat('+1',h.x,h.y);
   }
 }
+function safeView(fn){
+  try{return fn();}
+  catch(e){
+    try{console.error(e);}catch(_){}
+    const m=String(e&&e.message||e),w=String(e&&e.stack||'').split('\n').slice(0,3).join(' | ');
+    ui.sheet=null;
+    return '<section class="panel pad" role="alert"><b>Cette page n’a pas pu s’afficher.</b><p class="hint">Rien n’est perdu : tes données sont intactes. Détail à transmettre : <code>'+esc(m)+'</code></p><p class="hint" style="word-break:break-all">'+esc(w)+'</p><div class="btns"><button type="button" class="btn primary" data-act="tab" data-t="aujourdhui">Retour à Aujourd’hui</button></div></section>';
+  }
+}
 function render(){
   ui._hasCtx=hasCtx();
   if(ui.sheet&&ui.sheet.type==='projet'){const nid=ui.sheet.id;if(!ui.page){ui._pgScroll=window.scrollY;ui._pgTop=1;}else if(ui.page.id!==nid)ui._pgTop=1;ui.page={id:nid,t:(ui.page&&ui.page.id===nid)?ui.page.t:Date.now()};ui.sheet=null;}
@@ -5308,12 +5317,12 @@ function render(){
   const pgOn=!!(ui.page&&ui.status==='ok');
   const isT=!pgOn&&ui.tab==='aujourdhui';let h=pgOn?banner():(isT?'<div class="dtlay">':'')+headerHtml(t)+(isT?'<div class="dtm">':'')+banner();
   if(ui.status==='loading')h+='<p class="loading">Chargement de ton plan…</p>';
-  else h+=pgOn?pjPage():ui.tab==='aujourdhui'?viewToday(t):ui.tab==='taches'?viewTaches(t):ui.tab==='habitudes'?viewHabits(t):ui.tab==='objectifs'?viewGoals(t):ui.tab==='gantt'?viewGantt(t):ui.tab==='synthese'?viewSynth(t):ui.tab==='victoires'?viewWins(t):ui.tab==='budget'?viewBudget(t):viewBilanAll(t);
+  else h+=safeView(()=>pgOn?pjPage():ui.tab==='aujourdhui'?viewToday(t):ui.tab==='taches'?viewTaches(t):ui.tab==='habitudes'?viewHabits(t):ui.tab==='objectifs'?viewGoals(t):ui.tab==='gantt'?viewGantt(t):ui.tab==='synthese'?viewSynth(t):ui.tab==='victoires'?viewWins(t):ui.tab==='budget'?viewBudget(t):viewBilanAll(t));
   h+=(isT?'</div></div>':'')+'<p class="sign">Designé par l’École du projet</p>';
   $('#main').innerHTML=h;
   {const mb=document.getElementById('me-btn');if(mb)mb.textContent=initials();}
   const hadSh=!!document.querySelector('#sheet .sheet');
-  $('#sheet').innerHTML=ui.sheet?sheetHtml():'';wrapSheet();
+  $('#sheet').innerHTML=ui.sheet?safeView(sheetHtml):'';wrapSheet();
   if(hadSh){const s0=document.querySelector('#sheet .sheet');if(s0)s0.classList.add('nan');}
   if(ui.sheet&&ui.sheet.anim)ui.sheet.anim=false;
   if(ui.status==='ok'&&!ui._pvDone){ui._pvDone=true;setTimeout(pvAuto,400);}
