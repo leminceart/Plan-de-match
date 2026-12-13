@@ -1274,14 +1274,14 @@ header.hrel{position:relative;padding-right:60px}header.hrel .srchbtn{position:a
 .pfmap text{fill:var(--fg)}.pfmap .mu{fill:var(--muted)}
 
 .pjm{container-type:inline-size;position:relative;width:100%;max-width:560px;margin:8px auto 4px;overflow:hidden}
-.pjm .dm{position:absolute;padding:0;border:0;background:transparent;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);cursor:pointer;font:inherit;color:var(--fg)}
-.pjm .dm[aria-pressed="true"]{background:var(--fg)}
-.pjm .di{position:absolute;inset:0;clip-path:polygon(50% 2.5%,97.5% 50%,50% 97.5%,2.5% 50%);display:flex;align-items:center;justify-content:center;text-align:center}
+.pjm .dm{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;font:inherit;color:var(--fg);pointer-events:none;-webkit-appearance:none;appearance:none}
+.pjm .dm[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:var(--fg);-webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);pointer-events:none}
+.pjm .di{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:auto;-webkit-clip-path:polygon(50% 2.5%,97.5% 50%,50% 97.5%,2.5% 50%);clip-path:polygon(50% 2.5%,97.5% 50%,50% 97.5%,2.5% 50%);display:flex;align-items:center;justify-content:center;text-align:center}
 .pjm .di>span{display:block;width:62%}
 .pjm .di b{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:11px;font-size:clamp(9px,3.1cqw,14px);line-height:1.22;overflow-wrap:break-word;hyphens:manual}
 .pjm .di small{display:block;margin-top:3px;font-size:9px;font-size:clamp(8px,2.6cqw,11px);line-height:1.2;opacity:.85}
-.pjm .t0{background:var(--track)}.pjm .t1{background:var(--line)}.pjm .tr{background:var(--gred);color:#fff}.pjm .tr small{letter-spacing:.05em}
-.pjm .dx{position:absolute;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--line);opacity:.55;pointer-events:none}
+.pjm .t0{background:linear-gradient(var(--track),var(--track)),var(--paper)}.pjm .t1{background:linear-gradient(var(--line),var(--line)),var(--paper)}.pjm .tr{background:var(--gred);color:#fff}.pjm .tr small{letter-spacing:.05em}
+.pjm .dx{position:absolute;-webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--line);opacity:.55;pointer-events:none}
 .pjmd{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}.pjmd b{display:block;font-size:15px}.pjmd small{display:block;color:var(--muted);font-size:12px;margin:2px 0 8px;line-height:1.5}
 </style>
 
