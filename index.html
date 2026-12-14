@@ -1270,19 +1270,37 @@ header.hrel{position:relative;padding-right:60px}header.hrel .srchbtn{position:a
 .pfx .chips{margin:6px 0}.pfw0{color:var(--muted);font-size:12px;margin:2px 0 6px}
 .pft{font-size:13px;margin:0 0 9px}.pft .hd{display:flex;justify-content:space-between;gap:8px}.pft .hd span:last-child{color:var(--muted)}
 .pfb{height:8px;background:var(--track);border-radius:2px;position:relative;margin-top:4px}.pfb i{position:absolute;left:0;top:0;height:100%;border-radius:2px;background:var(--li)}.pfb u{position:absolute;top:-2px;width:2px;height:12px;background:var(--fg)}
-.pfg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin-top:6px}.pfg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.pfg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin-top:6px}.pfg i{display:inline-block;width:9px;height:9px;transform:rotate(45deg);margin-right:6px}.pfsel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 6px 2px}.pfsel b{font-size:14px}.pfsel .rk{display:inline-block;min-width:20px;margin-right:6px;color:var(--muted)}.pfsel small{grid-column:1;color:var(--muted);font-size:12.5px}.pfsel .pjg{grid-column:2;grid-row:1/3}.pfsel.hint{display:block}
 .pfmap text{fill:var(--fg)}.pfmap .mu{fill:var(--muted)}
 
-.pjm{container-type:inline-size;position:relative;width:100%;max-width:560px;margin:8px auto 4px;overflow:hidden}
-.pjm .dm{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;font:inherit;color:var(--fg);pointer-events:none;-webkit-appearance:none;appearance:none}
-.pjm .dm[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:var(--fg);-webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);pointer-events:none}
-.pjm .di{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:auto;-webkit-clip-path:polygon(50% 2.5%,97.5% 50%,50% 97.5%,2.5% 50%);clip-path:polygon(50% 2.5%,97.5% 50%,50% 97.5%,2.5% 50%);display:flex;align-items:center;justify-content:center;text-align:center}
-.pjm .di>span{display:block;width:62%}
-.pjm .di b{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:11px;font-size:clamp(9px,3.1cqw,14px);line-height:1.22;overflow-wrap:break-word;hyphens:manual}
-.pjm .di small{display:block;margin-top:3px;font-size:9px;font-size:clamp(8px,2.6cqw,11px);line-height:1.2;opacity:.85}
-.pjm .t0{background:linear-gradient(var(--track),var(--track)),var(--paper)}.pjm .t1{background:linear-gradient(var(--line),var(--line)),var(--paper)}.pjm .tr{background:var(--gred);color:#fff}.pjm .tr small{letter-spacing:.05em}
-.pjm .dx{position:absolute;-webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--line);opacity:.55;pointer-events:none}
-.pjmd{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}.pjmd b{display:block;font-size:15px}.pjmd small{display:block;color:var(--muted);font-size:12px;margin:2px 0 8px;line-height:1.5}
+.pjm{container-type:inline-size;position:relative;width:100%;max-width:560px;margin:8px auto 4px}
+.pjm .dm{position:absolute;padding:0;border:0;background:none;font:inherit;color:var(--fg);cursor:pointer;pointer-events:none;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.pjm .dm>svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.pjm .pl{fill:var(--tf,var(--track));stroke:var(--bg);stroke-width:3px;vector-effect:non-scaling-stroke;pointer-events:auto}
+.pjm .rg{fill:none;stroke:var(--ring);stroke-width:5px;vector-effect:non-scaling-stroke;display:none;pointer-events:none}
+.pjm .dm[aria-pressed="true"] .rg{display:block}
+.pjm .dm:focus-visible .pl{stroke:var(--li)}
+.pjm .k0{--tf:var(--gred);color:var(--on-gred)}.pjm .k1{--tf:color-mix(in srgb,var(--fg) 88%,var(--paper));color:var(--paper)}.pjm .k2{--tf:var(--t2);color:var(--paper)}.pjm .k3{--tf:color-mix(in srgb,var(--fg) 15%,var(--paper));color:var(--fg)}
+.pjm .kp{--tf:transparent;color:var(--fg)}.pjm .kp .pl{stroke:var(--muted);stroke-width:1.5px;stroke-dasharray:5 4}
+.pjm .tx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;pointer-events:none}
+.pjm .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:11px;font-size:clamp(10px,3.15cqw,15px);line-height:1.14;overflow-wrap:break-word;hyphens:manual}
+.pjm .sb{font-size:9.5px;font-size:clamp(9px,2.5cqw,12px);line-height:1.15;opacity:.85;font-weight:500}
+.pjm .hr .tx{width:52%;gap:3px}.pjm .hr .nm{font-size:clamp(15px,5.5cqw,26px);-webkit-line-clamp:4;line-height:1.1}.pjm .hr .sb{font-size:clamp(11px,3cqw,15px)}
+.pjm .eb{font-size:8px;font-size:clamp(8px,2.2cqw,11px);letter-spacing:.12em;font-weight:800;text-transform:uppercase;line-height:1.2}
+.pjm .ic{width:clamp(14px,4.2cqw,22px);height:clamp(14px,4.2cqw,22px);fill:none;stroke:currentColor;stroke-width:1.3}
+.pjm .rl{display:block;width:34px;height:1.5px;background:currentColor;opacity:.7}
+.pjmd{padding:10px 4px 2px}.pjmt{display:flex;gap:8px;align-items:flex-start}.pjmt svg{width:14px;height:14px;flex:none;margin-top:3px}.pjmt b{font-size:16px;line-height:1.25}
+.pjmd small{display:block;color:var(--muted);font-size:12.5px;margin:6px 0 0 22px;line-height:1.5}
+.pjbar{height:4px;background:var(--track);border-radius:2px;margin:10px 0 0 22px;position:relative}.pjbar i{position:absolute;left:0;top:0;bottom:0;background:var(--fg);opacity:.85;border-radius:2px}
+.pjab{display:flex;gap:8px;margin:12px 0 2px 22px}
+.pjg{position:relative;font:inherit;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1.5px solid currentColor;background:transparent;color:var(--fg);border-radius:2px;cursor:pointer}.pjg::after{content:"";position:absolute;inset:-9px -4px}
+.pjal{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;padding:10px 12px 10px 2px}
+.pjad{position:relative;width:96px;height:96px;border:0;background:none;padding:0;color:var(--warn);cursor:pointer}.pjad svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}.pjad polygon{fill:var(--warn-l);stroke:var(--warn);stroke-width:3px;vector-effect:non-scaling-stroke}
+.pjad span{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.pjad b{font-size:17px;letter-spacing:-.02em;line-height:1}.pjad small{font-size:8.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-top:3px}
+.pjat b{display:block;font-size:16px;line-height:1.25}.pjat small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}.pjat .pjab{margin:10px 0 0}
+:root{--on-gred:#fff;--ring:#e8b24a;--t2:color-mix(in srgb,var(--fg) 66%,var(--paper))}
+:root[data-theme="dark"]{--on-gred:#2a0b09;--t2:color-mix(in srgb,var(--fg) 58%,var(--paper))}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--on-gred:#2a0b09;--t2:color-mix(in srgb,var(--fg) 58%,var(--paper))}}
 </style>
 
 <script>
@@ -2204,33 +2222,55 @@ function pjPage(){
   h+='<div class="pjband" data-s="suivi"><div class="pjch k4"><b>Suivi</b><small>Le tableau de bord du projet</small></div>'+pjSuivi(p,id)+'</div></div>';
   return h;
 }
+function pjShort(t){
+  let x=String(t||'').replace(/^\s*Projet\s+(?:de la |de l[’']|d[’']|du |des |de |à )?/i,'').trim()||String(t||'');
+  x=x.split(/[,;:]| par | pour | à | en /)[0].trim()||x;
+  x=x.charAt(0).toUpperCase()+x.slice(1);
+  if(x.length>30){const c=x.slice(0,30),i=c.lastIndexOf(' ');x=(i>10?c.slice(0,i):c)+'…';}
+  return x;
+}
+function pjLat(n,hero){
+  const c=[];
+  if(n===1)return{c:[[1.5,.5,1]],H:1};
+  if(hero){c.push([1,1,2]);}
+  for(let j=0;c.length<n&&j<80;j++){
+    const y=.5+j*.5,xs=j%2===0?[.5,1.5,2.5]:[1,2];
+    for(const x of xs){if(c.length>=n)break;if(!hero||Math.abs(x-1)+Math.abs(y-1)>=1.5-1e-6)c.push([x,y,1]);}
+  }
+  return{c:c,H:Math.max.apply(null,c.map(q=>q[1]+q[2]/2))};
+}
 function pjMosaic(pk,k,RK){
   const rank={};RK.forEach((x,i)=>{rank[x.id]=i;});
   const L=pk.slice().sort((a,b)=>(rank[a.id]==null?999:rank[a.id])-(rank[b.id]==null?999:rank[b.id]));
-  const n=L.length,top=RK.length?RK[0].id:null;
-  const S=[];
-  if(n<3){for(let i=0;i<n;i++)S.push([i,0]);}
-  else{const pat=[[0,0],[1,0],[.5,1]];let r=0;while(S.length<n+1){if(r%2===0){S.push([0,r]);S.push([1,r]);}else S.push([.5,r]);r++;}
-    const pos=[[.5,1]];S.forEach(x=>{if(!(x[0]===.5&&x[1]===1))pos.push(x);});S.length=0;pos.slice(0,n).forEach(x=>S.push(x));}
-  const rows=S.reduce((m,x)=>Math.max(m,x[1]),0)+1,H=200/(rows+1),T=100/(rows+1);
+  const n=L.length,top=RK.length?RK[0].id:null,hero=n>=2&&L[0].id===top;
+  const G=pjLat(n,hero),Hd=G.H;
   const sel=(ui.pjMo&&ui.pjMo[k]&&L.some(p=>p.id===ui.pjMo[k]))?ui.pjMo[k]:L[0].id;
-  let h='<div class="pjm" style="aspect-ratio:4/'+(rows+1)+'" role="group" aria-label="Projets">';
-  const used={};S.forEach(x=>{used[x[0]+'_'+x[1]]=1;});
-  for(let r=0;r<rows;r++){
-    if(r%2===1){[-.5,1.5].forEach(c=>{h+='<span class="dx" aria-hidden="true" style="left:'+c*50+'%;top:'+r*T+'%;width:50%;height:'+H+'%"></span>';});}
-    else[0,1].forEach(c=>{if(!used[c+'_'+r])h+='<span class="dx" aria-hidden="true" style="left:'+c*50+'%;top:'+r*T+'%;width:50%;height:'+H+'%"></span>';});}
+  let h='<div class="pjm" style="aspect-ratio:3/'+Hd+'" role="group" aria-label="Projets">';
   L.forEach((p,i)=>{
-    const st=pjStatus(p),xy=S[i],red=p.id===top&&i===0,pc=Math.round(pjProg(p)*100);
-    const sub=red?'À TRAITER EN PREMIER':st.alert?'En alerte':st.late?'En retard':(p.end?'Fin '+fmtDate(p.end):(pc?pc+' %':'Dans les temps'));
-    h+='<button type="button" class="dm" data-act="pjm-sel" data-k="'+k+'" data-id="'+p.id+'" aria-pressed="'+(p.id===sel)+'" aria-label="'+esc(p.title)+', '+esc(st.t)+'" style="left:'+xy[0]*50+'%;top:'+xy[1]*T+'%;width:50%;height:'+H+'%"><span class="di '+(red?'tr':(i%2?'t1':'t0'))+'"><span><b>'+esc(trunc(p.title,40))+'</b><small>'+esc(sub)+'</small></span></span></button>';
+    const st=pjStatus(p),c=G.c[i],isH=hero&&i===0,r=rank[p.id]==null?999:rank[p.id],F=RK.find(x=>x.id===p.id),pc=Math.round(pjProg(p)*100);
+    const tone=(isH||(!hero&&r===0&&p.id===top))?'k0':(F&&F.v==='p')?'kp':r<=2?'k1':r<=4?'k2':'k3';
+    const sub=st.alert?'En alerte':st.late?'En retard':(p.end?'Fin '+fmtDate(p.end):(pc?pc+' %':'Dans les temps'));
+    const sz=c[2],pts='50,0 100,50 50,100 0,50';
+    h+='<button type="button" class="dm '+tone+(isH?' hr':'')+'" data-act="pjm-sel" data-k="'+k+'" data-id="'+p.id+'" aria-pressed="'+(p.id===sel)+'" aria-label="'+esc(p.title)+', '+esc(st.t)+'" style="left:'+((c[0]-sz/2)/3*100).toFixed(3)+'%;top:'+((c[1]-sz/2)/Hd*100).toFixed(3)+'%;width:'+(sz/3*100).toFixed(3)+'%;height:'+(sz/Hd*100).toFixed(3)+'%">'
+     +'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="pl" points="'+pts+'"/><polygon class="rg" points="50,4 96,50 50,96 4,50"/></svg>'
+     +'<span class="tx">'+(isH?'<span class="eb">À traiter<br>en premier</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.5 22.5,12 12,22.5 1.5,12"/><polygon points="12,7.5 16.5,12 12,16.5 7.5,12"/></svg>':'')
+     +'<b class="nm">'+esc(pjShort(p.title))+'</b>'+(isH?'<i class="rl"></i>':'')+'<small class="sb">'+esc(sub)+'</small></span></button>';
   });
   h+='</div>';
   const q=mem.projets[sel]?Object.assign({id:sel},mem.projets[sel]):L[0],st=pjStatus(q),j=q.jal||[],id=q.id,pcx=Math.round(pjProg(q)*100),ro=q.roleId&&mem.roles[q.roleId]?mem.roles[q.roleId]:null;
-  const F=RK.find(x=>x.id===id);
-  h+='<div class="pjmd"><b>'+esc(q.title)+'</b><small>'+(q.code?esc(q.code)+' · ':'')+(ro?'Rôle : '+esc(ro.title)+' · ':'')+'<span class="rpst'+(st.alert?' alert':st.late?' late':'')+'">'+st.t+'</span>'+(st.L&&st.L.late?' · retard '+st.L.pct+' %':'')+(j.length?' · '+j.filter(x=>x.ok).length+'/'+j.length+' jalons':'')+(q.end?' · fin '+esc(fmtDate(q.end)):'')+(pcx?' · '+pcx+' % fait':'')+(F?'<br>Pilotage : '+PFV[F.v]+' · score '+pfN(F.s):'')+'</small><div class="pjrb"><button type="button" class="pjrf" data-act="pj-page" data-id="'+id+'" data-v="fiche">Fiche</button><button type="button" data-act="pj-page" data-id="'+id+'" data-v="plan">Plan</button></div></div>';
+  const F=RK.find(x=>x.id===id),mk=(id===top&&hero)||(F&&F.v==='a')?'var(--gred)':'var(--fg)';
+  h+='<div class="pjmd"><div class="pjmt"><svg viewBox="0 0 14 14" aria-hidden="true"><polygon points="7,.5 13.5,7 7,13.5 .5,7" style="fill:'+mk+'"/></svg><b>'+esc(q.title)+'</b></div>'
+   +'<small>'+(q.code?esc(q.code)+' · ':'')+(ro?'Rôle : '+esc(ro.title)+' · ':'')+'<span class="rpst'+(st.alert?' alert':st.late?' late':'')+'">'+st.t+'</span>'+(st.L&&st.L.late?' · retard '+st.L.pct+' %':'')+(j.length?' · '+j.filter(x=>x.ok).length+'/'+j.length+' jalons':'')+(q.end?' · fin '+esc(fmtDate(q.end)):'')+(pcx?' · '+pcx+' % fait':'')+(F?'<br>Pilotage : '+PFV[F.v]+' · score '+pfN(F.s):'')+'</small>'
+   +(pcx?'<div class="pjbar" aria-hidden="true"><i style="width:'+pcx+'%"></i></div>':'')
+   +'<div class="pjab"><button type="button" class="pjg" data-act="pj-page" data-id="'+id+'" data-v="fiche">Fiche</button><button type="button" class="pjg" data-act="pj-page" data-id="'+id+'" data-v="plan">Plan</button></div></div>';
   return h;
 }
-
+function pjAlertCard(p){
+  const st=pjStatus(p),j=p.jal||[],id=p.id,pct=st.L&&st.L.late?st.L.pct+' %':'Alerte';
+  return '<div class="pjal"><button type="button" class="pjad" data-act="pj-page" data-id="'+id+'" data-v="fiche" aria-label="Ouvrir la fiche : '+esc(p.title)+'"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,3 97,50 50,97 3,50"/></svg><span><b>'+pct+'</b><small>retard</small></span></button>'
+   +'<div class="pjat"><b>'+esc(p.title)+'</b><small>'+(p.code?esc(p.code)+' · ':'')+(j.length?j.filter(x=>x.ok).length+'/'+j.length+' jalons':'Projet')+(p.end?' · fin '+esc(fmtDate(p.end)):'')+'</small>'
+   +'<div class="pjab"><button type="button" class="pjg" data-act="pj-page" data-id="'+id+'" data-v="fiche">Fiche</button><button type="button" class="pjg" data-act="pj-page" data-id="'+id+'" data-v="plan">Plan</button></div></div></div>';
+}
 function rpPanel(){
   const R=roleList().filter(r=>ui.ctx==='tout'||ctxOfE(r)===ui.ctx),P=projList().filter(p=>ui.ctx==='tout'||ctxOfE(p)===ui.ctx);
   let h='<section class="sec"><div class="sec-h"><h2>Rôles et projets</h2><span class="aux">'+(R.length+P.length)+'</span></div>';
@@ -2238,7 +2278,7 @@ function rpPanel(){
   else{
     const ks=Object.keys(CTX).filter(k=>ui.ctx==='tout'||k===ui.ctx),PFR=pfRows();
     const AL=pjaTop()?P.filter(p=>pjStatus(p).alert).sort((x,y)=>pjaLate(y).pct-pjaLate(x).pct):[],alid={};AL.forEach(p=>{alid[p.id]=1;});
-    if(AL.length)h+='<div class="pjz" role="region" aria-label="Zone d’alerte"><div class="pjzh">'+ico('warn')+'<b>Zone d’alerte</b><span>'+AL.length+(AL.length>1?' projets dépassent':' projet dépasse')+' leur seuil de retard</span></div><div class="rpg" data-n="'+Math.min(3,AL.length)+'">'+AL.map(p=>'<div class="panel pjzp">'+pjRowCard(p)+'</div>').join('')+'</div></div>';
+    if(AL.length)h+='<div class="pjz" role="region" aria-label="Zone d’alerte"><div class="pjzh">'+ico('warn')+'<b>Zone d’alerte</b><span>'+AL.length+(AL.length>1?' projets dépassent':' projet dépasse')+' leur seuil de retard</span></div><div class="rpg" data-n="'+Math.min(3,AL.length)+'">'+AL.map(p=>'<div class="panel pjzp">'+pjAlertCard(p)+'</div>').join('')+'</div></div>';
     h+='<div class="rpg" data-n="'+ks.length+'">'+ks.map(k=>{
       const pk=P.filter(p=>ctxOfE(p)===k&&!alid[p.id]),rk=R.filter(r=>ctxOfE(r)===k);
       let c='<div class="rpc"><div class="rpch"><span class="cx cx-'+k+'">'+CTX[k]+'</span><span class="rpcn">'+(pk.length?plr(pk.length,'projet'):'Aucun projet')+(rk.length?' · '+plr(rk.length,'rôle'):'')+'</span></div><div class="panel">';
@@ -4853,14 +4893,32 @@ function pfAuto(x){
 const pfN=n=>(Math.round(n*10)/10).toString().replace('.',',');
 function pfEcart(x){const g=x.rec-x.h;if(x.susp)return 'Projet suspendu';return g>=1?'Manque '+pfN(g)+' h cette semaine':g<=-1?'Trop : '+pfN(-g)+' h de plus que prévu':'Temps juste';}
 function pfDate(x){const d=x.U.d;return d==null?'Sans échéance':d<0?'Échéance dépassée de '+(-d)+' j':d===0?'Échéance aujourd’hui':'Échéance dans '+d+' j';}
+const PFD={a:'var(--gred)',m:'color-mix(in srgb,var(--fg) 72%,var(--paper))',d:'var(--warn)',p:'var(--muted)'};
 function pfMap(R){
-  let g='<line x1="190" y1="8" x2="190" y2="188" stroke="var(--line)" stroke-dasharray="3 3"/><line x1="24" y1="98" x2="372" y2="98" stroke="var(--line)" stroke-dasharray="3 3"/>'
-  +'<text class="mu" x="28" y="20" font-size="11">Fort enjeu, faible rentabilité</text><text class="mu" x="368" y="20" font-size="11" text-anchor="end">Fort enjeu, rentable</text>'
-  +'<text class="mu" x="28" y="186" font-size="11">À questionner</text><text class="mu" x="368" y="186" font-size="11" text-anchor="end">Rentable, peu stratégique</text><text class="mu" x="198" y="205" font-size="11" text-anchor="middle">Rentabilité</text>';
-  R.forEach((x,k)=>{const cx=24+x.r*34.8,cy=188-x.e*18,rd=7+x.u*.8;
-    g+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+rd.toFixed(1)+'" fill="'+PFC[x.v]+'" fill-opacity=".85" stroke="'+(ui.pfSel===x.id?'var(--fg)':'none')+'" stroke-width="1.6" data-act="pf-sel" data-id="'+x.id+'" style="cursor:pointer"/>'
-     +'<text x="'+cx.toFixed(1)+'" y="'+(cy+4).toFixed(1)+'" font-size="11" font-weight="700" text-anchor="middle" style="pointer-events:none;fill:#fff">'+(k+1)+'</text>';});
-  return '<svg class="pfmap" viewBox="0 0 380 212" width="100%" role="img" aria-label="Carte des projets : enjeu en hauteur, rentabilité en largeur, taille selon l’urgence">'+g+'</svg>';
+  const W=380,H=430,m={l:30,r:8,t:12,b:30},pw=W-m.l-m.r,ph=H-m.t-m.b;
+  const X=r=>m.l+pw*(r/10),Y=e=>m.t+ph*(1-e/10),S=s=>26+Math.max(0,Math.min(10,s))*6.2;
+  const pts=R.map((x,k)=>({x:x,k:k,px:X(x.r),py:Y(x.e),h:S(x.s)/2}));
+  for(let it=0;it<200;it++){
+    for(let a=0;a<pts.length;a++)for(let b=a+1;b<pts.length;b++){const A=pts[a],B=pts[b];let dx=B.px-A.px,dy=B.py-A.py;const dist=Math.abs(dx)+Math.abs(dy),need=A.h+B.h+3;
+      if(dist<need){if(dist<.01){dx=1;dy=.3;}const f=(need-dist)/2/(Math.abs(dx)+Math.abs(dy));A.px-=dx*f;A.py-=dy*f;B.px+=dx*f;B.py+=dy*f;}}
+    pts.forEach(q=>{q.px=Math.min(W-m.r-q.h,Math.max(m.l+q.h,q.px));q.py=Math.min(H-m.b-q.h,Math.max(m.t+q.h,q.py));});
+  }
+  const ql=(x,y,t,a)=>'<text class="mu" x="'+x+'" y="'+y+'" font-size="9" font-weight="700" letter-spacing=".07em" text-anchor="'+a+'">'+t+'</text>';
+  let g='<line x1="'+X(5)+'" y1="'+m.t+'" x2="'+X(5)+'" y2="'+(H-m.b)+'" stroke="var(--line)" stroke-dasharray="4 4"/><line x1="'+m.l+'" y1="'+Y(5)+'" x2="'+(W-m.r)+'" y2="'+Y(5)+'" stroke="var(--line)" stroke-dasharray="4 4"/>'
+   +ql(m.l+2,m.t+9,'FORT ENJEU · PEU RENTABLE','start')+ql(W-m.r-2,m.t+9,'FORT ENJEU · RENTABLE','end')+ql(m.l+2,H-m.b-5,'À QUESTIONNER','start')+ql(W-m.r-2,H-m.b-5,'RENTABLE · PEU STRATÉGIQUE','end')
+   +'<text class="mu" x="'+(m.l+pw/2)+'" y="'+(H-8)+'" font-size="10.5" text-anchor="middle">Rentabilité →</text><text class="mu" transform="translate(10 '+(m.t+ph/2)+') rotate(-90)" font-size="10.5" text-anchor="middle">Enjeu stratégique →</text>';
+  pts.slice().sort((a,b)=>(ui.pfSel===a.x.id)-(ui.pfSel===b.x.id)).forEach(q=>{
+    const x=q.x,h=q.h,on=ui.pfSel===x.id,pause=x.v==='p',on2=x.v==='a';
+    g+='<g data-act="pf-sel" data-id="'+x.id+'" style="cursor:pointer" role="button" aria-label="'+esc(x.p.title)+', rang '+(q.k+1)+'"><polygon points="'+q.px+','+(q.py-h)+' '+(q.px+h)+','+q.py+' '+q.px+','+(q.py+h)+' '+(q.px-h)+','+q.py+'" style="fill:'+(pause?'var(--paper)':PFD[x.v])+';stroke:'+(on?'var(--ring)':(pause?'var(--muted)':'var(--bg)'))+';stroke-width:'+(on?4:2)+'" '+(pause?'stroke-dasharray="4 3"':'')+'/>'
+     +'<text x="'+q.px.toFixed(1)+'" y="'+(q.py+h*.17).toFixed(1)+'" font-size="'+Math.max(12,h*.55).toFixed(1)+'" font-weight="800" text-anchor="middle" style="pointer-events:none;fill:'+(pause?'var(--muted)':on2?'var(--on-gred)':'var(--paper)')+'">'+(q.k+1)+'</text></g>';
+  });
+  return '<svg class="pfmap" viewBox="0 0 '+W+' '+H+'" width="100%" role="group" aria-label="Carte des projets : enjeu en hauteur, rentabilité en largeur, taille selon le score">'+g+'</svg>';
+}
+function pfMapSel(R){
+  const k=R.findIndex(x=>x.id===ui.pfSel);
+  if(k<0)return '<p class="pfsel hint">Touche un losange pour voir le projet.</p>';
+  const x=R[k];
+  return '<div class="pfsel"><b><span class="rk">'+(k+1)+'</span>'+esc(x.p.title)+'</b><small>'+PFV[x.v]+' · score '+pfN(x.s)+'</small><button type="button" class="pjg" data-act="pj-page" data-id="'+x.id+'" data-v="fiche">Ouvrir</button></div>';
 }
 function pfSection(){
   const R=pfRows(),W=pfW(),T=(W[0]+W[1]+W[2])||1,cap=pfCap();
@@ -4880,7 +4938,7 @@ function pfSection(){
     }
     return r;}).join('')+'</div>';
   h+='<div class="sec-h2"><h4>Où va ton temps cette semaine</h4><span class="aux">fait / recommandé</span></div><div class="panel">'+R.filter(x=>!x.susp).map(x=>'<div class="pft"><div class="hd"><span>'+esc(x.p.title)+'</span><span>'+pfN(x.h)+' h / '+pfN(x.rec)+' h</span></div><div class="pfb"><i style="width:'+Math.min(100,100*x.h/Math.max(x.rec,x.h,1)*.8).toFixed(1)+'%"></i><u style="left:'+Math.min(100,100*x.rec/Math.max(x.rec,x.h,1)*.8).toFixed(1)+'%"></u></div></div>').join('')+'<p class="hint" style="margin:6px 0 0">Le trait noir est le temps recommandé selon le score. La barre est le temps enregistré avec le minuteur.</p></div>';
-  h+='<div class="sec-h2"><h4>Carte</h4><span class="aux">enjeu, rentabilité, urgence</span></div><div class="panel" style="padding:6px">'+pfMap(R)+'<div class="pfg"><span><i style="background:var(--li)"></i>Accélérer</span><span><i style="background:var(--ok)"></i>Maintenir</span><span><i style="background:var(--warn)"></i>Déléguer</span><span><i style="background:var(--muted)"></i>Pause / arrêt</span></div><p class="hint" style="margin:6px 0 0">Le numéro du rond est le rang du classement. La taille suit l’urgence.</p></div>';
+  h+='<div class="sec-h2"><h4>Carte</h4><span class="aux">enjeu, rentabilité, score</span></div><div class="panel" style="padding:6px">'+pfMap(R)+pfMapSel(R)+'<div class="pfg">'+['a','m','d','p'].map(v=>'<span><i style="background:'+(v==='p'?'transparent;border:1.5px dashed var(--muted)':PFD[v])+'"></i>'+PFV[v]+'</span>').join('')+'</div><p class="hint" style="margin:6px 0 0">Le numéro est le rang du classement. Plus le losange est grand, plus le projet pèse (score).</p></div>';
   return h+'</section>';
 }
 
