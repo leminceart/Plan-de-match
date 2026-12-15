@@ -1347,6 +1347,17 @@ a.abt{display:inline-flex;align-items:center}
 .mvb{width:40px;min-height:40px;border:0;background:none;color:var(--fg);display:grid;place-items:center;padding:0;border-radius:4px}
 .mvb .ti{width:24px;height:24px;margin:0;opacity:1;stroke-width:2.4;vertical-align:0}
 .mvb.off{opacity:.22}
+
+.rvz{display:grid;gap:8px;margin:0 0 10px}
+.rol{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid var(--line2);background:none;color:var(--fg);font:inherit;cursor:pointer}.rol:last-child{border-bottom:0}.rol b{display:block;font-size:14.5px}.rol small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.rot{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1.2px solid currentColor;border-radius:2px;padding:2px 6px;color:var(--muted)}.rot.o{color:var(--ok)}.rot.w{color:var(--warn)}
+.rvk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}.rvkp{border:1px solid var(--line);border-radius:4px;background:var(--paper);padding:10px 6px;text-align:center}.rvkp b{display:block;font-size:22px;line-height:1.1}.rvkp small{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}.rvkp.w b{color:var(--warn)}.rvkp.o b{color:var(--ok)}
+.rom{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line2)}.rom:last-child{border-bottom:0}.rom b{display:block;font-size:14.5px}.rom small{display:block;color:var(--muted);font-size:12.5px}
+.rvd{width:34px;height:34px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);display:grid;place-items:center;background:var(--fg);color:var(--paper)}.rvd.l{background:var(--track);color:var(--fg)}.rvd .ti{width:16px;height:16px;margin:0;opacity:1;vertical-align:0}
+.rvh{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;padding:9px 12px;border-bottom:1px solid var(--line2)}.rvh:last-child{border-bottom:0}.rvh i{width:10px;height:10px;background:var(--fg);transform:rotate(45deg);margin:5px 2px 0}.rvh b{font-size:14px}.rvh small{display:block;color:var(--muted);font-size:12.5px}
+.rck{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid var(--line2);background:none;color:var(--fg);font:inherit;font-size:14.5px;cursor:pointer}.rck:last-child{border-bottom:0}
+.rck i{width:24px;height:24px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--muted);flex:none;position:relative}.rck i::before{content:"";position:absolute;inset:2px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--paper)}
+.rck.on i,.rck.on i::before{background:var(--li)}.rck.on i::after{content:"";position:absolute;left:9px;top:6px;width:5px;height:9px;border:solid var(--on-li);border-width:0 2px 2px 0;transform:rotate(45deg)}
 </style>
 
 <script>
@@ -1767,7 +1778,7 @@ const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 // ---------- état ----------
 const mem={items:{},quotas:{},agenda:{},reviews:{},profile:{},wins:{},budget:{},revues:{},models:{},habits:{},hlog:{},excuses:{},traces:{},notes:{},fnotes:{},cds:{},inbox:{},roles:{},projets:{},timer:{}};
 let items=[],byId=new Map(),kids=new Map();let hCache=null;
-const ui={tab:'aujourdhui',level:'week',keys:{},sheet:null,draft:{},qaCat:'tache',newCat:'tache',status:'loading',readOnly:false,canSample:false,aiBusy:false,confirmDel:null};
+const ui={rvLater:{},tab:'aujourdhui',level:'week',keys:{},sheet:null,draft:{},qaCat:'tache',newCat:'tache',status:'loading',readOnly:false,canSample:false,aiBusy:false,confirmDel:null};
 LEVELS.forEach(l=>{ui.keys[l]=keyOf(l,new Date());});
 ui.tMode='day';ui.pkey=weekKey(new Date());ui.focus=false;try{ui.focus=localStorage.getItem('pdm-focus')==='1';}catch(e){}
 ui.bLevel='week';ui.bkeys={};ui.rLevel='day';ui.rkeys={};ui.bKind='depense';
@@ -2094,6 +2105,68 @@ function mvCard(acts){
     else h+='<div class="mvq"><span></span><button type="button" class="abt" data-act="mv-reset">Remettre l’ordre auto</button></div>';
   }
   return h;
+}
+// ---------- Rôles : rythme de revue, suivi, rattachements ----------
+const RVJ={1:'lundi',2:'mardi',3:'mercredi',4:'jeudi',5:'vendredi',6:'samedi',0:'dimanche'},RVF={w:'Chaque semaine',m:'Chaque mois',q:'Chaque trimestre'},RVM={w:'hebdomadaire',m:'mensuelle',q:'trimestrielle'};
+function rvAddM(ds,n){const d=parseD(ds),x=new Date(d.getFullYear(),d.getMonth()+n,1),m=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(d.getDate(),m));return dstr(x);}
+function rvDue(r){const v=r&&r.rv;if(!v||!v.f)return '';const b=v.last||v.since||'';if(!ISO.test(b))return '';
+  if(v.f==='w'){const d0=addDays(parseD(b),4),dw=v.d==null?5:+v.d;for(let k=0;k<8;k++){const x=addDays(d0,k);if(x.getDay()===dw)return dstr(x);}}
+  return rvAddM(b,v.f==='m'?1:3);}
+function rvLate(r,t){const d=rvDue(r);return d?Math.round((parseD(t).getTime()-parseD(d).getTime())/864e5):null;}
+function rvLastDone(id){let m=0;items.forEach(i=>{if(i.rid===id&&i.level==='day'&&i.done&&!i.dropped){const x=i.doneAt||parseD(i.period).getTime();if(x>m)m=x;}});return m;}
+function rvIdle(r,t){const v=r.rv||{},a=rvLastDone(r.id),b=v.last&&ISO.test(v.last)?parseD(v.last).getTime():0,c=v.since&&ISO.test(v.since)?parseD(v.since).getTime():0,m=Math.max(a,b,c);return m?Math.floor((parseD(t).getTime()-m)/864e5):0;}
+function rvOn(r){return !!(r.rv&&r.rv.f&&r.rv.al!==false);}
+function rvAlerts(R,t){const out=[];R.forEach(r=>{if(!rvOn(r))return;const l=rvLate(r,t);
+  if(l!==null&&l>=3)out.push({r:r,t:'Revue en retard : '+r.title,x:plr(l,'jour','jours')+' de retard · revue '+RVM[r.rv.f]+(r.rv.f==='w'?' prévue chaque '+RVJ[r.rv.d==null?5:r.rv.d]:'')+'.',ic:'clock'});
+  else{const i=rvIdle(r,t);if(i>=21)out.push({r:r,t:'Rôle délaissé : '+r.title,x:'Aucune tâche faite ni revue depuis '+plr(i,'jour','jours')+'.',ic:'warn'});}});return out;}
+function rvBtns(id){return '<button type="button" class="abt f" data-act="rv-open" data-id="'+id+'">Faire la revue</button><button type="button" class="abt" data-act="rp-open" data-k="role" data-id="'+id+'">Fiche</button>';}
+function rvAlertBlock(R,t){const A=rvAlerts(R,t);if(!A.length)return '';return '<div class="rvz" role="region" aria-label="Rôles à surveiller">'+A.map(a=>alb('w',a.ic,esc(a.t),esc(a.x),rvBtns(a.r.id))).join('')+'</div>';}
+function rvToday(t){
+  if(t!==dstr(new Date()))return '';
+  const L=roleList().filter(r=>rvOn(r)&&(ui.ctx==='tout'||ctxOfE(r)===ui.ctx)).map(r=>({r:r,l:rvLate(r,t)})).filter(x=>x.l!==null&&x.l>=0&&x.l<3);
+  return L.map(x=>alb('i','cal','Revue du rôle '+(x.l?'à faire':'prévue aujourd’hui'),esc(x.r.title)+' · 5 minutes.','<button type="button" class="abt f" data-act="rv-open" data-id="'+x.r.id+'">Commencer</button>',{compact:true,role:'status'})).join('');
+}
+function rvChips(act,cur,attrs){const R=roleList();if(!R.length)return '<p class="hint">Aucun rôle pour l’instant.</p>';return '<div class="chips wrapc" role="group" aria-label="Rôle"><button type="button" data-act="'+act+'"'+attrs+' data-v="" aria-pressed="'+(!cur)+'">Aucun</button>'+R.map(r=>'<button type="button" data-act="'+act+'"'+attrs+' data-v="'+r.id+'" aria-pressed="'+(cur===r.id)+'">'+esc(trunc(r.title,26))+'</button>').join('')+'</div>';}
+function roSection(id,r){
+  const v=r.rv||{},f=v.f||'',t=dstr(new Date());
+  let h='<div class="sec-h2"><h4>Rythme de revue</h4></div><p class="hint" style="margin:0 0 6px">Un rôle n’a pas de fin : tu fixes à quelle cadence tu fais le point dessus.</p>';
+  h+='<div class="seg" style="grid-template-columns:repeat(3,1fr);margin-top:0" role="group" aria-label="Rythme">'+['w','m','q'].map(k=>'<button type="button" data-act="rv-freq" data-id="'+id+'" data-v="'+k+'" aria-pressed="'+(f===k)+'">'+RVF[k]+'</button>').join('')+'</div>';
+  if(!f)return h+'<p class="hint">Aucun rythme : le rôle n’est pas suivi par des revues.</p>';
+  if(f==='w')h+='<label class="lab">Jour de la revue</label><div class="dow" role="group" aria-label="Jour de la revue">'+MD.map(d=>'<button type="button" data-act="rv-dow" data-id="'+id+'" data-d="'+d+'" aria-pressed="'+((v.d==null?5:+v.d)===d)+'" aria-label="'+MDN[d]+'">'+MDL[d]+'</button>').join('')+'</div>';
+  h+='<div class="rrow"><div><b>Me prévenir si je la délaisse</b><small>Alerte dès 3 jours de retard</small></div><button type="button" class="tgl sq" data-act="rv-al" data-id="'+id+'" aria-pressed="'+(v.al!==false)+'" aria-label="Me prévenir si je la délaisse"></button></div>';
+  const l=rvLate(r,t),due=rvDue(r);
+  if(l!==null&&l>0&&!ui.rvLater[id])h+=alb('w','clock','Revue en retard de '+plr(l,'jour','jours'),(v.last?'Dernière revue le '+esc(fmtDate(v.last).replace(/\.$/,''))+'.':'Aucune revue pour l’instant.')+(f==='w'?' Prévue chaque '+RVJ[v.d==null?5:+v.d]+'.':''),'<button type="button" class="abt f" data-act="rv-open" data-id="'+id+'">Faire la revue</button><button type="button" class="abt" data-act="rv-later" data-id="'+id+'">Plus tard</button>',{compact:true});
+  else h+='<p class="hint">'+(due?'Prochaine revue : '+esc(fmtDate(due).replace(/\.$/,''))+'.':'')+'</p><div class="abtr"><button type="button" class="abt" data-act="rv-open" data-id="'+id+'">Faire la revue</button></div>';
+  return h;
+}
+function roLinked(id){
+  const M=Object.keys(mem.models).map(k=>Object.assign({id:k},mem.models[k])).filter(m=>m&&m.rid===id&&m.title),H=hAll(true).filter(x=>x.rid===id),t=dstr(new Date());
+  let h='<div class="sec-h2"><h4>Actions et habitudes</h4><span class="aux">'+(M.length+H.length)+'</span></div>';
+  if(!M.length&&!H.length)return h+'<p class="hint">Rattache une action récurrente ou une habitude à ce rôle depuis sa fiche : elle compte alors pour lui.</p>';
+  h+='<div class="panel">'+M.map(m=>{const it=mem.items['r_'+m.id+'_'+t],tg=it&&!it.dropped?(it.done?'<span class="rot o">Fait</span>':'<span class="rot w">Aujourd’hui</span>'):'';return '<button type="button" class="rol" data-act="open-model" data-id="'+m.id+'"><span><b>'+esc(m.title)+'</b><small>'+esc(daysTxt(m))+(m.active===false?' · en pause':'')+'</small></span>'+tg+'</button>';}).join('')
+   +H.map(x=>'<button type="button" class="rol" data-act="hedit" data-id="'+x.id+'"><span><b>'+esc(x.name)+'</b><small>Habitude · '+(x.mode==='days'?'jours choisis':x.mode==='times'?(x.times||3)+' fois par semaine':'tous les jours')+'</small></span></button>').join('')+'</div>';
+  return h;
+}
+function rvSuivi(id,r){
+  const v=r.rv||{},H=(r.rvh||[]).slice(),t=dstr(new Date()),lim=Date.now()-30*864e5;
+  const nd=items.filter(i=>i.rid===id&&i.level==='day'&&i.done&&!i.dropped&&((i.doneAt||parseD(i.period).getTime())>=lim)).length,l=rvLate(r,t),L0=H[0];
+  const miss=r.miss||[];
+  let h='<div class="sec-h2"><h4>Suivi · 30 derniers jours</h4></div><div class="rvk"><div class="rvkp o"><b>'+nd+'</b><small>Tâches faites</small></div><div class="rvkp"><b>'+(L0&&(L0.a||[]).length?(L0.h||[]).length+'/'+L0.a.length:'–')+'</b><small>Missions tenues</small></div><div class="rvkp'+(l!==null&&l>0?' w':'')+'"><b>'+(!v.f?'–':l!==null&&l>0?l+' j':'À jour')+'</b><small>'+(l!==null&&l>0?'Revue en retard':'Revue')+'</small></div></div>';
+  if(miss.length){h+='<div class="panel">'+miss.map(m=>{
+    const seen=H.filter(x=>(x.a||[]).indexOf(m)>=0).slice(0,4),k=seen.filter(x=>(x.h||[]).indexOf(m)>=0).length;let run=0;while(run<seen.length&&(seen[run].h||[]).indexOf(m)<0)run++;const bad=run>=2;
+    return '<div class="rom"><span class="rvd'+(bad?' l':'')+'">'+ico(bad?'warn':'ck')+'</span><span><b>'+esc(m)+'</b><small>'+(!seen.length?'Pas encore de revue':bad?'Non tenue '+run+' revues de suite':'Tenue '+k+' fois sur '+seen.length)+'</small></span></div>';}).join('')+'</div>';}
+  if(H.length)h+='<div class="sec-h2"><h4>Revues</h4><span class="aux">'+Math.min(3,H.length)+' dernières</span></div><div class="panel">'+H.slice(0,3).map(x=>'<div class="rvh"><i></i><span><b>'+esc(fmtDate(x.d))+'</b><small>'+((x.a||[]).length?(x.h||[]).length+' mission'+((x.h||[]).length>1?'s':'')+' sur '+x.a.length:'Revue faite')+(x.n?' · « '+esc(trunc(x.n,60))+' »':'')+'</small></span></div>').join('')+'</div>';
+  return h;
+}
+function sheetRrev(){
+  const S=ui.sheet,r=mem.roles[S.id];if(!r)return head('Revue','Revue')+'<p class="hint">Ce rôle n’existe plus.</p></div>';
+  const miss=r.miss||[],F=ui.rvF&&ui.rvF.id===S.id?ui.rvF:(ui.rvF={id:S.id,h:[]}),nx=(()=>{const x=Object.assign({},r.rv||{},{last:dstr(new Date())});return rvDue({rv:x});})();
+  let h=head('Revue du rôle',r.title)+'<h3>'+esc(r.title)+'</h3>';
+  if(miss.length)h+='<div class="sec-h2"><h4>Missions tenues cette fois</h4><span class="aux">'+F.h.length+' sur '+miss.length+'</span></div><div class="panel">'+miss.map((m,i)=>'<button type="button" class="rck'+(F.h.indexOf(i)>=0?' on':'')+'" data-act="rv-tog" data-i="'+i+'" role="checkbox" aria-checked="'+(F.h.indexOf(i)>=0)+'"><i></i><span>'+esc(m)+'</span></button>').join('')+'</div>';
+  else h+='<p class="hint">Ce rôle n’a pas encore de missions. Ajoute-en dans sa fiche pour suivre ce que tu tiens d’une revue à l’autre.</p>';
+  h+='<label class="lab" for="rv-note">Note de revue <span class="opt-l">(facultatif)</span></label><input class="in" id="ro-note" data-draft="ro-note" value="'+esc(dv('ro-note'))+'" autocomplete="off" enterkeyhint="done">';
+  if(nx)h+='<p class="hint">Prochaine revue : '+esc(fmtDate(nx).replace(/\.$/,''))+'.</p>';
+  return h+'</div>';
 }
 function actRow(i,o){
   o=(o&&typeof o==='object')?o:{};
@@ -2423,6 +2496,7 @@ function rpPanel(){
   else{
     const ks=Object.keys(CTX).filter(k=>ui.ctx==='tout'||k===ui.ctx),PFR=pfRows();
     const AL=pjaTop()?P.filter(p=>pjStatus(p).alert).sort((x,y)=>pjaLate(y).pct-pjaLate(x).pct):[],alid={};AL.forEach(p=>{alid[p.id]=1;});
+    h+=rvAlertBlock(R,dstr(new Date()));
     if(AL.length)h+='<div class="pjz" role="region" aria-label="Zone d’alerte"><div class="pjzh">'+ico('warn')+'<b>Zone d’alerte</b><span>'+AL.length+(AL.length>1?' projets dépassent':' projet dépasse')+' leur seuil de retard</span></div><div class="rpg" data-n="'+Math.min(3,AL.length)+'">'+AL.map(p=>'<div class="pjzp">'+pjAlertCard(p)+'</div>').join('')+'</div></div>';
     h+='<div class="rpg" data-n="'+ks.length+'">'+ks.map(k=>{
       const pk=P.filter(p=>ctxOfE(p)===k&&!alid[p.id]),rk=R.filter(r=>ctxOfE(r)===k);
@@ -2490,10 +2564,13 @@ function sheetRole(){
   h+='<label class="lab" for="rl-title">Nom du rôle</label><input class="in" id="rl-title" data-commit="rptitle" data-k="role" data-id="'+id+'" value="'+esc(r.title)+'">';
   h+='<label class="lab">Zone d’action</label>'+ctxChips(ctxOfE(r),'rp-ctx',' data-k="role" data-id="'+id+'"',true);
   h+=osvBlock('role',id,r);
+  h+=roSection(id,r);
   h+='<div class="sec-h2"><h4>Horaires</h4></div><div class="dow" role="group" aria-label="Jours">'+DOWN.map((n,i)=>'<button type="button" data-act="rh-day" data-id="'+id+'" data-d="'+i+'" aria-pressed="'+days.includes(i)+'">'+n.charAt(0)+'</button>').join('')+'</div>';
   h+='<div class="fgrid"><div><label class="lab" for="rl-s">Début</label><input class="in" type="time" id="rl-s" data-commit="rhs" data-id="'+id+'" value="'+esc((r.hrs&&r.hrs.s)||'')+'"></div><div><label class="lab" for="rl-e">Fin</label><input class="in" type="time" id="rl-e" data-commit="rhe" data-id="'+id+'" value="'+esc((r.hrs&&r.hrs.e)||'')+'"></div></div><p class="hint">Facultatif. Sert à situer ce rôle dans ta journée.</p>';
   h+='<div class="sec-h2"><h4>Missions</h4></div>'+(miss.length?'<div class="panel">'+miss.map((m,i)=>'<div class="rpms"><span class="mt">'+esc(m)+'</span><button type="button" class="xx" data-act="rm-del" data-id="'+id+'" data-i="'+i+'" aria-label="Retirer cette mission">×</button></div>').join('')+'</div>':'<p class="hint">Ce que ce rôle te demande, en quelques lignes.</p>');
   h+='<form class="qa" data-submit="rmadd" data-id="'+id+'" style="margin-top:8px"><div class="mf"><input class="in" id="rm-new" data-draft="rm-new" value="'+esc(dv('rm-new'))+'" placeholder="Ajouter une mission…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle mission">'+micBtn('rm-new')+'</div><button class="btn" type="submit">Ajouter</button></form>';
+  h+=roLinked(id);
+  h+=rvSuivi(id,r);
   h+=rpTaskBlock('role',id);
   h+='<div class="btns" style="margin-top:14px">'+(ui.confirmDel==='rp'+id?'<button class="btn danger" data-act="rp-del-yes" data-k="role" data-id="'+id+'">Confirmer la suppression</button>':'<button class="btn" data-act="rp-del" data-id="'+id+'">Supprimer ce rôle</button>')+'</div></div>';
   return h;
@@ -3035,7 +3112,7 @@ function viewDay(t){
   P.ess='<section class="sec ess"><div class="sec-h"><h2>'+ico('star')+'Les 3 essentiels</h2><span class="aux">'+tops.filter(i=>i.done).length+'/'+tops.length+' faits</span></div><div class="panel">'+(tops.length?tops.map(i=>actTree(i,acts)).join(''):'<p class="empty-line">Touche l’étoile d’une action pour la faire monter ici. Trois au maximum.</p>')+'</div></section>';
   mvReg(tops);
   const hab=habitsToday(t);
-  let a2='<section class="sec"><div class="sec-h"><h2>'+ico('list')+(ui.focus?'Autres actions':'Actions du jour')+'</h2><span class="aux">'+done+'/'+acts.length+' faites</span></div>'+(dlLive(today)?'':liveBlock(today))+'<div class="panel">'+(ui.focus?'':(MVDAY=today,mvCard(acts)));
+  let a2='<section class="sec"><div class="sec-h"><h2>'+ico('list')+(ui.focus?'Autres actions':'Actions du jour')+'</h2><span class="aux">'+done+'/'+acts.length+' faites</span></div>'+(dlLive(today)?'':liveBlock(today))+(ui.focus?'':rvToday(today))+'<div class="panel">'+(ui.focus?'':(MVDAY=today,mvCard(acts)));
   if(ui.focus){
     a2+='<p class="empty-line">Mode focus : '+rest.length+' autre'+(rest.length>1?'s':'')+' action'+(rest.length>1?'s':'')+' masquée'+(rest.length>1?'s':'')+'.</p><div class="pad"><button class="btn primary wide" data-act="focus">Tout afficher</button></div>';
   }else{
@@ -4070,6 +4147,7 @@ function sheetHabit(){
   h+='<label class="lab" for="hf-item">Objectif lié (facultatif)</label>'+pickField('hf-item',objs,f.itemId,{commit:'hfitem',aria:'Objectif lié',ph:'Aucun'})+'';
   h+='<div class="rrow"><div><b>Rappel'+(f.remind?' à '+esc(f.rtime||'07:00'):'')+'</b><small>Une notification via ton agenda, aux jours prévus</small></div><button type="button" class="tgl" data-act="hf-remind" aria-pressed="'+!!f.remind+'" aria-label="Rappel"></button></div>';
   if(f.remind)h+='<label class="lab" for="hf-rtime">Heure du rappel</label><input class="in" id="hf-rtime" type="time" data-hf="rtime" value="'+esc(f.rtime||'07:00')+'">';
+  if(s.id)h+='<label class="lab">Rôle <span class="opt-l">(facultatif)</span></label>'+rvChips('hrid',(mem.habits[s.id]||{}).rid||'',' data-id="'+s.id+'"');
   h+='<div class="hnote">'+esc(hPreview(f))+'</div>';
   if(s.id)h+='<div class="btns" style="margin-top:16px"><button class="btn" data-act="harch" data-id="'+s.id+'">Archiver</button>'+(ui.confirmDel==='h'+s.id?'<button class="btn danger" data-act="hdel-yes" data-id="'+s.id+'">Confirmer la suppression</button>':'<button class="btn" data-act="hdel" data-id="'+s.id+'">Supprimer</button>')+'</div><p class="hint">Supprimer efface aussi l’historique de cette habitude. Archiver la masque et garde l’historique.</p>';
   return h+'</div>';
@@ -4924,6 +5002,7 @@ function ensureRecurring(){
       if(mem.items[id]||genSeen.has(id))continue;
       genSeen.add(id);
       const it={title:m.title,level:'day',period:ds,parentId:m.parentId||'',done:false,dropped:false,cat:m.cat||'tache',prio:m.prio||'normale',order:Date.now()+k,createdAt:Date.now(),modelId:mid};
+      if(m.rid&&mem.roles[m.rid])it.rid=m.rid;
       if(m.dur>0)it.dur=m.dur;
       if(m.domain)it.domain=m.domain;
       save('items',id,it,'set');
@@ -4935,7 +5014,7 @@ function syncModel(mid,patch){
   save('models',mid,patch,'update');
   const t=dstr(new Date());
   items.filter(i=>i.modelId===mid&&i.level==='day'&&!i.done&&!i.dropped&&ISO.test(i.period)&&i.period>=t).forEach(i=>{
-    const u={};['title','cat','prio','dur','domain'].forEach(k=>{if(k in patch)u[k]=patch[k];});
+    const u={};['title','cat','prio','dur','domain','rid'].forEach(k=>{if(k in patch)u[k]=patch[k];});
     if(Object.keys(u).length)save('items',i.id,u,'update');
   });
 }
@@ -4960,6 +5039,7 @@ function sheetModel(){
    +'<div><div class="lab">Priorité</div>'+prSeg('mprio-set',prOf(m),' data-id="'+id+'"')+'</div>'
    +'<div><label class="lab" for="m-dur">Durée (minutes)</label><input class="in" type="number" inputmode="numeric" min="0" step="5" id="m-dur" data-commit="mdur" data-id="'+id+'" value="'+(m.dur>0?m.dur:'')+'"></div>'
    +'<div><label class="lab" for="m-dom">Domaine</label><select class="in" id="m-dom" data-commit="mdom" data-id="'+id+'"><option value="">Aucun</option>'+getDomains().map(d=>'<option'+(m.domain===d?' selected':'')+'>'+esc(d)+'</option>').join('')+'</select></div></div>';
+  h+='<label class="lab">Rôle <span class="opt-l">(facultatif)</span></label>'+rvChips('mrid',m.rid||'',' data-id="'+id+'"')+'<p class="hint">Chaque fois qu’elle s’ajoute à ta journée, l’action compte pour ce rôle.</p>';
   h+='<div class="btns"><button class="btn" data-act="mactive" data-id="'+id+'">'+(m.active===false?'Reprendre':'Mettre en pause')+'</button>'+(ui.confirmDel==='m'+id?'<button class="btn danger" data-act="mdel-yes" data-id="'+id+'">Confirmer la suppression</button>':'<button class="btn" data-act="mdel" data-id="'+id+'">Supprimer</button>')+'</div><p class="hint">Supprimer ou mettre en pause n’efface pas les actions déjà créées.</p></div>';
   return h;
 }
@@ -5395,6 +5475,7 @@ function sheetDirty(){
 }
 function sheetFoot(){
   const s=ui.sheet,t=s.type;
+  if(t==='rrev')return '<div class="btns2"><button class="btn" data-act="rv-cancel">Annuler</button><button class="btn primary" data-act="rv-save">Enregistrer la revue</button></div>';
   if(t==='aft')return '<div class="btns"><button class="btn primary" data-act="aft-back">Terminé</button></div>';
   if(t==='habit')return '<div class="btns2"><button class="btn" data-act="close">Annuler</button><button class="btn primary" data-act="hf-save">'+(s.id?'Enregistrer':'Créer l’habitude')+'</button></div>';
   if(t==='rdv'&&ui.rdvConf)return '<div class="btns2"><button class="btn" data-act="rdv-conf-back">Retour</button><button class="btn primary" data-act="rdv-conf-go">Envoyer</button></div>';
@@ -5418,7 +5499,7 @@ function wrapSheet(){
 }
 function sheetHtml(){
   const t=ui.sheet.type;
-  return t==='newtk'?sheetNewTk():t==='prio'?sheetPrio():t==='rvhub'?sheetRvHub():t==='tmend'?sheetTmEnd():t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='osv'?sheetOsv():t==='osvr'?sheetOsvR():t==='svnext'?sheetSvNext():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='inbox'?sheetInbox():t==='aff'?sheetAff():t==='rpnew'?sheetRpNew():t==='role'?sheetRole():t==='projet'?sheetProjet():t==='act'?sheetAct():t==='pobj'?sheetPobj():t==='prev'?sheetPrev():t==='habit'?sheetHabit():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='jalon-new'?sheetJalonNew():t==='pluri-ext'?sheetPluriExt():t==='pluri-att'?sheetPluriAtt():t==='plan'?sheetPlan():t==='rit'?sheetRit():t==='ld'?sheetLd():t==='tb'?sheetTb():t==='next'?sheetNext():t==='aft'?sheetAft():t==='rvl'?sheetRvl():t==='rdvlot'?sheetRdvLot():t==='ibmulti'?sheetIbMulti():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
+  return t==='newtk'?sheetNewTk():t==='prio'?sheetPrio():t==='rvhub'?sheetRvHub():t==='tmend'?sheetTmEnd():t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='osv'?sheetOsv():t==='osvr'?sheetOsvR():t==='svnext'?sheetSvNext():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='inbox'?sheetInbox():t==='aff'?sheetAff():t==='rpnew'?sheetRpNew():t==='role'?sheetRole():t==='projet'?sheetProjet():t==='act'?sheetAct():t==='pobj'?sheetPobj():t==='prev'?sheetPrev():t==='habit'?sheetHabit():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='jalon-new'?sheetJalonNew():t==='pluri-ext'?sheetPluriExt():t==='pluri-att'?sheetPluriAtt():t==='plan'?sheetPlan():t==='rit'?sheetRit():t==='ld'?sheetLd():t==='tb'?sheetTb():t==='next'?sheetNext():t==='aft'?sheetAft():t==='rrev'?sheetRrev():t==='rvl'?sheetRvl():t==='rdvlot'?sheetRdvLot():t==='ibmulti'?sheetIbMulti():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
 }
 
 // ---------- rendu ----------
@@ -5594,7 +5675,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='124';
+const APP_VER='126';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -5640,6 +5721,20 @@ const handlers={
   'rdv-allday':()=>{ui.sheet.f.allDay=!ui.sheet.f.allDay;render();},
   'rdv-nx':()=>{const f=ui.sheet.f;f.nx=!f.nx;ui.rdvMsg='';render();},
   'rdv-auth':()=>{const G=window.__GSYNC;if(!G)return;G.authorize().then(()=>{ui.rdvMsg='';render();toast('Autorisation reçue. Tu peux réessayer.');},e=>{ui.rdvMsg=rdvErr(e);render();});},
+  'rv-freq':b=>{const r=mem.roles[b.dataset.id];if(!r)return;const v=Object.assign({},r.rv||{}),k=b.dataset.v;if(v.f===k){v.f='';}else{v.f=k;if(v.d==null)v.d=5;if(v.al==null)v.al=true;if(!v.since)v.since=dstr(new Date());}rpSet('roles',b.dataset.id,'rv',v);render();},
+  'rv-dow':b=>{const r=mem.roles[b.dataset.id];if(!r)return;rpSet('roles',b.dataset.id,'rv',Object.assign({},r.rv||{},{d:parseInt(b.dataset.d,10)}));render();},
+  'rv-al':b=>{const r=mem.roles[b.dataset.id];if(!r)return;const v=r.rv||{};rpSet('roles',b.dataset.id,'rv',Object.assign({},v,{al:v.al===false}));render();},
+  'rv-later':b=>{ui.rvLater[b.dataset.id]=true;render();},
+  'rv-open':b=>{const id=b.dataset.id;if(!mem.roles[id])return;delete ui.draft['ro-note'];ui.rvF={id:id,h:[]};ui.sheet={type:'rrev',id:id,rb:ui.sheet&&ui.sheet.type==='role'&&ui.sheet.id===id};render();},
+  'rv-tog':b=>{const F=ui.rvF;if(!F)return;const i=parseInt(b.dataset.i,10),k=F.h.indexOf(i);if(k>=0)F.h.splice(k,1);else F.h.push(i);render();},
+  'rv-cancel':()=>{const rb=ui.sheet&&ui.sheet.rb,id=ui.sheet&&ui.sheet.id;ui.sheet=rb?{type:'role',id:id}:null;render();},
+  'rv-save':()=>{const S=ui.sheet,r=S&&mem.roles[S.id];if(!r)return;const F=ui.rvF&&ui.rvF.id===S.id?ui.rvF:{h:[]},t=dstr(new Date()),miss=r.miss||[];
+    const rec={d:t,a:miss.slice(),h:miss.filter((m,i)=>F.h.indexOf(i)>=0),n:String(ui.draft['ro-note']||'').trim()};
+    const H=[rec].concat(r.rvh||[]).slice(0,12),v=Object.assign({},r.rv||{},{last:t}),nx=rvDue({rv:v});
+    rpSet('roles',S.id,'rvh',H);rpSet('roles',S.id,'rv',v);delete ui.draft['ro-note'];delete ui.rvLater[S.id];ui.rvF=null;
+    toast('Revue enregistrée.'+(nx?' Prochaine : '+fmtDate(nx)+'.':''));ui.sheet=S.rb?{type:'role',id:S.id}:null;render();},
+  'mrid':b=>{if(!mem.models[b.dataset.id])return;syncModel(b.dataset.id,{rid:b.dataset.v||''});render();},
+  'hrid':b=>{if(!mem.habits[b.dataset.id])return;rpSet('habits',b.dataset.id,'rid',b.dataset.v||'');render();},
   'mv-toggle':()=>{ui.mvMode=!ui.mvMode;ui.mvAsk=false;render();},
   'mv-up':b=>mvMove(b.dataset.id,-1),
   'mv-dn':b=>mvMove(b.dataset.id,1),
@@ -6328,6 +6423,8 @@ const commits={
   mprio:el=>syncModel(el.dataset.id,{prio:el.value}),
   mdur:el=>{const n=parseInt(el.value,10);syncModel(el.dataset.id,{dur:n>0?n:0});},
   mdom:el=>syncModel(el.dataset.id,{domain:el.value}),
+  tms0:el=>{if(!el.value)return;ui.tm=Object.assign({fin:'done',adj:false},ui.tm,{s0:el.value});render();},
+  tme0:el=>{if(!el.value)return;ui.tm=Object.assign({fin:'done',adj:false},ui.tm,{e0:el.value});render();},
   tmmo:el=>{ui.tm=Object.assign({fin:'done',adj:false},ui.tm,{mo:parseDurMin(el.value)});clearTimeout(ui.tmoT);ui.tmoT=setTimeout(()=>{if(ui.sheet&&ui.sheet.type==='tmend')render();},900);},
   pjapct:el=>{const n=parseInt(el.value,10);save('projets',el.dataset.id,{alertPct:n>0?Math.min(100,n):null},'update');},
   pjagen:el=>{const n=parseInt(el.value,10);save('profile','me',Object.assign({},profile(),{pjaPct:n>0?Math.min(100,n):PJA_DEF}),'set');},
@@ -8228,8 +8325,10 @@ setInterval(tmrTick,1000);
 window.__pdmT={D:()=>dstr(new Date()),effDur:i=>effDur(i),liveInfo:d=>liveInfo(d),freeSlots:d=>freeSlots(d),rvKey:rvKey,rvTrav:rvTrav,rvTravSet:rvTravSet};
 function tmEndInfo(){
   const o=ui.tmr,it=o&&tmObj(o.id);if(!it)return null;
-  const mc=Math.max(1,Math.ceil(tmrMs()/60000)),mo=ui.tm&&ui.tm.mo>0?ui.tm.mo:0,m=mo||mc,est=tmrEst(it),tot=sesMin(it)+m,nd=Math.max(5,Math.ceil((tot-trvOf(it))/5)*5);
-  return{it:it,m:m,mc:mc,mo:mo,est:est,tot:tot,nd:nd,rv:!!it.rv,sug:!it.rv&&Math.abs(tot-trvOf(it)-(Number(it.dur)||0))>=5};
+  const mc=Math.max(1,Math.ceil(tmrMs()/60000));let mo=ui.tm&&ui.tm.mo>0?ui.tm.mo:0,s0=null,e0=null,te=false,bad=false;
+  if(it.rv){const T=ui.tm||{},a0=toMin(o.at0),hm=x=>pad(Math.floor(x/60)%24)+':'+pad(x%60);s0=T.s0||o.at0;e0=T.e0||hm(a0+mc);te=!!(T.s0||T.e0);mo=0;if(te){const dd=toMin(e0)-toMin(s0);if(dd>0)mo=dd;else bad=true;}}
+  const m=mo||mc,est=tmrEst(it),tot=sesMin(it)+m,nd=Math.max(5,Math.ceil((tot-trvOf(it))/5)*5);
+  return{it:it,m:m,mc:mc,mo:mo,s0:s0,e0:e0,te:te,bad:bad,est:est,tot:tot,nd:nd,rv:!!it.rv,sug:!it.rv&&Math.abs(tot-trvOf(it)-(Number(it.dur)||0))>=5};
 }
 function tmEndLinkedList(){
   const o=ui.tmr;if(!o||o.k!=='rv')return [];
@@ -8246,14 +8345,17 @@ function tmEndLinked(){
 function tmoField(E){
   return '<div class="sec-h2" style="margin-top:16px"><h4>Durée réelle</h4></div><p class="hint" style="margin:0 0 8px">'+(E.mo?'Chrono : '+fmtMin(E.mc)+'. C’est la durée saisie qui sera enregistrée.':'Le chrono s’est arrêté trop tôt, ou trop tard ? Saisis le temps réellement passé.')+'</p><input class="in" type="text" inputmode="text" id="tm-mo" data-commit="tmmo" value="'+(E.mo?esc(fmtMin(E.mo)):'')+'" placeholder="Ex. 1 h 30 ou 45" aria-label="Durée réelle" autocomplete="off">';
 }
+function tmoTimes(E){
+  return '<div class="sec-h2" style="margin-top:16px"><h4>Heures réelles</h4></div><p class="hint" style="margin:0 0 8px">'+(E.bad?'La fin doit être après le début : j’utilise la durée du chrono ('+fmtMin(E.mc)+').':E.te?'Chrono : '+esc(ui.tmr.at0)+' à '+esc(ui.tmr.at0&&(function(){const a=toMin(ui.tmr.at0)+E.mc;return pad(Math.floor(a/60)%24)+':'+pad(a%60);})())+'. Ce sont les heures saisies qui seront enregistrées.':'Tu as oublié de lancer le chrono ou de l’arrêter ? Corrige les heures réelles.')+'</p><div class="fgrid"><div><label class="lab" for="tm-s0">Début</label><input class="in" type="time" id="tm-s0" data-commit="tms0" value="'+esc(E.s0)+'"></div><div><label class="lab" for="tm-e0">Fin</label><input class="in" type="time" id="tm-e0" data-commit="tme0" value="'+esc(E.e0)+'"></div></div>'+(E.te?'<div class="abtr" style="margin-top:8px"><button type="button" class="abt" data-act="tm-tr">Reprendre les heures du chrono</button></div>':'');
+}
 function sheetTmEnd(){
   const E=tmEndInfo();
   if(!E)return head('Minuteur','Minuteur')+'<p class="hint">Aucun minuteur en cours.</p></div>';
   if(E.rv){
-    const o=ui.tmr,late=toMin(o.at0)-toMin(o.s),over=E.est>0&&E.m>E.est;
+    const o=ui.tmr,late=toMin(E.s0)-toMin(o.s),over=E.est>0&&E.m>E.est;
     let r=head('Minuteur','Rendez-vous terminé')+'<h3>'+esc(E.it.title)+'</h3><div class="mnbig"><span class="c">Durée réelle</span><span class="n">'+fmtMin(E.m)+'</span>'+(E.est>0?'<span class="d'+(over?'':' okk')+'">'+(E.m===E.est?'Pile dans le temps prévu':over?'+'+fmtMin(E.m-E.est)+' par rapport au prévu':fmtMin(E.est-E.m)+' de moins que prévu')+'</span>':'')+'</div>'
-     +'<div class="panel"><div class="mnsr"><span>Prévu</span><b>'+esc(o.s)+(o.e?'–'+esc(o.e):'')+'</b></div><div class="mnsr"><span>Commencé à</span><b>'+esc(o.at0)+(late>=5?' · '+fmtMin(late)+' de retard':late<=-5?' · '+fmtMin(-late)+' d’avance':'')+'</b></div></div>'
-     +tmoField(E)+tmEndLinked()
+     +'<div class="panel"><div class="mnsr"><span>Prévu</span><b>'+esc(o.s)+(o.e?'–'+esc(o.e):'')+'</b></div><div class="mnsr"><span>Début réel</span><b>'+esc(E.s0)+(late>=5?' · '+fmtMin(late)+' de retard':late<=-5?' · '+fmtMin(-late)+' d’avance':' · à l’heure')+'</b></div></div>'
+     +tmoTimes(E)+tmEndLinked()
      +'<div class="btns2" style="margin-top:18px"><button class="btn" data-act="close">Reprendre</button><button class="btn primary" data-act="tm-save">Enregistrer</button></div>';
     return r+'</div>';
   }
@@ -8294,10 +8396,11 @@ Object.assign(handlers,{
   'tmr-drop':()=>{if(!ui.tmr)return;if(!ui.tmDrop){ui.tmDrop=true;render();setTimeout(()=>{if(ui.tmDrop){ui.tmDrop=false;tmrBarSync();}},4000);return;}ui.tmDrop=false;const o3=ui.tmr;tmrSet(null);render();toast('Minuteur abandonné, rien n’est enregistré.',{label:'Saisir le temps',fn:()=>tmrReopen(o3)});},
   'tm-fin':b=>{ui.tm=Object.assign({fin:'done',adj:false},ui.tm,{fin:b.dataset.v});render();},
   'tm-adj':()=>{ui.tm=Object.assign({fin:'done',adj:false},ui.tm);ui.tm.adj=!ui.tm.adj;render();},
+  'tm-tr':()=>{ui.tm=Object.assign({fin:'done',adj:false},ui.tm,{s0:'',e0:''});render();},
   'tm-save':()=>{
     const f=document.getElementById('tm-mo');if(f&&f.value.trim()){const v=parseDurMin(f.value);if(v>0)ui.tm=Object.assign({fin:'done',adj:false},ui.tm,{mo:v});}
     const E=tmEndInfo();if(!E){ui.sheet=null;render();return;}
-    if(E.rv){const rp=(ui.tm&&ui.tm.rp)||{},nx=dstr(addDays(parseD(ui.tmr.day),1)),mv=tmEndLinkedList().filter(i=>!i.done&&rp[i.id]);mv.forEach(i=>{trMove(i,nx);save('items',i.id,{period:nx,at:null,rvl:null},'update');});rvSesSave(ui.tmr,E.m);tmrSet(null);ui.sheet=null;ui.tm=null;render();nextOpen('');toast('Rendez-vous enregistré : '+fmtMin(E.m)+'.');return;}
+    if(E.rv){const rp=(ui.tm&&ui.tm.rp)||{},nx=dstr(addDays(parseD(ui.tmr.day),1)),mv=tmEndLinkedList().filter(i=>!i.done&&rp[i.id]);mv.forEach(i=>{trMove(i,nx);save('items',i.id,{period:nx,at:null,rvl:null},'update');});rvSesSave(Object.assign({},ui.tmr,{at0:E.s0}),E.m);tmrSet(null);ui.sheet=null;ui.tm=null;render();nextOpen('');toast('Rendez-vous enregistré : '+fmtMin(E.m)+'.');return;}
     const T=ui.tm||{fin:'done',adj:false},id=E.it.id;
     tmrSave(id,E.m);if(T.adj&&E.sug)save('items',id,{dur:E.nd},'update');
     tmrSet(null);ui.sheet=null;ui.tm=null;
