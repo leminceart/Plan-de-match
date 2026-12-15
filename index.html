@@ -1288,6 +1288,73 @@ header.hrel{position:relative;padding-right:60px}header.hrel .srchbtn{position:a
 .pjm .eb{font-size:8px;font-size:clamp(8px,2.2cqw,11px);letter-spacing:.12em;font-weight:800;text-transform:uppercase;line-height:1.2}
 .pjm .ic{width:clamp(14px,4.2cqw,22px);height:clamp(14px,4.2cqw,22px);fill:none;stroke:currentColor;stroke-width:1.3}
 .pjm .rl{display:block;width:34px;height:1.5px;background:currentColor;opacity:.7}
+/* ---- mosaïque des objectifs (préfixe om : aucun partage avec la mosaïque des projets .pjm) ---- */
+.obs{isolation:isolate;position:relative;clear:both}
+.omw{container-type:inline-size;margin:0 0 12px;padding:3px}
+.omg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:calc((100cqw - 18px)/4);gap:6px;grid-auto-flow:row dense}
+.omt{align-self:stretch;height:100%;position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;font:inherit;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--fg);padding:9px 10px;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.omt[aria-pressed="true"]{outline:2px solid var(--ring);outline-offset:2px}
+.omt:focus-visible{outline:2px solid var(--li);outline-offset:2px}
+.omh{grid-column:span 2;justify-content:space-between;cursor:default}
+.omh .omhn{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;min-width:0}
+.omh .omhn span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2;overflow-wrap:anywhere}
+.omh .omhn i,.omdm i.sw{width:10px;height:10px;transform:rotate(45deg);flex:none;display:inline-block}
+.omh small{color:var(--muted);font-size:12px;line-height:1.25}.omh .omhw{display:none}
+.omh .omhp{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.omb{align-items:center;justify-content:center;text-align:center;gap:3px;cursor:default}.omb svg{width:44px;height:44px;flex:none}.omb b{font-size:13px}
+.omi{justify-content:center;align-items:flex-start;border-color:transparent;cursor:default;background:var(--ok-l);color:var(--ok)}
+.omi b{font-size:30px;line-height:1;letter-spacing:-.02em}.omi small{font-size:11.5px;font-weight:700;line-height:1.15;margin-top:3px}
+.omi.pl{background:var(--warn-l);color:var(--warn)}.omi.la{background:var(--ko-l);color:var(--ko)}
+.omo{grid-column:span 2;grid-row:span 2;border-color:transparent}
+.omo .ome{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.9;line-height:1.25}
+.omo .omn{font-size:15px;font-weight:650;line-height:1.18;margin-top:5px;letter-spacing:-.005em;overflow-wrap:break-word;hyphens:manual;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.omo .omf{margin-top:auto;display:flex;align-items:center;gap:7px;min-width:0}
+.omo .omf svg{width:22px;height:22px;flex:none}.omo .omf b{font-size:15px;letter-spacing:-.01em;white-space:nowrap}.omo .omf small{font-size:11px;opacity:.82;line-height:1.15;min-width:0}
+.omo.tn0{background:var(--gred);color:var(--on-gred)}
+.omo.tn1{background:color-mix(in srgb,var(--fg) 88%,var(--paper));color:var(--paper)}
+.omo.tn2{background:var(--t2);color:var(--paper)}
+.omo.tn3{background:color-mix(in srgb,var(--fg) 15%,var(--paper));color:var(--fg)}
+.omo:nth-child(n+8){grid-row:span 1;padding:7px 9px}
+.omo:nth-child(n+8) .ome{display:none}
+.omo:nth-child(n+8) .omn{font-size:13px;margin-top:0;line-height:1.15;-webkit-line-clamp:2}
+.omo:nth-child(n+8) .omf svg{width:16px;height:16px}.omo:nth-child(n+8) .omf b{font-size:13px}.omo:nth-child(n+8) .omf small{font-size:10.5px}
+.omo:nth-child(n+12){display:none}
+.omg.open .omo:nth-child(n+12){display:flex}
+.omm{grid-column:span 2;align-items:center;justify-content:center;text-align:center;gap:2px;background:transparent;border:1.5px solid var(--fg);font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.omm b{font-size:22px;letter-spacing:-.01em;line-height:1}.omm .mw{display:none}
+.oma{grid-column:span 2;grid-row:span 2;align-items:center;justify-content:center;gap:4px;border:1.5px dashed var(--line);background:transparent;color:var(--muted);font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.oma svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7}
+.oma.n2{grid-column:span 4;grid-row:span 1}
+@container (min-width:640px){
+ .omg{grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:calc((100cqw - 56px)/8);gap:8px}
+ .omh{grid-row:span 2;padding:12px 14px}.omh .omhs,.omb,.omi{display:none}.omh .omhw{display:block}
+ .omo .omn{font-size:17px}.omo .ome{font-size:10px}
+ .omo:nth-child(n+8){grid-row:span 2;padding:12px 14px}
+ .omo:nth-child(n+8) .ome{display:block}
+ .omo:nth-child(n+8) .omn{font-size:17px;margin-top:5px;line-height:1.18;-webkit-line-clamp:4}
+ .omo:nth-child(n+8) .omf svg{width:22px;height:22px}.omo:nth-child(n+8) .omf b{font-size:15px}.omo:nth-child(n+8) .omf small{font-size:11px}
+ .omo:nth-child(n+11){grid-row:span 1;padding:8px 10px}
+ .omo:nth-child(n+11) .ome{display:none}
+ .omo:nth-child(n+11) .omn{font-size:14px;margin-top:0;line-height:1.15;-webkit-line-clamp:2}
+ .omo:nth-child(n+11) .omf svg{width:16px;height:16px}.omo:nth-child(n+11) .omf b{font-size:13px}.omo:nth-child(n+11) .omf small{font-size:10.5px}
+ .omo:nth-child(n+12){display:flex}
+ .omo:nth-child(n+15){display:none}
+ .omg.open .omo:nth-child(n+15){display:flex}
+ .omm .mn{display:none}.omm .mw{display:inline}.omm.nw{display:none}
+ .oma.n3{display:none}.oma.n2{grid-column:span 2;grid-row:span 2}
+}
+.omlg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 2px 10px;font-size:12.5px;color:var(--muted)}
+.omlg span{display:inline-flex;align-items:center;gap:6px}.omlg i{width:11px;height:11px;transform:rotate(45deg);display:inline-block;box-shadow:inset 0 0 0 1px var(--line)}
+.omd2{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:2px 0 12px}
+.omdt{display:flex;gap:8px;align-items:flex-start}.omdt svg{width:14px;height:14px;flex:none;margin-top:3px}.omdt b{font-size:17px;line-height:1.25}
+.omdm{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:8px 0 0 22px;color:var(--muted);font-size:12.5px}
+.omdb{height:4px;background:var(--track);border-radius:2px;margin:12px 0 0 22px;position:relative}.omdb i{position:absolute;left:0;top:0;bottom:0;background:var(--fg);border-radius:2px;opacity:.85}
+.omdl{display:flex;gap:6px;margin:12px 0 0 22px;flex-wrap:wrap}
+.omds{margin:16px 0 0}.omds .omdh{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.omk{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}
+.omkt{aspect-ratio:1/1;display:flex;flex-direction:column;min-width:0;overflow:hidden;font:inherit;text-align:left;cursor:pointer;border:1px solid transparent;border-radius:4px;padding:7px 8px;-webkit-appearance:none;appearance:none}
+.omkt .ome{font-size:8.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.9;line-height:1.2}.omkt b{font-size:14px;line-height:1.15;margin-top:2px}.omkt svg{width:18px;height:18px;margin-top:auto}
+.omkt.tn0{background:var(--gred);color:var(--on-gred)}.omkt.tn1{background:color-mix(in srgb,var(--fg) 88%,var(--paper));color:var(--paper)}.omkt.tn2{background:var(--t2);color:var(--paper)}.omkt.tn3{background:color-mix(in srgb,var(--fg) 15%,var(--paper));color:var(--fg)}
 .pjmd{padding:10px 4px 2px}.pjmt{display:flex;gap:8px;align-items:flex-start}.pjmt svg{width:14px;height:14px;flex:none;margin-top:3px}.pjmt b{font-size:16px;line-height:1.25}
 .pjmd small{display:block;color:var(--muted);font-size:12.5px;margin:6px 0 0 22px;line-height:1.5}
 .pjbar{height:4px;background:var(--track);border-radius:2px;margin:10px 0 0 22px;position:relative}.pjbar i{position:absolute;left:0;top:0;bottom:0;background:var(--fg);opacity:.85;border-radius:2px}
@@ -1778,7 +1845,7 @@ const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 // ---------- état ----------
 const mem={items:{},quotas:{},agenda:{},reviews:{},profile:{},wins:{},budget:{},revues:{},models:{},habits:{},hlog:{},excuses:{},traces:{},notes:{},fnotes:{},cds:{},inbox:{},roles:{},projets:{},timer:{}};
 let items=[],byId=new Map(),kids=new Map();let hCache=null;
-const ui={rvLater:{},tab:'aujourdhui',level:'week',keys:{},sheet:null,draft:{},qaCat:'tache',newCat:'tache',status:'loading',readOnly:false,canSample:false,aiBusy:false,confirmDel:null};
+const ui={omSel:{},omOpen:{},rvLater:{},tab:'aujourdhui',level:'week',keys:{},sheet:null,draft:{},qaCat:'tache',newCat:'tache',status:'loading',readOnly:false,canSample:false,aiBusy:false,confirmDel:null};
 LEVELS.forEach(l=>{ui.keys[l]=keyOf(l,new Date());});
 ui.tMode='day';ui.pkey=weekKey(new Date());ui.focus=false;try{ui.focus=localStorage.getItem('pdm-focus')==='1';}catch(e){}
 ui.bLevel='week';ui.bkeys={};ui.rLevel='day';ui.rkeys={};ui.bKind='depense';
@@ -2337,6 +2404,70 @@ function osvObjBlock(it){
   h+=S.length?'<div class="panel">'+S.map(osvSrow).join('')+'</div>':'<p class="hint osvw">Aucun projet ni rôle ne sert cet objectif.</p>';
   h+='<button type="button" class="btn wide" data-act="osvr-open" data-id="'+it.id+'" style="margin-top:8px">+ Relier un projet ou un rôle</button>';
   return h;
+}
+// ---------- mosaïque des objectifs ----------
+const OML=['year','quarter','month','week'];
+let OMU=0;
+function omInfo(i){
+  const p=Math.round(prog(i)*100),pc=pace(i),st=pc?pc.st:'ok';
+  let tn,eb;
+  if(st==='late'){tn='tn0';eb='En retard';}
+  else if(st==='done'||p>=100){tn='tn2';eb='Atteint';}
+  else if(st==='plan'||st==='future'||p===0){tn='tn3';eb=st==='plan'?'À décliner':st==='future'?'À venir':'À lancer';}
+  else if(p>=60){tn='tn2';eb='Avancé';}
+  else{tn='tn1';eb=st==='watch'?'À surveiller':'En cours';}
+  return{p:p,st:st,tn:tn,eb:eb,rank:{tn0:0,tn1:1,tn2:2,tn3:3}[tn],pc:pc};
+}
+function omDia(p){
+  const id='omc'+(++OMU),y=(24*(1-Math.max(0,Math.min(100,p))/100)).toFixed(1);
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><clipPath id="'+id+'"><polygon points="12,1.5 22.5,12 12,22.5 1.5,12"/></clipPath><rect x="0" y="'+y+'" width="24" height="24" clip-path="url(#'+id+')" fill="currentColor" opacity=".9"/><polygon points="12,1.5 22.5,12 12,22.5 1.5,12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+}
+function omTile(x,lead,sel,k){
+  const i=x.i,n=(kids.get(i.id)||[]).filter(c=>!c.dropped).length,sv=OSVL.indexOf(i.level)>=0?osvBy(i.id).length:0;
+  const m=[];if(n)m.push(i.level==='week'?plr(n,'action'):n+' sous-obj.');if(sv)m.push(sv+' lié'+(sv>1?'s':''));
+  const eb=lead&&x.n.tn==='tn0'?'En retard · à traiter en premier':x.n.eb;
+  return '<button type="button" class="omt omo '+x.n.tn+'" data-act="om-sel" data-k="'+k+'" data-id="'+i.id+'" aria-pressed="'+(sel===i.id)+'" aria-label="'+esc(i.title)+', '+esc(x.n.eb)+', '+x.n.p+' %"><span class="ome">'+esc(eb)+'</span><span class="omn">'+esc(i.title)+'</span><span class="omf">'+omDia(x.n.p)+'<b>'+x.n.p+' %</b><small>'+esc(m.join(' · '))+'</small></span></button>';
+}
+function omDomain(d,L,k,sel,lv,key){
+  const n=L.length,a=Math.round(meanProg(L.map(x=>x.i))*100),oK=k+':'+d,open=!!ui.omOpen[oK];
+  const cP=L.filter(x=>x.n.st==='plan').length,cL=L.filter(x=>x.n.st==='late').length,cO=n-cP-cL;
+  let h='<div class="omw"><div class="omg'+(open?' open':'')+'" role="group" aria-label="'+esc(d)+'">';
+  h+='<div class="omt omh"><span class="omhn"><i style="background:'+domColor(d)+'"></i><span>'+esc(d)+'</span></span><small class="omhs">'+plr(n,'objectif')+'</small><span class="omhw"><b class="omhp">'+a+' %</b><br><small>'+plr(n,'objectif')+' · avancement moyen</small></span></div>';
+  h+='<div class="omt omb">'+omDia(a)+'<b>'+a+'%</b></div>';
+  h+=cP?'<div class="omt omi pl"><b>'+cP+'</b><small>à décliner</small></div>':cL?'<div class="omt omi la"><b>'+cL+'</b><small>en retard</small></div>':'<div class="omt omi"><b>'+cO+'</b><small>dans les temps</small></div>';
+  L.forEach((x,j)=>{h+=omTile(x,j===0,sel,k);});
+  if(n>8){const hid=n-8,hidW=Math.max(0,n-11);h+='<button type="button" class="omt omm'+(n<=11?' nw':'')+'" data-act="om-more" data-k="'+esc(oK)+'">'+(open?'Réduire':'<b><span class="mn">+ '+hid+'</span><span class="mw">+ '+hidW+'</span></b>Voir les autres')+'</button>';}
+  if(n<=3)h+='<button type="button" class="omt oma n'+n+'" data-act="new" data-l="'+lv+'" data-p="'+key+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter</button>';
+  return h+'</div></div>';
+}
+function omDetail(i){
+  const inf=omInfo(i),pc=inf.pc,dm=domainOf(i);
+  let h='<div class="omd2" aria-live="polite"><div class="omdt"><svg viewBox="0 0 14 14" aria-hidden="true"><polygon points="7,.5 13.5,7 7,13.5 .5,7" style="fill:'+(inf.tn==='tn0'?'var(--gred)':'var(--fg)')+'"/></svg><b>'+esc(i.title)+'</b></div>';
+  h+='<div class="omdm">'+(pc?'<span class="chip '+pc.cls+'">'+pc.label+'</span>':'')+'<span>'+swatch(dm)+esc(dm)+'</span><span>'+esc(plabel(i.level,i.period))+'</span><span>'+inf.p+' %</span></div>';
+  h+='<div class="omdb"><i style="width:'+inf.p+'%"></i></div>';
+  h+='<div class="omdl"><button type="button" class="btn" data-act="open" data-id="'+i.id+'">Fiche</button>'+(OSVL.indexOf(i.level)>=0?'<button type="button" class="btn" data-act="osvr-open" data-id="'+i.id+'">+ Relier un projet ou un rôle</button>':'')+'</div>';
+  const K=(kids.get(i.id)||[]).filter(c=>!c.dropped&&OML.concat(['day']).indexOf(c.level)>=0&&c.level!=='day'&&!c.pluri);
+  if(K.length){
+    h+='<div class="omds"><div class="omdh">Déclinaison</div><div class="omk">'+K.map(c=>{const ci=omInfo(c);return '<button type="button" class="omkt '+ci.tn+'" data-act="open" data-id="'+c.id+'" aria-label="'+esc(c.title+', '+ci.p+' %')+'"><span class="ome">'+esc(LSHORT[c.level]||'')+'</span><b>'+esc(plabel(c.level,c.period,true))+'</b>'+omDia(ci.p)+'</button>';}).join('')+'</div></div>';
+  }
+  if(OSVL.indexOf(i.level)>=0){
+    const all=osvBy(i.id),S=all.filter(x=>ui.ctx==='tout'||ctxOfE(x.e)===ui.ctx);
+    h+='<div class="omds"><div class="omdh">Ce qui sert cet objectif</div><div class="osvl">'+(S.length?S.map(osvSrow).join(''):'<p class="osvz">'+(all.length?'Rien dans cette zone ne sert cet objectif.':'Aucun projet ni rôle ne sert cet objectif.')+'</p>')+'</div></div>';
+  }
+  return h+'</div>';
+}
+function objMosaic(list,lv,key){
+  OMU=0;
+  const k=lv+':'+key,doms=getDomains().concat(['Autre']),g={};
+  list.forEach(i=>{const d=domainOf(i);(g[d]=g[d]||[]).push({i:i,n:omInfo(i)});});
+  Object.keys(g).forEach(d=>g[d].sort((a,b)=>a.n.rank-b.n.rank||ord(a.i,b.i)));
+  const order=doms.filter(d=>g[d]).concat(Object.keys(g).filter(d=>doms.indexOf(d)<0));
+  const first=order.length?g[order[0]][0].i.id:null,all=[];order.forEach(d=>g[d].forEach(x=>all.push(x.i.id)));
+  const sel=all.indexOf(ui.omSel[k])>=0?ui.omSel[k]:first,si=sel?byId.get(sel):null;
+  let h='<div class="obs" aria-label="Objectifs"><div class="sec-h"><h2>Objectifs</h2><span class="aux">'+list.length+'</span></div>';
+  h+=order.map(d=>omDomain(d,g[d],k,sel,lv,key)+(si&&g[d].some(x=>x.i.id===sel)?omDetail(si):'')).join('');
+  h+='<div class="omlg" aria-hidden="true"><span><i style="background:var(--gred)"></i>En retard</span><span><i style="background:color-mix(in srgb,var(--fg) 88%,var(--paper))"></i>En cours</span><span><i style="background:var(--t2)"></i>Avancé</span><span><i style="background:color-mix(in srgb,var(--fg) 15%,var(--paper))"></i>À lancer</span></div>';
+  return h+'</div>';
 }
 function goalCard(i){
   if(OSVL.indexOf(i.level)<0||i.pluri)return goalRow(i);
@@ -3640,11 +3771,8 @@ function viewGoals(t){
     h+='<div class="panel empty"><p>'+(lv==='year'?'Pose ici ce que tu veux avoir accompli en '+esc(key)+'. Tu le déclineras ensuite en trimestres, mois, semaines et jours, et l’avancement remontera tout seul.':lv==='day'?'Aucune action ce jour-là.':'Aucun objectif pour cette période. Ajoute-en un, ou ouvre un objectif du niveau au-dessus et décline-le.')+'</p></div>';
   }else if(lv==='day'){
     h+='<div class="panel">'+list.map(actRow).join('')+'</div>';
-  }else if(lv==='year'){
-    const gr={};list.forEach(i=>{const d=getDomains().includes(i.domain)?i.domain:'Autre';(gr[d]=gr[d]||[]).push(i);});
-    getDomains().concat(['Autre']).forEach(d=>{if(gr[d])h+='<div class="dom">'+swatch(d)+esc(d)+'</div><div class="gcards">'+gr[d].map(goalCard).join('')+'</div>';});
   }else{
-    h+='<div class="gcards">'+list.map(goalCard).join('')+'</div>';
+    h+=objMosaic(list,lv,key);
   }
   h+='<button class="btn primary wide" data-act="new" data-l="'+lv+'" data-p="'+key+'">+ Ajouter '+(lv==='day'?'une action':'un objectif')+'</button>'+(lv==='day'?'<button type="button" class="planbtn" data-act="plan-open">Planifier plusieurs tâches d’un coup</button>':'')+'</section>';
   if(OSVL.indexOf(lv)>=0)h+=osvUnlinked();
@@ -5675,7 +5803,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='126';
+const APP_VER='127';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -5799,6 +5927,8 @@ const handlers={
     }
   },
   'rq-send':()=>{ui.rqErr='';rqFlush();},
+  'om-sel':b=>{ui.omSel[b.dataset.k]=b.dataset.id;render();},
+  'om-more':b=>{const k=b.dataset.k;ui.omOpen[k]=!ui.omOpen[k];render();},
   'pjm-sel':b=>{ui.pjMo=ui.pjMo||{};ui.pjMo[b.dataset.k]=b.dataset.id;render();},
   'pf-sel':b=>{ui.pfSel=ui.pfSel===b.dataset.id?null:b.dataset.id;render();},
   'pf-dec':b=>{save('projets',b.dataset.id,{dec:b.dataset.v||null},'update');},
