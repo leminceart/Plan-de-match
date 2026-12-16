@@ -702,6 +702,10 @@ select.in{padding-right:8px}
 .btns2{display:flex;gap:10px}.btns2 .btn{flex:1 1 0;min-height:48px;margin:0}.btns2 .btn.primary{flex:2 1 0}
 .toast .tu{margin-left:10px;border:0;background:transparent;color:inherit;font-weight:700;text-decoration:underline;min-height:32px;padding:0 4px}
 /* habitudes */
+.chb{position:relative;height:6px;border-radius:3px;background:var(--track);margin:10px 0 0}.chb i{display:block;height:100%;border-radius:3px;background:var(--li)}.chb u{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--paper)}.chb.ok i{background:var(--ok)}.chb.ko i{background:var(--wred)}
+.chr .chb{margin:0 14px 12px}.chr .hrow{border-top:1px solid var(--line2)}.chr:first-child .hrow{border-top:0}
+.chrw,.chif{display:flex;gap:6px;align-items:flex-start;margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}.chrw .ti{width:16px;height:16px;flex:none;margin-top:1px}.chrw b{color:var(--fg)}
+.chn{margin:6px 0 0}.chbl{display:grid;gap:8px;margin:14px 0 0}.chbl .hint{margin:0}
 .hbar{height:4px;background:var(--track)}.hbar i{display:block;height:4px;background:var(--li)}
 .hrow{display:flex;align-items:center;border-top:1px solid var(--line2)}
 .hrow .hs{flex:none;padding-right:14px}
@@ -1150,6 +1154,7 @@ body.lock .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}
 [data-vf="act"]{--vbg:#dcf0e3;--vfg:#123d2a;--vac:#2f7d5b}
 [data-vf="hab"]{--vbg:#fde9d3;--vfg:#5a2f05;--vac:#d27a1f}
 [data-vf="cap"]{--vbg:#e6e0f7;--vfg:#2c1d63;--vac:#6a4fc0}
+[data-vf="ch"]{--vbg:#d9eeec;--vfg:#0c3b38;--vac:#1d7d76}
 [data-vf="quo"]{--vbg:#d6eef0;--vfg:#0c3f47;--vac:#1f8a99}
 [data-vf="bud"]{--vbg:#f6efc9;--vfg:#4a3d02;--vac:#b39512}
 [data-vf="cd"]{--vbg:#f8dde6;--vfg:#5a1633;--vac:#c2417a}
@@ -1159,6 +1164,7 @@ body.lock .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}
 :root:not([data-theme="light"]) [data-vf="rdv"]{--vbg:#16294a;--vfg:#d3e3fc;--vac:#6aa3f0}
 :root:not([data-theme="light"]) [data-vf="act"]{--vbg:#12301f;--vfg:#cdeedb;--vac:#5bbf93}
 :root:not([data-theme="light"]) [data-vf="hab"]{--vbg:#3a2410;--vfg:#fbe0c3;--vac:#e0a84f}
+:root:not([data-theme="light"]) [data-vf="ch"]{--vbg:#0f2f2d;--vfg:#d3f0ed;--vac:#5cc4bb}
 :root:not([data-theme="light"]) [data-vf="cap"]{--vbg:#271f4a;--vfg:#e1d9fb;--vac:#a78bfa}
 :root:not([data-theme="light"]) [data-vf="quo"]{--vbg:#0f2f35;--vfg:#cfeef2;--vac:#4fc3d8}
 :root:not([data-theme="light"]) [data-vf="bud"]{--vbg:#35300f;--vfg:#f3eab8;--vac:#d9b24a}
@@ -1170,6 +1176,7 @@ body.lock .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}
 :root[data-theme="dark"] [data-vf="rdv"]{--vbg:#16294a;--vfg:#d3e3fc;--vac:#6aa3f0}
 :root[data-theme="dark"] [data-vf="act"]{--vbg:#12301f;--vfg:#cdeedb;--vac:#5bbf93}
 :root[data-theme="dark"] [data-vf="hab"]{--vbg:#3a2410;--vfg:#fbe0c3;--vac:#e0a84f}
+:root[data-theme="dark"] [data-vf="ch"]{--vbg:#0f2f2d;--vfg:#d3f0ed;--vac:#5cc4bb}
 :root[data-theme="dark"] [data-vf="cap"]{--vbg:#271f4a;--vfg:#e1d9fb;--vac:#a78bfa}
 :root[data-theme="dark"] [data-vf="quo"]{--vbg:#0f2f35;--vfg:#cfeef2;--vac:#4fc3d8}
 :root[data-theme="dark"] [data-vf="bud"]{--vbg:#35300f;--vfg:#f3eab8;--vac:#d9b24a}
@@ -1185,6 +1192,7 @@ body.lock .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}
 .cols.dayv [data-vf="rdv"]{order:2}
 .cols.dayv [data-vf="act"]{order:3}
 .cols.dayv [data-vf="hab"]{order:4}
+.cols.dayv [data-vf="ch"]{order:4}
 .cols.dayv [data-vf="cap"]{order:5}
 .cols.dayv [data-vf="quo"]{order:6}
 .cols.dayv [data-vf="bud"]{order:7}
@@ -1963,7 +1971,10 @@ const ICO={
   cycle:'<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/>',
   target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
   bars:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
-  wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>'
+  wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',
+  flag:'<path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/>',
+  lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  unlock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/>'
 };
 function ico(n){return '<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICO[n]||'')+'</svg>';}
 const CAT1={tache:'Tâche',appel:'Appel',budget:'Budget'};
@@ -3619,7 +3630,7 @@ async function rdvRefresh(dateStr){
   const hz=parseInt(ui.draft['ics-h']||'14',10)||14;
   return dateStr&&dateStr>=dstr(addDays(new Date(),hz));
 }
-const VFK=['rdv','act','hab','cap','quo','bud','cd','sv','nt'];
+const VFK=['rdv','act','hab','ch','cap','quo','bud','cd','sv','nt'];
 const VFARR='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
 function vfLoad(){if(!ui.vf){let o={};try{o=JSON.parse(localStorage.getItem('pdm-vf')||'{}')||{};}catch(e){}ui.vf=o;}return ui.vf;}
 function vfSave(){try{localStorage.setItem('pdm-vf',JSON.stringify(ui.vf||{}));}catch(e){}}
@@ -3661,7 +3672,7 @@ function viewDay(t){
   const nst=subNested(acts2),tops=topoSort(acts2.filter(i=>i.top&&!nst.has(i.id)).sort(dl)),rest=acts2.filter(i=>!i.top&&!nst.has(i.id));
   P.ess='<section class="sec ess"><div class="sec-h"><h2>'+ico('star')+'Les 3 essentiels</h2><span class="aux">'+tops.filter(i=>i.done).length+'/'+tops.length+' faits</span></div><div class="panel">'+(tops.length?tops.map(i=>actTree(i,acts2,today,{pull:pullIds.has(i.id)})).join(''):'<p class="empty-line">Touche l’étoile d’une action pour la faire monter ici. Trois au maximum.</p>')+'</div></section>';
   mvReg(tops);
-  const hab=habitsToday(t);
+  const hab=habitsToday(t),chs=challengesToday(t);
   let a2='<section class="sec"><div class="sec-h"><h2>'+ico('list')+(ui.focus?'Autres actions':'Actions du jour')+'</h2><span class="aux">'+done+'/'+acts.length+' faites</span></div>'+(dlLive(today)?'':liveBlock(today))+(ui.focus?'':rvToday(today))+'<div class="panel">'+(ui.focus?'':(MVDAY=today,mvCard(acts)));
   if(ui.focus){
     a2+='<p class="empty-line">Mode focus : '+rest.length+' autre'+(rest.length>1?'s':'')+' action'+(rest.length>1?'s':'')+' masquée'+(rest.length>1?'s':'')+'.</p><div class="pad"><button class="btn primary wide" data-act="focus">Tout afficher</button></div>';
@@ -3710,6 +3721,8 @@ function viewDay(t){
   P.rdv=vfSec('rdv',rv,rsum,ral);
   {const hA=hAll(),hL=hA.filter(h=>hPlanned(h,today)),nd=hL.filter(h=>hSet(h.id).has(today)).length;
    P.hab=vfSec('hab',hab,!hA.length?'à créer':hL.length?nd+'/'+hL.length+' faites':'jour de repos');}
+  {const cL=chAll(),cn=cL.filter(h=>{const c=chCalc(h,today);return(c.state==='on'||c.state==='locked')&&hPlanned(h,today);}),cd2=cn.filter(h=>hSet(h.id).has(today)).length;
+   P.ch=vfSec('ch',chs,cn.length?cd2+'/'+cn.length+' faits':plr(cL.length,'challenge'));}
   const qs=quotaList();
   let qh='<section class="sec"><div class="sec-h"><h2>'+ico('bars')+'Quotas de la semaine</h2><button class="link" data-act="quotas">Gérer</button></div><div class="panel">';
   if(!qs.length)qh+='<p class="empty-line">Aucun quota. Ajoute tes heures d’anglais, de marche ou tes pages à écrire.</p>';
@@ -3723,7 +3736,7 @@ function viewDay(t){
   VFK.forEach(k=>{if(P[k])present.push(k);});
   if(cdm)present.push('cd');
   let h=yBanner(t)+dueBanner(t)+ritBanner(t)+excuseBanner(t)+dataBanner(t)+fuLine()+(vvView()!=='j'?'<div class="vvtop">'+P.rdv+'</div>':'')+'<div class="cols dayv"><div>'+cdm+P.ess+vfAllLine(present.filter((k,i,a)=>a.indexOf(k)===i))+P.act+P.sv+P.nt;
-  h+='</div><div>'+cdd+(vvView()!=='j'?'<div class="vvside">'+P.rdv+'</div>':P.rdv)+P.hab+P.cap+P.quo+P.bud;
+  h+='</div><div>'+cdd+(vvView()!=='j'?'<div class="vvside">'+P.rdv+'</div>':P.rdv)+P.hab+(P.ch||'')+P.cap+P.quo+P.bud;
   h+='</div></div>';
   h+='<button class="btn wide" data-act="tab" data-t="bilan">Faire mon bilan du soir</button>';
   return h;
@@ -4580,6 +4593,103 @@ function viewPlan(t){
   });
   return h+'</div>';
 }
+// ---------- challenges (routines installées sur une durée limitée) ----------
+const CH_MAX=3,CH_LENS=[7,14,21,30],CH_TOL=.05;
+const chDiff=(a,b)=>Math.round((parseD(a)-parseD(b))/864e5);
+function chAll(){return Object.keys(mem.habits).map(id=>Object.assign({id:id},mem.habits[id])).filter(h=>h&&h.name&&h.ch&&h.active!==false).sort((a,b)=>(a.order||0)-(b.order||0));}
+function chPlanN(len,mode,days,st){let n=0;for(let k=0;k<len;k++){const ds=dstr(addDays(parseD(st),k));if(mode!=='days'||(days||[]).indexOf(parseD(ds).getDay())>=0)n++;}return n;}
+const chMargin=n=>n>0?Math.max(1,Math.ceil(n*CH_TOL-1e-9)):0;
+function chCalc(h,today){
+  const S=hSet(h.id),st=h.chStart||h.start||today,len=Math.max(1,parseInt(h.chLen,10)||21);
+  let planned=0,done=0,miss=0;
+  for(let k=0;k<len;k++){const ds=dstr(addDays(parseD(st),k));if(!hPlanned(h,ds))continue;planned++;if(S.has(ds))done++;else if(ds<today)miss++;}
+  const margin=chMargin(planned),end=dstr(addDays(parseD(st),len-1));
+  const state=today<st?'wait':today>end?(miss<=margin?'won':'lost'):(miss>margin?'locked':'on');
+  return{st:st,len:len,end:end,planned:planned,done:done,miss:miss,margin:margin,state:state,day:Math.max(0,Math.min(len,chDiff(today,st)+1)),palier:planned?Math.min(4,Math.floor(done/planned*4)):0,pc:planned?Math.round(done/planned*100):0};
+}
+const chChip=c=>({wait:'À venir',on:'Palier '+c.palier+'/4',locked:'Verrouillé',won:'Réussi',lost:'Manqué'})[c.state];
+function chSub(c){
+  if(c.state==='wait')return 'Commence le '+fmtDate(c.st);
+  if(c.state==='won'||c.state==='lost')return c.done+' jours faits sur '+c.planned+' · '+c.miss+' raté'+(c.miss>1?'s':'');
+  return 'Jour '+c.day+' sur '+c.len+' · droit à l’erreur : '+Math.min(c.miss,c.margin)+'/'+c.margin;
+}
+function chBar(c){
+  const k=c.state==='won'?' ok':(c.state==='lost'||c.state==='locked')?' ko':'';
+  return '<div class="chb'+k+'" role="img" aria-label="'+c.pc+' % fait"><i style="width:'+c.pc+'%"></i><u style="left:25%"></u><u style="left:50%"></u><u style="left:75%"></u></div>';
+}
+function chReward(h,c){
+  const open=c.state==='won';
+  return '<p class="chrw">'+ico(open?'unlock':'lock')+'<span><b>'+(open?'Récompense débloquée':'Récompense verrouillée')+'</b> · '+esc(h.chReward||'—')+'</span></p>';
+}
+function chIfLine(h){return (h.chIf||h.chThen)?'<p class="chif"><span>Si '+esc(h.chIf||'…')+', alors '+esc(h.chThen||'…')+'.</span></p>':'';}
+function challengesToday(t){
+  const today=dstr(t),L=chAll();if(!L.length)return '';
+  let nd=0,np=0;
+  const rows=L.map(h=>{
+    const c=chCalc(h,today),pl=hPlanned(h,today),S=hSet(h.id),done=S.has(today);
+    if(c.state==='on'||c.state==='locked'){if(pl){np++;if(done)nd++;}}
+    const mid=c.state==='won'||c.state==='lost'
+      ?'<span class="hs"><button class="btn" data-act="chopen" data-id="'+h.id+'">Faire le bilan</button></span>'
+      :'<span class="hs"><span class="hchip">'+esc(chChip(c))+'</span></span>';
+    const chk=(c.state==='on'||c.state==='locked')&&pl
+      ?'<button class="chk" data-act="hcheck" data-h="'+h.id+'" data-d="'+today+'" aria-pressed="'+done+'" aria-label="'+(done?'Décocher':'Cocher')+' : '+esc(h.name)+'"></button>'
+      :'<span class="chk" aria-hidden="true" style="pointer-events:none"></span>';
+    const sub=(c.state==='on'||c.state==='locked')&&!pl?'Jour de repos · '+chSub(c):chSub(c);
+    return '<div class="chr"><div class="act hrow'+(done?' is-done':'')+'">'+chk+'<button class="atx" data-act="chopen" data-id="'+h.id+'"><span class="t">'+esc(h.name)+'</span><span class="m">'+esc(sub)+'</span></button>'+mid+'</div>'+chBar(c)+'</div>';
+  }).join('');
+  return '<section class="sec"><div class="sec-h"><h2>'+ico('flag')+'Challenges du jour</h2><span class="aux">'+nd+'/'+np+' faits</span></div><div class="panel">'+rows+'</div></section>';
+}
+function chSection(t){
+  const today=dstr(t),L=chAll(),n=L.length,full=n>=CH_MAX;
+  let h='<section class="sec"><div class="sec-h"><h2>'+ico('flag')+'Challenges</h2><span class="aux">'+n+'/'+CH_MAX+'</span></div>';
+  if(!n)return h+'<div class="panel empty"><p>Un challenge installe une routine sur une durée limitée : un défi, une récompense et un droit à l’erreur de 5 %.</p><button class="btn primary" data-act="chnew">+ Challenge</button></div></section>';
+  L.forEach(x=>{
+    const c=chCalc(x,today);
+    h+='<div class="hcard"><button class="hcard-h" data-act="chopen" data-id="'+x.id+'"><span class="hn"><b>'+esc(x.name)+'</b><small>'+esc(chSub(c))+'</small></span><span class="hr"><span class="hchip">'+esc(chChip(c))+'</span><small>fin le '+esc(fmtDate(c.end))+'</small></span></button>'+chBar(c)+chReward(x,c)+chIfLine(x)+'</div>';
+  });
+  h+='<button class="btn wide" style="margin-top:10px" data-act="chnew"'+(full?' disabled':'')+'>+ Challenge</button>'+(full?'<p class="hint chn">Trois challenges au maximum : termine ou supprime l’un d’eux pour en lancer un autre.</p>':'');
+  return h+'</section>';
+}
+function sheetChal(){
+  const s=ui.sheet,f=s.f,ed=!!s.id,hh=ed&&mem.habits[s.id]?Object.assign({id:s.id},mem.habits[s.id]):null,today=dstr(new Date());
+  const seg=(act,opts,cur,cols)=>'<div class="seg" style="grid-template-columns:'+cols+';margin-top:0" role="group">'+opts.map(o=>'<button type="button" data-act="'+act+'" data-v="'+o[0]+'" aria-pressed="'+(String(o[0])===String(cur))+'">'+o[1]+'</button>').join('')+'</div>';
+  let h=head('Challenge',ed?'Modifier le challenge':'Nouveau challenge')+'<h3>'+(ed?'Modifier le challenge':'Nouveau challenge')+'</h3>';
+  h+='<label class="lab" for="ch-name">Routine à installer</label><input class="in" id="ch-name" data-hf="name" value="'+esc(f.name)+'" placeholder="Ex. Écrire 30 minutes" autocomplete="off" enterkeyhint="done">';
+  if(!ed){
+    h+='<label class="lab">Durée</label>'+seg('ch-len',CH_LENS.map(n=>[n,n+' j']),f.len,'repeat(4,1fr)');
+    h+='<label class="lab">Rythme</label>'+seg('ch-mode',[['daily','Chaque jour'],['days','Du lundi au vendredi']],f.mode,'repeat(2,1fr)');
+    h+='<label class="lab">Début</label>'+seg('ch-st',[['0','Aujourd’hui'],['1','Demain']],f.st,'repeat(2,1fr)');
+  }else if(hh){const c=chCalc(hh,today);h+='<p class="hint">'+esc(hh.chLen)+' jours, du '+esc(fmtDate(c.st))+' au '+esc(fmtDate(c.end))+'.</p>';}
+  h+='<label class="lab">Moment de la journée</label>'+seg('ch-when',HORD.map(k=>[k,HWHEN[k]]),f.when,'repeat(4,1fr)');
+  if(!ed)h+='<label class="lab" for="ch-rw">Ma récompense</label><input class="in" id="ch-rw" data-hf="reward" value="'+esc(f.reward)+'" placeholder="Ex. Un dîner au restaurant" autocomplete="off"><p class="hint">Écrite maintenant, débloquée à la fin si tu restes dans ton droit à l’erreur.</p>';
+  else h+='<p class="chrw">'+ico('lock')+'<span><b>Récompense</b> · '+esc((hh&&hh.chReward)||'—')+'</span></p>';
+  h+='<label class="lab">Si l’obstacle arrive <span class="opt-l">(facultatif)</span></label><div class="fgrid"><div><label class="lab" for="ch-if">Si…</label><input class="in" id="ch-if" data-hf="chIf" value="'+esc(f.chIf)+'" placeholder="Ex. je rentre tard" autocomplete="off"></div><div><label class="lab" for="ch-then">Alors…</label><input class="in" id="ch-then" data-hf="chThen" value="'+esc(f.chThen)+'" placeholder="Ex. je le fais 10 minutes" autocomplete="off"></div></div>';
+  if(!ed){
+    const st0=dstr(addDays(new Date(),parseInt(f.st,10)||0)),n=chPlanN(f.len,f.mode,[1,2,3,4,5],st0),m=chMargin(n);
+    h+='<div class="hnote">Tu peux manquer '+m+' jour'+(m>1?'s':'')+' sur '+n+' (5 %, arrondi au supérieur, 1 jour au minimum). Au-delà, la récompense reste verrouillée.</div>';
+  }else{
+    h+='<div class="btns" style="margin-top:16px">'+(ui.confirmDel==='h'+s.id?'<button class="btn danger" data-act="hdel-yes" data-id="'+s.id+'">Confirmer la suppression</button>':'<button class="btn" data-act="hdel" data-id="'+s.id+'">Supprimer</button>')+'</div><p class="hint">Supprimer efface aussi l’historique de ce challenge.</p>';
+  }
+  return h+'</div>';
+}
+function sheetChBil(){
+  const s=ui.sheet,h0=mem.habits[s.id],hh=h0&&Object.assign({id:s.id},h0);if(!hh)return head('Challenge','Challenge')+'<p class="hint">Ce challenge n’existe plus.</p></div>';
+  const c=chCalc(hh,dstr(new Date())),fin=c.state==='won'||c.state==='lost';
+  const ttl=c.state==='won'?'Challenge réussi':c.state==='lost'?'Challenge manqué':'Récompense verrouillée';
+  let h=head('Challenge',ttl)+'<h3>'+esc(hh.name)+'</h3><p class="hint" style="margin-top:0">'+esc(ttl)+'</p>';
+  h+='<div class="panel" style="padding:12px 14px"><b>'+c.done+' jour'+(c.done>1?'s':'')+' faits sur '+c.planned+'</b>'+chBar(c)+'<p class="hint" style="margin:8px 0 0">'+c.miss+' raté'+(c.miss>1?'s':'')+' · droit à l’erreur : '+c.margin+(fin?'':' · fin le '+esc(fmtDate(c.end)))+'</p>'+chReward(hh,c)+'</div>';
+  if(c.state==='won')h+='<p class="hint">Tu es resté dans ton droit à l’erreur. Profite de ta récompense, puis choisis la suite.</p>';
+  else h+='<p class="hint">'+(fin?'Tu as dépassé ton droit à l’erreur : la récompense reste verrouillée.':'Tu as dépassé ton droit à l’erreur : la récompense est verrouillée pour l’instant.')+' Tu peux prolonger pour te donner de l’air, ou recommencer plus petit.</p>';
+  const lens=CH_LENS.filter(n=>n<=c.len),rl=s.rl||lens[Math.max(0,lens.indexOf(c.len)-1)]||lens[0];
+  h+='<div class="chbl">';
+  if(c.state==='won')h+='<button class="btn primary wide" data-act="ch-rou" data-id="'+s.id+'">Transformer en routine</button><p class="hint">Le challenge devient une habitude suivie chaque jour, avec sa série.</p>';
+  h+='<button class="btn wide" data-act="ch-pro" data-id="'+s.id+'">Prolonger de 7 jours</button>';
+  if(lens.length>1)h+='<label class="lab" style="margin:6px 0 0">Recommencer sur</label><div class="seg" style="grid-template-columns:repeat('+lens.length+',1fr);margin-top:0" role="group">'+lens.map(n=>'<button type="button" data-act="ch-rlen" data-v="'+n+'" aria-pressed="'+(n===rl)+'">'+n+' j</button>').join('')+'</div>';
+  h+='<button class="btn wide" data-act="ch-res" data-id="'+s.id+'" data-v="'+rl+'">'+(lens.length>1?'Recommencer plus petit':'Recommencer à zéro')+'</button>';
+  h+='<button class="btn wide" data-act="ch-edit" data-id="'+s.id+'">Modifier le challenge</button></div></div>';
+  return h;
+}
+
 // ---------- habitudes ----------
 const HORD=['matin','midi','soir','libre'],HWHEN={matin:'Matin',midi:'Midi',soir:'Soir',libre:'Libre'};
 const HDAYS=[1,2,3,4,5,6,0],HL=['L','M','M','J','V','S','D'],HL3=['dim','lun','mar','mer','jeu','ven','sam'];
@@ -4588,7 +4698,7 @@ const MISSSVG='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" strok
 const hkey=(id,d)=>id+'_'+d;
 function hIdx(){if(hCache)return hCache;const o={};for(const k in mem.hlog){const l=mem.hlog[k];if(l&&l.h&&l.d)(o[l.h]=o[l.h]||new Set()).add(l.d);}hCache=o;return o;}
 const hSet=id=>hIdx()[id]||new Set();
-function hAll(all){return Object.keys(mem.habits).map(id=>Object.assign({id:id},mem.habits[id])).filter(h=>h&&h.name&&(all||h.active!==false)).sort((a,b)=>(HORD.indexOf(a.when||'libre')-HORD.indexOf(b.when||'libre'))||((a.order||0)-(b.order||0)));}
+function hAll(all){return Object.keys(mem.habits).map(id=>Object.assign({id:id},mem.habits[id])).filter(h=>h&&h.name&&!h.ch&&(all||h.active!==false)).sort((a,b)=>(HORD.indexOf(a.when||'libre')-HORD.indexOf(b.when||'libre'))||((a.order||0)-(b.order||0)));}
 function hPlanned(h,ds){if(h.mode==='days')return(h.days||[]).indexOf(parseD(ds).getDay())>=0;return true;}
 function hStart(h){let st=h.start||dstr(new Date(h.createdAt||Date.now()));hSet(h.id).forEach(d=>{if(d<st)st=d;});return st;}
 function hLabel(h){
@@ -4652,7 +4762,7 @@ function habitsToday(t){
 }
 function viewHabits(t){
   const today=dstr(t),s0=weekStart(weekKey(t)),L=hAll(),arch=hAll(true).filter(h=>h.active===false);
-  let h='';
+  let h=chSection(t);
   if(!L.length){
     h+='<section class="sec"><div class="panel empty"><p>Aucune habitude pour l’instant. Crée la première : un nom, un rythme, un moment de la journée.</p><button class="btn primary" data-act="hnew">+ Nouvelle habitude</button></div></section>';
   }else{
@@ -6036,6 +6146,8 @@ function sheetFoot(){
   }
   if(t==='rrev')return '<div class="btns2"><button class="btn" data-act="rv-cancel">Annuler</button><button class="btn primary" data-act="rv-save">Enregistrer la revue</button></div>';
   if(t==='aft')return '<div class="btns"><button class="btn primary" data-act="aft-back">Terminé</button></div>';
+  if(t==='chal')return '<div class="btns2"><button class="btn" data-act="close">Annuler</button><button class="btn primary" data-act="ch-save">'+(s.id?'Enregistrer':'Lancer le challenge')+'</button></div>';
+  if(t==='chbil')return '<div class="btns"><button class="btn" data-act="close">Plus tard</button></div>';
   if(t==='habit')return '<div class="btns2"><button class="btn" data-act="close">Annuler</button><button class="btn primary" data-act="hf-save">'+(s.id?'Enregistrer':'Créer l’habitude')+'</button></div>';
   if(t==='rdv'&&ui.rdvConf)return '<div class="btns2"><button class="btn" data-act="rdv-conf-back">Retour</button><button class="btn primary" data-act="rdv-conf-go">Envoyer</button></div>';
   if(t==='rdv'&&s.rep)return '<div class="btns2"><button class="btn" data-act="rdv-rep-back">Retour</button><button class="btn primary" data-act="rdv-rep-go"'+(ui.rdvBusy?' disabled':'')+'>'+(ui.rdvBusy?'Envoi…':'Reporter')+'</button></div>';
@@ -6058,7 +6170,7 @@ function wrapSheet(){
 }
 function sheetHtml(){
   const t=ui.sheet.type;
-  return t==='newtk'?sheetNewTk():t==='prio'?sheetPrio():t==='rvhub'?sheetRvHub():t==='tmend'?sheetTmEnd():t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='osv'?sheetOsv():t==='osvr'?sheetOsvR():t==='svnext'?sheetSvNext():t==='tki'?sheetTki():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='inbox'?sheetInbox():t==='aff'?sheetAff():t==='rpnew'?sheetRpNew():t==='role'?sheetRole():t==='projet'?sheetProjet():t==='act'?sheetAct():t==='pobj'?sheetPobj():t==='prev'?sheetPrev():t==='habit'?sheetHabit():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='jalon-new'?sheetJalonNew():t==='pluri-ext'?sheetPluriExt():t==='pluri-att'?sheetPluriAtt():t==='plan'?sheetPlan():t==='rit'?sheetRit():t==='ld'?sheetLd():t==='tb'?sheetTb():t==='next'?sheetNext():t==='aft'?sheetAft():t==='rrev'?sheetRrev():t==='rvl'?sheetRvl():t==='rdvlot'?sheetRdvLot():t==='ibmulti'?sheetIbMulti():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='cb'?sheetCb():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
+  return t==='newtk'?sheetNewTk():t==='prio'?sheetPrio():t==='rvhub'?sheetRvHub():t==='tmend'?sheetTmEnd():t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='osv'?sheetOsv():t==='osvr'?sheetOsvR():t==='svnext'?sheetSvNext():t==='tki'?sheetTki():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='inbox'?sheetInbox():t==='aff'?sheetAff():t==='rpnew'?sheetRpNew():t==='role'?sheetRole():t==='projet'?sheetProjet():t==='act'?sheetAct():t==='pobj'?sheetPobj():t==='prev'?sheetPrev():t==='habit'?sheetHabit():t==='chal'?sheetChal():t==='chbil'?sheetChBil():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='jalon-new'?sheetJalonNew():t==='pluri-ext'?sheetPluriExt():t==='pluri-att'?sheetPluriAtt():t==='plan'?sheetPlan():t==='rit'?sheetRit():t==='ld'?sheetLd():t==='tb'?sheetTb():t==='next'?sheetNext():t==='aft'?sheetAft():t==='rrev'?sheetRrev():t==='rvl'?sheetRvl():t==='rdvlot'?sheetRdvLot():t==='ibmulti'?sheetIbMulti():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='cb'?sheetCb():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
 }
 
 // ---------- rendu ----------
@@ -6235,7 +6347,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='136';
+const APP_VER='137';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -6453,6 +6565,30 @@ const handlers={
       if(S.all)Object.keys(cur).forEach(id=>{if(!(id in S.docs))save(S.coll,id,null,'delete');});}
     ui.sheet=null;ui.confirmDel=null;render();if(d)toast('Modifications annulées.');
   },
+  chnew:()=>{if(chAll().length>=CH_MAX){toast('Trois challenges au maximum.');return;}ui.confirmDel=null;ui.sheet={type:'chal',id:null,f:{name:'',len:21,mode:'daily',st:'0',when:'matin',reward:'',chIf:'',chThen:''}};render();setTimeout(()=>{const e=document.getElementById('ch-name');if(e)e.focus();},60);},
+  chopen:b=>{const h0=mem.habits[b.dataset.id];if(!h0||!h0.ch)return;const h=Object.assign({id:b.dataset.id},h0),c=chCalc(h,dstr(new Date()));ui.confirmDel=null;
+    if(c.state==='won'||c.state==='lost'||c.state==='locked'){ui.sheet={type:'chbil',id:b.dataset.id};}
+    else ui.sheet={type:'chal',id:b.dataset.id,f:{name:h.name||'',when:h.when||'libre',chIf:h.chIf||'',chThen:h.chThen||''}};render();},
+  'ch-edit':b=>{const h=mem.habits[b.dataset.id];if(!h)return;ui.sheet={type:'chal',id:b.dataset.id,f:{name:h.name||'',when:h.when||'libre',chIf:h.chIf||'',chThen:h.chThen||''}};render();},
+  'ch-len':b=>{ui.sheet.f.len=parseInt(b.dataset.v,10)||21;render();},
+  'ch-mode':b=>{ui.sheet.f.mode=b.dataset.v;render();},
+  'ch-st':b=>{ui.sheet.f.st=b.dataset.v;render();},
+  'ch-when':b=>{ui.sheet.f.when=b.dataset.v;render();},
+  'ch-rlen':b=>{ui.sheet.rl=parseInt(b.dataset.v,10);render();},
+  'ch-save':()=>{
+    const s=ui.sheet,f=s.f,name=(f.name||'').trim();
+    if(!name){toast('Donne un nom au challenge.');return;}
+    if(s.id){save('habits',s.id,{name:name,when:f.when,chIf:(f.chIf||'').trim(),chThen:(f.chThen||'').trim()},'update');ui.sheet=null;ui.confirmDel=null;if(!db)render();toast('Challenge enregistré.');return;}
+    const rw=(f.reward||'').trim();
+    if(!rw){toast('Écris ta récompense avant de lancer.');return;}
+    if(chAll().length>=CH_MAX){toast('Trois challenges au maximum.');return;}
+    const st=dstr(addDays(new Date(),parseInt(f.st,10)||0)),days=f.mode==='days'?[1,2,3,4,5]:[];
+    save('habits',newId('h'),{name:name,ch:1,chLen:f.len,chStart:st,chReward:rw,chIf:(f.chIf||'').trim(),chThen:(f.chThen||'').trim(),mode:f.mode==='days'?'days':'daily',days:days,times:0,when:f.when,target:0,unit:'',itemId:'',remind:false,rtime:'07:00',active:true,order:Date.now(),createdAt:Date.now(),start:st},'set');
+    ui.sheet=null;ui.confirmDel=null;if(!db)render();toast('Challenge lancé. Bon courage.');
+  },
+  'ch-pro':b=>{const h=mem.habits[b.dataset.id];if(!h)return;save('habits',b.dataset.id,{chLen:(parseInt(h.chLen,10)||21)+7},'update');ui.sheet=null;if(!db)render();toast('Prolongé de 7 jours.');},
+  'ch-res':b=>{const h=mem.habits[b.dataset.id];if(!h)return;const n=parseInt(b.dataset.v,10)||parseInt(h.chLen,10)||21;save('habits',b.dataset.id,{chLen:n,chStart:dstr(new Date()),start:dstr(new Date()),chTry:(h.chTry||1)+1},'update');ui.sheet=null;if(!db)render();toast('Nouveau départ aujourd’hui, sur '+n+' jours.');},
+  'ch-rou':b=>{const h=mem.habits[b.dataset.id];if(!h)return;save('habits',b.dataset.id,{ch:0,chWon:true,mode:h.mode==='days'?'days':'daily'},'update');ui.sheet=null;if(!db)render();toast('Devenu une habitude. Récompense débloquée.');},
   hnew:()=>{ui.confirmDel=null;ui.sheet={type:'habit',id:null,f:{name:'',mode:'daily',days:[1,2,3,4,5],times:3,when:'matin',target:'',unit:'',itemId:'',remind:false,rtime:'07:00'}};render();setTimeout(()=>{const e=document.getElementById('hf-name');if(e)e.focus();},60);},
   hedit:b=>{const h=mem.habits[b.dataset.id];if(!h)return;ui.confirmDel=null;ui.sheet={type:'habit',id:b.dataset.id,f:{name:h.name||'',mode:h.mode||'daily',days:(h.days||[]).slice(),times:h.times||3,when:h.when||'libre',target:h.target>0?String(h.target):'',unit:h.unit||'',itemId:h.itemId||'',remind:!!h.remind,rtime:h.rtime||'07:00'}};render();},
   'hf-mode':b=>{ui.sheet.f.mode=b.dataset.v;if(b.dataset.v==='days'&&!(ui.sheet.f.days||[]).length)ui.sheet.f.days=[1,2,3,4,5];render();},
