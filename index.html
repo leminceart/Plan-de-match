@@ -122,7 +122,7 @@ h1{font:600 25px/1.15 var(--font);margin:2px 0 2px;text-wrap:balance}
 .btns .btn{flex:1 1 auto}
 
 /* pastilles d'état */
-.chip{display:inline-block;background:var(--field);color:var(--muted);border-radius:4px;padding:1px 10px;font-size:13px;font-weight:600;line-height:1.5}
+.chip{display:inline-block;background:var(--field);color:var(--muted);border-radius:4px;padding:2px 10px;font-size:13px;font-weight:600;line-height:1.5}
 .chip.ok{background:var(--ok-l);color:var(--ok)}
 .chip.warn{background:var(--warn-l);color:var(--warn)}
 .chip.ko{background:var(--ko-l);color:var(--ko)}
@@ -624,7 +624,7 @@ body.has-tmr .nfab{bottom:calc(196px + env(safe-area-inset-bottom,0px))}body.has
 .mini.plus{border-color:var(--li);color:var(--li)}
 
 .seg{display:grid;grid-template-columns:repeat(5,1fr);background:var(--paper);border:1px solid var(--line);border-radius:4px;margin-top:14px}
-.seg button{border:0;background:transparent;min-height:44px;font-size:14px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;border-radius:0}
+.seg button{border:0;background:transparent;min-height:44px;padding:4px 6px;line-height:1.2;font-size:14px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;border-radius:0}
 .seg button:hover{background:var(--hover)}
 .seg button[aria-pressed="true"]{color:var(--li);border-bottom-color:var(--li)}
 .seg.s3{grid-template-columns:repeat(3,1fr)}
@@ -713,13 +713,13 @@ select.in{padding-right:8px}
 .trm{padding:10px 14px;border-top:1px solid var(--line2)}.trm .h{display:flex;justify-content:space-between;gap:10px;font-size:14px}.trm .h b{font-weight:600}.trm .h span{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}.trm .bar{margin-top:6px}
 .trm.todo{background:var(--warn-l)}.trm.todo .chips{margin-top:8px}.trm.todo .link{display:block;text-align:left;padding:6px 0 0;min-height:36px;font-weight:600;font-size:13px;color:var(--muted)}.trm.todo .tri+.tri{margin-top:8px}
 .chb{position:relative;height:6px;border-radius:3px;background:var(--track);margin:10px 0 0}.chb i{display:block;height:100%;border-radius:3px;background:var(--li)}.chb u{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--paper)}.chb.ok i{background:var(--ok)}.chb.ko i{background:var(--wred)}
-.chr .chb{margin:0 14px 12px}.chr .hrow{border-top:1px solid var(--line2)}.chr:first-child .hrow{border-top:0}
+.chr .chb{margin:0 14px 12px 45px}.chr .hrow{border-top:1px solid var(--line2)}.chr:first-child .hrow{border-top:0}
 .chrw,.chif{display:flex;gap:6px;align-items:flex-start;margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}.chrw .ti{width:16px;height:16px;flex:none;margin-top:1px}.chrw b{color:var(--fg)}
-.chn{margin:6px 0 0}.chbl{display:grid;gap:8px;margin:14px 0 0}.chbl .hint{margin:0}
+.hcard .chb{margin-top:12px}.chrw+.chif{margin-top:6px}.chn{margin:6px 0 0}.chbl{display:grid;gap:8px;margin:16px 0 0}.chbl .hint{margin:0}
 .hbar{height:4px;background:var(--track)}.hbar i{display:block;height:4px;background:var(--li)}
 .hrow{display:flex;align-items:center;border-top:1px solid var(--line2)}
 .hrow .hs{flex:none;padding-right:14px}
-.hchip{display:inline-block;background:var(--li-l);color:var(--li-d);border-radius:10px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.hchip{display:inline-block;background:var(--li-l);color:var(--li-d);border-radius:10px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
 .hsum{padding:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .hsum .big{font-size:40px;font-weight:700;line-height:1.05;color:var(--li)}
 .hheat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;width:119px}
@@ -727,8 +727,8 @@ select.in{padding-right:8px}
 .hheat i.h1{background:var(--b7)}.hheat i.h2{background:var(--b5)}.hheat i.h3{background:var(--li)}
 .hheat i.hn{background:var(--line2)}.hheat i.hf{background:transparent;border:1px solid var(--line2)}
 .hcard{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin-top:10px}
-.hcard-h{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:0}
-.hcard-h .hn{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:1px;overflow-wrap:anywhere}.hcard-h .hn b{font-size:15px}.hcard-h .hn small{font-size:12px;color:var(--muted)}
+.hcard-h{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;border:0;background:none;padding:0}
+.hcard-h .hn{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:1px;overflow-wrap:anywhere}.hcard-h .hn b{font-size:15px}.hcard-h .hn small{font-size:12px;line-height:1.35;color:var(--muted)}
 .hcard-h .hr{text-align:right;display:grid;gap:3px;justify-items:end}.hcard-h .hr small{font-size:11px;color:var(--muted)}
 .hdots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}
 .hdot{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:2px 0;min-height:44px;color:var(--muted)}
@@ -819,7 +819,7 @@ body.lock .nfab{display:none}
 .mnlk{display:grid;gap:2px;max-height:96px;overflow:auto}.mnlk small{color:var(--muted);font-size:12px;font-weight:600}.mnlr{display:flex;align-items:center;gap:6px;font-size:13.5px;min-width:0}.mnlr span{min-width:0;overflow-wrap:anywhere}.mnlr.is-done span{text-decoration:line-through;color:var(--muted)}
 .rdvw{display:flex;align-items:stretch}.rdvw>.rdv,.rdvw>.rdv-b{flex:1;min-width:0;width:auto}.rdvw.mnrun{background:var(--li-l)}.rdv .mnst{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 .rdv-b{width:100%;text-align:left;border:0;background:none;font:inherit;color:inherit;min-height:44px;cursor:pointer}.rdv-b:active{background:var(--hover)}
-.hnote{background:var(--li-l);color:var(--li-d);border-radius:4px;padding:12px 14px;font-size:13px;line-height:1.4;margin-top:14px}
+.hnote{background:var(--li-l);color:var(--li-d);border-radius:4px;padding:12px 14px;font-size:13px;line-height:1.45;margin-top:14px}
 .rrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:14px}
 .rrow b{display:block}.rrow small{color:var(--muted);font-size:12px}
 @media (prefers-reduced-motion:reduce){.tgl::after{transition:none}}
@@ -4725,7 +4725,7 @@ function sheetChal(){
   h+='<label class="lab">Moment de la journée</label>'+seg('ch-when',HORD.map(k=>[k,HWHEN[k]]),f.when,'repeat(4,1fr)');
   if(!ed)h+='<label class="lab" for="ch-rw">Ma récompense</label><input class="in" id="ch-rw" data-hf="reward" value="'+esc(f.reward)+'" placeholder="Ex. Un dîner au restaurant" autocomplete="off"><p class="hint">Écrite maintenant, débloquée à la fin si tu restes dans ton droit à l’erreur.</p>';
   else h+='<p class="chrw">'+ico('lock')+'<span><b>Récompense</b> · '+esc((hh&&hh.chReward)||'—')+'</span></p>';
-  h+='<label class="lab">Si l’obstacle arrive <span class="opt-l">(facultatif)</span></label><div class="fgrid"><div><label class="lab" for="ch-if">Si…</label><input class="in" id="ch-if" data-hf="chIf" value="'+esc(f.chIf)+'" placeholder="Ex. je rentre tard" autocomplete="off"></div><div><label class="lab" for="ch-then">Alors…</label><input class="in" id="ch-then" data-hf="chThen" value="'+esc(f.chThen)+'" placeholder="Ex. je le fais 10 minutes" autocomplete="off"></div></div>';
+  h+='<label class="lab">Si l’obstacle arrive <span class="opt-l">(facultatif)</span></label><div class="fgrid"><div><label class="lab" for="ch-if">Si…</label><input class="in" id="ch-if" data-hf="chIf" value="'+esc(f.chIf)+'" placeholder="Ex. rentre tard" autocomplete="off"></div><div><label class="lab" for="ch-then">Alors…</label><input class="in" id="ch-then" data-hf="chThen" value="'+esc(f.chThen)+'" placeholder="Ex. 10 minutes" autocomplete="off"></div></div>';
   if(!ed){
     const st0=dstr(addDays(new Date(),parseInt(f.st,10)||0)),n=chPlanN(f.len,f.mode,[1,2,3,4,5],st0),m=chMargin(n);
     h+='<div class="hnote">Tu peux manquer '+m+' jour'+(m>1?'s':'')+' sur '+n+' (5 %, arrondi au supérieur, 1 jour au minimum). Au-delà, la récompense reste verrouillée.</div>';
@@ -4739,7 +4739,7 @@ function sheetChBil(){
   const c=chCalc(hh,dstr(new Date())),fin=c.state==='won'||c.state==='lost';
   const ttl=c.state==='won'?'Challenge réussi':c.state==='lost'?'Challenge manqué':'Récompense verrouillée';
   let h=head('Challenge',ttl)+'<h3>'+esc(hh.name)+'</h3><p class="hint" style="margin-top:0">'+esc(ttl)+'</p>';
-  h+='<div class="panel" style="padding:12px 14px"><b>'+c.done+' jour'+(c.done>1?'s':'')+' faits sur '+c.planned+'</b>'+chBar(c)+'<p class="hint" style="margin:8px 0 0">'+c.miss+' raté'+(c.miss>1?'s':'')+' · droit à l’erreur : '+c.margin+(fin?'':' · fin le '+esc(fmtDate(c.end)))+'</p>'+chReward(hh,c)+'</div>';
+  h+='<div class="hcard"><b style="font-size:15px">'+c.done+' jour'+(c.done>1?'s':'')+' faits sur '+c.planned+'</b>'+chBar(c)+'<p class="hint" style="margin:8px 0 0">'+c.miss+' raté'+(c.miss>1?'s':'')+' · droit à l’erreur : '+c.margin+(fin?'':' · fin le '+esc(fmtDate(c.end)))+'</p>'+chReward(hh,c)+'</div>';
   if(c.state==='won')h+='<p class="hint">Tu es resté dans ton droit à l’erreur. Profite de ta récompense, puis choisis la suite.</p>';
   else h+='<p class="hint">'+(fin?'Tu as dépassé ton droit à l’erreur : la récompense reste verrouillée.':'Tu as dépassé ton droit à l’erreur : la récompense est verrouillée pour l’instant.')+' Tu peux prolonger pour te donner de l’air, ou recommencer plus petit.</p>';
   const lens=CH_LENS.filter(n=>n<=c.len),rl=s.rl||lens[Math.max(0,lens.indexOf(c.len)-1)]||lens[0];
@@ -6410,7 +6410,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='138';
+const APP_VER='139';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
