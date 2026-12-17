@@ -1444,6 +1444,20 @@ header.hrel{position:relative;padding-right:60px}header.hrel .srchbtn{position:a
 .vvnb{width:34px;height:34px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--track);color:var(--fg)}
 .vvnb.vtt{background:var(--li);color:var(--on-li)}
 .vvl{display:grid;gap:5px;min-width:0}
+.st-tenu{--stc:var(--ok);--stb:var(--ok-l)}.st-ann{--stc:var(--ko);--stb:var(--ko-l)}.st-rep{--stc:var(--warn);--stb:var(--warn-l)}
+.vtg{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-left:6px;vertical-align:1px}
+.vvr[class*=st-],.vvr[class*=st-] i{color:var(--stc)}.vvr.gh.st-rep .tl{text-decoration:line-through}.vvr.gh.st-ann .tl{text-decoration:line-through double}
+.vvev[class*=st-]{background:var(--stb);border-color:var(--stc);color:var(--stc)}.vvev.gh.st-rep b{text-decoration:line-through}.vvev.gh.st-ann b{text-decoration:line-through double}.vtg{display:inline-block}.vvev.gh{border-style:dashed}
+.rdv.st-rep .tt{color:var(--stc)}.rdv-x.st-rep .tt{text-decoration:line-through}.rdv-x.st-ann .tt{text-decoration:line-through double}.rvfx.st-rep{text-decoration:line-through}.rvfx.st-ann{text-decoration:line-through double}
+.vvlg2{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:2px 0 10px}.vvlg2 span{display:inline-flex;align-items:center;gap:6px}.vvlg2 i{width:9px;height:9px;transform:rotate(45deg);background:var(--stc)}
+.rvst{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--stc,var(--line));color:var(--stc,var(--muted));background:var(--stb,transparent);border-radius:4px;padding:2px 8px}
+.rvfb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.rvfc{display:grid;gap:4px;text-align:left;padding:14px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--fg);font:inherit;min-width:0;cursor:pointer;align-content:start}.rvfc b{font-size:15px}.rvfc small{color:var(--muted);font-size:12.5px;line-height:1.35}
+.fsl{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:4px;background:var(--paper);padding:9px 8px 9px 12px;margin-top:6px;font-size:14.5px}.fsl .t{flex:1;min-width:0;overflow-wrap:anywhere}.fsl small{display:block;color:var(--muted);font-size:12.5px}.fsl .mnx{flex:none}
+.fsl .no{flex:none;width:22px;height:22px;display:grid;place-items:center;font-size:12px;font-weight:700;border:1px solid var(--line);transform:rotate(45deg)}.fsl .no i{transform:rotate(-45deg);font-style:normal}
+.crh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:4px;padding:12px;background:var(--paper)}.crh b.no{font-size:17px;letter-spacing:.02em}.crh small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.crp{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line2);font-size:14.5px;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;color:var(--fg);font-family:inherit;text-align:left;cursor:pointer}.crp:first-child{border-top:0}.crp .dm{flex:none;width:18px;height:18px;border:1.5px solid var(--line);transform:rotate(45deg)}.crp.on .dm{background:var(--accent);border-color:var(--accent)}.crp .st{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.crsec{margin-top:16px}.crsec>.lab{margin-bottom:6px}
 .vvr{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:baseline;font-size:13.5px;min-width:0}
 .vvr i{font-style:normal;font-weight:800;font-size:12px;color:var(--li);font-variant-numeric:tabular-nums}.vvr.j i{color:var(--muted)}
 .vvr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1776,6 +1790,7 @@ function fetchEvents(days,interactive){
           if(!mu&&ev.conferenceData&&ev.conferenceData.entryPoints){var vp=ev.conferenceData.entryPoints.filter(function(p){return p.entryPointType==='video'&&p.uri;})[0];if(vp)mu=vp.uri;}
           if(!mu){var m1=String((ev.location||'')+' '+(ev.description||'')).match(/https?:\/\/[^\s<>"')]*(zoom\.us|teams\.microsoft\.com|teams\.live\.com|meet\.google\.com|whereby\.com|webex\.com|wa\.me|chat\.whatsapp\.com|skype\.com)[^\s<>"')]*/i);if(m1)mu=m1[0];}
           if(mu)extra.meet=mu;
+          if(ev.description)extra.dsc=String(ev.description).slice(0,3000);
           if(ev.start&&ev.start.date){out.push(Object.assign({gid:ev.id,gcal:ids[i],title:ev.summary,place:loc,st:new Date(ev.start.date+'T00:00:00'),en:new Date((ev.end&&ev.end.date||ev.start.date)+'T00:00:00'),allDay:true},extra));}
           else if(ev.start&&ev.start.dateTime){out.push(Object.assign({gid:ev.id,gcal:ids[i],title:ev.summary,place:loc,st:new Date(ev.start.dateTime),en:new Date(ev.end&&ev.end.dateTime||ev.start.dateTime),allDay:false},extra));}
         });
@@ -3441,12 +3456,13 @@ function rdvRow(e,ds){
   const a=toMin(e.s),z=toMin(e.e),canPlay=!e.pending&&ds===dstr(new Date())&&a!=null&&z!=null&&z>a;
   let sub='';
   if(run)sub='<small class="mnst"><span class="mnlive" data-tl="rv:'+esc(key)+'"><i></i><span>'+tmrClock(tmrMs())+'</span></span> · commencé à '+esc(ui.tmr.at0)+'</small>';
+  else if(!st&&rvTag(e,ds)==='rep')sub='<small class="mnst">Reporté à cette date</small>';
   else if(st){const late=toMin(st.a)-toMin(st.ps);sub='<small class="mnst">Tenu · '+esc(st.a)+' · '+fmtMin(st.m)+(late>=5?' · '+fmtMin(late)+' de retard':'')+'</small>';}
   const pc=rvPast(e,ds)?' is-past':'',inner='<span class="hr">'+esc(e.s)+(e.e?'–'+esc(e.e):'')+'</span><span class="rt"><span class="tt">'+esc(e.title)+'</span>'+(e.place?'<small>'+esc(e.place)+'</small>':'')+(tv?'<small>+ '+tv+' min de déplacement</small>':'')+sub+'</span>';
   if(e.pending)return '<div class="rdv rdv-p"><span class="hr">'+esc(e.s)+(e.e?'–'+esc(e.e):'')+'</span><span class="rt">'+esc(e.title)+'<small class="pd">'+(e.pendEdit?'Modification en attente de connexion':'En attente de connexion')+'</small></span></div>';
   let x;
-  if(e.gid&&window.__GSYNC&&window.__GSYNC.configured())x='<button class="rdv rdv-b'+pc+'" data-act="rdv-edit" data-d="'+ds+'" data-g="'+esc(e.gid)+'">'+inner+'</button>';
-  else x='<div class="rdv'+pc+'">'+inner+'</div>';
+  const tg=rvTag(e,ds);
+  x='<button class="rdv rdv-b'+pc+(tg?' st-'+tg:'')+'" data-act="rv-fiche" data-d="'+ds+'" data-k="'+esc(key)+'"'+(e.gid?' data-g="'+esc(e.gid)+'"':'')+'>'+inner+'</button>';
   const lnk='<button type="button" class="mnp mnl" data-act="rvl-open" data-d="'+ds+'" data-k="'+esc(rvLid(ds,e))+'" aria-label="Lier une tâche à ce rendez-vous" title="Lier une tâche à ce rendez-vous">'+ico('link')+'</button>';
   if(!canPlay)return '<div class="rdvw">'+x+lnk+'</div>'+rvJoin(e,ds)+rvBlock(e,ds);
   return '<div class="rdvw'+(run?' mnrun':'')+'">'+x+lnk+'<button type="button" class="mnp" data-act="rv-play" data-d="'+ds+'" data-k="'+esc(key)+'" aria-label="'+(run&&ui.tmr.run?'Mettre en pause le rendez-vous':run?'Reprendre le rendez-vous':st?'Relancer le rendez-vous':'Démarrer le rendez-vous')+'">'+ico(run&&ui.tmr.run?'pause':'play')+'</button></div>'+rvJoin(e,ds)+rvBlock(e,ds);
@@ -3470,8 +3486,9 @@ function vvStrokes(S,max){let h='';if(S.j.length)h+='<div class="vvk j"></div>';
 function vvWeek(today){
   const A=ui.rvA||today,m0=vvMon(A),days=[0,1,2,3,4,5,6].map(i=>vvAdd(m0,i)),S=days.map(vvSplit),n=S.reduce((a,x)=>a+x.t.length+x.j.length,0);
   const d0=vvDate(days[0]),d6=vvDate(days[6]),ttl=d0.getDate()+(d0.getMonth()!==d6.getMonth()?' '+VVM[d0.getMonth()]:'')+' – '+d6.getDate()+' '+VVM[d6.getMonth()]+(d6.getFullYear()!==new Date().getFullYear()?' '+d6.getFullYear():'');
-  let h='<div class="vvw">'+vvNav(ttl,'Semaine '+vvWeekNo(m0)+' · '+(n?plr(n,'rendez-vous','rendez-vous'):'rien de prévu'));
-  days.forEach((d,i)=>{const dt=vvDate(d),X=S[i],items=[];X.j.forEach(e=>items.push('<div class="vvr j"><i>Jour</i><span>'+esc(e.title)+'</span></div>'));X.t.slice(0,3).forEach(e=>items.push('<div class="vvr"><i>'+esc(e.s)+'</i><span>'+esc(e.title)+'</span></div>'));
+  let h='<div class="vvw">'+vvNav(ttl,'Semaine '+vvWeekNo(m0)+' · '+(n?plr(n,'rendez-vous','rendez-vous'):'rien de prévu'))+rvLegend();
+  days.forEach((d,i)=>{const dt=vvDate(d),X=S[i],items=[];X.j.forEach(e=>items.push('<div class="vvr j"><i>Jour</i><span>'+esc(e.title)+'</span></div>'));X.t.slice(0,3).forEach(e=>{const tg=rvTag(e,d);items.push('<div class="vvr'+(tg?' st-'+tg:'')+'" data-act="rv-fiche" data-d="'+d+'" data-k="'+esc(rvKey(d,e))+'"><i>'+esc(e.s)+'</i><span class="tl">'+esc(e.title)+(tg?'<em class="vtg">'+RVTL[tg]+'</em>':'')+'</span></div>');});
+    rvGhosts(d).slice(0,2).forEach(g=>{const c=g.k==='rep'?'rep':'ann';items.push('<div class="vvr gh st-'+c+'" data-act="rv-fiche" data-gk="'+esc(g.d+'#'+g.title+'#'+g.s)+'"><i>'+esc(g.s&&/^\d/.test(g.s)?g.s:'Jour')+'</i><span class="tl">'+esc(g.title)+'<em class="vtg">'+RVTL[c]+'</em></span></div>');});
     const ex=X.t.length-3;
     h+='<button type="button" class="vvdn'+(d===today?' sel':'')+'" data-act="vv-open" data-d="'+d+'" aria-label="Ouvrir le '+VVF[i]+' '+dt.getDate()+'"><div class="d"><small>'+VVD[i]+'</small><div class="vvnb'+(d===today?' vtt':'')+'">'+dt.getDate()+'</div></div><div class="vvl">'+(items.join('')||'<div class="nil">Rien de prévu</div>')+(ex>0?'<div class="more">+ '+ex+' autres</div>':'')+'</div></button>';});
   // grille horaire (grand écran)
@@ -3481,7 +3498,8 @@ function vvWeek(today){
    +'<div class="jr"><div class="k">Journée</div>'+S.map(x=>'<div class="cl">'+x.j.map(e=>'<div class="vvpl">'+esc(e.title)+'</div>').join('')+'</div>').join('')+'</div>'
    +'<div class="hs" style="height:'+HH+'px">'+Array.from({length:H1-H0},(_,k)=>'<span style="top:'+(k*HR)+'px">'+String(H0+k).padStart(2,'0')+':00</span>').join('')+'</div>';
   const nw=new Date(),nm=nw.getHours()*60+nw.getMinutes();
-  days.forEach((d,i)=>{g+='<div class="col'+(d===today?' vtt':'')+'" data-act="vv-open" data-d="'+d+'" style="height:'+HH+'px">';S[i].t.forEach(e=>{const a=vvMin(e.s),z=vvMin(e.e),top=(a-H0*60)/60*HR,hg=Math.max(26,((z!=null&&z>a?z-a:60)/60*HR)-2);g+='<button type="button" class="vvev" data-act="vv-open" data-d="'+d+'" style="top:'+top+'px;height:'+hg+'px"><b>'+esc(e.title)+'</b><small>'+esc(e.s)+(e.e?'–'+esc(e.e):'')+'</small></button>';});
+  days.forEach((d,i)=>{g+='<div class="col'+(d===today?' vtt':'')+'" data-act="vv-open" data-d="'+d+'" style="height:'+HH+'px">';S[i].t.forEach(e=>{const a=vvMin(e.s),z=vvMin(e.e),top=(a-H0*60)/60*HR,hg=Math.max(26,((z!=null&&z>a?z-a:60)/60*HR)-2);const tg=rvTag(e,d);g+='<button type="button" class="vvev'+(tg?' st-'+tg:'')+'" data-act="rv-fiche" data-d="'+d+'" data-k="'+esc(rvKey(d,e))+'" style="top:'+top+'px;height:'+hg+'px"><b>'+esc(e.title)+'</b><small>'+esc(e.s)+(e.e?'–'+esc(e.e):'')+'</small></button>';});
+    rvGhosts(d).forEach(gh=>{const a=vvMin(gh.s),z=vvMin(gh.e);if(a==null||a<H0*60||a>=H1*60)return;const c=gh.k==='rep'?'rep':'ann',top=(a-H0*60)/60*HR,hg=Math.max(26,((z!=null&&z>a?z-a:60)/60*HR)-2);g+='<button type="button" class="vvev gh st-'+c+'" data-act="rv-fiche" data-gk="'+esc(gh.d+'#'+gh.title+'#'+gh.s)+'" style="top:'+top+'px;height:'+hg+'px"><b>'+esc(gh.title)+'</b><small>'+RVTL[c]+' · '+esc(gh.s)+'</small></button>';});
     if(d===dstr(nw)&&nm>=H0*60&&nm<=H1*60)g+='<div class="vvnow" style="top:'+((nm-H0*60)/60*HR)+'px"></div>';g+='</div>';});
   g+='</div></div>';
   return h+g+'</div>';
@@ -5020,17 +5038,21 @@ function ibPlanMany(ids,d){
   toast(plr(n,'tâche planifiée','tâches planifiées')+' pour '+dayRel(d).toLowerCase()+'.',{alt:{label:'Voir le jour',fn:()=>{ui.sheet={type:'day',d:d,prev:null};render();}}});
 }
 function sheetNotes(){
-  const L=noteList(),q=(ui.draft['note-q']||'').trim().toLowerCase(),F=q?L.filter(n=>n.text.toLowerCase().indexOf(q)>=0):L;
+  const L=noteList(),q=(ui.draft['note-q']||'').trim().toLowerCase(),nT=ui.noteT==='cr'?'cr':'all',CRL=L.filter(n=>n.cr),pcs=[];CRL.forEach(n=>{const c=n.cr.pc||'GEN';if(pcs.indexOf(c)<0)pcs.push(c);});pcs.sort();
+  if(ui.noteP&&pcs.indexOf(ui.noteP)<0)ui.noteP='';
+  const F=(q?L.filter(n=>n.text.toLowerCase().indexOf(q)>=0):L).filter(n=>nT!=='cr'||(n.cr&&(!ui.noteP||(n.cr.pc||'GEN')===ui.noteP)));
   let h=head('Notes','Notes')+nTabs();if(ui.nTab==='suivi')return h+sheetSuivi();if(ui.nTab==='asuivre')return h+sheetAsuivre();if(ui.nTab==='aplan')return h+sheetAplan();h+='<p class="hint">Jette ici une idée, une pensée, sans structure. La date et l’heure s’ajoutent toutes seules.</p>';
   h+='<label class="lab" for="note-new" style="margin-top:0">Nouvelle note</label>'+fmField('note-new','note-new',4,'Écris ou dicte…','Nouvelle note')+'';
   h+='<div class="btns"><button class="btn primary" type="button" data-act="note-add">Enregistrer la note</button></div>';
   if(!L.length)return h+'<p class="hint">Tes notes apparaîtront ici, de la plus récente à la plus ancienne.</p></div>';
   h+='<div class="sec-h2"><h4>Mes notes ('+L.length+')</h4></div><input class="in" id="note-q" data-commit="noteq" value="'+esc(ui.draft['note-q']||'')+'" placeholder="Rechercher dans mes notes" autocomplete="off" aria-label="Rechercher">';
   const nowD=new Date(),todayK=dstr(nowD),yK=dstr(addDays(nowD,-1)),mon=(()=>{const x=new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x.getTime();})();
+  if(CRL.length)h+='<div class="chips" role="group" aria-label="Type de note" style="margin-top:8px">'+[['all','Toutes les notes'],['cr','Comptes rendus · '+CRL.length]].map(x=>'<button type="button" data-act="note-t" data-v="'+x[0]+'" aria-pressed="'+(nT===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
+  if(nT==='cr'&&pcs.length>1)h+='<div class="chips" role="group" aria-label="Projet" style="margin-top:6px">'+[''].concat(pcs).map(c=>'<button type="button" data-act="note-p" data-v="'+esc(c)+'" aria-pressed="'+((ui.noteP||'')===c)+'">'+(c?esc(c)+' · '+CRL.filter(n=>(n.cr.pc||'GEN')===c).length:'Tous les projets')+'</button>').join('')+'</div>';
   const fl=ui.noteF||'all',G=fl==='month'?F.filter(n=>{const d=new Date(n.at||0);return d.getMonth()===nowD.getMonth()&&d.getFullYear()===nowD.getFullYear();}):fl==='week'?F.filter(n=>(n.at||0)>=mon):F;
   h+='<div class="chips" role="group" aria-label="Période">'+[['all','Toutes · '+F.length],['month','Ce mois'],['week','Cette semaine']].map(x=>'<button type="button" data-act="note-f" data-v="'+x[0]+'" aria-pressed="'+(fl===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
   if(q)h+='<p class="hint" style="margin:6px 0 0">'+plr(G.length,'note')+' trouvée'+(G.length>1?'s':'')+'.</p>';
-  if(!G.length)h+='<p class="hint">'+(q?'Aucune note ne contient « '+esc(q)+' ».':'Aucune note sur cette période.')+'</p>';
+  if(!G.length)h+='<p class="hint">'+(q?'Aucune note ne contient « '+esc(q)+' ».':nT==='cr'?'Aucun compte rendu sur cette période.':'Aucune note sur cette période.')+'</p>';
   const hl=t=>{if(!q)return esc(t);const lo=t.toLowerCase();let o='',i=0,j;while((j=lo.indexOf(q,i))>=0){o+=esc(t.slice(i,j))+'<mark>'+esc(t.slice(j,j+q.length))+'</mark>';i=j+q.length;}return o+esc(t.slice(i));};
   const days=[];G.forEach(n=>{const d=new Date(n.at||0),k=dstr(d);let g=days[days.length-1];if(!g||g.k!==k){g={k:k,d:d,list:[]};days.push(g);}g.list.push(n);});
   let lastM='';
@@ -5047,7 +5069,7 @@ function sheetNotes(){
         h+='<div class="nt">'+fmField('note-e','note-e',5,'','Modifier la note',dv('note-e',n.text))+'<div class="btns"><button class="btn primary" data-act="note-edit-ok">Enregistrer</button><button class="btn" data-act="note-edit-cancel">Annuler</button></div></div>';
       }else{
         const long=n.text.length>220&&!q&&!(ui.noteOpen||{})[n.id];
-        h+='<div class="nt" data-note="'+n.id+'"><div class="tm"><b>'+hhmm(d)+'</b><span>'+(n.upd?'modifiée':'')+'</span></div><div class="tx fm'+(long?' clamp':'')+'">'+fmHtml(n.text,{id:n.id,q:q})+'</div>'+(n.text.length>220&&!q?'<button class="link" data-act="note-more" data-id="'+n.id+'">'+(long?'Lire la suite':'Réduire')+'</button>':'')+'<div class="ac"><button class="link" data-act="note-edit" data-id="'+n.id+'">Modifier</button>'+(ui.confirmDel===n.id?'<button class="btn danger" data-act="note-del-yes" data-id="'+n.id+'">Confirmer la suppression</button>':'<button class="link" data-act="note-del" data-id="'+n.id+'">Supprimer</button>')+'</div></div>';
+        h+='<div class="nt" data-note="'+n.id+'"><div class="tm"><b>'+hhmm(d)+'</b><span>'+(n.upd?'modifiée':'')+'</span></div><div class="tx fm'+(long?' clamp':'')+'">'+fmHtml(n.text,{id:n.id,q:q})+'</div>'+(n.text.length>220&&!q?'<button class="link" data-act="note-more" data-id="'+n.id+'">'+(long?'Lire la suite':'Réduire')+'</button>':'')+'<div class="ac">'+(n.cr?'<button class="link" data-act="rvcr-open" data-id="'+n.id+'">Ouvrir le compte rendu</button>':'<button class="link" data-act="note-edit" data-id="'+n.id+'">Modifier</button>')+(ui.confirmDel===n.id?'<button class="btn danger" data-act="note-del-yes" data-id="'+n.id+'">Confirmer la suppression</button>':'<button class="link" data-act="note-del" data-id="'+n.id+'">Supprimer</button>')+'</div></div>';
       }
     });
     h+='</div>';
@@ -5634,7 +5656,7 @@ function icsDays(inst,n){
   const days={};for(let k=0;k<n;k++)days[dstr(addDays(first,k))]=[];
   const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
   inst.forEach(x=>{
-    const st=x.st,en=x.en,base={title:x.title||'(sans titre)'};if(x.place)base.place=x.place;if(x.att)base.att=x.att;if(x.meet)base.meet=x.meet;if(x.gid){base.gid=x.gid;base.gcal=x.gcal;base.gst=st.toISOString();base.gen=en.toISOString();base.gall=!!x.allDay;}
+    const st=x.st,en=x.en,base={title:x.title||'(sans titre)'};if(x.place)base.place=x.place;if(x.att)base.att=x.att;if(x.meet)base.meet=x.meet;if(x.dsc)base.dsc=x.dsc;if(x.gid){base.gid=x.gid;base.gcal=x.gcal;base.gst=st.toISOString();base.gen=en.toISOString();base.gall=!!x.allDay;}
     for(let k=0;k<n;k++){
       const day=addDays(first,k),ds=dstr(day),a=new Date(day.getFullYear(),day.getMonth(),day.getDate()),b=new Date(day.getFullYear(),day.getMonth(),day.getDate()+1);
       if(x.allDay){if(st<b&&en>a)days[ds].push(Object.assign({s:'Journée',e:''},base));continue;}
@@ -6280,7 +6302,7 @@ function sheetFoot(){
   if(t==='rdv'&&ui.rdvConf)return '<div class="btns2"><button class="btn" data-act="rdv-conf-back">Retour</button><button class="btn primary" data-act="rdv-conf-go">Envoyer</button></div>';
   if(t==='rdv'&&s.rep)return '<div class="btns2"><button class="btn" data-act="rdv-rep-back">Retour</button><button class="btn primary" data-act="rdv-rep-go"'+(ui.rdvBusy?' disabled':'')+'>'+(ui.rdvBusy?'Envoi…':'Reporter')+'</button></div>';
   if(t==='rdv')return '<div class="btns2"><button class="btn" data-act="close">'+(s.gid?'Fermer':'Annuler')+'</button><button class="btn primary" data-act="rdv-save"'+(ui.rdvBusy?' disabled':'')+'>'+(ui.rdvBusy?'Envoi…':(s.f&&s.f.inv&&s.f.inv.length?(s.gid?'Enregistrer':'Enregistrer')+' et inviter '+s.f.inv.length:(s.gid?'Enregistrer':'Ajouter à Google Agenda')))+'</button></div>';
-  if(t==='tmend'||t==='tmask'||t==='rvsum')return '';
+  if(t==='tmend'||t==='tmask'||t==='rvsum'||t==='rvfiche'||t==='rvodj'||t==='rvcr')return '';
   if(t==='new'||t==='decline'||t==='sv'||t==='svnext'||t==='search')return '';
   if(s.snap)return (sheetDirty()?'<div class="dirty"><i></i>Modifications faites. Annuler les défait.</div>':'')+'<div class="btns2"><button class="btn" data-act="sh-cancel">Annuler</button><button class="btn primary" data-act="sh-ok">Valider</button></div>';
   return '<div class="btns2"><button class="btn primary" data-act="close">Fermer</button></div>';
@@ -6298,7 +6320,7 @@ function wrapSheet(){
 }
 function sheetHtml(){
   const t=ui.sheet.type;
-  return t==='newtk'?sheetNewTk():t==='prio'?sheetPrio():t==='rvhub'?sheetRvHub():t==='tmend'?sheetTmEnd():t==='tmask'?sheetTmAsk():t==='rvsum'?sheetRvSum():t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='osv'?sheetOsv():t==='osvr'?sheetOsvR():t==='svnext'?sheetSvNext():t==='tki'?sheetTki():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='inbox'?sheetInbox():t==='aff'?sheetAff():t==='rpnew'?sheetRpNew():t==='role'?sheetRole():t==='projet'?sheetProjet():t==='act'?sheetAct():t==='pobj'?sheetPobj():t==='prev'?sheetPrev():t==='habit'?sheetHabit():t==='trip'?sheetTrip():t==='chal'?sheetChal():t==='chbil'?sheetChBil():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='jalon-new'?sheetJalonNew():t==='pluri-ext'?sheetPluriExt():t==='pluri-att'?sheetPluriAtt():t==='plan'?sheetPlan():t==='rit'?sheetRit():t==='ld'?sheetLd():t==='tb'?sheetTb():t==='next'?sheetNext():t==='aft'?sheetAft():t==='rrev'?sheetRrev():t==='rvl'?sheetRvl():t==='rdvlot'?sheetRdvLot():t==='ibmulti'?sheetIbMulti():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='cb'?sheetCb():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
+  return t==='newtk'?sheetNewTk():t==='prio'?sheetPrio():t==='rvhub'?sheetRvHub():t==='tmend'?sheetTmEnd():t==='tmask'?sheetTmAsk():t==='rvsum'?sheetRvSum():t==='rvfiche'?sheetRvFiche():t==='rvodj'?sheetRvOdj():t==='rvcr'?sheetRvCr():t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='osv'?sheetOsv():t==='osvr'?sheetOsvR():t==='svnext'?sheetSvNext():t==='tki'?sheetTki():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='inbox'?sheetInbox():t==='aff'?sheetAff():t==='rpnew'?sheetRpNew():t==='role'?sheetRole():t==='projet'?sheetProjet():t==='act'?sheetAct():t==='pobj'?sheetPobj():t==='prev'?sheetPrev():t==='habit'?sheetHabit():t==='trip'?sheetTrip():t==='chal'?sheetChal():t==='chbil'?sheetChBil():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='jalon-new'?sheetJalonNew():t==='pluri-ext'?sheetPluriExt():t==='pluri-att'?sheetPluriAtt():t==='plan'?sheetPlan():t==='rit'?sheetRit():t==='ld'?sheetLd():t==='tb'?sheetTb():t==='next'?sheetNext():t==='aft'?sheetAft():t==='rrev'?sheetRrev():t==='rvl'?sheetRvl():t==='rdvlot'?sheetRdvLot():t==='ibmulti'?sheetIbMulti():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='cb'?sheetCb():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
 }
 
 // ---------- rendu ----------
@@ -6475,7 +6497,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='142';
+const APP_VER='144';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -6926,6 +6948,8 @@ const handlers={
     toast('Jalon '+y+' ajouté. Ouvre-le pour le renommer.');
   },
   'note-f':b=>{ui.noteF=b.dataset.v;render();},
+  'note-t':b=>{ui.noteT=b.dataset.v;if(ui.noteT!=='cr')ui.noteP='';render();},
+  'note-p':b=>{ui.noteP=b.dataset.v;render();},
   'note-more':b=>{ui.noteOpen=ui.noteOpen||{};ui.noteOpen[b.dataset.id]=!ui.noteOpen[b.dataset.id];render();},
   'note-dl-docx':()=>{notesExport('docx');},
   'note-dl-txt':()=>{notesExport('txt');},
@@ -8403,7 +8427,124 @@ function rvKey(day,e){return day+'#'+(e.title||'')+'#'+(e.s||'');}
 function rvTrav(day,e){const m=profile().trv;const n=m&&Number(m[rvKey(day,e)]);return n>0?n:0;}
 function rvGhosts(ds){const m=profile().rvg||{};return Object.keys(m).map(k=>m[k]).filter(g=>g&&g.d===ds).sort((a,b)=>String(a.s).localeCompare(String(b.s)));}
 function rvGhostAdd(g){const m=Object.assign({},profile().rvg||{}),lim=dstr(addDays(new Date(),-120));Object.keys(m).forEach(k=>{if((m[k].d||'')<lim)delete m[k];});m[g.d+'#'+g.title+'#'+g.s]=g;save('profile','me',Object.assign({},profile(),{rvg:m}),'set');}
-function rvGhostRows(ds){return rvGhosts(ds).map(g=>'<div class="rdv rdv-x"><span class="hr">'+esc(g.s)+(g.e?'–'+esc(g.e):'')+'</span><span class="rt"><span class="tt">'+esc(g.title)+'</span>'+(g.place?'<small>'+esc(g.place)+'</small>':'')+'<small class="xl">'+(g.k==='rep'?(g.to===g.d&&g.ts?'Reporté à '+esc(g.ts)+(g.te?'–'+esc(g.te):''):'Reporté au '+esc(ISO.test(g.to||'')?fmtDate(g.to):(g.to||''))+(g.ts?' à '+esc(g.ts):'')):'Annulé, sans suite')+'</small></span></div>').join('');}
+function rvGhostRows(ds){return rvGhosts(ds).map(g=>'<button type="button" class="rdv rdv-b rdv-x st-'+(g.k==='rep'?'rep':'ann')+'" data-act="rv-fiche" data-gk="'+esc(g.d+'#'+g.title+'#'+g.s)+'"><span class="hr">'+esc(g.s)+(g.e?'–'+esc(g.e):'')+'</span><span class="rt"><span class="tt">'+esc(g.title)+'</span>'+(g.place?'<small>'+esc(g.place)+'</small>':'')+'<small class="xl">'+(g.k==='rep'?(g.to===g.d&&g.ts?'Reporté à '+esc(g.ts)+(g.te?'–'+esc(g.te):''):'Reporté au '+esc(ISO.test(g.to||'')?fmtDate(g.to):(g.to||''))+(g.ts?' à '+esc(g.ts):'')):'Annulé, sans suite')+'</small></span></button>').join('');}
+// ---- fiche du rendez-vous, ordre du jour, compte rendu ----
+const rvfAll=()=>profile().rvf||{};
+const rvfOf=lid=>Object.assign({odj:[],att:[],priv:'',share:false,wrote:false},rvfAll()[lid]||{});
+function rvfPut(lid,rec){const m=Object.assign({},rvfAll());m[lid]=rec;save('profile','me',Object.assign({},profile(),{rvf:m}),'set');}
+function rvCrOf(lid){return noteList().find(n=>n.cr&&n.cr.lid===lid)||null;}
+function rvTag(e,ds){
+  if(!e||e.pending)return '';
+  if(rvSt(ds,e))return 'tenu';
+  const m=profile().rvg||{};
+  return Object.keys(m).some(k=>{const g=m[k];return g&&g.k==='rep'&&g.to===ds&&g.title===(e.title||'').trim()&&(!g.ts||g.ts===e.s);})?'rep':'';
+}
+const RVTL={tenu:'Tenu',ann:'Annulé',rep:'Reporté'};
+function rvLegend(){return '<div class="vvlg2" aria-label="Légende des rendez-vous"><span class="st-tenu"><i></i>Tenu</span><span class="st-ann"><i></i>Annulé</span><span class="st-rep"><i></i>Reporté</span></div>';}
+function rvfCtx(s0){
+  if(!s0)return null;
+  if(s0.gk){
+    const g=(profile().rvg||{})[s0.gk];if(!g)return null;
+    const ev=g.k==='rep'&&ISO.test(g.to||'')?agendaFor(g.to).find(x=>x.title===g.title&&(!g.ts||x.s===g.ts)):null;
+    return{lid:ev?rvLid(g.to,ev):'k:'+g.d+'#'+g.title+'#'+g.s,title:g.title,day:g.d,s:g.s,e:g.e||'',place:g.place||'',att:ev?(ev.att||[]).filter(a=>!a.me):[],st:g.k==='rep'?'rep0':'ann',to:g.to||'',ts:g.ts||'',ev:null,evTo:ev};
+  }
+  const e=agendaFor(s0.d).find(x=>rvKey(s0.d,x)===s0.k);if(!e)return null;
+  const tg=rvTag(e,s0.d);
+  return{lid:rvLid(s0.d,e),title:e.title,day:s0.d,s:e.s,e:e.e||'',place:e.place||'',att:(e.att||[]).filter(a=>!a.me),st:tg||(s0.d<dstr(new Date())||(s0.d===dstr(new Date())&&toMin(e.e)!=null&&toMin(e.e)<=new Date().getHours()*60+new Date().getMinutes())?'passe':'avenir'),ev:e};
+}
+function sheetRvFiche(){
+  const C=rvfCtx(ui.sheet);
+  if(!C)return head('Rendez-vous','Rendez-vous')+'<p class="hint">Rendez-vous introuvable.</p></div>';
+  const F=rvfOf(C.lid),cr=rvCrOf(C.lid),st=C.ev?rvSt(C.day,C.ev):null,G=window.__GSYNC;
+  const lab={tenu:'Tenu',ann:'Annulé, sans suite',rep:'Reporté',rep0:'Reporté'+(C.to?' vers le '+fmtDate(C.to):''),passe:'Passé',avenir:'À venir'}[C.st],cl={tenu:'st-tenu',ann:'st-ann',rep:'st-rep',rep0:'st-rep'}[C.st]||'';
+  let h=head('Rendez-vous','Rendez-vous')+'<h3'+(C.st==='ann'||C.st==='rep0'?' class="rvfx '+(C.st==='ann'?'st-ann':'st-rep')+'"':'')+'>'+esc(C.title)+'</h3><p class="hint" style="margin-top:0">'+esc(fmtDate(C.day))+(C.s?' · '+esc(C.s)+(C.e?' – '+esc(C.e):''):'')+(C.place?' · '+esc(C.place):'')+'</p>';
+  h+='<p style="margin:8px 0"><span class="rvst '+cl+'">'+lab+'</span>'+(st?' <small class="hint">'+fmtMin(st.m)+' réelles</small>':'')+'</p>';
+  if(C.att.length)h+='<p class="hint">'+plr(C.att.length,'invité')+' : '+esc(C.att.slice(0,4).map(a=>a.n||a.e).join(', '))+(C.att.length>4?'…':'')+'</p>';
+  h+='<div class="rvfb"><button type="button" class="rvfc" data-act="rvf-odj"><b>Ordre du jour</b><small>'+(F.odj.length?plr(F.odj.length,'point')+(F.share?' · partagé':' · privé'):(F.priv?'Notes privées':'À préparer'))+'</small></button>'
+    +'<button type="button" class="rvfc" data-act="rvf-cr"><b>Compte rendu</b><small>'+(cr?esc(cr.cr.no)+' · ouvrir':'À rédiger')+'</small></button></div>';
+  const ev=C.ev;
+  if(ev&&!ev.pending){
+    h+='<div class="btns2">'+(ev.gid&&G&&G.configured()?'<button type="button" class="btn" data-act="rvf-edit">Modifier le rendez-vous</button>':'')+'<button type="button" class="btn" data-act="rvf-link">Lier une tâche</button></div>';
+    const T=rvTasks(C.day,ev);if(T.length)h+='<p class="hint" style="margin-top:10px">'+plr(T.filter(i=>i.done).length,'tâche faite','tâches faites')+' sur '+T.length+' liées.</p>';
+  }
+  return h+'</div>';
+}
+const rvoClr=id=>{const el=document.getElementById(id);if(el)el.value='';};
+function sheetRvOdj(){
+  const s0=ui.sheet,C=rvfCtx(s0),f=s0.f;
+  if(!C)return head('Ordre du jour','Ordre du jour')+'<p class="hint">Rendez-vous introuvable.</p></div>';
+  let h=head('Ordre du jour','Ordre du jour')+'<button type="button" class="link" data-act="rvf-back">‹ Fiche du rendez-vous</button><h3 style="margin-top:6px">'+esc(C.title)+'</h3><p class="hint" style="margin-top:0">'+esc(fmtDate(C.day))+(C.s?' · '+esc(C.s)+(C.e?' – '+esc(C.e):''):'')+'</p>';
+  h+='<div class="crsec"><div class="lab">Ordre du jour</div>'+f.odj.map((t,i)=>'<div class="fsl"><span class="no"><i>'+(i+1)+'</i></span><span class="t">'+esc(t)+'</span><button type="button" class="mnx" data-act="rvo-del" data-i="'+i+'" aria-label="Retirer ce point">'+ico('x')+'</button></div>').join('')
+    +'<div class="mf" style="margin-top:8px"><input class="in" id="rvo-pt" data-draft="rvo-pt" value="'+esc(dv('rvo-pt'))+'" placeholder="Ajouter un point à l’ordre du jour…" autocomplete="off" enterkeyhint="done" aria-label="Nouveau point"></div><div class="btns2"><button type="button" class="btn" data-act="rvo-add">Ajouter le point</button></div></div>';
+  h+='<div class="crsec"><div class="lab">Personnes attendues</div>'+C.att.map(a=>'<div class="fsl"><span class="t"><b>'+esc(a.n||a.e)+'</b><small>'+esc(a.e)+(a.o?' · Optionnel':' · Invité')+'</small></span></div>').join('')
+    +f.att.map((a,i)=>'<div class="fsl"><span class="t"><b>'+esc(a.n||a.e)+'</b><small>'+esc(a.e||'Ajouté ici')+'</small></span><button type="button" class="mnx" data-act="rvo-pdel" data-i="'+i+'" aria-label="Retirer cette personne">'+ico('x')+'</button></div>').join('')
+    +'<div class="mf" style="margin-top:8px"><input class="in" id="rvo-pn" data-draft="rvo-pn" value="'+esc(dv('rvo-pn'))+'" placeholder="Ajouter une personne (nom ou e-mail)…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle personne"></div><div class="btns2"><button type="button" class="btn" data-act="rvo-padd">Ajouter la personne</button></div></div>';
+  h+='<div class="crsec"><div class="lab">Points d’attention <span class="hint">· privé, jamais partagé</span></div><textarea class="in dsc-in" id="rvo-priv" rows="4" data-draft="rvo-priv" placeholder="Ce que je ne dois pas oublier, ce qu’il faut éviter, ce que je veux obtenir.">'+esc(dv('rvo-priv'))+'</textarea></div>';
+  const can=C.ev&&C.ev.gid&&window.__GSYNC&&window.__GSYNC.configured();
+  h+='<div class="crsec"><div class="rrow"><div><b>Partager avec les invités</b><small style="display:block;color:var(--muted);font-size:12.5px;line-height:1.4">'+(can?'L’ordre du jour et les personnes attendues sont écrits dans la description de l’invitation Google Agenda. Les points d’attention n’y sont jamais.':'Disponible pour un rendez-vous de Google Agenda connecté.')+'</small></div><button type="button" class="tgl" data-act="rvo-share" aria-pressed="'+!!f.share+'" aria-label="Partager avec les invités"'+(can?'':' disabled')+'></button></div></div>';
+  h+='<div class="chbl" style="margin-top:14px"><button type="button" class="btn primary wide" data-act="rvo-save">Enregistrer la fiche</button></div>';
+  return h+'</div>';
+}
+const BLK0='— Ordre du jour —',BLK1='— fin —';
+function rvfBlock(F,C){
+  const P=C.att.map(a=>a.n||a.e).concat(F.att.map(a=>a.n||a.e));
+  let t=BLK0+'\n'+F.odj.map((x,i)=>(i+1)+'. '+x).join('\n');
+  if(P.length)t+='\n\nPersonnes attendues\n'+P.join(', ');
+  return t+'\n'+BLK1;
+}
+const rvfStrip=d=>String(d||'').replace(/— Ordre du jour —[\s\S]*?— fin —\n?/,'').trim();
+function pcOf(p){return String(p&&(p.code||p.title)||'GEN').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,6)||'GEN';}
+function crNext(pc){return noteList().reduce((m,n)=>n.cr&&n.cr.pc===pc?Math.max(m,Number(n.cr.seq)||0):m,0)+1;}
+const crNo=f=>f.no||('CR-'+f.pc+'-'+String(crNext(f.pc)).padStart(3,'0'));
+function crText(f){
+  const d=parseD(f.day),DN=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  let t=crNo(f)+' · '+f.title+'\n'+cap(DN[d.getDay()])+' '+d.getDate()+' '+ABBR[d.getMonth()]+' '+d.getFullYear()+(f.s?' · '+f.s+(f.e?' – '+f.e:''):'')+(f.pt?' · Projet : '+f.pt:'')+'\n\nParticipants\n';
+  const pr=f.att.filter(a=>a.p).map(a=>a.n),ab=f.att.filter(a=>!a.p).map(a=>a.n);
+  t+='Présents : '+(pr.length?pr.join(', '):'—')+'\n'+(ab.length?'Absents : '+ab.join(', ')+'\n':'');
+  if(f.odj.length)t+='\nOrdre du jour et points traités\n'+f.odj.map((o,i)=>(i+1)+'. '+o.t+(o.n?' — '+o.n:'')).join('\n')+'\n';
+  if(f.dec.length)t+='\nDécisions\n'+f.dec.map((x,i)=>(i+1)+'. '+x).join('\n')+'\n';
+  if(f.act.length)t+='\nActions\n'+f.act.map(a=>'• '+a.w+(a.who?' — '+a.who:'')+(a.due?' — pour le '+fmtDate(a.due):'')).join('\n')+'\n';
+  if(f.oth)t+='\nAutres à retenir\n'+f.oth+'\n';
+  return t.trim();
+}
+function crCollect(s0){
+  const f=s0.f;
+  f.odj.forEach((o,i)=>{o.n=dv('crp'+i,o.n||'');});
+  f.oth=dv('cr-oth',f.oth||'').trim();
+  const d1=(ui.draft['crd-new']||'').trim();if(d1){f.dec=f.dec.concat([d1]);ui.draft['crd-new']='';}
+  const w=(ui.draft['cra-w']||'').trim();if(w){f.act=f.act.concat([{w:w,who:(ui.draft['cra-who']||'').trim(),due:(ui.draft['cra-due']||'').trim(),tid:''}]);ui.draft['cra-w']='';ui.draft['cra-who']='';ui.draft['cra-due']='';}
+  const pn=(ui.draft['cr-pn']||'').trim();if(pn){f.att=f.att.concat([{n:pn,p:true}]);ui.draft['cr-pn']='';}
+}
+function sheetRvCr(){
+  const s0=ui.sheet;
+  if(s0.step==='proj'){
+    const C=rvfCtx(s0);
+    if(!C)return head('Compte rendu','Compte rendu')+'<p class="hint">Rendez-vous introuvable.</p></div>';
+    const pr=projList(),sug=C.ev?(rvTasks(C.day,C.ev).find(i=>i.pid)||{}).pid:'';
+    let h=head('Compte rendu','Compte rendu')+'<button type="button" class="link" data-act="rvf-back">‹ Fiche du rendez-vous</button><h3 style="margin-top:6px">À quel projet rattacher ce compte rendu ?</h3><p class="hint" style="margin-top:0">Le numéro suit le projet : '+esc('CR-'+(pr[0]?pcOf(pr[0]):'XXX')+'-001')+', 002, 003… Tu choisis à chaque fois.</p><div class="mnch">';
+    h+=pr.map(p=>'<button type="button" class="mnopt" data-act="rvc-proj" data-id="'+p.id+'">'+ico('flag')+'<span><b>'+esc(p.title)+'</b><small>CR-'+esc(pcOf(p))+'-'+String(crNext(pcOf(p))).padStart(3,'0')+(p.id===sug?' · proposé : une tâche liée en dépend':'')+'</small></span></button>').join('');
+    h+='<button type="button" class="mnopt" data-act="rvc-proj" data-id="">'+ico('flag')+'<span><b>Sans projet</b><small>CR-GEN-'+String(crNext('GEN')).padStart(3,'0')+'</small></span></button></div>';
+    return h+'</div>';
+  }
+  const f=s0.f,pr=f.att.filter(a=>a.p).length;
+  let h=head('Compte rendu','Compte rendu')+(s0.back?'<button type="button" class="link" data-act="rvf-back">‹ Retour</button>':'');
+  h+='<div class="crh" style="margin-top:8px"><span><b class="no">'+esc(crNo(f))+'</b><small>'+esc(f.title)+' · '+esc(fmtDate(f.day))+(f.s?' · '+esc(f.s)+(f.e?' – '+esc(f.e):''):'')+'</small></span>'+(f.pt?'<span class="rvst">'+esc(f.pt)+'</span>':'')+'</div>';
+  h+='<div class="crsec"><div class="lab">Participants · '+pr+' présent'+(pr>1?'s':'')+'</div><div class="panel">'+(f.att.length?f.att.map((a,i)=>'<button type="button" class="crp'+(a.p?' on':'')+'" data-act="rvc-pt" data-i="'+i+'" aria-pressed="'+!!a.p+'"><span class="dm"></span>'+esc(a.n)+'<span class="st">'+(a.p?'Présent':'Absent')+'</span></button>').join(''):'<p class="hint pad">Aucun invité : ajoute les personnes présentes.</p>')+'</div>'
+    +'<div class="mf" style="margin-top:8px"><input class="in" id="cr-pn" data-draft="cr-pn" value="'+esc(dv('cr-pn'))+'" placeholder="Ajouter un participant…" autocomplete="off" enterkeyhint="done" aria-label="Nouveau participant"></div><div class="btns2"><button type="button" class="btn" data-act="rvc-padd">Ajouter</button></div></div>';
+  if(f.odj.length)h+='<div class="crsec"><div class="lab">Ordre du jour et points traités</div>'+f.odj.map((o,i)=>'<div class="fsl" style="display:block"><b>'+(i+1)+'. '+esc(o.t)+'</b><textarea class="in dsc-in" rows="2" id="crp'+i+'" data-draft="crp'+i+'" style="margin-top:6px" placeholder="Ce qui a été dit, ce qui a été traité" aria-label="Point '+(i+1)+'">'+esc(dv('crp'+i,o.n||''))+'</textarea></div>').join('')+'</div>';
+  h+='<div class="crsec"><div class="lab">Décisions prises</div>'+f.dec.map((x,i)=>'<div class="fsl"><span class="no"><i>'+(i+1)+'</i></span><span class="t">'+esc(x)+'</span><button type="button" class="mnx" data-act="rvc-ddel" data-i="'+i+'" aria-label="Retirer cette décision">'+ico('x')+'</button></div>').join('')
+    +'<div class="mf" style="margin-top:8px"><input class="in" id="crd-new" data-draft="crd-new" value="'+esc(dv('crd-new'))+'" placeholder="Une décision…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle décision"></div><div class="btns2"><button type="button" class="btn" data-act="rvc-dadd">Ajouter la décision</button></div></div>';
+  h+='<div class="crsec"><div class="lab">Actions</div>'+f.act.map((a,i)=>'<div class="fsl" style="display:block"><span style="display:flex;gap:8px;align-items:flex-start"><span class="t"><b>'+esc(a.w)+'</b><small>'+(a.who?esc(a.who):'Sans responsable')+(a.due?' · pour le '+esc(fmtDate(a.due)):'')+(a.tid?' · tâche créée':'')+'</small></span><button type="button" class="mnx" data-act="rvc-adel" data-i="'+i+'" aria-label="Retirer cette action">'+ico('x')+'</button></span>'+(a.tid?'':'<button type="button" class="btn" style="margin-top:8px;min-height:36px" data-act="rvc-atk" data-i="'+i+'">Créer la tâche</button>')+'</div>').join('')
+    +'<div class="mf" style="margin-top:8px"><input class="in" id="cra-w" data-draft="cra-w" value="'+esc(dv('cra-w'))+'" placeholder="Quoi : l’action à faire" autocomplete="off" aria-label="Action"></div><div class="fgrid" style="margin-top:6px"><div><input class="in" id="cra-who" data-draft="cra-who" value="'+esc(dv('cra-who'))+'" placeholder="Qui" autocomplete="off" aria-label="Responsable"></div><div><input class="in" type="date" id="cra-due" data-draft="cra-due" value="'+esc(dv('cra-due'))+'" aria-label="Pour quand"></div></div><div class="btns2"><button type="button" class="btn" data-act="rvc-aadd">Ajouter l’action</button></div></div>';
+  h+='<div class="crsec"><div class="lab">Autres à retenir</div><textarea class="in dsc-in" rows="3" id="cr-oth" data-draft="cr-oth" placeholder="Tout ce qui ne rentre pas ailleurs" aria-label="Autres à retenir">'+esc(dv('cr-oth',f.oth||''))+'</textarea></div>';
+  h+='<div class="chbl" style="margin-top:14px"><button type="button" class="btn primary wide" data-act="rvc-save">Enregistrer dans mes notes</button><p class="hint">Rangé dans tes notes à la date du rendez-vous, sous le numéro '+esc(crNo(f))+'.</p></div>';
+  return h+'</div>';
+}
+function crOpen(back,id,f,s0){
+  ui.draft['cr-oth']=f?f.oth||'':'';ui.draft['crd-new']='';ui.draft['cra-w']='';ui.draft['cra-who']='';ui.draft['cra-due']='';ui.draft['cr-pn']='';
+  if(f)f.odj.forEach((o,i)=>{ui.draft['crp'+i]=o.n||'';});
+  ui.sheet={type:'rvcr',back:back,n:id||'',step:f?'edit':'proj',f:f||null,d:s0&&s0.d||'',k:s0&&s0.k||'',gk:s0&&s0.gk||''};render();
+}
 function rvTravSet(key,old,min){const m=Object.assign({},profile().trv||{});if(old&&old!==key)delete m[old];if(min>0)m[key]=min;else delete m[key];save('profile','me',Object.assign({},profile(),{trv:m}),'set');}
 const hmS=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 function dayTasks(day){return items.filter(i=>i.level==='day'&&i.period===day&&!i.dropped&&!i.done&&!rvEvOf(i));}
@@ -9466,6 +9607,53 @@ Object.assign(handlers,{
   'tmr-ext':()=>{const o=ui.tmr;if(!o)return;tmrSet(Object.assign({},o,{ext:(Number(o.ext)||0)+5,al:0}));render();toast('5 minutes de plus.');},
   'tmr-al-ok':()=>{const o=ui.tmr;if(!o)return;tmrSet(Object.assign({},o,{al:2}));render();},
   'tal-tgl':()=>{const v=!talOn();save('profile','me',Object.assign({},profile(),{tal:v}),'set');if(v){tmrAudioPrime();try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission();}catch(e){}tmrBeep();}toast(v?'Alerte activée.':'Alerte désactivée : seul l’avertissement à l’écran reste.');setTimeout(render,0);},
+  'rv-fiche':b=>{ui.sheet={type:'rvfiche',d:b.dataset.d||'',k:b.dataset.k||'',gk:b.dataset.gk||''};render();},
+  'rvf-back':()=>{const s0=ui.sheet;ui.sheet=s0&&s0.back?s0.back:null;render();},
+  'rvf-edit':()=>{const C=rvfCtx(ui.sheet);if(!C||!C.ev||!C.ev.gid)return;handlers['rdv-edit']({dataset:{d:C.day,g:C.ev.gid}});},
+  'rvf-link':()=>{const C=rvfCtx(ui.sheet);if(!C||!C.ev)return;ui.sheet={type:'rvl',d:C.day,k:rvLid(C.day,C.ev)};render();},
+  'rvf-odj':()=>{const s0=ui.sheet,C=rvfCtx(s0);if(!C)return;const F=rvfOf(C.lid);ui.draft['rvo-pt']='';ui.draft['rvo-pn']='';ui.draft['rvo-priv']=F.priv||'';
+    ui.sheet={type:'rvodj',d:s0.d,k:s0.k,gk:s0.gk,back:s0,f:{odj:F.odj.slice(),att:F.att.map(x=>Object.assign({},x)),share:!!F.share}};render();},
+  'rvo-add':()=>{const s0=ui.sheet;if(!s0||s0.type!=='rvodj')return;const t=(ui.draft['rvo-pt']||'').trim();if(!t){toast('Écris le point.');return;}s0.f.odj=s0.f.odj.concat([t]);rvoClr('rvo-pt');ui.draft['rvo-pt']='';render();},
+  'rvo-del':b=>{const s0=ui.sheet;if(!s0||s0.type!=='rvodj')return;s0.f.odj=s0.f.odj.filter((x,k)=>k!==parseInt(b.dataset.i,10));render();},
+  'rvo-padd':()=>{const s0=ui.sheet;if(!s0||s0.type!=='rvodj')return;const t=(ui.draft['rvo-pn']||'').trim();if(!t){toast('Écris un nom ou un e-mail.');return;}s0.f.att=s0.f.att.concat([invOK(t)?{e:t,n:''}:{e:'',n:t}]);rvoClr('rvo-pn');ui.draft['rvo-pn']='';render();},
+  'rvo-pdel':b=>{const s0=ui.sheet;if(!s0||s0.type!=='rvodj')return;s0.f.att=s0.f.att.filter((x,k)=>k!==parseInt(b.dataset.i,10));render();},
+  'rvo-share':()=>{const s0=ui.sheet;if(!s0||s0.type!=='rvodj')return;s0.f.share=!s0.f.share;render();},
+  'rvo-save':async()=>{
+    const s0=ui.sheet,C=rvfCtx(s0);if(!s0||s0.type!=='rvodj'||!C)return;const f=s0.f;
+    const t1=(ui.draft['rvo-pt']||'').trim();if(t1){f.odj=f.odj.concat([t1]);ui.draft['rvo-pt']='';}
+    const t2=(ui.draft['rvo-pn']||'').trim();if(t2){f.att=f.att.concat([invOK(t2)?{e:t2,n:''}:{e:'',n:t2}]);ui.draft['rvo-pn']='';}
+    const old=rvfOf(C.lid),rec={odj:f.odj,att:f.att,priv:(ui.draft['rvo-priv']||'').trim(),share:!!f.share,wrote:!!old.wrote},G=window.__GSYNC;let msg='Fiche enregistrée.';
+    if(C.ev&&C.ev.gid&&G&&G.configured()&&(f.share||old.wrote)){
+      try{const base=rvfStrip(C.ev.dsc),note=f.share?(base?base+'\n\n':'')+rvfBlock(rec,C):base;
+        await G.update(C.ev.gcal||'primary',C.ev.gid,{title:C.ev.title,place:C.ev.place||'',keepTime:true,note:note,notify:'none'});
+        rec.wrote=!!f.share;msg=f.share?'Fiche enregistrée et écrite dans l’invitation Google Agenda.':'Fiche enregistrée. L’invitation ne montre plus l’ordre du jour.';}
+      catch(e){msg='Fiche enregistrée ici. Google Agenda n’a pas pu être mis à jour (connexion ou autorisation).';}
+    }
+    rvfPut(C.lid,rec);ui.sheet=s0.back||null;render();toast(msg);
+  },
+  'rvf-cr':()=>{const s0=ui.sheet,C=rvfCtx(s0);if(!C)return;const n=rvCrOf(C.lid);
+    crOpen(s0,n?n.id:'',n?JSON.parse(JSON.stringify(n.cr)):null,s0);},
+  'rvcr-open':b=>{const n=mem.notes[b.dataset.id];if(!n||!n.cr)return;crOpen({type:'notes'},b.dataset.id,JSON.parse(JSON.stringify(n.cr)),null);},
+  'rvc-proj':b=>{const s0=ui.sheet,C=rvfCtx(s0);if(!s0||s0.type!=='rvcr'||!C)return;const pid=b.dataset.id||'',p=pid?mem.projets[pid]:null,F=rvfOf(C.lid);
+    const att=C.att.concat(F.att).map(a=>({n:a.n||a.e,p:true}));
+    const f={lid:C.lid,pid:pid,pc:p?pcOf(p):'GEN',pt:p?p.title:'',title:C.title,day:C.day,s:C.s,e:C.e,place:C.place,att:att,odj:F.odj.map(t=>({t:t,n:''})),dec:[],act:[],oth:'',no:''};
+    crOpen(s0.back,'',f,s0);},
+  'rvc-pt':b=>{const s0=ui.sheet;if(!s0||s0.type!=='rvcr')return;crCollect(s0);const a=s0.f.att[parseInt(b.dataset.i,10)];if(a)a.p=!a.p;render();},
+  'rvc-padd':()=>{const s0=ui.sheet;if(!s0||s0.type!=='rvcr')return;crCollect(s0);rvoClr('cr-pn');render();},
+  'rvc-dadd':()=>{const s0=ui.sheet;if(!s0||s0.type!=='rvcr')return;crCollect(s0);rvoClr('crd-new');render();},
+  'rvc-ddel':b=>{const s0=ui.sheet;if(!s0||s0.type!=='rvcr')return;crCollect(s0);s0.f.dec=s0.f.dec.filter((x,k)=>k!==parseInt(b.dataset.i,10));render();},
+  'rvc-aadd':()=>{const s0=ui.sheet;if(!s0||s0.type!=='rvcr')return;crCollect(s0);['cra-w','cra-who','cra-due'].forEach(rvoClr);render();},
+  'rvc-adel':b=>{const s0=ui.sheet;if(!s0||s0.type!=='rvcr')return;crCollect(s0);s0.f.act=s0.f.act.filter((x,k)=>k!==parseInt(b.dataset.i,10));render();},
+  'rvc-atk':b=>{const s0=ui.sheet;if(!s0||s0.type!=='rvcr')return;crCollect(s0);const a=s0.f.act[parseInt(b.dataset.i,10)];if(!a||a.tid)return;
+    const day=ISO.test(a.due||'')?a.due:dstr(addDays(new Date(),1));
+    a.tid=addItem({title:a.w,level:'day',period:day,cat:'tache',extra:Object.assign(s0.f.pid?{pid:s0.f.pid}:{},a.who?{desc:'Responsable : '+a.who+' · '+crNo(s0.f)}:{})});
+    render();toast('Tâche créée pour le '+fmtDate(day)+'.');},
+  'rvc-save':()=>{const s0=ui.sheet;if(!s0||s0.type!=='rvcr'||!s0.f)return;crCollect(s0);const f=s0.f;
+    if(!f.no){f.seq=crNext(f.pc);f.no='CR-'+f.pc+'-'+String(f.seq).padStart(3,'0');}
+    const text=crText(f);
+    if(s0.n)save('notes',s0.n,{text:text,cr:f,upd:Date.now()},'update');
+    else save('notes',newId('n'),{text:text,at:Date.now(),cr:f},'set');
+    ui.sheet=s0.back||null;render();toast('Compte rendu '+f.no+' rangé dans tes notes.');},
   'rvs-open':b=>{const d0=b.dataset.d,k0=b.dataset.k,e=agendaFor(d0).find(x=>rvKey(d0,x)===k0);if(!e)return;
     const o=ui.tmr,sn=o&&o.k!=='rv'?tmrSeance(byId.get(o.id)):null;
     if(sn&&rvKey(sn.day,sn.e)===k0){toast('Termine d’abord le minuteur de « '+trunc(byId.get(o.id).title,26)+' ».');return;}
