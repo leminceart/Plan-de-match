@@ -1695,6 +1695,15 @@ a.abt{display:inline-flex;align-items:center}
 .sdcd{padding:14px}
 .sdhist{display:flex;align-items:flex-end;gap:6px;height:70px;margin:6px 0 2px}.sdhist>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%;min-width:0}.sdhist i{display:block;width:100%;max-width:28px;background:var(--li);border-radius:2px 2px 0 0}.sdhist small{font-size:10.5px;color:var(--muted)}
 .sdhrs{display:grid;gap:6px}.sdhrs>div{display:grid;grid-template-columns:70px 1fr 36px;gap:8px;align-items:center;font-size:13px}.sdhrs>div>div{margin:0}.sdhrs .top span{font-weight:700}
+
+/* v153 : fiche de tâche à sections pliables */
+.itsec .itbd .pad{padding:12px 14px}
+.itsec .itbd .panel{border:0;border-radius:0;box-shadow:none;background:none;margin:0}
+.itsec .itbd .pad>:first-child{margin-top:0}
+.itsec .itbd .pad>.lab:first-child,.itsec .itbd .pad>.crumbs:first-child{margin-top:0}
+.itsec>.sec-h{cursor:pointer}
+.itsec>.sec-h .vsum{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto;text-align:right}
+.it2 .vfall{display:flex;justify-content:space-between;align-items:center;margin:12px 2px 8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);order:0}
 </style>
 
 <script>
@@ -6425,6 +6434,37 @@ function sheetWin(){
 }
 // ---------- fiches ----------
 function head(tag,title){return '<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="sh-h"><span class="tag">'+esc(tag)+'</span><button class="x" data-act="close" aria-label="Fermer">×</button></div>';}
+// ---------- Fiche de tâche : sections pliables ----------
+const itsAll=()=>{try{return localStorage.getItem('pdm-itsall')==='1';}catch(e){return false;}};
+function itsOpen(k){const id=ui.sheet&&ui.sheet.id;return itsAll()||!!(ui.its&&ui.its.id===id&&ui.its.k&&ui.its.k[k]);}
+function itSec(k,title,icn,sum,body){
+  if(!body)return '';
+  const o=itsOpen(k);
+  return '<section class="sec vf itsec'+(o?' vo':'')+'" data-its="'+k+'"><div class="sec-h" data-act="its" data-k="'+k+'" role="button" tabindex="0" aria-expanded="'+o+'"><h2><span class="vfb" aria-hidden="true">'+VFARR+'</span>'+ico(icn)+esc(title)+'</h2><span class="vsum">'+esc(sum||'')+'</span></div><div class="panel itbd"><div class="pad">'+body+'</div></div></section>';
+}
+function pjTaskParts(it){
+  const full=pjTaskBlock(it),k=full.indexOf('<div class="sec-h2"><h4>Sous-tâches</h4>');
+  return k<0?{rat:full,sub:''}:{rat:full.slice(0,k),sub:full.slice(k)};
+}
+function itSecs(it,SX,act){
+  const sh=h=>String(h||'').replace(/^\s*<div class="sec-h2"[^>]*>[\s\S]*?<\/div>/,'');
+  const au=h=>{const m=/<span class="aux">([\s\S]*?)<\/span>/.exec(h||'');return m?m[1].replace(/<[^>]*>/g,'').trim():'';};
+  const anc=ancestors(it).reverse(),par=anc.length?anc[anc.length-1]:null,pj=it.pid&&mem.projets[it.pid],rp=rpOf(it);
+  const sRat=[par?trunc(par.title,16):'Hors objectif',pj?trunc(pj.title,14):(rp&&rp.e?trunc(rp.e.title,18):'')].filter(Boolean).join(' · ');
+  const pr=aftPred(it),S=items.filter(x=>x.sup===it.id&&!x.dropped),tot=S.length+act.length,dn=S.filter(x=>x.done).length+act.filter(c=>c.done).length;
+  const pl=(ISO.test(it.period||'')?fmtDate(it.period).replace(/\.$/,'')+' · ':'')+String(prOf(it)||'normale').replace(/^./,c=>c.toUpperCase())+' · '+fmtMin(effDur(it));
+  const all=itsAll()||ITK.every(k=>itsOpen(k));
+  return '<div class="vfall"><span>Sections</span><button type="button" class="link" data-act="its-all">'+(all?'Tout replier':'Tout déplier')+'</button></div>'
+    +itSec('rat','Rattachement','target',sRat,SX.rat)
+    +itSec('fil','Dans le fil du projet','route',au(SX.fil),sh(SX.fil))
+    +itSec('dep','À faire après','link',pr.length?plr(pr.length,'précédente','précédentes'):'aucune',String(SX.dep||'').replace(/^\s*<div class="lab"[^>]*>À faire après<\/div>/,''))
+    +itSec('av','Avancement','gauge',SX.av?avPc(it)+' %'+(it.dur>0?' · reste '+fmtMin(avRest(it)):''):'',sh(SX.av))
+    +itSec('sub','Sous-tâches','list',tot?dn+'/'+tot:'aucune',SX.sub)
+    +itSec('pl','Planification','cal',pl,SX.pl)
+    +itSec('tm','Temps','clock',au(SX.tm),sh(SX.tm));
+}
+const ITK=['rat','fil','dep','av','sub','pl','tm','su'];
+document.addEventListener('keydown',e=>{const h=e.target&&e.target.closest&&e.target.closest('.itsec>.sec-h');if(h&&e.target===h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();h.click();}});
 function sheetItem(){
   const it=byId.get(ui.sheet.id);
   if(!it)return head('Objectif','Objectif')+'<p class="hint">'+(ui.sheet.pending?'Enregistrement…':'Cet élément n’existe plus.')+'</p></div>';
@@ -6437,11 +6477,12 @@ function sheetItem(){
   const KC=n=>'\u0001'+n+'\u0002',OP='<div class="it2"><div class="itl">';
   h+=OP;const i0=h.length;
   h+=itNav(it);
-  if(lv==='day')h+=ctxHeader(it)+fzHtml(it);
-  {let cr=(lv==='day'?[]:anc).map(a=>'<button class="crumb" data-act="open" data-id="'+a.id+'"><b>'+(a.pluri?'Pluri.':LSHORT[a.level])+'</b> '+esc(trunc(a.title,36))+'</button>').join('');if(lv==='day'&&ISO.test(it.period)){const dd=parseD(it.period);cr+='<button class="crumb" data-act="day-open" data-d="'+it.period+'"><b>Jour</b> '+esc(dayLong(dd).replace(/ \d{4}$/,''))+'</button><button class="crumb" data-act="cal-week" data-k="'+weekKey(dd)+'"><b>Sem.</b> '+isoWeek(dd).w+'</button>';}if(cr)h+='<div class="crumbs">'+cr+'</div>';}
+  const SX={};
+  if(lv==='day'){SX.rat=ctxHeader(it);SX.fil=fzHtml(it);}
+  {let cr=(lv==='day'?[]:anc).map(a=>'<button class="crumb" data-act="open" data-id="'+a.id+'"><b>'+(a.pluri?'Pluri.':LSHORT[a.level])+'</b> '+esc(trunc(a.title,36))+'</button>').join('');if(lv==='day'&&ISO.test(it.period)){const dd=parseD(it.period);cr+='<button class="crumb" data-act="day-open" data-d="'+it.period+'"><b>Jour</b> '+esc(dayLong(dd).replace(/ \d{4}$/,''))+'</button><button class="crumb" data-act="cal-week" data-k="'+weekKey(dd)+'"><b>Sem.</b> '+isoWeek(dd).w+'</button>';}if(cr){if(lv==='day')SX.pl=(SX.pl||'')+'<div class="crumbs">'+cr+'</div>';else h+='<div class="crumbs">'+cr+'</div>';}}
   h+='<label class="lab" for="it-title">Intitulé</label><input class="in" id="it-title" data-draft="title:'+it.id+'" data-commit="title" data-id="'+it.id+'" value="'+esc(dv('title:'+it.id,it.title))+'">';
   h+='<label class="lab" for="it-desc">Description <span class="opt-l">(facultatif)</span></label><div class="mf"><textarea class="in dsc-in" id="it-desc" rows="3" data-draft="desc:'+it.id+'" data-commit="idesc" data-id="'+it.id+'" placeholder="'+(lv==='day'?'Détails utiles : contexte, étapes, lien, numéro…':'Pourquoi c’est important, comment y arriver…')+'">'+esc(dv('desc:'+it.id,it.desc||''))+'</textarea>'+micBtn('desc:'+it.id)+'</div>';
-  if(lv==='day')h+=aftSec(it);
+  if(lv==='day')SX.dep=aftSec(it);
   const hasT=measures(it).length>0;
   if(lv!=='day')h+=KC(2);
   if(lv!=='day'){
@@ -6449,7 +6490,7 @@ function sheetItem(){
     h+='<div class="prog"><span class="bar'+(p===100?' full':'')+'"><i style="width:'+p+'%"></i>'+mk+'</span><span class="pc">'+p+'%</span></div><div class="meta" style="margin-top:10px">'+paceChips(it,true)+'</div>';
     h+='<p class="hint">'+(hasT?'Avancement calculé sur tes indicateurs (moyenne du chiffré et du qualitatif). Les éléments en dessous servent à y arriver mais ne changent pas ce chiffre.':act.length?'Calculé à partir de '+act.length+' '+(lv==='week'?'action':'sous-objectif')+(act.length>1?'s':'')+'. Chaque case cochée en dessous fait monter ce chiffre.':'Sans cible ni éléments en dessous, cet objectif reste à 0 % tant que tu ne le marques pas fait.')+'</p>';
   }
-  if(lv==='day'&&!it.done)h+=avItemBlock(it);
+  if(lv==='day'&&!it.done)SX.av=avItemBlock(it);
   if(!hasT&&!act.length)h+='<button class="donebtn'+(it.done?' on':'')+'" data-act="toggle" data-id="'+it.id+'" aria-pressed="'+!!it.done+'">'+(it.done?'Fait':'Marquer comme fait')+'</button>';
   if(lv!=='day'){
     h+='<div class="sec-h2"><h4>Mesure et échéance</h4></div><div class="fgrid">'
@@ -6462,15 +6503,15 @@ function sheetItem(){
   }
   if(OSVL.indexOf(lv)>=0)h+=osvObjBlock(it);
   if(lv!=='day')h+=KC(1);
+  const hp=h.length;
   if(idx>0){
     const cands=parentCands(lv,it.period,true),cur=it.parentId;
     let opts=cands;if(cur&&byId.has(cur)&&!cands.some(c=>c.id===cur))opts=[byId.get(cur)].concat(cands);
     h+='<label class="lab" for="it-parent">Sert l’objectif</label>'+pickField('it-parent',opts,cur,{commit:'parent',id:it.id,aria:'Objectif servi'});
     h+=opts.length?'<p class="hint">Tu peux rattacher directement à un objectif de l’année, du trimestre ou du mois, sans passer par les niveaux intermédiaires, y compris à un objectif d’une période à venir (rangé sous « Autres périodes »).</p>':'<p class="hint">Aucun objectif ne couvre cette période. Crée-le d’abord dans l’onglet Objectifs.</p>';
   }
-  if(lv==='day')h+=rpLinkChips(it);
-  if(lv==='day')h+=pjTaskBlock(it);
-  if(lv==='day'||lv==='year')h+=ctxItemBlock(it);
+  if(lv==='day'){SX.rat+=h.slice(hp);h=h.slice(0,hp);SX.rat+=rpLinkChips(it);const pjp=pjTaskParts(it);SX.rat+=pjp.rat;SX.sub=pjp.sub;SX.rat+=ctxItemBlock(it);}
+  else if(lv==='year')h+=ctxItemBlock(it);
   if(lv!=='day'&&lv!=='year'){
     const par=it.parentId&&byId.get(it.parentId);let ks=[];
     if(par&&LEVELS.indexOf(par.level)===idx-1)ks=childKeys(par.level,par.period).slice();
@@ -6485,12 +6526,13 @@ function sheetItem(){
   if(lv==='year')h+='<label class="lab" for="it-dom">Domaine</label><select class="in" id="it-dom" data-commit="domain" data-id="'+it.id+'"><option value="">Autre</option>'+getDomains().map(d=>'<option'+(it.domain===d?' selected':'')+'>'+d+'</option>').join('')+'</select>';
   if(lv==='year')h+=horizonBlock(it);
   if(lv==='day'){
+    const hq=h.length;
     h+='<label class="lab" for="it-date">Jour</label><input class="in" type="date" id="it-date" data-commit="date" data-id="'+it.id+'" value="'+esc(ISO.test(it.period)?it.period:'')+'">';
     h+='<label class="lab" for="it-cat">Catégorie</label><select class="in" id="it-cat" data-commit="cat" data-id="'+it.id+'">'+Object.keys(CAT1).map(k=>'<option value="'+k+'"'+((it.cat||'tache')===k?' selected':'')+'>'+CAT1[k]+'</option>').join('')+'</select>';
     h+='<div class="lab">Priorité</div>'+prSeg('prio-set',prOf(it),' data-id="'+it.id+'"');
     h+='<label class="lab" for="it-dur">Durée (minutes)</label><input class="in" type="number" inputmode="numeric" min="0" step="5" id="it-dur" data-commit="dur" data-id="'+it.id+'" value="'+(it.dur||'')+'">';
     h+='<label class="lab" for="it-trav">Déplacement, aller-retour (minutes)</label><input class="in" type="number" inputmode="numeric" min="0" step="5" id="it-trav" data-commit="trav" data-id="'+it.id+'" value="'+(it.trav||'')+'" placeholder="0">';
-    h+='<p class="hint">Le trajet est compté dans le temps de la tâche : '+fmtMin(effDur(it))+' au total.</p>'+rvField(it)+tmBlock(it);
+    h+='<p class="hint">Le trajet est compté dans le temps de la tâche : '+fmtMin(effDur(it))+' au total.</p>'+rvField(it);SX.pl=(SX.pl||'')+h.slice(hq);h=h.slice(0,hq);SX.tm=tmBlock(it);
   }
   if(lv!=='day'){
     h+=KC(lv==='week'?3:2);
@@ -6509,11 +6551,13 @@ function sheetItem(){
       h+='<div class="btns"><button class="btn primary" type="button" data-act="sub-add" data-id="'+it.id+'">Ajouter à cet objectif</button></div>';
     }
   }
-  if(lv==='day'&&act.length)h+='<div class="sec-h2"><h4>Sous-tâches</h4><span class="aux">'+act.filter(c=>c.done).length+'/'+act.length+' faites</span></div><div class="panel">'+act.map(c=>'<button class="grow" data-act="open" data-id="'+c.id+'"><span class="gt">'+(c.done?ico('ck')+' ':'')+esc(c.title)+'</span><span class="pc">'+(ISO.test(c.period||'')?esc(fmtDate(c.period)):'')+'</span></button>').join('')+'</div>';
+  if(lv==='day'&&act.length)SX.sub=(SX.sub||'')+'<div class="sec-h2"><h4>Sous-tâches</h4><span class="aux">'+act.filter(c=>c.done).length+'/'+act.length+' faites</span></div><div class="panel">'+act.map(c=>'<button class="grow" data-act="open" data-id="'+c.id+'"><span class="gt">'+(c.done?ico('ck')+' ':'')+esc(c.title)+'</span><span class="pc">'+(ISO.test(c.period||'')?esc(fmtDate(c.period)):'')+'</span></button>').join('')+'</div>';
+  if(lv==='day')h+=itSecs(it,SX,act);
   let hr='';
   if(lv==='day'&&!it.done)hr+=excuseBlock(it);
   hr+=suiviBlock(it);
   hr+=traceBlock(it);
+  if(lv==='day'&&hr){const mm=/<h4>Suivi<\/h4><span class="aux">([\s\S]*?)<\/span>/.exec(hr);hr=itSec('su','Suivi','flag',mm?mm[1].replace(/<[^>]*>/g,'').trim():'',hr);}
   if(lv!=='day'){
     const body=h.slice(i0);h=h.slice(0,i0-OP.length);
     const pt=body.split(/\u0001(\d)\u0002/),B={1:pt[0],2:'',3:''};for(let q=1;q<pt.length;q+=2)B[pt[q]]+=pt[q+1];
@@ -6801,7 +6845,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='152';
+const APP_VER='153';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -10092,6 +10136,10 @@ Object.assign(handlers,{
   },
   'sdt-tg':()=>{ui.sdtTg=!ui.sdtTg;render();},
   'sdt-tgt':b=>{const v=Math.max(1,Math.min(60,sdtTarget()+(parseInt(b.dataset.v,10)||0)));save('profile','me',Object.assign({},profile(),{sdtT:v}),'set');render();}
+});
+Object.assign(handlers,{
+  'its':b=>{const id=ui.sheet&&ui.sheet.id;if(!id)return;if(!ui.its||ui.its.id!==id)ui.its={id:id,k:{}};ui.its.k[b.dataset.k]=!ui.its.k[b.dataset.k];render();},
+  'its-all':()=>{const id=ui.sheet&&ui.sheet.id;if(!id)return;const on=!ITK.every(k=>itsOpen(k)),k={};ITK.forEach(x=>k[x]=on);ui.its={id:id,k:k};render();}
 });
 function ibSplit(text){
   let s=String(text||'').normalize('NFC').replace(/\r/g,'\n');
