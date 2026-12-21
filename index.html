@@ -2667,6 +2667,7 @@ function rpOf(i){return i.rid&&mem.roles[i.rid]?{k:'role',e:mem.roles[i.rid],id:
 function ctxOf(i){
   if(i.ctx&&CTX[i.ctx])return i.ctx;
   const r=rpOf(i);if(r)return ctxOfE(r.e);
+  if(i.rvl&&typeof rvEvOf==='function'){const ev=rvEvOf(i);if(ev)return ctxOfE(ev);}
   const a=ancestors(i);for(let k=0;k<a.length;k++){if(a[k].ctx&&CTX[a[k].ctx])return a[k].ctx;}
   return 'vie';
 }
@@ -6961,7 +6962,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='159';
+const APP_VER='160';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
