@@ -1816,6 +1816,18 @@ a.abt{display:inline-flex;align-items:center}
 .sheet.dypg .sh-body{overflow:visible;max-height:none;flex:none;padding-bottom:20px}
 @media (max-width:899px){.dtlay.dypon>.dthero{display:none}}
 .sheet.dypg .dyban::before{display:none}.dybl{min-width:0}.dybb:last-child{margin-left:auto}@media (max-width:560px){.dybt{display:none}}
+:root{--ms:#4b3fa8;--ms-l:#ecebf8;--on-ms:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ms:#a79cf2;--ms-l:#1d1a35;--on-ms:#0b1220}}
+:root[data-theme="dark"]{--ms:#a79cf2;--ms-l:#1d1a35;--on-ms:#0b1220}
+.pjpg[data-ms]{--li:var(--ms);--li-d:var(--ms);--li-l:var(--ms-l);--on-li:var(--on-ms)}
+.btn.msb{background:var(--ms);border-color:var(--ms);color:var(--on-ms)}
+.btn.msb2{border-color:var(--ms);color:var(--ms);border-width:2px}
+.msc{display:block;width:100%;text-align:left;margin:0 0 8px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--fg);font:inherit;cursor:pointer}
+.msc .msk{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ms)}
+.msc .dmk{display:inline-block;width:11px;height:11px;transform:rotate(45deg);background:var(--ms);flex:none}
+.msc .msn{display:block;font-size:15.5px;margin:6px 0 2px}
+.msc small{display:block;font-size:12.5px;color:var(--muted)}
+.msc .msbar{display:block;height:6px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}.msc .msbar i{display:block;height:100%;background:var(--ms)}
 </style>
 
 <script>
@@ -2627,7 +2639,7 @@ function sheetRrev(){
   const miss=r.miss||[],F=ui.rvF&&ui.rvF.id===S.id?ui.rvF:(ui.rvF={id:S.id,h:[]}),nx=(()=>{const x=Object.assign({},r.rv||{},{last:dstr(new Date())});return rvDue({rv:x});})();
   let h=head('Revue du rôle',r.title)+'<h3>'+esc(r.title)+'</h3>';
   if(miss.length)h+='<div class="sec-h2"><h4>Missions tenues cette fois</h4><span class="aux">'+F.h.length+' sur '+miss.length+'</span></div><div class="panel">'+miss.map((m,i)=>'<button type="button" class="rck'+(F.h.indexOf(i)>=0?' on':'')+'" data-act="rv-tog" data-i="'+i+'" role="checkbox" aria-checked="'+(F.h.indexOf(i)>=0)+'"><i></i><span>'+esc(m)+'</span></button>').join('')+'</div>';
-  else h+='<p class="hint">Ce rôle n’a pas encore de missions. Ajoute-en dans sa fiche pour suivre ce que tu tiens d’une revue à l’autre.</p>';
+  else h+='<p class="hint">Ce rôle n’a pas encore d’attributions. Ajoutes-en dans sa fiche pour suivre ce que tu tiens d’une revue à l’autre.</p>';
   h+='<label class="lab" for="rv-note">Note de revue <span class="opt-l">(facultatif)</span></label><input class="in" id="ro-note" data-draft="ro-note" value="'+esc(dv('ro-note'))+'" autocomplete="off" enterkeyhint="done">';
   if(nx)h+='<p class="hint">Prochaine revue : '+esc(fmtDate(nx).replace(/\.$/,''))+'.</p>';
   return h+'</div>';
@@ -2661,7 +2673,7 @@ function qaKindBlock(goals,others,par){
   const isP=k==='pj',L=isP?projList():roleList(),cur=ui.qaLink||'',pre=isP?'p:':'r:';
   if(!L.length)return h+'<div class="qanone"><p class="hint" style="margin:0">'+(isP?'Aucun projet pour l’instant.':'Aucun rôle pour l’instant.')+'</p><button type="button" class="btn" data-act="qa-new" data-k="'+(isP?'projet':'role')+'">'+ico('folder')+(isP?'Nouveau projet':'Nouveau rôle')+'</button></div>';
   return h+lkBox('qalk-'+k,L.length)+'<div class="lkl qlk" data-lkl="qalk-'+k+'" role="radiogroup" aria-label="'+(isP?'Projet':'Rôle')+'"><button type="button" class="lko" data-act="qa-link" data-v="" role="radio" aria-checked="'+(!cur)+'"><span class="lkr" aria-hidden="true"></span><span class="lkt"><b>Aucun</b><small>Pas de rattachement</small></span></button>'
-   +L.map(e=>'<button type="button" class="lko" data-act="qa-link" data-v="'+pre+e.id+'" role="radio" aria-checked="'+(cur===pre+e.id)+'"><span class="lkr" aria-hidden="true"></span><span class="lkt"><b>'+esc(e.title)+'</b><small>'+(isP&&e.code?esc(e.code)+' · ':'')+esc(CTX[ctxOfE(e)]||'')+'</small></span></button>').join('')
+   +L.map(e=>'<button type="button" class="lko" data-act="qa-link" data-v="'+pre+e.id+'" role="radio" aria-checked="'+(cur===pre+e.id)+'"><span class="lkr" aria-hidden="true"></span><span class="lkt"><b>'+esc(e.title)+'</b><small>'+(isP&&isMs(e)?'Mission · ':'')+(isP&&e.code?esc(e.code)+' · ':'')+esc(CTX[ctxOfE(e)]||'')+'</small></span></button>').join('')
    +'<button type="button" class="lko lkn" data-act="qa-new" data-k="'+(isP?'projet':'role')+'"><span class="lkr plus" aria-hidden="true">+</span><span class="lkt"><b>'+(isP?'Nouveau projet':'Nouveau rôle')+'</b></span></button></div>';
 }
 function quickAdd(goals){
@@ -2718,7 +2730,7 @@ function pjaThr(p){const v=Number(p&&p.alertPct);return v>0?{v:v,src:'p'}:{v:pja
 function pjaLate(p){
   const td=dstr(new Date()),j=p.jal||[];let due=0,late=0;
   j.forEach(x=>{if(x.d&&x.d<=td){due++;if(!x.ok&&x.d<td)late++;}});
-  pjAct(p).forEach(a=>{if(a.e&&a.e<=td){due++;const fait=a.st==='fait'||actProg(p,a)>=1;if(!fait&&a.e<td)late++;}});
+  pjAct(p).forEach(a=>{if(a.e&&a.e<=td){due++;const fait=actDone(a)||actProg(p,a)>=1;if(!fait&&a.e<td)late++;}});
   const fin=j.length&&j.every(x=>x.ok);
   let pc=due?Math.round(late/due*100):0;
   if(!fin&&p.end&&p.end<td){pc=100;if(!late){due=due||1;late=late||1;}}
@@ -3160,7 +3172,7 @@ function pjSuivi(p,id){
   if(bp>0){const r=bd/bp;h+=tile(r>1?'rd':(r>pr+0.05||(el!==null&&r>el+0.05))?'w':'g','Budget dépensé',pct(r)+' %',fmM(bd)+' / '+fmM(bp)+' FCFA');}
   else h+=tile('g','Budget dépensé','—','Budget non renseigné');
   h+=tile(L.length?'rd':'g','Tâches en retard',String(L.length),L.length?esc(trunc(L[0].title,30)):'Rien en retard');
-  const dn=A.filter(a=>a.st==='fait').length;
+  const dn=A.filter(actDone).length;
   h+=tile('g','Activités',dn+' / '+A.length,A.length?A.filter(a=>a.st==='encours').length+' en cours · '+A.filter(a=>(a.st||'afaire')==='afaire').length+' à faire':'Aucune activité');
   h+='</div><div class="pjs3">';
   // attention
@@ -3186,13 +3198,14 @@ function pjPage(){
   const p=Object.assign({id:id},mem.projets[id]);
   const tab=['fiche','plan','taches','suivi'].indexOf(ui.pjTab)>=0?ui.pjTab:'fiche';
   const lp=!!(ui.back&&ui.back.sheet&&ui.back.leavePage);
-  let h='<div class="pjpg" data-tab="'+tab+'"><button type="button" class="link" data-act="'+(lp?'back-go':'pjpage-back')+'">‹ '+(lp?esc(ui.back.label):'Retour aux projets')+'</button>';
-  h+='<input class="in pjtitle" id="pj-title" data-commit="rptitle" data-k="projet" data-id="'+id+'" value="'+esc(p.title)+'" aria-label="Nom du projet">'+pjHeader(p,id);
-  h+='<div class="pjt pjt4" role="group" aria-label="Sections du projet">'+[['fiche','Fiche'],['plan','Plan'],['taches','Tâches'],['suivi','Suivi']].map(x=>'<button type="button" data-act="pj-tab" data-v="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
+  const ms=isMs(p);
+  let h='<div class="pjpg" data-tab="'+tab+'"'+(ms?' data-ms="1"':'')+'><button type="button" class="link" data-act="'+(lp?'back-go':'pjpage-back')+'">‹ '+(lp?esc(ui.back.label):'Retour aux '+(ms?'missions':'projets'))+'</button>';
+  h+='<input class="in pjtitle" id="pj-title" data-commit="rptitle" data-k="projet" data-id="'+id+'" value="'+esc(p.title)+'" aria-label="Nom '+(ms?'de la mission':'du projet')+'">'+pjHeader(p,id);
+  h+='<div class="pjt pjt4" role="group" aria-label="Sections '+(ms?'de la mission':'du projet')+'">'+[['fiche','Fiche'],['plan',ms?'Livrables':'Plan'],['taches','Tâches'],['suivi','Suivi']].map(x=>'<button type="button" data-act="pj-tab" data-v="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
   h+='<div class="pj3"><div class="pjc" data-s="fiche"><div class="pjch k1"><b>Fiche</b><small>Ne bouge presque jamais</small></div>'+pjFiche(p,id)+'</div>';
-  h+='<div class="pjc" data-s="plan"><div class="pjch k2"><b>Plan</b><small>Évolue de temps en temps</small></div>'+pjPlan(p,id)+'</div>';
+  h+='<div class="pjc" data-s="plan"><div class="pjch k2"><b>'+(ms?'Livrables':'Plan')+'</b><small>Évolue de temps en temps</small></div>'+pjPlan(p,id)+'</div>';
   h+='<div class="pjc" data-s="taches"><div class="pjch k3"><b>Tâches</b><small>Change tout le temps</small></div>'+pjTasksCol(p,id)+'</div></div>';
-  h+='<div class="pjband" data-s="suivi"><div class="pjch k4"><b>Suivi</b><small>Le tableau de bord du projet</small></div>'+pjSuivi(p,id)+pjJournal(p,id)+pjDone(p,id)+'</div></div>';
+  h+='<div class="pjband" data-s="suivi"><div class="pjch k4"><b>Suivi</b><small>Le tableau de bord '+(ms?'de la mission':'du projet')+'</small></div>'+pjSuivi(p,id)+pjJournal(p,id)+pjDone(p,id)+'</div></div>';
   return h;
 }
 function pjShort(t){
@@ -3246,10 +3259,14 @@ function pjAlertCard(p){
   const j=p.jal||[],id=p.id,st=pjStatus(p),pct=st.L&&st.L.late?st.L.pct+' % de retard':'En alerte';
   return alb('c','warn',esc(p.title),pct+(p.code?' · '+esc(p.code):'')+(j.length?' · '+j.filter(x=>x.ok).length+'/'+j.length+' jalons':'')+(p.end?' · fin '+esc(fmtDate(p.end)):''),'<button type="button" class="abt" data-act="pj-page" data-id="'+id+'" data-v="fiche">Fiche</button><button type="button" class="abt" data-act="pj-page" data-id="'+id+'" data-v="plan">Plan</button>',{cls:'pjal'});
 }
+function msCard(p){
+  const st=pjStatus(p),A=pjAct(p),pr=Math.round(pjProg(p)*100),dn=A.filter(actDone).length;
+  return '<button type="button" class="msc" data-act="pj-page" data-id="'+p.id+'" data-v="fiche"><span class="msk"><i class="dmk"></i>Mission'+(p.code?' · '+esc(p.code):'')+'</span><b class="msn">'+esc(p.title)+'</b><small>'+(p.client?'Client : '+esc(p.client)+' · ':'')+esc(CTX[ctxOfE(p)]||'')+' · '+(A.length?dn+' livrable'+(dn>1?'s':'')+' sur '+A.length:'Aucun livrable')+(st.alert?' · <span class="rpst alert">En alerte</span>':st.late?' · <span class="rpst late">En retard</span>':'')+'</small><span class="msbar" aria-hidden="true"><i style="width:'+pr+'%"></i></span></button>';
+}
 function rpPanel(){
-  const R=roleList().filter(r=>ui.ctx==='tout'||ctxOfE(r)===ui.ctx),P=projList().filter(p=>ui.ctx==='tout'||ctxOfE(p)===ui.ctx);
+  const R=roleList().filter(r=>ui.ctx==='tout'||ctxOfE(r)===ui.ctx),P=projList().filter(p=>!isMs(p)&&(ui.ctx==='tout'||ctxOfE(p)===ui.ctx)),M=projList().filter(p=>isMs(p)&&(ui.ctx==='tout'||ctxOfE(p)===ui.ctx));
   let h='<section class="sec"><div class="sec-h"><h2>Rôles et projets</h2><span class="aux">'+(R.length+P.length)+'</span></div>';
-  if(!R.length&&!P.length)h+='<div class="panel"><p class="empty-line">Un rôle, c’est une activité continue (« tenir mon poste »). Un projet a un début, une fin et des jalons.</p></div>';
+  if(!R.length&&!P.length&&!M.length)h+='<div class="panel"><p class="empty-line">Un rôle, c’est une activité continue (« tenir mon poste »). Un projet a un début, une fin et des jalons. Une mission est un mandat réalisé pour un client.</p></div>';
   else{
     const ks=Object.keys(CTX).filter(k=>ui.ctx==='tout'||k===ui.ctx),PFR=pfRows();
     const AL=pjaTop()?P.filter(p=>pjStatus(p).alert).sort((x,y)=>pjaLate(y).pct-pjaLate(x).pct):[],alid={};AL.forEach(p=>{alid[p.id]=1;});
@@ -3265,7 +3282,8 @@ function rpPanel(){
       return c+'</div></div>';
     }).join('')+'</div>';
   }
-  h+='<div class="btns" style="margin-top:8px"><button class="btn" data-act="rp-new" data-k="projet">+ Projet</button><button class="btn" data-act="rp-new" data-k="role">+ Rôle</button><button class="btn" data-act="tab" data-t="synthese">Pilotage</button></div></section>';
+  if(M.length)h+='<div class="sec-h2" style="margin-top:14px"><h4>Missions</h4><span class="aux">'+M.length+'</span></div>'+M.map(msCard).join('');
+  h+='<div class="btns" style="margin-top:8px"><button class="btn" data-act="rp-new" data-k="projet">+ Projet</button><button class="btn msb2" data-act="rp-new" data-k="mission">+ Mission</button><button class="btn" data-act="rp-new" data-k="role">+ Rôle</button><button class="btn" data-act="tab" data-t="synthese">Pilotage</button></div></section>';
   return h;
 }
 function rpLinkChips(it){
@@ -3289,22 +3307,28 @@ function ctxItemBlock(it){
   else{const w=ctxWhy(it);st='<b>Automatique</b> : '+(w?'suit '+esc(w)+'.':'aucun rattachement, donc « '+esc(CTX[eff])+' ».')+' Touche un contexte pour le fixer toi-même.';}
   return '<label class="lab">Contexte</label><div class="seg" style="grid-template-columns:repeat('+ks.length+',1fr);margin-top:0" role="group" aria-label="Contexte">'+ks.map(k=>'<button type="button" data-act="it-ctx" data-id="'+it.id+'" data-v="'+k+'" aria-pressed="'+(eff===k)+'"><i class="cxd cx-'+k+'"></i>'+CTX[k]+'</button>').join('')+'</div><p class="hint">'+st+'</p>';
 }
-function pjNextCode(){const y=new Date().getFullYear();let mx=0;Object.keys(mem.projets||{}).forEach(id=>{const m=/^PX-(\d{4})-(\d+)$/.exec(String((mem.projets[id]||{}).code||'').trim());if(m&&Number(m[1])===y)mx=Math.max(mx,Number(m[2]));});return 'PX-'+y+'-'+pad(mx+1);}
+const isMs=p=>!!p&&p.kind==='mission';
+const PJST_M={cadrage:'Cadrage',encours:'En cours',suspendu:'Suspendue',cloture:'Clôturée'};
+const ACST_M={afaire:'À produire',encours:'En cours',fait:'Livré',valide:'Validé'};
+const actDone=a=>!!a&&(a.st==='fait'||a.st==='valide');
+const acstL=(p,k)=>isMs(p)?(ACST_M[k]||k):(ACST[k]||k);
+const msFix=(h,pairs)=>pairs.reduce((x,q)=>x.split(q[0]).join(q[1]),h);
+function pjNextCode(ms){const y=new Date().getFullYear(),pf=ms?'MS':'PX';let mx=0;Object.keys(mem.projets||{}).forEach(id=>{const m=new RegExp('^'+pf+'-(\\d{4})-(\\d+)$').exec(String((mem.projets[id]||{}).code||'').trim());if(m&&Number(m[1])===y)mx=Math.max(mx,Number(m[2]));});return pf+'-'+y+'-'+pad(mx+1);}
 function pjCodeBlock(p,id){
-  const ed=ui.codeEdit===id;let h='<label class="lab">Code du projet</label>';
-  if(!p.code&&!ed)return h+'<div class="cdl"><span class="opt-l">Pas encore de code</span><button type="button" class="btn" data-act="pj-code-auto" data-id="'+id+'">Attribuer '+esc(pjNextCode())+'</button></div>';
+  const ed=ui.codeEdit===id,ms=isMs(p);let h='<label class="lab">Code '+(ms?'de la mission':'du projet')+'</label>';
+  if(!p.code&&!ed)return h+'<div class="cdl"><span class="opt-l">Pas encore de code</span><button type="button" class="btn" data-act="pj-code-auto" data-id="'+id+'">Attribuer '+esc(pjNextCode(ms))+'</button></div>';
   if(!ed)return h+'<div class="cdl"><div><b class="cdv">'+esc(p.code)+'</b><small class="cds">Attribué automatiquement</small></div><button type="button" class="btn" data-act="pj-code-edit" data-id="'+id+'">Modifier</button></div>';
   return h+'<p class="hint" style="margin:0 0 6px">Ce code sert de référence partout (documents, échanges, suivi). Ne le change que si tu en es sûr : il doit rester unique.</p><input class="in" id="pjf-code" data-draft="pjc-'+id+'" value="'+esc(dv('pjc-'+id,p.code||''))+'" autocomplete="off" aria-label="Code du projet"><div class="btns2" style="margin-top:8px"><button type="button" class="btn" data-act="pj-code-cancel" data-id="'+id+'">Annuler</button><button type="button" class="btn primary" data-act="pj-code-save" data-id="'+id+'">Enregistrer le code</button></div>';
 }
 function sheetRpNew(){
-  const s=ui.sheet,k=s.k,isP=k==='projet';
+  const s=ui.sheet,k=s.k,isM=k==='mission',isP=k==='projet'||isM;
   const cx=ui.draft['rp-ctx']||(ui.ctx!=='tout'?ui.ctx:''),R=roleList(),rr=ui.draft['rp-role']||'';
-  let h=head('Nouveau',isP?'Nouveau projet':'Nouveau rôle')+'<h3>'+(isP?'Nouveau projet':'Nouveau rôle')+'</h3><p class="hint">'+(isP?'Un projet a un début, une fin, des objectifs-projet et des jalons. Il appartient à une zone d’action (ta vie personnelle, ton emploi salarié ou ton freelance / entrepreneuriat) et sert un ou plusieurs de tes objectifs.':'Un rôle est une activité continue, sans fin ni pourcentage : « tenir mon poste », « gérer mes clients ».')+'</p>';
-  h+='<form data-submit="rpcreate"><label class="lab" for="rp-title">'+(isP?'Nom du projet':'Nom du rôle')+'</label><div class="mf"><input class="in" id="rp-title" data-draft="rp-title" value="'+esc(dv('rp-title'))+'" autocomplete="off" placeholder="'+(isP?'Ex. Mise en service de l’outil de suivi':'Ex. Poste salarié, Missions freelance')+'">'+micBtn('rp-title')+'</div>';
+  let h=head('Nouveau',isM?'Nouvelle mission':isP?'Nouveau projet':'Nouveau rôle')+'<h3>'+(isM?'Nouvelle mission':isP?'Nouveau projet':'Nouveau rôle')+'</h3><p class="hint">'+(isM?'Une mission est un mandat réalisé pour un client ou un groupe : des tâches, des livrables, un début et une fin. Elle appartient à une zone d’action, comme un projet.':isP?'Un projet a un début, une fin, des objectifs-projet et des jalons. Il appartient à une zone d’action (ta vie personnelle, ton emploi salarié ou ton freelance / entrepreneuriat) et sert un ou plusieurs de tes objectifs.':'Un rôle est une activité continue, sans fin ni pourcentage : « tenir mon poste », « gérer mes clients ».')+'</p>';
+  h+='<form data-submit="rpcreate"><label class="lab" for="rp-title">'+(isM?'Nom de la mission':isP?'Nom du projet':'Nom du rôle')+'</label><div class="mf"><input class="in" id="rp-title" data-draft="rp-title" value="'+esc(dv('rp-title'))+'" autocomplete="off" placeholder="'+(isM?'Ex. Structuration de la PME Aladin':isP?'Ex. Mise en service de l’outil de suivi':'Ex. Poste salarié, Missions freelance')+'">'+micBtn('rp-title')+'</div>'+(isM?'<label class="lab" for="rp-client">Client / bénéficiaire</label><input class="in" id="rp-client" data-draft="rp-client" value="'+esc(dv('rp-client'))+'" autocomplete="off" placeholder="Ex. PME Aladin, Groupe Dèkpo">':'');
   h+='<label class="lab">Zone d’action</label>'+ctxChips(cx,'rp-ctx-draft','',true)+(cx?'':'<p class="hint">Choisis la zone : c’est obligatoire.</p>');
   if(isP&&R.length)h+='<label class="lab">Rattaché au rôle <span class="opt-l">(facultatif)</span></label><div class="chips wrapc" role="group" aria-label="Rôle"><button type="button" data-act="rp-role-draft" data-v="" aria-pressed="'+(!rr)+'">Aucun</button>'+R.map(r=>'<button type="button" data-act="rp-role-draft" data-v="'+r.id+'" aria-pressed="'+(rr===r.id)+'">'+esc(trunc(r.title,26))+'</button>').join('')+'</div>';
-  if(isP)h+='<p class="hint">Code du projet : <b>'+esc(pjNextCode())+'</b>, attribué automatiquement. Tu pourras le modifier ensuite dans la fiche.</p>';
-  h+='<div class="btns"><button class="btn primary" type="submit">Créer</button></div></form></div>';
+  if(isP)h+='<p class="hint">Code '+(isM?'de la mission':'du projet')+' : <b>'+esc(pjNextCode(isM))+'</b>, attribué automatiquement. Tu pourras le modifier ensuite dans la fiche.</p>';
+  h+='<div class="btns"><button class="btn primary'+(isM?' msb':'')+'" type="submit">Créer</button></div></form></div>';
   return h;
 }
 function rpTaskBlock(k,id){
@@ -3324,8 +3348,8 @@ function sheetRole(){
   h+=roSection(id,r);
   h+='<div class="sec-h2"><h4>Horaires</h4></div><div class="dow" role="group" aria-label="Jours">'+DOWN.map((n,i)=>'<button type="button" data-act="rh-day" data-id="'+id+'" data-d="'+i+'" aria-pressed="'+days.includes(i)+'">'+n.charAt(0)+'</button>').join('')+'</div>';
   h+='<div class="fgrid"><div><label class="lab" for="rl-s">Début</label><input class="in" type="time" id="rl-s" data-commit="rhs" data-id="'+id+'" value="'+esc((r.hrs&&r.hrs.s)||'')+'"></div><div><label class="lab" for="rl-e">Fin</label><input class="in" type="time" id="rl-e" data-commit="rhe" data-id="'+id+'" value="'+esc((r.hrs&&r.hrs.e)||'')+'"></div></div><p class="hint">Facultatif. Sert à situer ce rôle dans ta journée.</p>';
-  h+='<div class="sec-h2"><h4>Missions</h4></div>'+(miss.length?'<div class="panel">'+miss.map((m,i)=>'<div class="rpms"><span class="mt">'+esc(m)+'</span><button type="button" class="xx" data-act="rm-del" data-id="'+id+'" data-i="'+i+'" aria-label="Retirer cette mission">×</button></div>').join('')+'</div>':'<p class="hint">Ce que ce rôle te demande, en quelques lignes.</p>');
-  h+='<form class="qa" data-submit="rmadd" data-id="'+id+'" style="margin-top:8px"><div class="mf"><input class="in" id="rm-new" data-draft="rm-new" value="'+esc(dv('rm-new'))+'" placeholder="Ajouter une mission…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle mission">'+micBtn('rm-new')+'</div><button class="btn" type="submit">Ajouter</button></form>';
+  h+='<div class="sec-h2"><h4>Attributions</h4></div>'+(miss.length?'<div class="panel">'+miss.map((m,i)=>'<div class="rpms"><span class="mt">'+esc(m)+'</span><button type="button" class="xx" data-act="rm-del" data-id="'+id+'" data-i="'+i+'" aria-label="Retirer cette attribution">×</button></div>').join('')+'</div>':'<p class="hint">Ce que ce rôle te demande, en quelques lignes.</p>');
+  h+='<form class="qa" data-submit="rmadd" data-id="'+id+'" style="margin-top:8px"><div class="mf"><input class="in" id="rm-new" data-draft="rm-new" value="'+esc(dv('rm-new'))+'" placeholder="Ajouter une attribution…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle attribution">'+micBtn('rm-new')+'</div><button class="btn" type="submit">Ajouter</button></form>';
   h+=roLinked(id);
   h+=rvSuivi(id,r);
   h+=rpTaskBlock('role',id);
@@ -3343,10 +3367,10 @@ function actLeaf(pid,aid){
   top.forEach(i=>{const ss=T.filter(x=>x.sup===i.id);if(ss.length)ss.forEach(x=>{t++;if(x.done)d++;});else{t++;if(i.done)d++;}});
   return{d:d,t:t};
 }
-function actProg(p,a){if(a.st==='fait')return 1;const L=actLeaf(p.id,a.id);return L.t?L.d/L.t:0;}
+function actProg(p,a){if(actDone(a))return 1;const L=actLeaf(p.id,a.id);return L.t?L.d/L.t:0;}
 function objProg(p,o){if(Number(o.tgt)>0)return Math.min(1,(Number(o.cur)||0)/Number(o.tgt));const A=pjAct(p).filter(a=>a.oid===o.id);return A.length?A.reduce((q,a)=>q+actProg(p,a),0)/A.length:0;}
 function pjProg(p){const O=pjObj(p);if(O.length)return O.reduce((q,o)=>q+objProg(p,o),0)/O.length;const A=pjAct(p);return A.length?A.reduce((q,a)=>q+actProg(p,a),0)/A.length:0;}
-const actLate=a=>!!(a.e&&a.e<dstr(new Date())&&a.st!=='fait');
+const actLate=a=>!!(a.e&&a.e<dstr(new Date())&&!actDone(a));
 const barH=x=>'<span class="bar'+(x>=1?' full':'')+'"><i style="width:'+pct(x)+'%"></i></span>';
 function supSync(it,nowDone){
   if(it.sup){
@@ -3360,7 +3384,7 @@ function supSync(it,nowDone){
 function pjBack(){return '<button type="button" class="link" data-act="act-back" data-id="'+(ui.sheet.pid||ui.sheet.id)+'">‹ Retour au projet</button>';}
 function pjHeader(p,id){
   const st=pjStatus(p),pr=pjProg(p);
-  return '<div class="pjcr" style="margin-top:8px"><span class="rpst'+(st.alert?' alert':st.late?' late':'')+'">'+st.t+(st.L&&st.L.late?' · '+st.L.pct+' % de retard':'')+'</span> <span class="ast en">'+esc(PJST[p.statut]||'Cadrage')+'</span> <span class="cx cx-'+ctxOfE(p)+'">'+CTX[ctxOfE(p)]+'</span></div><div class="prog" style="margin-top:6px">'+barH(pr)+'<span class="pc">'+pct(pr)+' %</span></div>';
+  return '<div class="pjcr" style="margin-top:8px"><span class="rpst'+(st.alert?' alert':st.late?' late':'')+'">'+st.t+(st.L&&st.L.late?' · '+st.L.pct+' % de retard':'')+'</span> <span class="ast en">'+esc((isMs(p)?PJST_M:PJST)[p.statut]||'Cadrage')+'</span> <span class="cx cx-'+ctxOfE(p)+'">'+CTX[ctxOfE(p)]+'</span></div><div class="prog" style="margin-top:6px">'+barH(pr)+'<span class="pc">'+pct(pr)+' %</span></div>';
 }
 function pjTa(f,id,p,lab,ph,rows){
   return '<label class="lab" for="pjf-'+f+'">'+lab+' <span class="opt-l">(facultatif)</span></label><div class="mf"><textarea class="in dsc-in" id="pjf-'+f+'" rows="'+(rows||3)+'" data-draft="pjf-'+f+'-'+id+'" data-commit="pjf" data-f="'+f+'" data-id="'+id+'" placeholder="'+esc(ph)+'">'+esc(dv('pjf-'+f+'-'+id,p[f]||''))+'</textarea>'+micBtn('pjf-'+f+'-'+id)+'</div>';
@@ -3373,37 +3397,42 @@ function pjaBlock(p,id){
   const row=(v,t,sub,on)=>'<button type="button" class="lko" data-act="pja-mode" data-id="'+id+'" data-v="'+v+'" role="radio" aria-checked="'+on+'"><span class="lkr" aria-hidden="true"></span><span class="lkt"><b>'+t+'</b><small>'+sub+'</small></span></button>';
   let h='<div class="sec-h2"><h4>Alerte de retard</h4></div>';
   h+='<p class="hint" style="margin:0 0 8px">'+(L.due?'Retard actuel : <b>'+L.pct+' %</b> ('+L.late+' sur '+L.due+' jalon'+(L.due>1?'s':'')+' ou activité'+(L.due>1?'s':'')+' échu'+(L.due>1?'s':'')+' non terminé'+(L.late>1?'s':'')+').':'Aucun jalon ni activité n’est encore échu : pas de retard mesuré.')+(L.alert?' <b class="alt">Ce projet est en zone d’alerte.</b>':'')+'</p>';
-  h+='<div class="lkl" role="radiogroup" aria-label="Règle d’alerte">'+row('g','Règle générale','Alerte à partir de '+g+' % de retard (réglée dans Mon profil)',!own)+row('p','Règle propre à ce projet','Elle l’emporte sur la règle générale',own)+'</div>';
+  h+='<div class="lkl" role="radiogroup" aria-label="Règle d’alerte">'+row('g','Règle générale','Alerte à partir de '+g+' % de retard (réglée dans Mon profil)',!own)+row('p','Règle propre à '+(isMs(p)?'cette mission':'ce projet'),'Elle l’emporte sur la règle générale',own)+'</div>';
   if(own)h+='<label class="lab" for="pja-v">Alerter à partir de (% de retard)</label><input class="in" id="pja-v" type="number" inputmode="numeric" min="5" max="100" step="5" data-commit="pjapct" data-id="'+id+'" value="'+esc(p.alertPct)+'">';
   return h;
 }
 function pjFiche(p,id){
   const R=roleList();let h='';
   h+=pjCodeBlock(p,id);
-  h+='<label class="lab">Statut</label><div class="chips wrapc" role="group" aria-label="Statut">'+Object.keys(PJST).map(k=>'<button type="button" data-act="pj-st" data-id="'+id+'" data-v="'+k+'" aria-pressed="'+((p.statut||'cadrage')===k)+'">'+PJST[k]+'</button>').join('')+'</div>';
+  h+='<label class="lab">Statut</label><div class="chips wrapc" role="group" aria-label="Statut">'+Object.keys(PJST).map(k=>'<button type="button" data-act="pj-st" data-id="'+id+'" data-v="'+k+'" aria-pressed="'+((p.statut||'cadrage')===k)+'">'+(isMs(p)?PJST_M:PJST)[k]+'</button>').join('')+'</div>';
   h+=pjaBlock(p,id);
   h+='<label class="lab">Zone d’action</label>'+ctxChips(ctxOfE(p),'rp-ctx',' data-k="projet" data-id="'+id+'"',true);
   h+=osvBlock('projet',id,p);
   if(R.length)h+='<label class="lab">Rattaché au rôle <span class="opt-l">(facultatif)</span></label><div class="chips wrapc" role="group" aria-label="Rôle"><button type="button" data-act="pj-role" data-id="'+id+'" data-v="" aria-pressed="'+(!p.roleId)+'">Aucun</button>'+R.map(r=>'<button type="button" data-act="pj-role" data-id="'+id+'" data-v="'+r.id+'" aria-pressed="'+(p.roleId===r.id)+'">'+esc(trunc(r.title,26))+'</button>').join('')+'</div>';
-  h+='<div class="fgrid"><div>'+pjIn('chef',id,p,'Chef de projet','Ex. Moi')+'</div><div>'+pjIn('client',id,p,'Commanditaire','Ex. Direction')+'</div></div>';
+  h+='<div class="fgrid"><div>'+(isMs(p)?pjIn('client',id,p,'Client / bénéficiaire','Ex. PME Aladin, Groupe Dèkpo')+'</div><div>'+pjIn('chef',id,p,'Responsable de mission','Ex. Moi'):pjIn('chef',id,p,'Chef de projet','Ex. Moi')+'</div><div>'+pjIn('client',id,p,'Commanditaire','Ex. Direction'))+'</div></div>';
   h+='<div class="fgrid"><div><label class="lab" for="pj-s">Début</label><input class="in" type="date" id="pj-s" data-commit="pjs" data-id="'+id+'" value="'+esc(p.start||'')+'"></div><div><label class="lab" for="pj-e">Fin</label><input class="in" type="date" id="pj-e" data-commit="pje" data-id="'+id+'" value="'+esc(p.end||'')+'"></div></div>';
-  h+=pjTa('ctxt',id,p,'Contexte et justification','Pourquoi ce projet existe');
-  h+=pjTa('goal',id,p,'Objectif général','Ce que le projet doit produire');
-  h+=pjTa('liv',id,p,'Livrables attendus','Ce qui sera remis à la fin');
+  h+=pjTa('ctxt',id,p,'Contexte et justification',isMs(p)?'Pourquoi cette mission existe':'Pourquoi ce projet existe');
+  h+=pjTa('goal',id,p,'Objectif général',isMs(p)?'Ce que la mission doit produire':'Ce que le projet doit produire');
+  if(!isMs(p))h+=pjTa('liv',id,p,'Livrables attendus','Ce qui sera remis à la fin');
   const PP=pjPar(p);
   h+='<div class="sec-h2"><h4>Équipe et parties prenantes</h4><span class="aux">'+PP.length+'</span></div>';
   if(PP.length)h+='<div class="panel">'+PP.map(x=>'<div class="kvr"><span>'+esc(x.n)+'</span><b>'+esc(x.r||'')+'</b><button type="button" class="xx" data-act="pj-par-del" data-id="'+id+'" data-j="'+x.id+'" aria-label="Retirer">×</button></div>').join('')+'</div>';
   h+='<form class="qa" data-submit="pjpadd" data-id="'+id+'" style="margin-top:8px"><div class="fgrid"><div><input class="in" id="pj-pn" data-draft="pj-pn" value="'+esc(dv('pj-pn'))+'" placeholder="Nom ou structure" autocomplete="off" aria-label="Nom"></div><div><input class="in" id="pj-pr" data-draft="pj-pr" value="'+esc(dv('pj-pr'))+'" placeholder="Rôle" autocomplete="off" aria-label="Rôle"></div></div><button class="btn wide" type="submit" style="margin-top:6px">Ajouter</button></form>';
   h+='<div class="sec-h2"><h4>Budget</h4><span class="aux">FCFA</span></div><div class="fgrid"><div>'+pjIn('bp',id,p,'Prévu','0','n')+'</div><div>'+pjIn('bd',id,p,'Dépensé','0','n')+'</div></div>';
   if(Number(p.bp)>0)h+='<p class="hint">'+pct((Number(p.bd)||0)/Number(p.bp))+' % du budget dépensé.</p>';
-  h+='<div class="btns" style="margin-top:14px">'+(ui.confirmDel==='rp'+id?'<button class="btn danger" data-act="rp-del-yes" data-k="projet" data-id="'+id+'">Confirmer la suppression</button>':'<button class="btn" data-act="rp-del" data-id="'+id+'">Supprimer ce projet</button>')+'</div>';
+  h+='<div class="btns" style="margin-top:14px">'+(ui.confirmDel==='rp'+id?'<button class="btn danger" data-act="rp-del-yes" data-k="projet" data-id="'+id+'">Confirmer la suppression</button>':'<button class="btn" data-act="rp-del" data-id="'+id+'">Supprimer '+(isMs(p)?'cette mission':'ce projet')+'</button>')+'</div>';
   return h;
 }
 function actRowP(p,a){
   const L=actLeaf(p.id,a.id),late=actLate(a),per=(a.s?fmtDate(a.s):'')+(a.s&&a.e?' → ':'')+(a.e?fmtDate(a.e):'');
-  return '<button type="button" class="acr" data-act="act-open" data-pid="'+p.id+'" data-a="'+a.id+'"><span class="tx"><b>'+esc(a.t)+'</b><small>'+(per?esc(per)+' · ':'')+L.d+'/'+L.t+' tâche'+(L.t>1?'s':'')+'</small></span><span class="ast'+(late?' late':a.st==='fait'?' ok':a.st==='encours'?' en':'')+'">'+(late?'En retard':ACST[a.st||'afaire'])+'</span></button>';
+  return '<button type="button" class="acr" data-act="act-open" data-pid="'+p.id+'" data-a="'+a.id+'"><span class="tx"><b>'+esc(a.t)+'</b><small>'+(per?esc(per)+' · ':'')+L.d+'/'+L.t+' tâche'+(L.t>1?'s':'')+'</small></span><span class="ast'+(late?' late':a.st==='fait'?' ok':a.st==='encours'?' en':'')+'">'+(late?'En retard':acstL(p,a.st||'afaire'))+'</span></button>';
 }
 function pjPlan(p,id){
+  const h=pjPlan0(p,id);if(!isMs(p))return h;
+  const i=h.indexOf('<div class="sec-h2"><h4>Activités</h4>');
+  return msFix(i>0?h.slice(i):h,[['<h4>Activités</h4>','<h4>Livrables</h4>'],['Nouvelle activité…','Nouveau livrable…'],['Nouvelle activité','Nouveau livrable'],['Ajouter l’activité','Ajouter le livrable'],['Tâches sans activité','Tâches sans livrable'],['À rattacher à une activité','À rattacher à un livrable']]);
+}
+function pjPlan0(p,id){
   const O=pjObj(p),A=pjAct(p),J=(p.jal||[]).slice().sort((a,b)=>String(a.d||'9').localeCompare(String(b.d||'9')));
   let h='<div class="sec-h2"><h4>Objectifs-projet</h4><span class="aux">'+O.length+'</span></div>';
   h+=O.length?'<div class="panel">'+O.map(o=>{const pr=objProg(p,o),n=A.filter(a=>a.oid===o.id).length;return '<button type="button" class="pjo" data-act="pobj-open" data-pid="'+id+'" data-o="'+o.id+'"><b>'+esc(o.t)+'</b><small>'+(Number(o.tgt)>0?esc(o.ind||'Indicateur')+' · '+(Number(o.cur)||0)+' / '+Number(o.tgt):n+' activité'+(n>1?'s':'')+' · '+pct(pr)+' %')+'</small>'+barH(pr)+'</button>';}).join('')+'</div>':'<p class="hint">Un objectif-projet dit ce que le projet doit atteindre, avec un indicateur si tu en as un (« sites équipés 4 / 10 »). Il est distinct de tes objectifs de plan.</p>';
@@ -3412,7 +3441,7 @@ function pjPlan(p,id){
   if(A.length){
     h+='<div class="panel">';
     O.forEach(o=>{const L=A.filter(a=>a.oid===o.id);if(!L.length)return;h+='<div class="pjg"><span>'+esc(trunc(o.t,34))+'</span><small>'+L.length+'</small></div>'+L.map(a=>actRowP(p,a)).join('');});
-    const N=A.filter(a=>!O.some(o=>o.id===a.oid));if(N.length)h+='<div class="pjg no"><span>Sans objectif-projet</span><small>'+N.length+'</small></div>'+N.map(a=>actRowP(p,a)).join('');
+    const N=A.filter(a=>!O.some(o=>o.id===a.oid));if(N.length)h+=(isMs(p)?'':'<div class="pjg no"><span>Sans objectif-projet</span><small>'+N.length+'</small></div>')+N.map(a=>actRowP(p,a)).join('');
     h+='</div>';
   }
   const orph=pjTasksAll(id).filter(i=>!i.aid||!A.some(a=>a.id===i.aid)).filter(i=>!i.sup||!pjTasksAll(id).some(x=>x.id===i.sup));
@@ -3441,6 +3470,11 @@ function actTaskRows(pid,aid){
   return{h:h,n:top.length};
 }
 function sheetAct(){
+  const pid0=ui.sheet&&ui.sheet.pid,h=sheetAct0();
+  if(!isMs(mem.projets[pid0]))return h;
+  return msFix(h,[['Nom de l’activité','Nom du livrable'],['Supprimer cette activité','Supprimer ce livrable'],['Nouvelle tâche pour cette activité…','Nouvelle tâche pour ce livrable…'],['aucune activité','aucun livrable'],['Ces tâches appartiennent au projet','Ces tâches appartiennent à la mission']]).replace(/<label class="lab">Objectif visé<\/label><div class="chips wrapc"[^]*?<\/div>/,'').replace(/(<div class="sh-t[^>]*>[^<]*<span[^>]*>)Activité/,'$1Livrable');
+}
+function sheetAct0(){
   const pid=ui.sheet.pid,id=ui.sheet.id||'',p=mem.projets[pid]&&Object.assign({id:pid},mem.projets[pid]),a=id&&p?pjAct(p).find(x=>x.id===id):null;
   if(!p||(id&&!a))return head('Activité','Activité')+'<p class="hint">Cette activité n’existe plus.</p></div>';
   const O=pjObj(p),o=a&&O.find(x=>x.id===a.oid),TR=actTaskRows(pid,id);
@@ -3449,7 +3483,7 @@ function sheetAct(){
     const L=actLeaf(pid,id),pr=actProg(p,a);
     h+='<label class="lab" for="act-t">Nom de l’activité</label><input class="in" id="act-t" data-commit="actt" data-pid="'+pid+'" data-id="'+id+'" value="'+esc(a.t)+'">';
     h+='<div class="pjcr" style="margin-top:8px"><b>'+esc(trunc(p.title,30))+'</b>'+(o?' › '+esc(trunc(o.t,34)):'')+'</div><div class="prog" style="margin-top:4px">'+barH(pr)+'<span class="pc">'+L.d+'/'+L.t+'</span></div>';
-    h+='<label class="lab">Statut</label><div class="chips wrapc" role="group" aria-label="Statut">'+Object.keys(ACST).map(k=>'<button type="button" data-act="act-st" data-pid="'+pid+'" data-id="'+id+'" data-v="'+k+'" aria-pressed="'+((a.st||'afaire')===k)+'">'+ACST[k]+'</button>').join('')+'</div>';
+    h+='<label class="lab">Statut</label><div class="chips wrapc" role="group" aria-label="Statut">'+Object.keys(isMs(p)?ACST_M:ACST).map(k=>'<button type="button" data-act="act-st" data-pid="'+pid+'" data-id="'+id+'" data-v="'+k+'" aria-pressed="'+((a.st||'afaire')===k)+'">'+acstL(p,k)+'</button>').join('')+'</div>';
     h+='<label class="lab">Objectif visé</label><div class="chips wrapc" role="group" aria-label="Objectif visé"><button type="button" data-act="act-obj" data-pid="'+pid+'" data-id="'+id+'" data-v="" aria-pressed="'+!o+'">Aucun</button>'+O.map(x=>'<button type="button" data-act="act-obj" data-pid="'+pid+'" data-id="'+id+'" data-v="'+x.id+'" aria-pressed="'+(a.oid===x.id)+'">'+esc(trunc(x.t,28))+'</button>').join('')+'</div>';
     h+='<div class="fgrid"><div><label class="lab" for="act-s">Début</label><input class="in" type="date" id="act-s" data-commit="acts" data-pid="'+pid+'" data-id="'+id+'" value="'+esc(a.s||'')+'"></div><div><label class="lab" for="act-e">Fin</label><input class="in" type="date" id="act-e" data-commit="acte" data-pid="'+pid+'" data-id="'+id+'" value="'+esc(a.e||'')+'"></div></div>';
   }else h+='<p class="hint" style="margin-top:8px">Ces tâches appartiennent au projet mais à aucune activité. Ouvre-en une et choisis son activité.</p>';
@@ -3475,7 +3509,7 @@ function sheetPobj(){
 function pjTaskBlock(it){
   const p=it.pid&&mem.projets[it.pid]&&Object.assign({id:it.pid},mem.projets[it.pid]);if(!p)return '';
   const A=pjAct(p),a=A.find(x=>x.id===it.aid),o=a&&pjObj(p).find(x=>x.id===a.oid);
-  let h='<div class="pjcr">Projet <b>'+esc(p.title)+'</b>'+(o?' › '+esc(o.t):'')+(a?' › '+esc(a.t):'')+'</div>';
+  let h='<div class="pjcr">'+(isMs(p)?'Mission':'Projet')+' <b>'+esc(p.title)+'</b>'+(o?' › '+esc(o.t):'')+(a?' › '+esc(a.t):'')+'</div>';
   if(it.sup){const sp=byId.get(it.sup);if(sp)h+='<p class="hint">Sous-tâche de <button type="button" class="link" data-act="pj-open-task" data-id="'+sp.id+'" data-pid="'+it.pid+'" data-a="'+(it.aid||'')+'" style="min-height:0;padding:0">'+esc(trunc(sp.title,40))+'</button></p>';return h;}
   const b=(v,l)=>'<button type="button" data-act="pj-act" data-id="'+it.id+'" data-v="'+v+'" aria-pressed="'+((it.aid||'')===v)+'">'+esc(trunc(l,28))+'</button>';
   h+='<label class="lab">Activité</label><div class="chips wrapc" role="group" aria-label="Activité">'+b('','Aucune')+A.map(x=>b(x.id,x.t)).join('')+'</div>';
@@ -3509,7 +3543,7 @@ function tkPjBody(p){
   const T=rpTasks('projet',p.id),subs=T.filter(i=>i.sup&&T.some(x=>x.id===i.sup)),top=T.filter(i=>!subs.includes(i));
   const A=pjAct(p),O=pjObj(p);let h='';
   const grp=(a,L)=>{
-    let g='<div class="tkact">'+esc(a.t)+' <span class="ast'+(actLate(a)?' late':a.st==='encours'?' en':'')+'">'+(actLate(a)?'En retard':ACST[a.st||'afaire'])+'</span></div>';
+    let g='<div class="tkact">'+esc(a.t)+' <span class="ast'+(actLate(a)?' late':a.st==='encours'?' en':'')+'">'+(actLate(a)?'En retard':acstL(p,a.st||'afaire'))+'</span></div>';
     L.forEach(i=>{g+=tkTree(i);});return g;
   };
   O.forEach(o=>{
@@ -3517,7 +3551,7 @@ function tkPjBody(p){
     if(part)h+='<div class="tksub">Objectif-projet · '+esc(trunc(o.t,34))+'</div>'+part;
   });
   let part='';A.filter(a=>!O.some(o=>o.id===a.oid)).forEach(a=>{const L=top.filter(i=>i.aid===a.id);if(L.length)part+=grp(a,L);});
-  if(part)h+='<div class="tksub">Sans objectif-projet</div>'+part;
+  if(part)h+=(isMs(p)?'':'<div class="tksub">Sans objectif-projet</div>')+part;
   const free=top.filter(i=>!i.aid||!A.some(a=>a.id===i.aid));
   if(free.length){h+='<div class="tksub">Sans activité</div>';free.forEach(i=>{h+=tkTree(i);});}
   return{h:h||'<p class="tke">Aucune tâche pour ce projet.</p>',n:T.length};
@@ -6350,7 +6384,7 @@ function pfUrg(p){
   const td=dstr(new Date()),ds=[];
   if(p.end&&ISO.test(p.end))ds.push(p.end);
   (p.jal||[]).forEach(x=>{if(!x.ok&&x.d&&ISO.test(x.d))ds.push(x.d);});
-  pjAct(p).forEach(a=>{if(a.e&&ISO.test(a.e)&&a.st!=='fait'&&actProg(p,a)<1)ds.push(a.e);});
+  pjAct(p).forEach(a=>{if(a.e&&ISO.test(a.e)&&!actDone(a)&&actProg(p,a)<1)ds.push(a.e);});
   ds.sort();let u=2,d=null;
   if(ds.length){d=Math.round((parseD(ds[0])-parseD(td))/864e5);u=d<0?10:d<=7?9:d<=14?8:d<=30?6:d<=60?4:d<=90?3:1;}
   const L=pjaLate(p);if(L.late>0)u=Math.min(10,u+Math.min(2,Math.ceil(L.pct/30)));
@@ -7004,7 +7038,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='165';
+const APP_VER='166';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -7182,7 +7216,7 @@ const handlers={
   'pf-dec':b=>{save('projets',b.dataset.id,{dec:b.dataset.v||null},'update');},
   'ctx-set':b=>{const v=b.dataset.v;ui.ctx=(v==='tout'||CTX[v])?v:'tout';try{localStorage.setItem('pdm-ctx',ui.ctx);}catch(e){}render();},
   'rp-open':b=>{ui.sheet={type:b.dataset.k==='role'?'role':'projet',id:b.dataset.id};ui.pjTab='fiche';ui.confirmDel=null;ui.back=null;render();},
-  'rp-new':b=>{delete ui.draft['rp-title'];delete ui.draft['rp-ctx'];delete ui.draft['rp-role'];ui.sheet={type:'rpnew',k:b.dataset.k};render();},
+  'rp-new':b=>{delete ui.draft['rp-title'];delete ui.draft['rp-ctx'];delete ui.draft['rp-role'];delete ui.draft['rp-client'];ui.sheet={type:'rpnew',k:b.dataset.k};render();},
   'rp-ctx-draft':b=>{ui.draft['rp-ctx']=b.dataset.v;render();},
   'rp-role-draft':b=>{ui.draft['rp-role']=b.dataset.v;render();},
   'rp-ctx':b=>{save(b.dataset.k==='role'?'roles':'projets',b.dataset.id,{ctx:b.dataset.v},'update');},
@@ -7470,7 +7504,7 @@ const handlers={
   'np-prev':()=>{ui.sheet.period=shiftKey(ui.sheet.level,ui.sheet.period,-1);fixNewParent();render();},
   'np-next':()=>{ui.sheet.period=shiftKey(ui.sheet.level,ui.sheet.period,1);fixNewParent();render();},
   'qa-cat':b=>{ui.qaCat=b.dataset.v;render();},
-  'pj-code-auto':b=>{save('projets',b.dataset.id,{code:pjNextCode()},'update');},
+  'pj-code-auto':b=>{save('projets',b.dataset.id,{code:pjNextCode(isMs(mem.projets[b.dataset.id]))},'update');},
   'pj-code-edit':b=>{ui.codeEdit=b.dataset.id;delete ui.draft['pjc-'+b.dataset.id];render();},
   'pj-code-cancel':b=>{ui.codeEdit=null;delete ui.draft['pjc-'+b.dataset.id];render();},
   'pj-code-save':b=>{const id=b.dataset.id,v=String(ui.draft['pjc-'+id]!==undefined?ui.draft['pjc-'+id]:(mem.projets[id]||{}).code||'').trim();
@@ -7917,11 +7951,11 @@ const submits={
   },
   rpcreate:()=>{
     const k=ui.sheet&&ui.sheet.k,t=(ui.draft['rp-title']||'').trim();if(!t){toast('Donne un nom.');return;}
-    const cx=ui.draft['rp-ctx']||(ui.ctx!=='tout'?ui.ctx:'');if(!cx){toast('Choisis d’abord la zone d’action.');return;}const id=newId(k==='role'?'r':'p'),d={title:t,ctx:cx,order:Date.now(),createdAt:Date.now()};if(k!=='role')d.code=pjNextCode();
+    const cx=ui.draft['rp-ctx']||(ui.ctx!=='tout'?ui.ctx:'');if(!cx){toast('Choisis d’abord la zone d’action.');return;}const id=newId(k==='role'?'r':'p'),d={title:t,ctx:cx,order:Date.now(),createdAt:Date.now()};if(k!=='role')d.code=pjNextCode(k==='mission');if(k==='mission'){d.kind='mission';const cl=(ui.draft['rp-client']||'').trim();if(cl)d.client=cl;}
     if(k==='role')d.hrs={days:[0,1,2,3,4],s:'',e:''};else{const rr=ui.draft['rp-role'];if(rr)d.roleId=rr;d.jal=[];}
     save(k==='role'?'roles':'projets',id,d,'set');
-    delete ui.draft['rp-title'];delete ui.draft['rp-ctx'];delete ui.draft['rp-role'];
-    if(ui.sheet&&ui.sheet.from==='qa'){ui.qaKind=k==='role'?'rl':'pj';ui.qaLink=(k==='role'?'r:':'p:')+id;ui.sheet=null;render();toast((k==='role'?'Rôle créé':'Projet créé'+(d.code?' ('+d.code+')':''))+' et choisi pour ta tâche.');return;}
+    delete ui.draft['rp-title'];delete ui.draft['rp-ctx'];delete ui.draft['rp-role'];delete ui.draft['rp-client'];
+    if(ui.sheet&&ui.sheet.from==='qa'){ui.qaKind=k==='role'?'rl':'pj';ui.qaLink=(k==='role'?'r:':'p:')+id;ui.sheet=null;render();toast((k==='role'?'Rôle créé':(k==='mission'?'Mission créée':'Projet créé')+(d.code?' ('+d.code+')':''))+' et choisi pour ta tâche.');return;}
     ui.sheet={type:k==='role'?'role':'projet',id:id};render();
   },
   rmadd:f=>{const id=f.dataset.id,r=mem.roles[id],t=(ui.draft['rm-new']||'').trim();if(!r||!t)return;rpSet('roles',id,'miss',(r.miss||[]).concat([t]));ui.draft['rm-new']='';},
