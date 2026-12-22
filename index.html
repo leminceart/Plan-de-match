@@ -1795,6 +1795,12 @@ a.abt{display:inline-flex;align-items:center}
 .pjdmore{display:block;width:100%;min-height:44px;margin-top:8px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--li);font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.pjdmore[hidden]{display:none}
 .pjdq{width:100%;margin:0 0 6px}
 .sign{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.ptg{display:inline-block;border:1px solid var(--fg);border-radius:4px;padding:0 6px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--fg);margin-right:6px;white-space:nowrap;line-height:1.5;vertical-align:baseline}
+.crzv .ptg{margin:0 6px 0 0}.crzv small{display:inline;color:var(--muted);font-size:12px}
+.sdck .ptg,.rvbt .ptg{margin:0 0 0 6px}.sdck small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.sdrp{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:44px;padding:8px 0;border:0;border-top:1px solid var(--line);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.sdrp .dm{width:18px;height:18px;flex:none;border:2px solid var(--fg);transform:rotate(45deg) scale(.7);margin-top:2px}.sdrp[aria-pressed=true] .dm{background:var(--li);border-color:var(--li)}
+.sdrp b{display:block;font-size:14px;font-weight:600}.sdrp small{display:block;font-size:12px;color:var(--muted);margin-top:2px}.sdrp small b{display:inline;font-size:inherit;color:var(--fg)}
 </style>
 
 <script>
@@ -2626,6 +2632,7 @@ function actRow(i,o){
   if(i.done&&i.suivi&&!i.dropped){const nx=svNext(i);parts.unshift('<span class="chip sv">En suivi</span>'+(nx?' '+esc((FU[nx.fu.t]||'suivi').toLowerCase())+(nx.fu.due?' '+esc(fuDue(nx.fu.due)):''):''));}
   if(!o.sub){const sp=i.sup&&byId.get(i.sup);if(sp)parts.unshift('↳ '+esc(trunc(sp.title,26)));}
   if((o.sub&&i.period&&ISO.test(i.period)&&i.period!==o.day)||(o.pull&&i.period&&ISO.test(i.period)))parts.unshift('<span class="sdd">'+ico('cal')+esc(fmtDate(i.period))+'</span>');
+  {const pt=ptTag(i);if(pt)parts.unshift(pt);}
   const blk=aftBlock(i);let aftN=0;
   if(blk.length)parts.unshift('<span class="aft">'+ico('lock')+'Après : '+esc(trunc(blk[0].title,30))+(blk.length>1?' +'+(blk.length-1):'')+'</span>');
   else if(!i.done&&(aftN=aftDown(i).length))parts.unshift('<span class="aft nx"><span class="mtg">Maintenant</span>débloque '+aftN+' tâche'+(aftN>1?'s':'')+'</span>');
@@ -3721,7 +3728,7 @@ function rvBlock(e,ds){
   const d=rvDur(e),m=rvLinkedMin(ds,e);let h='<div class="rvb'+(T.length?'':' rvb-e')+'">';
   if(T.length){
     h+='<div class="rvbh"><span>Pendant ce rendez-vous</span><b>'+fmtMin(m)+(d?' sur '+fmtMin(d):'')+'</b></div>';
-    h+=T.map(i=>'<div class="rvbt'+(i.done?' is-done':'')+'"><button class="chk" data-act="toggle" data-id="'+i.id+'" aria-pressed="'+!!i.done+'" aria-label="'+(i.done?'Marquer non fait':'Marquer fait')+'"></button><button type="button" class="atx" data-act="open" data-id="'+i.id+'"><span class="t">'+esc(i.title)+'</span><span class="m">'+fmtMin(rvTDur(i))+'</span></button><button type="button" class="rvx" data-act="rvl-set" data-id="'+i.id+'" data-v="" data-keep="1" aria-label="Détacher « '+esc(i.title)+' » du rendez-vous">'+ico('x')+'</button></div>').join('');
+    h+=T.map(i=>'<div class="rvbt'+(i.done?' is-done':'')+'"><button class="chk" data-act="toggle" data-id="'+i.id+'" aria-pressed="'+!!i.done+'" aria-label="'+(i.done?'Marquer non fait':'Marquer fait')+'"></button><button type="button" class="atx" data-act="open" data-id="'+i.id+'"><span class="t">'+esc(i.title)+ptTag(i)+'</span><span class="m">'+fmtMin(rvTDur(i))+'</span></button><button type="button" class="rvx" data-act="rvl-set" data-id="'+i.id+'" data-v="" data-keep="1" aria-label="Détacher « '+esc(i.title)+' » du rendez-vous">'+ico('x')+'</button></div>').join('');
     if(ds===dstr(new Date())&&!rvSt(ds,e))h+='<button type="button" class="link rvend" data-act="rvs-open" data-d="'+ds+'" data-k="'+esc(rvKey(ds,e))+'">Terminer la séance</button>';
     if(d&&m>d)h+='<p class="rvw">Les tâches liées ('+fmtMin(m)+') dépassent le rendez-vous ('+fmtMin(d)+').</p>';
   }
@@ -3856,7 +3863,7 @@ const sdtTarget=()=>{const v=Number(profile().sdtT);return v>0?v:12;};
 function sdtLkSec(f,s){
   const lk=f.lk||[],sel=new Set(lk.map(x=>x.id?'i:'+x.id:x.n?'n:'+x.n:''));
   let h='<div class="sdsub">'+ico('task')+'Tâches de la session</div>';
-  if(s.gid&&s.o&&s.o.date){const ev=agendaFor(s.o.date).find(x=>x.gid===s.gid);if(ev)rvTasks(s.o.date,ev).forEach(i=>{h+='<div class="sdtk"><b>'+esc(i.title)+'</b><small>liée</small></div>';});}
+  if(s.gid&&s.o&&s.o.date){const ev=agendaFor(s.o.date).find(x=>x.gid===s.gid);if(ev)rvTasks(s.o.date,ev).forEach(i=>{h+='<div class="sdtk"><b>'+esc(i.title)+ptTag(i)+'</b><small>liée'+(ptSub(i)?' · '+esc(ptSub(i)):'')+'</small></div>';});}
   lk.forEach((x,k)=>{const t=x.t||(x.id&&byId.get(x.id)&&byId.get(x.id).title)||(x.n&&mem.inbox[x.n]&&mem.inbox[x.n].title)||'Tâche';
     h+='<div class="sdtk"><b>'+esc(t)+'</b><small>'+(x.t?'nouvelle':'existante')+'</small><button type="button" class="mnx" data-act="rdv-lk-del" data-i="'+k+'" data-keep="1" aria-label="Retirer cette tâche">'+ico('x')+'</button></div>';});
   h+='<div class="sdad"><input class="in" id="rv-lkn" data-draft="rv-lkn" value="'+esc(dv('rv-lkn'))+'" placeholder="Nouvelle tâche…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle tâche pour cette session"><button type="button" class="sdib sm" data-act="rdv-lk-add" data-keep="1" aria-label="Ajouter la tâche">'+ico('plus')+'</button><button type="button" class="sdib sm" data-act="rdv-lk-pick" data-keep="1" aria-expanded="'+!!s.lkOpen+'" aria-label="Lier une tâche existante">'+ico('link')+'</button></div>';
@@ -3914,7 +3921,7 @@ function sheetSdtRun(){
   h+='<div class="sdrun"><h3 class="sdh">Session de travail'+(n?'<span class="sdn">n° '+n+'</span>':'')+'</h3>';
   if(S.i)h+='<p class="sdint cen">'+esc(S.i)+'</p>';
   h+='<div class="sdbig" data-sdc>'+tmrClock(ms)+'</div>'+(est>0?'<div class="sdcen">sur '+fmtMin(est)+' prévues</div><div class="sdbar'+(over?' ov':'')+'"><i data-sdg style="width:'+Math.min(100,Math.round(ms/(est*600)))+'%"></i></div>':'<div class="sdcen">'+(o.run?'En cours':'En pause')+'</div>');
-  h+=T.map(x=>'<div class="sdck'+(x.done?' d':'')+'"><button type="button" class="sdcb" data-act="toggle" data-id="'+x.id+'" aria-pressed="'+!!x.done+'" aria-label="'+(x.done?'Marquer non fait':'Marquer fait')+'">'+(x.done?ico('ck'):'')+'</button><span>'+esc(x.title)+'</span></div>').join('');
+  h+=T.map(x=>'<div class="sdck'+(x.done?' d':'')+'"><button type="button" class="sdcb" data-act="toggle" data-id="'+x.id+'" aria-pressed="'+!!x.done+'" aria-label="'+(x.done?'Marquer non fait':'Marquer fait')+'">'+(x.done?ico('ck'):'')+'</button><span>'+esc(x.title)+ptTag(x)+(ptSub(x)?'<small>'+esc(ptSub(x))+'</small>':'')+'</span></div>').join('');
   h+='<div class="sdctl"><button type="button" class="sdib big" data-act="tmr-play" data-id="'+esc(o.id)+'" aria-label="'+(o.run?'Pause':'Reprendre')+'">'+ico(o.run?'pause':'play')+'</button><button type="button" class="sdib big" data-act="sdt-int" aria-label="Noter une interruption">'+ico('bell')+'</button><button type="button" class="sdib big" data-act="sdt-end" aria-label="Terminer la session">'+ico('stop')+'</button></div>';
   h+='<div class="sdcen">Interruptions : <b>'+(o.ni||0)+'</b></div></div>';
   return h+'</div>';
@@ -3930,6 +3937,14 @@ function sheetSdtEv(){
     +[['y','ck','Oui'],['p','gauge','En partie'],['n','x','Non']].map(x=>'<button type="button" class="sdib big'+(E.o===x[0]?' on':'')+'" data-act="sdt-ev" data-k="o" data-v="'+x[0]+'" aria-pressed="'+(E.o===x[0])+'" aria-label="'+x[2]+'" title="'+x[2]+'">'+ico(x[1])+'</button>').join('')+'</div>';
   h+='<div class="sdsub">'+ico('bell')+'Interruptions</div><div class="sdstp"><button type="button" class="sdib sm" data-act="sdt-ev" data-k="n" data-v="-1" aria-label="Moins">'+ico('minus')+'</button><b>'+(E.n||0)+'</b><button type="button" class="sdib sm" data-act="sdt-ev" data-k="n" data-v="1" aria-label="Plus">'+ico('plus')+'</button></div>';
   h+='<div class="sdsub">'+ico('task')+'Tâches faites</div><div class="sdrow"><span>'+(T.length?dn+' sur '+T.length:'Aucune tâche liée')+'</span></div>';
+  {const op=T.filter(i=>!i.done);
+   if(op.length){
+    if(!E.rp){E.rp={};op.forEach(i=>{E.rp[i.id]=1;});}
+    const al=sesAlloc(T,mc);
+    h+='<div class="sdsub">'+ico('clock')+'Tâches non terminées</div>';
+    h+=op.map(i=>{const L=ptsOf(i),on=!!E.rp[i.id],cum=L.reduce((a,x)=>a+x.m,0)+(al[i.id]||0);
+      return '<button type="button" class="sdrp" data-act="sdt-ev" data-k="rp" data-v="'+i.id+'" aria-pressed="'+on+'"><span class="dm" aria-hidden="true"></span><span><b>'+esc(i.title)+'</b><small>'+(on?'Prochaine session : <b>partie '+(L.length+2)+'</b> · '+esc(fmtMin(cum))+' déjà travaillées':'Elle reste à son jour')+'</small></span></button>';}).join('');
+   }}
   h+='<label class="lab" for="sd-l" style="margin-top:12px">Une ligne pour la prochaine fois (facultatif)</label><input class="in" id="sd-l" data-draft="sd-l" value="'+esc(dv('sd-l'))+'" placeholder="Ex. Reprendre la section 3 à froid" autocomplete="off">';
   return h+'</div>';
 }
@@ -6962,7 +6977,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='160';
+const APP_VER='161';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -10243,7 +10258,7 @@ Object.assign(handlers,{
   },
   'sdt-ev':b=>{
     const E=ui.sdev;if(!E)return;const k=b.dataset.k,v=b.dataset.v;
-    if(k==='c')E.c=E.c===(+v)?0:(+v);else if(k==='o')E.o=E.o===v?'':v;else if(k==='n')E.n=Math.max(0,(E.n||0)+(parseInt(v,10)||0));
+    if(k==='c')E.c=E.c===(+v)?0:(+v);else if(k==='o')E.o=E.o===v?'':v;else if(k==='n')E.n=Math.max(0,(E.n||0)+(parseInt(v,10)||0));else if(k==='rp'){E.rp=E.rp||{};if(E.rp[v])delete E.rp[v];else E.rp[v]=1;}
     render();
   },
   'sdt-ev-save':()=>{
@@ -10252,7 +10267,9 @@ Object.assign(handlers,{
     const l=String(ui.draft['sd-l']||'').trim();
     rvSesSave(o,mc);
     sdtPut(o.key,{d:o.day,s:o.s,e:o.e,ev:1,c:E.c||0,o:E.o||'',n:E.n||0,m:mc,t:T.filter(i=>i.done).length,tp:T.length,l:l,a:o.at0,ts:Date.now()});
+    {const al=sesAlloc(T,mc);T.forEach(i=>{const m=al[i.id]||0;if(m>0)save('items',i.id,{pts:(Array.isArray(i.pts)?i.pts:[]).filter(x=>x&&x.k!==o.key).concat([{k:o.key,d:o.day,m:m}])},'update');});}
     const fcr=crsBuild(o.key,o.day,e,mc,e?sdtNum(o.day,e):0);
+    {const rp=E.rp||{},nx=dstr(addDays(parseD(o.day),1));T.filter(i=>!i.done&&rp[i.id]).forEach(i=>{trMove(i,nx);save('items',i.id,{period:nx,at:null,rvl:null},'update');});}
     tmrAfter();ui.sdev=null;ui.draft['sd-l']='';crsOpen(fcr,'',null);
     toast('Session enregistrée : '+fmtMin(mc)+'.');
   },
@@ -10380,13 +10397,13 @@ const DNX=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
 const crsTitle=day=>{const d=parseD(day);return 'Point du '+d.getDate()+' '+MONTHS[d.getMonth()];};
 const crsB=(pid,tid,tt,min)=>({pid:pid||'',tid:tid||'',tt:tt||'',min:min||0,secs:[{k:'trav',l:'',t:''},{k:'res',l:'',t:''},{k:'dif',l:'',t:''}],nx:[]});
 function crsBuild(key,day,e,mc,num){
-  const T=e?rvTasks(day,e):[],D=T.filter(i=>i.done);
+  const T=e?rvTasks(day,e):[],D=sesTasks(T);
   const f={kind:'s',key:key||'',day:day,s:e?e.s:'',e:e&&e.e?e.e:'',num:num||0,mc:mc||0,title:crsTitle(day),syn:'',blocks:[],opn:'',pcs:[],seqs:{},nos:{},pn:{},no:''};
   const w=[];
   D.forEach(i=>{const r=rpOf(i),b=crsB(r&&r.k==='projet'?r.id:'',i.id,i.title,0);b.nx=items.filter(x=>x.sup===i.id&&!x.done&&!x.dropped).sort(ord).map(x=>({t:x.title,tid:x.id}));f.blocks.push(b);w.push(Number(i.dur)||30);});
   if(!f.blocks.length){f.blocks.push(crsB('','','',f.mc));return f;}
-  const W=w.reduce((a,x)=>a+x,0);let rest=f.mc;
-  f.blocks.forEach((b,i)=>{b.min=i===f.blocks.length-1?Math.max(0,rest):Math.max(5,Math.round(f.mc*w[i]/W/5)*5);rest-=b.min;});
+  const al=sesAlloc(T,f.mc);
+  f.blocks.forEach(b=>{b.min=al[b.tid]||0;});
   return f;
 }
 const crsRows=t=>Math.max(3,Math.min(14,Math.ceil(String(t||'').length/44)+String(t||'').split('\n').length-1));
@@ -10416,7 +10433,7 @@ function crsText(f){
   f.blocks.forEach(b=>{
     const body=b.secs.filter(s=>String(s.t||'').trim());if(!body.length&&!b.nx.length&&!b.tid&&!b.tt)return;
     const p=b.pid&&mem.projets[b.pid]?mem.projets[b.pid]:null;
-    t+='\n'+(p?p.title+(p.code?' ('+p.code+')':''):'Sans projet')+(b.tt?' · '+b.tt:'')+(b.min>0?' · '+fmtMin(b.min):'')+'\n';
+    t+='\n'+(p?p.title+(p.code?' ('+p.code+')':''):'Sans projet')+(b.tt?' · '+b.tt+ptCrTxt(f,b):'')+(b.min>0?' · '+fmtMin(b.min):'')+'\n';
     body.forEach(s=>{t+='\n'+(s.k==='lib'?(s.l||'Autre'):crsLab(s.k))+'\n'+s.t.trim()+'\n';});
     if(b.nx.length)t+='\nProchaines tâches\n'+b.nx.map(x=>'• '+x.t).join('\n')+'\n';
   });
@@ -10493,7 +10510,7 @@ function crsBlockH(s0,f,b,i){
   let h='<div class="crzb"><div class="crzh"><b>'+esc(p?p.title:'Sans projet')+'</b>'+(p&&p.code?'<span class="rvst">'+esc(p.code)+'</span>':'')+'</div>';
   h+='<div class="crzr"><span class="crzl">'+ico('flag')+'Projet</span><button type="button" class="link" data-act="crs-pick" data-i="'+i+'">'+(s0.pick===i?'Fermer':'Changer')+'</button></div>';
   if(s0.pick===i)h+=crsProjPick('crs-setp',i,b.pid);
-  h+='<div class="crzr"><span class="crzl">'+ico('task')+'Tâche</span>'+(b.tid?'<span class="crzv">'+esc(b.tt)+'</span>':'<input class="in crzin" data-draft="crs-tt'+i+'" value="'+esc(dv('crs-tt'+i))+'" placeholder="Tâche (facultatif)" aria-label="Tâche" autocomplete="off">')+'</div>';
+  h+='<div class="crzr"><span class="crzl">'+ico('task')+'Tâche</span>'+(b.tid?'<span class="crzv">'+esc(b.tt)+(()=>{const q=ptCr(f,b);return q?'<br><span class="ptg">Partie '+q.n+'</span><small>'+esc(fmtMin(b.min))+' · cumul '+esc(fmtMin(q.cum))+'</small>':'';})()+'</span>':'<input class="in crzin" data-draft="crs-tt'+i+'" value="'+esc(dv('crs-tt'+i))+'" placeholder="Tâche (facultatif)" aria-label="Tâche" autocomplete="off">')+'</div>';
   h+='<div class="crzr"><span class="crzl">'+ico('clock')+'Temps consacré</span><span class="crzs"><button type="button" data-act="crs-min" data-i="'+i+'" data-d="-5" aria-label="Moins 5 minutes">'+ico('minus')+'</button><b>'+fmtMin(b.min)+'</b><button type="button" data-act="crs-min" data-i="'+i+'" data-d="5" aria-label="Plus 5 minutes">'+ico('plus')+'</button></span></div>';
   b.secs.forEach((s,j)=>{
     const k='crs-b'+i+'-'+j,rm='<button type="button" class="mnx" data-act="crs-secdel" data-i="'+i+'" data-j="'+j+'" aria-label="Retirer cette section">'+ico('x')+'</button>';
@@ -10532,7 +10549,7 @@ function crsReadH(f){
   f.blocks.forEach(b=>{
     const body=b.secs.filter(s=>String(s.t||'').trim());if(!body.length&&!b.nx.length&&!b.tid&&!b.tt)return;
     const p=b.pid&&mem.projets[b.pid]?mem.projets[b.pid]:null;
-    h+='<h4 class="crzrs">'+esc(p?p.title:'Sans projet')+(p&&p.code?' · '+esc(p.code):'')+(b.tt?' · '+esc(b.tt):'')+(b.min>0?' · '+fmtMin(b.min):'')+'</h4>';
+    h+='<h4 class="crzrs">'+esc(p?p.title:'Sans projet')+(p&&p.code?' · '+esc(p.code):'')+(b.tt?' · '+esc(b.tt)+esc(ptCrTxt(f,b)):'')+(b.min>0?' · '+fmtMin(b.min):'')+'</h4>';
     body.forEach(s=>{h+='<h5 class="crzrh">'+esc(s.k==='lib'?(s.l||'Autre'):crsLab(s.k))+'</h5>'+para(s.t);});
     if(b.nx.length)h+='<h5 class="crzrh">Prochaines tâches</h5><ul class="crzul">'+b.nx.map(x=>'<li>'+esc(x.t)+'</li>').join('')+'</ul>';
   });
@@ -10601,12 +10618,12 @@ function pjDoneList(p,id){
       if(c.kind==='s'){(c.blocks||[]).forEach(b=>{if(b.tid===i.id){mn+=Number(b.min)||0;if(!ses&&c.nos&&c.nos[pc])ses=c.nos[pc];}});}
       else if(c.kind==='f'&&c.tid===i.id&&!nf)nf=String(n.text||'');});
     const a=A.find(x=>x.id===i.aid);
-    return {it:i,at:at,min:mn||Number(i.dur)||0,ses:ses,nf:nf,an:a?a.t:'',aid:a?a.id:''};
+    return {it:i,at:at,min:Math.max(mn,ptsOf(i).reduce((q,y)=>q+y.m,0))||Number(i.dur)||0,ses:ses,nf:nf,an:a?a.t:'',aid:a?a.id:''};
   }).sort((x,y)=>y.at-x.at);
 }
 function pjdRow(x,V,o){
   const i=x.it,op=ui.pjdo===i.id,d=new Date(x.at),ds=dstr(d),dl=ABBR_D[d.getDay()]+' '+fmtDate(ds);
-  const tag=x.nf?'<span class="pjdtg">Note</span>':'';
+  const tag=(ptTag(i))+(x.nf?'<span class="pjdtg">Note</span>':'');
   const sub=V==='a'?'':(x.an?esc(trunc(x.an,28)):'Hors activité');
   const ses=x.ses&&V!=='a'?(sub?' · ':'')+esc(x.ses):'';
   let h='<div class="pjdr'+(op?' op':'')+'" data-t="'+esc((i.title+' '+x.an).toLowerCase())+'" data-vis="'+(o&&o.hid?'0':'1')+'"'+(o&&o.hid?' hidden':'')+'>';
@@ -10614,7 +10631,7 @@ function pjdRow(x,V,o){
   if(!op)h+='<span class="pjdw">'+esc(dl)+(x.min?'<br>'+esc(fmtMin(x.min)):'')+'</span>';
   h+='</div>';
   if(op){
-    h+='<div class="pjdd"><div class="pjdk"><span>Terminée le</span><b>'+esc(dl)+'</b></div>'+(x.min?'<div class="pjdk"><span>Temps passé</span><b>'+esc(fmtMin(x.min))+'</b></div>':'')+(x.ses?'<div class="pjdk"><span>Séance</span><b class="pjdli">'+esc(x.ses)+'</b></div>':'')+(x.an?'<div class="pjdk"><span>Activité</span><b>'+esc(trunc(x.an,30))+'</b></div>':'');
+    h+='<div class="pjdd"><div class="pjdk"><span>Terminée le</span><b>'+esc(dl)+'</b></div>'+(x.min?'<div class="pjdk"><span>Temps passé</span><b>'+esc(fmtMin(x.min))+'</b></div>':'')+(x.ses?'<div class="pjdk"><span>Séance</span><b class="pjdli">'+esc(x.ses)+'</b></div>':'')+(x.an?'<div class="pjdk"><span>Activité</span><b>'+esc(trunc(x.an,30))+'</b></div>':'')+(()=>{const L=ptsOf(i);if(L.length<2)return '';const sl=sdtList();return L.map((q,k)=>{const n=sl.findIndex(z=>z.k===q.k)+1;return '<div class="pjdk"><span>Partie '+(k+1)+' · '+esc(fmtDate(q.d))+'</span><b>'+esc(fmtMin(q.m))+(n?' · séance n° '+n:'')+'</b></div>';}).join('');})();
     if(x.nf)h+='<div class="pjdn"><b>Note de fin</b>'+esc(trunc(x.nf,400))+'</div>';
     h+='<div class="pjda"><button type="button" class="btn" data-act="pjd-reopen" data-id="'+i.id+'">Rouvrir</button><button type="button" class="btn" data-act="pj-open-task" data-id="'+i.id+'" data-pid="'+i.pid+'" data-a="'+(i.aid||'')+'">Ouvrir la fiche</button></div></div>';
   }
@@ -10669,6 +10686,41 @@ Object.assign(handlers,{
   'pjd-more':b=>{ui.pjdx=ui.pjdx||{};const k=b.dataset.k;ui.pjdx[k]=ui.pjdx[k]===undefined?(k[0]==='m'?true:true):!ui.pjdx[k];render();},
   'pjd-reopen':b=>{const it=byId.get(b.dataset.id);if(!it)return;save('items',it.id,{done:false,doneAt:null},'update');ui.pjdo=null;toast('Tâche rouverte.',{fn:()=>save('items',it.id,{done:true,doneAt:Date.now()},'update')});}
 });
+
+/* v161 : parties d'une tâche travaillée sur plusieurs sessions */
+function ptsOf(i){
+  if(!i)return [];
+  const m={};
+  (Array.isArray(i.pts)?i.pts:[]).forEach(p=>{if(p&&p.k&&Number(p.m)>0)m[p.k]={k:p.k,d:p.d||'',m:Number(p.m)};});
+  const N=mem.notes||{};
+  Object.keys(N).forEach(id=>{const c=N[id]&&N[id].cr;if(!c||c.kind!=='s'||!c.key||m[c.key])return;(c.blocks||[]).forEach(b=>{if(b.tid===i.id&&Number(b.min)>0)m[c.key]={k:c.key,d:c.day||'',m:Number(b.min)};});});
+  return Object.keys(m).map(k=>m[k]).sort((a,b)=>String(a.d).localeCompare(String(b.d))||a.k.localeCompare(b.k));
+}
+function ptTag(i){
+  const L=ptsOf(i);if(!L.length)return '';
+  if(i.done)return L.length>1?'<span class="ptg">'+L.length+' parties</span>':'';
+  return '<span class="ptg">Partie '+(L.length+1)+'</span>';
+}
+function ptSub(i){
+  const L=ptsOf(i);if(!L.length||i.done)return '';
+  return 'déjà '+fmtMin(L.reduce((a,x)=>a+x.m,0))+' · '+plr(L.length,'session')+' avant';
+}
+// minutes de la session réparties sur les tâches liées (faites d'abord), au prorata de leur durée prévue
+function sesTasks(T){return T.filter(i=>i.done).concat(T.filter(i=>!i.done));}
+function sesAlloc(T,mc){
+  const L=sesTasks(T),w=L.map(i=>Number(i.dur)||30),W=w.reduce((a,x)=>a+x,0)||1,out={};let rest=mc;
+  L.forEach((i,k)=>{const m=k===L.length-1?Math.max(0,rest):Math.max(5,Math.round(mc*w[k]/W/5)*5);out[i.id]=m;rest-=m;});
+  return out;
+}
+// partie d'un bloc de compte rendu : {n, cum} ou null
+function ptCr(f,b){
+  if(!f||f.kind!=='s'||!b||!b.tid)return null;
+  const it=byId.get(b.tid);if(!it)return null;
+  const L=ptsOf(it),ix=L.findIndex(p=>p.k===f.key);
+  if(ix<1)return null;
+  return {n:ix+1,cum:L.slice(0,ix+1).reduce((a,x)=>a+x.m,0)};
+}
+function ptCrTxt(f,b){const p=ptCr(f,b);return p?' · partie '+p.n:'';}
 
 function pjJournal(p,id){
   const L=noteList().filter(n=>n.cr&&crHasProj(n.cr,id));
