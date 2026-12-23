@@ -1828,6 +1828,41 @@ a.abt{display:inline-flex;align-items:center}
 .msc .msn{display:block;font-size:15.5px;margin:6px 0 2px}
 .msc small{display:block;font-size:12.5px;color:var(--muted)}
 .msc .msbar{display:block;height:6px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}.msc .msbar i{display:block;height:100%;background:var(--ms)}
+
+.scm-lg{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted);margin:6px 0 12px}
+.scm-lg i{display:inline-block;width:9px;height:9px;transform:rotate(45deg);margin-right:8px;box-sizing:border-box;border:2px solid}
+.scm-x{display:flex;align-items:flex-start;gap:0}
+.scm-lc{position:relative;flex:none;width:104px}
+.scm-sc{flex:1;min-width:0;overflow-x:auto;padding-bottom:6px}
+.scm-in{position:relative}
+.scm-in>svg{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible;color:var(--fg)}
+.scm-lv{position:absolute;left:0;width:98px;display:flex;flex-direction:column;justify-content:center;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3}
+.scm-lv svg{width:22px;height:22px;margin-bottom:6px}
+.scm-lv small{display:block;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);margin-top:2px}
+.scm-silo{position:absolute;top:0;border:2px solid var(--fg);border-radius:4px;box-sizing:border-box}
+.scm-sn{position:absolute;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);z-index:2}
+.scm-c{position:absolute;box-sizing:border-box;display:block;text-align:left;font:inherit;color:var(--fg);background:none;border:2px solid var(--tc,var(--fg));border-radius:4px;padding:10px 11px;overflow:hidden;z-index:2;cursor:pointer;min-height:0;-webkit-appearance:none;appearance:none}
+.scm-c.tn0{--tc:var(--wred)}.scm-c.tn1{--tc:var(--fg)}.scm-c.tn2{--tc:var(--t2)}.scm-c.tn3{--tc:var(--muted)}.scm-c.scm-ms{--tc:var(--ms)}
+.scm-c:focus-visible{outline:3px solid var(--li);outline-offset:2px}
+.scm-c.sel{outline:3px solid var(--li);outline-offset:2px}
+.scm-g{--tc:var(--muted);border:2px dashed var(--muted);color:var(--muted);cursor:default}
+.scm-dim{opacity:.3}
+.scm-k{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tc,var(--muted))}
+.scm-k>span:first-child:before{content:"";display:inline-block;width:7px;height:7px;transform:rotate(45deg);background:currentColor;margin-right:7px;vertical-align:1px}
+.scm-g .scm-k>span:first-child:before{display:none}
+.scm-n{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:600;line-height:1.25;margin-top:5px}
+.scm-b{position:absolute;left:11px;right:11px;bottom:9px;height:4px;background:color-mix(in srgb,var(--fg) 14%,transparent)}
+.scm-b u{position:absolute;left:0;top:0;bottom:0;background:var(--tc,var(--fg))}
+.scm-pr{display:flex;flex-direction:column}
+.scm-pr .scm-n{flex:1 1 auto;min-height:0}
+.scm-pr .scm-s{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.scm-pr .scm-pc{display:block;font-size:20px;font-weight:700;margin:2px 0 14px}
+.scm-btn{position:absolute;left:11px;bottom:8px;border:1px solid var(--li);color:var(--li);border-radius:4px;font:700 11px var(--font);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;background:var(--bg);min-height:0;cursor:pointer}
+.scm-w{position:absolute;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--fg);z-index:3;pointer-events:none}
+.scm-w:before{content:"";position:absolute;inset:5px;background:var(--bg);border:2px solid var(--fg);transform:rotate(45deg);z-index:-1}
+.scm-bar{margin-top:12px;border:2px solid var(--li);border-radius:4px;padding:12px 14px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.scm-bt b{display:block;font-size:15px}.scm-bt small{color:var(--muted);font-size:13px}
+.scm-bar .btns{margin:0}
 </style>
 
 <script>
@@ -2878,7 +2913,7 @@ function objMosaic(list,lv,key){
   const order=doms.filter(d=>g[d]).concat(Object.keys(g).filter(d=>doms.indexOf(d)<0));
   const first=order.length?g[order[0]][0].i.id:null,all=[];order.forEach(d=>g[d].forEach(x=>all.push(x.i.id)));
   const sel=all.indexOf(ui.omSel[k])>=0?ui.omSel[k]:first,si=sel?byId.get(sel):null;
-  let h='<div class="obs" aria-label="Objectifs"><div class="sec-h"><h2>Objectifs</h2><span class="aux">'+list.length+'</span></div>';
+  let h='<div class="obs" aria-label="Objectifs">';
   h+=order.map(d=>omDomain(d,g[d],k,sel,lv,key)+(si&&g[d].some(x=>x.i.id===sel)?omDetail(si):'')).join('');
   h+='<div class="omlg" aria-hidden="true"><span><i style="background:var(--wred)"></i>En retard</span><span><i style="background:color-mix(in srgb,var(--fg) 88%,var(--paper))"></i>En cours</span><span><i style="background:var(--t2)"></i>Avancé</span><span><i style="background:color-mix(in srgb,var(--fg) 15%,var(--paper))"></i>À lancer</span></div>';
   return h+'</div>';
@@ -3265,7 +3300,9 @@ function msCard(p){
 }
 function rpPanel(){
   const R=roleList().filter(r=>ui.ctx==='tout'||ctxOfE(r)===ui.ctx),P=projList().filter(p=>!isMs(p)&&(ui.ctx==='tout'||ctxOfE(p)===ui.ctx)),M=projList().filter(p=>isMs(p)&&(ui.ctx==='tout'||ctxOfE(p)===ui.ctx));
-  let h='<section class="sec"><div class="sec-h"><h2>Rôles et projets</h2><span class="aux">'+(R.length+P.length)+'</span></div>';
+  const rpHead=foldHeadD('rp','Rôles, projets et missions',String(R.length+P.length+M.length));
+  if(foldShut('rp'))return '<section class="sec" style="margin-top:14px">'+rpHead+'</section>';
+  let h='<section class="sec" style="margin-top:14px">'+rpHead;
   if(!R.length&&!P.length&&!M.length)h+='<div class="panel"><p class="empty-line">Un rôle, c’est une activité continue (« tenir mon poste »). Un projet a un début, une fin et des jalons. Une mission est un mandat réalisé pour un client.</p></div>';
   else{
     const ks=Object.keys(CTX).filter(k=>ui.ctx==='tout'||k===ui.ctx),PFR=pfRows();
@@ -4261,6 +4298,9 @@ function mergeGroup(g){
   });
 }
 const foldOpen=k=>!!(ui.fold&&ui.fold[k]);
+const foldShut=k=>!!(ui.fold&&ui.fold[k]===true);
+function foldHeadD(k,title,aux){const o=!foldShut(k);return '<div class="sec-h"><h2><button type="button" class="fold" data-act="fold" data-k="'+k+'" aria-expanded="'+o+'"><svg class="arr" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'+title+'</button></h2><span class="aux">'+aux+'</span></div>';}
+function objFold(title,aux,body){return '<section class="sec" style="margin-top:14px">'+foldHeadD('obj',title,aux)+(foldShut('obj')?'':body)+'</section>';}
 function foldHead(k,title,aux){const o=foldOpen(k);return '<div class="sec-h"><h2><button type="button" class="fold" data-act="fold" data-k="'+k+'" aria-expanded="'+o+'"><svg class="arr" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'+title+'</button></h2><span class="aux">'+aux+'</span></div>';}
 function planCheck(){
   const P=planIssues();if(!P.dups.length&&!P.nomes.length)return '';
@@ -4352,6 +4392,109 @@ function pluriCard(it){
    +'<span class="meta"><span class="chip">'+a+' → '+b+'</span>'+(k?'<span class="chip ok">Année '+k+'/'+(b-a+1)+' en cours</span>':'')+paceChips(it,false)+'</span>'
    +'<span class="chain">'+(it.goal?'Résultat visé : '+esc(it.goal):esc(it.domain||''))+'</span></button>';
 }
+// ---------- vue d’ensemble : qui sert quoi (schéma en silos) ----------
+function scBuild(){
+  const t=new Date(),per={year:keyOf('year',t),quarter:keyOf('quarter',t),month:keyOf('month',t)},LI={year:1,quarter:2,month:3};
+  const cand=items.filter(i=>!i.dropped&&!i.pluri&&LI[i.level]&&per[i.level]===i.period&&ctxOK(i)).sort(ord);
+  const ids=new Set(cand.map(i=>i.id));
+  const pls=items.filter(i=>i.pluri&&!i.dropped&&i.pluri.from<=+per.year&&+per.year<=i.pluri.to).sort(ord);
+  const pid=new Set(pls.map(i=>i.id));
+  const N=new Map(),links=[];
+  const oNode=(i,row)=>{const n=omInfo(i);return{id:i.id,kind:'o',row:row,i:i,tn:n.tn,eb:n.eb,pct:n.p,title:i.title,kids:[],par:null};};
+  pls.forEach(i=>N.set(i.id,oNode(i,0)));
+  cand.forEach(i=>N.set(i.id,oNode(i,LI[i.level])));
+  cand.forEach(i=>{const n=N.get(i.id),pa=i.parentId;if(pa&&(ids.has(pa)||pid.has(pa))&&N.get(pa)){n.par=N.get(pa);n.par.kids.push(n);}});
+  const P=projList().filter(p=>p.statut!=='cloture'&&(ui.ctx==='tout'||ctxOfE(p)===ui.ctx)),orph=[],extra=[];
+  P.forEach(p=>{
+    const S=osvList(p).filter(id=>ids.has(id)).map(id=>N.get(id)).sort((a,b)=>b.row-a.row);
+    const st=pjStatus(p),ms=isMs(p),pc=Math.round(pjProg(p)*100);
+    const n={id:p.id,kind:'p',row:4,e:p,ms:ms,tn:st.late?'tn0':st.t==='Terminé'?'tn2':'tn1',eb:ms?'Mission':'Projet',sub:st.t,pct:pc,title:p.title,kids:[],par:null};
+    N.set(p.id,n);
+    if(!S.length){orph.push(n);return;}
+    n.par=S[0];S[0].kids.push(n);
+    S.slice(1).forEach(o=>extra.push({c:n,p:o}));
+  });
+  // trous : objectifs sans rien en dessous
+  N.forEach(n=>{if(n.kind==='o'&&n.row>=1&&n.row<=2&&!n.kids.length){const g={id:'g-'+n.id,kind:'g',row:n.row+1,par:n,kids:[],title:'À décliner ici'};n.kids.push(g);}});
+  // tri des enfants : objectifs, trous, projets
+  N.forEach(n=>{const r=k=>k.kind==='o'?0:k.kind==='g'?1:2;n.kids.sort((a,b)=>r(a)-r(b));});
+  const silos=[];
+  pls.forEach(i=>silos.push({root:[N.get(i.id)],label:''}));
+  const free=[];N.forEach(n=>{if(n.kind==='o'&&n.row>=1&&!n.par)free.push(n);});
+  if(free.length)silos.push({root:free,label:'Sans objectif pluriannuel'});
+  // colonnes
+  silos.forEach(S=>{let nx=0;const lay=n=>{if(!n.kids.length){n.c=nx++;n.c0=n.c1=n.c;return;}n.kids.forEach(lay);n.c=(n.kids[0].c+n.kids[n.kids.length-1].c)/2;n.c0=n.kids[0].c0;n.c1=n.kids[n.kids.length-1].c1;};S.root.forEach(lay);S.nc=Math.max(1,nx);});
+  // liens et parts
+  const contrib=new Map();
+  N.forEach(n=>{if(n.par&&n.kind!=='g'){if(!contrib.has(n.par.id))contrib.set(n.par.id,[]);contrib.get(n.par.id).push({c:n,p:n.par});}});
+  extra.forEach(x=>{if(!contrib.has(x.p.id))contrib.set(x.p.id,[]);contrib.get(x.p.id).push({c:x.c,p:x.p,extra:true});});
+  contrib.forEach(L=>{const k=L.length,b=Math.floor(100/k);L.forEach((l,ix)=>{l.w=b+(ix===0?100-b*k:0);links.push(l);});});
+  return{per:per,N:N,silos:silos,links:links,orph:orph,empty:!cand.length&&!pls.length&&!P.length};
+}
+function scLineage(D,sel){
+  const L=new Set();if(!sel||!D.N.get(sel))return null;
+  const up=id=>{L.add(id);D.links.forEach(l=>{if(l.c.id===id&&!L.has(l.p.id))up(l.p.id);});};
+  const dn=id=>{L.add(id);D.links.forEach(l=>{if(l.p.id===id&&!L.has(l.c.id))dn(l.c.id);});};
+  up(sel);dn(sel);return L;
+}
+function scCard(n,x,y,w,h,L){
+  const dim=L&&!L.has(n.id)?' scm-dim':'',sel=ui.scSel===n.id?' sel':'';
+  if(n.kind==='g'){return '<div class="scm-c scm-g'+dim+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><div class="scm-k"><span>Aucun objectif</span></div><div class="scm-n">À décliner ici</div><button type="button" class="scm-btn" data-act="add-child" data-id="'+n.par.id+'">+ Décliner</button></div>';}
+  const tag=n.kind==='o'?esc(n.eb):esc(n.eb),pct=n.pct;
+  if(n.kind==='o')return '<button type="button" class="scm-c '+n.tn+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', '+pct+' %" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-k"><span>'+tag+'</span><span>'+pct+' %</span></span><span class="scm-n">'+esc(n.title)+'</span><span class="scm-b"><u style="width:'+Math.max(0,Math.min(100,pct))+'%"></u></span></button>';
+  return '<button type="button" class="scm-c scm-pr '+(n.ms?'scm-ms':n.tn)+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', '+esc(n.sub)+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-k"><span>'+tag+'</span></span><span class="scm-n" style="font-size:14px;margin-top:8px;-webkit-line-clamp:4">'+esc(n.title)+'</span><span class="scm-s">'+esc(n.sub)+'</span><span class="scm-pc">'+pct+' %</span><span class="scm-b"><u style="width:'+Math.max(0,Math.min(100,pct))+'%"></u></span></button>';
+}
+function scBar(D){
+  const n=ui.scSel&&D.N.get(ui.scSel);if(!n||n.kind==='g')return '';
+  let b='';
+  if(n.kind==='o'){
+    const lv=n.i.pluri?'Pluriannuel':LNAME[n.i.level];
+    b='<div class="scm-bar" role="region" aria-label="Élément sélectionné"><div class="scm-bt"><b>'+esc(n.title)+'</b><small>'+esc(lv)+' · '+esc(n.eb)+' · '+n.pct+' %</small></div><div class="btns"><button type="button" class="btn" data-act="open" data-id="'+n.id+'">Fiche</button>'+(OSVL.indexOf(n.i.level)>=0&&!n.i.pluri?'<button type="button" class="btn" data-act="osvr-open" data-id="'+n.id+'">+ Relier un projet ou un rôle</button>':'')+'<button type="button" class="btn" data-act="sc-sel" data-id="'+n.id+'">Fermer</button></div></div>';
+  }else{
+    b='<div class="scm-bar" role="region" aria-label="Élément sélectionné"><div class="scm-bt"><b>'+esc(n.title)+'</b><small>'+esc(n.eb)+' · '+esc(n.sub)+' · '+n.pct+' %</small></div><div class="btns"><button type="button" class="btn" data-act="rp-open" data-k="projet" data-id="'+n.id+'">Fiche</button><button type="button" class="btn" data-act="osv-open" data-k="projet" data-id="'+n.id+'">'+(n.par?'Objectifs servis':'+ Relier à un objectif')+'</button><button type="button" class="btn" data-act="sc-sel" data-id="'+n.id+'">Fermer</button></div></div>';
+  }
+  return b;
+}
+function schemaSection(){
+  const D=scBuild(),t=new Date(),aux=esc(D.per.year)+' · '+esc(plabel('quarter',D.per.quarter))+' · '+esc(plabel('month',D.per.month));
+  const head=foldHeadD('sc','Vue d’ensemble : qui sert quoi',aux);
+  if(foldShut('sc'))return '<section class="sec" style="margin-top:14px">'+head+'</section>';
+  if(D.empty)return '<section class="sec" style="margin-top:14px">'+head+'<div class="panel"><p class="empty-line">Aucun objectif ni projet pour l’année, le trimestre et le mois en cours. Crée un objectif pour voir apparaître qui sert quoi.</p></div></section>';
+  const CW=168,GC=12,SP=12,SG=14,CH=92,GAPR=60,DC=150,PW=128,RH=CH+GAPR,ry=r=>SP+r*RH;
+  const L=scLineage(D,ui.scSel);
+  let x0=0;const silos=D.silos;
+  silos.forEach(S=>{S.x=x0;S.w=S.nc*(CW+GC)-GC+2*SP;x0+=S.w+SG;});
+  const sw=Math.max(0,x0-SG),sh=ry(4)+DC+SP;
+  const OS=sh+16,OH=D.orph.length?DC+2*SP+28:0;
+  const ow=D.orph.length?D.orph.length*(PW+GC)-GC+2*SP:0,W=Math.max(sw,ow,300),H=OS+OH;
+  const cx=(S,c)=>S.x+SP+c*(CW+GC)+CW/2;
+  let sv='',cards='',lab='',w='';
+  silos.forEach(S=>{
+    sv+='<div class="scm-silo" style="left:'+S.x+'px;width:'+S.w+'px;height:'+sh+'px"></div>';
+    if(S.label)sv+='<div class="scm-sn" style="left:'+(S.x+SP)+'px;top:'+(ry(0)+8)+'px">'+esc(S.label)+'</div>';
+  });
+  if(D.orph.length)sv+='<div class="scm-silo" style="left:0;width:'+W+'px;top:'+OS+'px;height:'+OH+'px"></div><div class="scm-sn" style="left:'+SP+'px;top:'+(OS+10)+'px">Ne servent aucun objectif</div>';
+  // positions
+  const pos=new Map();
+  silos.forEach(S=>{const walk=n=>{const w2=n.kind==='p'?PW:CW,h=n.kind==='p'?DC:CH,x=cx(S,n.c)-w2/2,y=ry(n.row);pos.set(n.id,{x:x,y:y,w:w2,h:h,cx:x+w2/2});cards+=scCard(n,x,y,w2,h,L);n.kids.forEach(walk);};S.root.forEach(walk);});
+  D.orph.forEach((n,k)=>{const x=SP+k*(PW+GC),y=OS+SP+28;pos.set(n.id,{x:x,y:y,w:PW,h:DC,cx:x+PW/2});cards+=scCard(n,x,y,PW,DC,L);});
+  // extra : projet qui sert plusieurs objectifs sans être l’enfant principal
+  let paths='';
+  D.links.forEach(l=>{
+    const a=pos.get(l.c.id),b=pos.get(l.p.id);if(!a||!b)return;
+    const off=l.extra?50:0,x1=a.cx+off,y1=a.y,x2=b.cx+(l.extra?40:0),y2=b.y+b.h,ym=y1-40,hot=!L||(L.has(l.c.id)&&L.has(l.p.id));
+    paths+='<path d="M'+x1+' '+y1+' L'+x1+' '+ym+' L'+x2+' '+ym+' L'+x2+' '+(y2+2)+'" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#scma)"'+(hot?'':' opacity=".18"')+'/>';
+    w+='<span class="scm-w'+(hot?'':' scm-dim')+'" style="left:'+(x1-18)+'px;top:'+(y1-36)+'px">'+l.w+'</span>';
+  });
+  const LB=[['Pluriannuel','plusieurs années'],['Année',D.per.year],['Trimestre',plabel('quarter',D.per.quarter)],['Mois',plabel('month',D.per.month)],['Projets et missions','qui servent les objectifs']];
+  LB.forEach((b,r)=>{lab+='<div class="scm-lv" style="top:'+ry(r)+'px;height:'+(r===4?DC:CH)+'px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L23 12 L12 23 L1 12 Z" fill="currentColor"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--paper)">'+(r+1)+'</text></svg>'+esc(b[0])+'<small>'+esc(b[1])+'</small></div>';});
+  const al=[];D.N.forEach(n=>{if(n.kind==='o'&&n.tn==='tn0'&&n.row>=1)al.push(n);});
+  let h='<section class="sec scm" style="margin-top:14px">'+head;
+  h+='<p class="scm-lg"><span><i style="border-color:var(--wred)"></i>En retard</span><span><i style="border-color:var(--fg)"></i>En cours</span><span><i style="border-color:var(--t2)"></i>Avancé</span><span><i style="border-color:var(--muted)"></i>À lancer ou à décliner</span><span><i style="border-color:var(--ms)"></i>Mission</span><span>Chaque flèche va de ce qui sert vers ce qui est servi. Le losange donne la part dans l’objectif servi.</span></p>';
+  h+='<div class="scm-x"><div class="scm-lc" style="height:'+H+'px">'+lab+'</div><div class="scm-sc"><div class="scm-in" style="width:'+W+'px;height:'+H+'px"><svg width="'+W+'" height="'+H+'" aria-hidden="true"><defs><marker id="scma" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>'+paths+'</svg>'+sv+cards+w+'</div></div></div>';
+  h+=scBar(D);
+  return h+'</section>';
+}
 function viewPluri(t){
   const list=items.filter(i=>i.pluri&&!i.dropped).sort(ord);
   let h=lvSeg('pluri');
@@ -4362,7 +4505,7 @@ function viewPluri(t){
     getDomains().concat(['Autre']).forEach(d=>{if(gr[d])h+='<div class="dom">'+swatch(d)+esc(d)+'</div><div class="gcards">'+gr[d].map(pluriCard).join('')+'</div>';});
   }
   h+='<button class="btn primary wide" data-act="pluri-new">+ Ajouter un objectif pluriannuel</button></section>';
-  return h;
+  return schemaSection()+objFold('Objectifs',String(list.length),h)+rpPanel()+planCheck();
 }
 const PP_INF=/^[a-z']*?(?:er|ir|re)\b/;
 function planParse(text,base){
@@ -4696,7 +4839,7 @@ function viewGoals(t){
   const list=items.filter(i=>i.level===lv&&i.period===key&&!i.dropped&&!i.pluri&&ctxOK(i)).sort(lv==='day'?((a,b)=>((a.done?1:0)-(b.done?1:0))||ord(a,b)):ord);
   const dropped=items.filter(i=>i.level===lv&&i.period===key&&i.dropped&&!i.pluri);
   const cur=keyOf(lv,t)===key;
-  let h=ctxBar()+rpPanel()+planCheck()+lvSeg(lv);
+  let h=lvSeg(lv);
   h+='<div class="pnav"><button data-act="prev" aria-label="Période précédente">‹</button><div class="pl"><b>'+esc(plabel(lv,key))+'</b><small>'+LNAME[lv]+(cur?' · en cours':'')+'</small></div><button data-act="next" aria-label="Période suivante">›</button></div>';
   if(!cur)h+='<button class="link" data-act="today">Revenir à la période en cours</button>';
   h+='<section class="sec" style="margin-top:14px">';
@@ -4708,11 +4851,10 @@ function viewGoals(t){
     h+=objMosaic(list,lv,key);
   }
   h+='<button class="btn primary wide" data-act="new" data-l="'+lv+'" data-p="'+key+'">+ Ajouter '+(lv==='day'?'une action':'un objectif')+'</button>'+(lv==='day'?'<button type="button" class="planbtn" data-act="plan-open">Planifier plusieurs tâches d’un coup</button>':'')+'</section>';
-  if(OSVL.indexOf(lv)>=0)h+=osvUnlinked();
   if(dropped.length){
     h+='<section class="sec"><div class="sec-h"><h2>Abandonnés</h2></div><div class="panel">'+dropped.map(i=>'<button class="grow" data-act="open" data-id="'+i.id+'"><span class="gt"><s>'+esc(i.title)+'</s></span><span class="chain">'+(i.dropReason?esc(i.dropReason)+' · ':'')+'Toucher pour reprendre</span></button>').join('')+'</div></section>';
   }
-  return h;
+  return ctxBar()+schemaSection()+objFold(lv==='day'?'Actions':'Objectifs',(lv==='day'?'':esc(plabel(lv,key))+' · ')+list.length,h)+rpPanel()+(OSVL.indexOf(lv)>=0&&!foldShut('rp')?osvUnlinked():'')+planCheck();
 }
 
 function missedDays(t){
@@ -7038,7 +7180,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='166';
+const APP_VER='169';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -7209,6 +7351,7 @@ const handlers={
   'vv-sel':b=>{ui.rvS=b.dataset.d;ui.reveal='.vvdd';render();},
   'vv-open':b=>{handlers['day-open']({dataset:{d:b.dataset.d}});},
   'ac-tog':()=>{try{localStorage.setItem('pdm-ac',acOn()?'0':'1');}catch(e){}acHide();render();},
+  'sc-sel':b=>{ui.scSel=ui.scSel===b.dataset.id?null:b.dataset.id;ui.reveal=ui.scSel?'.scm-bar':null;render();},
   'om-sel':b=>{ui.omSel[b.dataset.k]=b.dataset.id;ui.reveal='.omd2';render();},
   'om-more':b=>{const k=b.dataset.k;ui.omOpen[k]=!ui.omOpen[k];render();},
   'pjm-sel':b=>{ui.pjMo=ui.pjMo||{};ui.pjMo[b.dataset.k]=b.dataset.id;ui.reveal='.pjmd';render();},
