@@ -4671,6 +4671,9 @@ function obDetail(i){
   h+='<div class="eb">'+(isP?'Pluriannuel':esc(LNAME[i.level]))+' · '+esc(n.eb)+'</div><h3>'+esc(i.title)+'</h3>';
   h+='<div class="meta">'+swatch(dm)+esc(dm)+' · '+(isP?i.pluri.from+' → '+i.pluri.to:esc(plabel(i.level,i.period)))+(par&&!isP?' · sert « '+esc(par.title)+' »':'')+'</div>';
   h+='<div class="ob-b"><u style="width:'+n.p+'%"></u></div><div class="meta">'+n.p+' % d’avancement'+(isP&&i.goal?' · Résultat visé : '+esc(i.goal):'')+'</div>';
+  {const idx=LEVELS.indexOf(i.level);
+   if(!isP&&idx>0){const cands=parentCands(i.level,i.period,true),cur=i.parentId;let opts=cands;if(cur&&byId.has(cur)&&!cands.some(c=>c.id===cur))opts=[byId.get(cur)].concat(cands);
+     h+='<div class="ob-sh" style="margin-top:16px">Sert l’objectif</div>'+pickField('ob-par',opts,cur,{commit:'parent',id:i.id,aria:'Objectif servi'});}}
   h+='<div class="ob-act"><button type="button" class="ob-btn" data-act="open" data-id="'+i.id+'">Fiche</button>';
   if(isD)h+='<button type="button" class="ob-btn" data-act="toggle" data-id="'+i.id+'">'+(i.done?'Rouvrir':'Marquer faite')+'</button>';
   else if(isP)h+='<button type="button" class="ob-btn" data-act="jal-new" data-id="'+i.id+'">+ Jalon</button>';
@@ -4695,7 +4698,8 @@ function objBoard(list,lv,key){
   all.forEach(x=>{const d=domainOf(x.i);(g[d]=g[d]||[]).push(x);});
   Object.keys(g).forEach(d=>g[d].sort((a,b)=>OB_RK[a.n.tn]-OB_RK[b.n.tn]||ord(a.i,b.i)));
   const order=doms.filter(d=>g[d]).concat(Object.keys(g).filter(d=>doms.indexOf(d)<0));
-  const ALL=!!ui.obAll[k]&&order.length>1,od=order.indexOf(ui.obCat[k])>=0?ui.obCat[k]:order[0];
+  const selX=ui.omSel[k]&&all.find(x=>x.i.id===ui.omSel[k]);
+  const ALL=!!ui.obAll[k]&&order.length>1,od=selX&&order.indexOf(domainOf(selX.i))>=0?domainOf(selX.i):order.indexOf(ui.obCat[k])>=0?ui.obCat[k]:order[0];
   const ids=ALL?all.map(x=>x.i.id):g[od].map(x=>x.i.id);
   const sel=ids.indexOf(ui.omSel[k])>=0?ui.omSel[k]:(ALL?g[order[0]][0].i.id:g[od][0].i.id);
   const cnt=tn=>all.filter(x=>x.n.tn===tn).length;
@@ -7391,7 +7395,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='174';
+const APP_VER='175';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -7568,7 +7572,7 @@ const handlers={
   'om-sel':b=>{ui.omSel[b.dataset.k]=b.dataset.id;ui.reveal='.omd2';render();},
   'om-more':b=>{const k=b.dataset.k;ui.omOpen[k]=!ui.omOpen[k];render();},
   'ob-sel':b=>{obKeepTabs();ui.omSel[b.dataset.k]=b.dataset.id;ui.reveal='.ob-det';render();},
-  'ob-cat':b=>{obKeepTabs();ui.obCat[b.dataset.k]=b.dataset.d;ui.obAll[b.dataset.k]=false;render();},
+  'ob-cat':b=>{obKeepTabs();ui.obCat[b.dataset.k]=b.dataset.d;ui.obAll[b.dataset.k]=false;delete ui.omSel[b.dataset.k];render();},
   'ob-all':b=>{obKeepTabs();ui.obAll[b.dataset.k]=!ui.obAll[b.dataset.k];render();},
   'pjm-sel':b=>{ui.pjMo=ui.pjMo||{};ui.pjMo[b.dataset.k]=b.dataset.id;ui.reveal='.pjmd';render();},
   'pf-sel':b=>{ui.pfSel=ui.pfSel===b.dataset.id?null:b.dataset.id;render();},
