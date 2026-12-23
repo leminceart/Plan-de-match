@@ -1951,6 +1951,33 @@ a.abt{display:inline-flex;align-items:center}
 @media (max-width:900px){.ob-g8{grid-template-columns:repeat(3,minmax(0,1fr))}.ob-det{grid-template-columns:1fr;gap:4px}.ob-r,.ob-add{aspect-ratio:3/4.6}.ob-sum.s4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.ob-sum.s3{gap:6px}.ob-sum.s3 .ob-k{padding:8px 8px;gap:6px;flex-direction:column;align-items:flex-start}}
 @media (max-width:640px){.seg.lvseg{gap:5px}.seg.lvseg button{font-size:11px;letter-spacing:.04em;padding:0 2px}.ob-pn{gap:12px}.ob-pn .pl{min-width:140px}}
+/* losanges v177 */
+
+.dqx{margin:6px 0 4px}
+.dqr{display:flex;justify-content:center;margin-top:calc(-50% / var(--c) + 6px)}
+.dqr:first-child{margin-top:0}
+.dqr.a{justify-content:flex-start}.dqr.b{justify-content:flex-start}.dqr.b>.dqt:first-child{margin-left:calc(50% / var(--c))}
+.dqt{background:transparent!important;-webkit-appearance:none;appearance:none;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);position:relative;flex:0 0 calc(100% / var(--c));aspect-ratio:1/1;box-sizing:border-box;padding:3px;border:0;background:none;color:var(--fg);font:inherit;text-align:center;cursor:pointer;min-width:0}
+.dqt svg.dqb{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);overflow:visible}
+.dqt .dqo{fill:none;stroke:var(--tc);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.dqt.sel .dqo{stroke-width:4}
+.dqt .dqf{fill:color-mix(in srgb,var(--tc) 26%,transparent)}
+.dqt .dqc{position:absolute;left:25%;right:25%;top:17%;bottom:15%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}
+.dqt .dqi{width:clamp(16px,13%,30px);height:auto;flex:none;color:var(--tc)}
+.dqt .dqk{font-size:clamp(8px,.9vw,11px);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tc)}
+.dqt .dqn{font-size:clamp(11px,1.6vw,19px);font-weight:700;line-height:1.15;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dqt .dqg{width:100%;height:4px;background:color-mix(in srgb,var(--fg) 14%,transparent);position:relative;margin-top:2px}.dqt .dqg u{position:absolute;left:0;top:0;bottom:0;background:var(--tc)}
+.dqt .dqs{font-size:clamp(9px,1vw,12px);color:var(--muted);line-height:1.2}
+.dqt .dqv{margin-top:3px;display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:0 10px;border:1px solid var(--li);border-radius:4px;color:var(--li);font:700 clamp(8px,.85vw,11px) var(--font);letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:640px){.dqt .dqi{display:none}.dqt .dqm{display:none}.dqt .dqc{left:24%;right:24%;top:20%;bottom:18%;gap:2px}.dqt .dqn{font-size:12px}.dqt .dqk{font-size:8px;letter-spacing:.08em}.dqt .dqv{min-height:24px;padding:0 8px;font-size:9px}.dqt .dqs{font-size:11px;font-weight:700;color:var(--fg)}}
+.dqt.q-pj{--tc:var(--pjb)}.dqt.q-ms{--tc:var(--ms)}.dqt.q-ch{--tc:var(--chb)}
+.dqh{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:22px 0 6px}.dqh small{margin-left:auto;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);font-size:12px}
+.dqbar{background:transparent;display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px;padding:12px 14px;border:2px solid var(--tc);border-radius:4px}.dqbar b{display:block;flex:1 1 100%;font-size:15px}
+.dqbar.q-pj{--tc:var(--pjb)}.dqbar.q-ms{--tc:var(--ms)}.dqbar.q-ch{--tc:var(--chb)}
+.dqbar .btn{min-height:40px}
+.rpsec .btn:not(.primary),.dqbar .btn{background:transparent}
+.dqx{margin:6px 0 4px}
+
 </style>
 
 <script>
@@ -2949,6 +2976,8 @@ function rpSelBar(k,id){
   if(k==='projet'||k==='mission')h=b('pj-page','Fiche',' data-v="fiche"')+b('pj-page','Plan',' data-v="plan"')+b('osv-open','Objectifs servis',' data-k="projet"');
   else if(k==='role')h=b('rp-open','Fiche',' data-k="role"')+b('osv-open','Objectifs servis',' data-k="role"');
   else h=b('chopen','Fiche')+b('osv-open','Objectifs servis',' data-k="challenge"');
+  const e=k==='challenge'?(mem.habits[id]&&Object.assign({title:mem.habits[id].name},mem.habits[id])):mem.projets[id],q=k==='challenge'?'q-ch':k==='mission'?'q-ms':k==='projet'?'q-pj':'';
+  if(q)return '<div class="dqbar rps-bar '+q+'" role="region" aria-label="Actions"><b>'+esc(e?e.title:'')+'</b>'+h+b('rp-sel','Fermer',' data-k="'+k+'"')+'</div>';
   return '<div class="scm-bar rps-bar" role="region" aria-label="Actions"><div class="btns">'+h+b('rp-sel','Fermer',' data-k="'+k+'"')+'</div></div>';
 }
 function osvSrow(x){
@@ -3402,6 +3431,23 @@ function pjAlertCard(p){
   const j=p.jal||[],id=p.id,st=pjStatus(p),pct=st.L&&st.L.late?st.L.pct+' % de retard':'En alerte';
   return alb('c','warn',esc(p.title),pct+(p.code?' · '+esc(p.code):'')+(j.length?' · '+j.filter(x=>x.ok).length+'/'+j.length+' jalons':'')+(p.end?' · fin '+esc(fmtDate(p.end)):''),'<button type="button" class="abt" data-act="pj-page" data-id="'+id+'" data-v="fiche">Fiche</button><button type="button" class="abt" data-act="pj-page" data-id="'+id+'" data-v="plan">Plan</button>',{cls:'pjal'});
 }
+const dqIc='<svg class="dqi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.5 22.5,12 12,22.5 1.5,12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><polygon points="12,8 16,12 12,16 8,12" fill="currentColor"/></svg>';
+let DQC=0,DQU=0;
+function dqCols(){const w=window.innerWidth;return w<=640?2:w<=1000?3:4;}
+function dqTile(q,k,id,label,title,pc,meta,open){
+  const cid='dc'+(++DQU),y=100-pc,sel=rpSelOn(k,id);
+  return '<button type="button" class="dqt q-'+q+(sel?' sel':'')+'" data-act="rp-sel" data-k="'+k+'" data-id="'+id+'" aria-pressed="'+sel+'" aria-label="'+esc(label+' '+title+', '+pc+' %')+'"><svg class="dqb" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><clipPath id="'+cid+'"><polygon points="50,0 100,50 50,100 0,50"/></clipPath><rect class="dqf" x="0" y="'+y+'" width="100" height="'+pc+'" clip-path="url(#'+cid+')"/><polygon class="dqo" points="50,0 100,50 50,100 0,50"/></svg>'
+   +'<span class="dqc">'+dqIc+'<span class="dqk">'+label+'</span><span class="dqn">'+esc(title)+'</span><span class="dqg"><u style="width:'+pc+'%"></u></span><span class="dqs">'+pc+' %<span class="dqm"> · '+esc(meta)+'</span></span><span class="dqv" data-act="'+open[0]+'" data-id="'+id+'"'+(open[1]?' data-v="'+open[1]+'"':'')+'>Ouvrir</span></span></button>';
+}
+function dqLattice(T,k,ids){
+  const C=DQC=dqCols();let rows='',i=0,r=0;
+  const many=T.length>C;
+  while(i<T.length){const n=(r%2===0)?C:Math.max(1,C-1);rows+='<div class="dqr'+(many?(r%2?' b':' a'):'')+'" style="--c:'+C+'">'+T.slice(i,i+n).join('')+'</div>';i+=n;r++;}
+  const sel=ids.filter(id=>rpSelOn(k,id))[0];
+  return '<div class="dqx" style="--c:'+C+'">'+rows+'</div>'+(sel?rpSelBar(k,sel):'');
+}
+function dqGroup(t,n){return '<div class="dqh">'+t+'<small>'+n+'</small></div>';}
+function dqMeta(e){const n=osvList(e).length;return n?'sert '+n+' objectif'+(n>1?'s':''):'ne sert aucun objectif';}
 function msCard(p){
   const st=pjStatus(p),A=pjAct(p),pr=Math.round(pjProg(p)*100),dn=A.filter(actDone).length;
   return '<button type="button" class="msc" data-act="rp-sel" data-k="mission" data-id="'+p.id+'" aria-pressed="'+rpSelOn('mission',p.id)+'"><span class="msk"><i class="dmk"></i>Mission'+(p.code?' · '+esc(p.code):'')+'</span><b class="msn">'+esc(p.title)+'</b><small>'+(p.client?'Client : '+esc(p.client)+' · ':'')+esc(CTX[ctxOfE(p)]||'')+' · '+(A.length?dn+' livrable'+(dn>1?'s':'')+' sur '+A.length:'Aucun livrable')+(st.alert?' · <span class="rpst alert">En alerte</span>':st.late?' · <span class="rpst late">En retard</span>':'')+'</small><span class="msbar" aria-hidden="true"><i style="width:'+pr+'%"></i></span></button>'+rpSelBar('mission',p.id);
@@ -3411,25 +3457,20 @@ function rpPanel(){
   const R=roleList().filter(r=>ui.ctx==='tout'||ctxOfE(r)===ui.ctx),P=projList().filter(p=>!isMs(p)&&(ui.ctx==='tout'||ctxOfE(p)===ui.ctx)),M=projList().filter(p=>isMs(p)&&(ui.ctx==='tout'||ctxOfE(p)===ui.ctx)),CH=chAll().filter(chCtxOK);
   const rpHead=foldHeadD('rp','Rôles, projets, missions et challenges',String(R.length+P.length+M.length+CH.length));
   if(foldShut('rp'))return '<section class="sec" style="margin-top:14px">'+rpHead+'</section>';
-  let h='<section class="sec" style="margin-top:14px">'+rpHead;
+  let h='<section class="sec rpsec" style="margin-top:14px">'+rpHead;
   if(!R.length&&!P.length&&!M.length&&!CH.length)h+='<div class="panel"><p class="empty-line">Un rôle, c’est une activité continue (« tenir mon poste »). Un projet a un début, une fin et des jalons. Une mission est un mandat réalisé pour un client. Un challenge installe un changement de comportement sur une durée limitée.</p></div>';
   else{
     const ks=Object.keys(CTX).filter(k=>ui.ctx==='tout'||k===ui.ctx),PFR=pfRows();
     const AL=pjaTop()?P.filter(p=>pjStatus(p).alert).sort((x,y)=>pjaLate(y).pct-pjaLate(x).pct):[],alid={};AL.forEach(p=>{alid[p.id]=1;});
     h+=rvAlertBlock(R,dstr(new Date()));
     if(AL.length)h+='<div class="pjz" role="region" aria-label="Zone d’alerte"><div class="sec-h2"><h4>Zone d’alerte</h4><span class="aux">'+AL.length+(AL.length>1?' projets dépassent':' projet dépasse')+' leur seuil de retard</span></div><div class="rpg" data-n="'+Math.min(3,AL.length)+'">'+AL.map(p=>'<div class="pjzp">'+pjAlertCard(p)+'</div>').join('')+'</div></div>';
-    h+='<div class="rpg" data-n="'+ks.length+'">'+ks.map(k=>{
-      const pk=P.filter(p=>ctxOfE(p)===k&&!alid[p.id]),rk=R.filter(r=>ctxOfE(r)===k);
-      let c='<div class="rpc"><div class="rpch"><span class="cx cx-'+k+'">'+CTX[k]+'</span><span class="rpcn">'+(pk.length?plr(pk.length,'projet'):'Aucun projet')+(rk.length?' · '+plr(rk.length,'rôle'):'')+'</span></div><div class="panel">';
-      if(!pk.length&&!rk.length)c+='<p class="empty-line">Rien dans « '+CTX[k]+' » pour l’instant.</p>';
-      rk.forEach(r=>{const n=rpTasks('role',r.id).length;
-        c+='<div class="rpgp"><button type="button" class="rpr" data-act="rp-sel" data-k="role" data-id="'+r.id+'" aria-pressed="'+rpSelOn('role',r.id)+'"><b>'+esc(r.title)+'</b><small>Rôle'+(hrsLabel(r)?' · '+esc(hrsLabel(r)):'')+(n?' · '+n+' tâche'+(n>1?'s':'')+' à faire':'')+'</small></button>'+rpSelBar('role',r.id)+'</div>';});
-      if(pk.length)c+='<div class="rpgp">'+pjMosaic(pk,k,PFR)+'</div>';
-      return c+'</div></div>';
-    }).join('')+'</div>';
+    const t0=dstr(new Date()),PP=P.filter(p=>!alid[p.id]);
+    if(R.length){h+=dqGroup('Rôles',R.length);R.forEach(r=>{const n=rpTasks('role',r.id).length;
+      h+='<div class="rpgp"><button type="button" class="rpr" data-act="rp-sel" data-k="role" data-id="'+r.id+'" aria-pressed="'+rpSelOn('role',r.id)+'"><b>'+esc(r.title)+'</b><small>Rôle'+(hrsLabel(r)?' · '+esc(hrsLabel(r)):'')+(n?' · '+n+' tâche'+(n>1?'s':'')+' à faire':'')+'</small></button>'+rpSelBar('role',r.id)+'</div>';});}
+    if(PP.length)h+=dqGroup('Projets',PP.length)+dqLattice(PP.map(p=>dqTile('pj','projet',p.id,'Projet',p.title,Math.round(pjProg(p)*100),(p.end?'fin '+fmtDate(p.end)+' · ':'')+dqMeta(p),['pj-page','fiche'])),'projet',PP.map(p=>p.id));
+    if(M.length)h+=dqGroup('Missions',M.length)+dqLattice(M.map(p=>dqTile('ms','mission',p.id,'Mission',p.title,Math.round(pjProg(p)*100),dqMeta(p),['pj-page','fiche'])),'mission',M.map(p=>p.id));
+    if(CH.length)h+=dqGroup('Challenges',CH.length)+dqLattice(CH.map(x=>{const c=chCalc(x,t0);return dqTile('ch','challenge',x.id,'Challenge',x.name,Math.max(0,Math.min(100,Math.round(c.pc||0))),(c.end?'fin '+fmtDate(c.end)+' · ':'')+dqMeta(x),['chopen','']);}),'challenge',CH.map(x=>x.id));
   }
-  if(M.length)h+='<div class="sec-h2" style="margin-top:14px"><h4>Missions</h4><span class="aux">'+M.length+'</span></div>'+M.map(msCard).join('');
-  if(CH.length){const t0=dstr(new Date());h+='<div class="sec-h2" style="margin-top:14px"><h4>Challenges</h4><span class="aux">'+CH.length+'</span></div>'+CH.map(x=>{const c=chCalc(x,t0),n=osvList(x).length;return '<div class="hcard"><button class="hcard-h" data-act="rp-sel" data-k="challenge" data-id="'+x.id+'" aria-pressed="'+rpSelOn('challenge',x.id)+'"><span class="hn"><b>'+esc(x.name)+'</b><small>'+esc(chSub(c))+(n?' · sert '+n+' objectif'+(n>1?'s':''):' · ne sert aucun objectif')+'</small></span><span class="hr"><span class="hchip">'+esc(chChip(c))+'</span><small>fin le '+esc(fmtDate(c.end))+'</small></span></button>'+chBar(c)+rpSelBar('challenge',x.id)+'</div>';}).join('');}
   h+='<div class="btns" style="margin-top:8px"><button class="btn" data-act="rp-new" data-k="projet">+ Projet</button><button class="btn msb2" data-act="rp-new" data-k="mission">+ Mission</button><button class="btn" data-act="chnew">+ Challenge</button><button class="btn" data-act="rp-new" data-k="role">+ Rôle</button><button class="btn" data-act="tab" data-t="synthese">Pilotage</button></div></section>';
   return h;
 }
@@ -4603,7 +4644,7 @@ function scmFit(){
     st.style.transform='scale('+k+')';sz.style.width=(W*k)+'px';sz.style.height=(H*k)+'px';
   });
 }
-window.addEventListener('resize',()=>{try{scmFit();}catch(e){}});
+window.addEventListener('resize',()=>{try{scmFit();}catch(e){}try{if(DQC&&dqCols()!==DQC)render();}catch(e){}});
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('scm-rg')){ui.scZoom=Math.max(.3,Math.min(1.6,(+t.value)/100));scmFit();}});
 function scZoomSet(d){
   const cur=ui.scK||1;
@@ -7412,7 +7453,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='176';
+const APP_VER='177';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
