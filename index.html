@@ -1831,9 +1831,11 @@ a.abt{display:inline-flex;align-items:center}
 
 .scm-lg{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted);margin:6px 0 12px}
 .scm-lg i{display:inline-block;width:9px;height:9px;transform:rotate(45deg);margin-right:8px;box-sizing:border-box;border:2px solid}
-.scm-x{display:flex;align-items:flex-start;gap:0}
-.scm-lc{position:relative;flex:none;width:104px}
-.scm-sc{flex:1;min-width:0;overflow-x:auto;padding-bottom:6px}
+.scm-fit{overflow-x:auto;overflow-y:hidden}
+.scm-sz{position:relative}
+.scm-x{position:absolute;left:0;top:0;transform-origin:0 0}
+.scm-lc{position:absolute;left:0;top:0;width:104px}
+.scm-sc{margin-left:104px}
 .scm-in{position:relative}
 .scm-in>svg{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible;color:var(--fg)}
 .scm-lv{position:absolute;left:0;width:98px;display:flex;flex-direction:column;justify-content:center;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3}
@@ -1863,6 +1865,38 @@ a.abt{display:inline-flex;align-items:center}
 .scm-bar{margin-top:12px;border:2px solid var(--li);border-radius:4px;padding:12px 14px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .scm-bt b{display:block;font-size:15px}.scm-bt small{color:var(--muted);font-size:13px}
 .scm-bar .btns{margin:0}
+
+.scm-tree{display:none}
+.scm-tc{position:relative;display:block;box-sizing:border-box;width:calc(100% - var(--ml,0px));text-align:left;font:inherit;color:var(--fg);background:none;border:2px solid var(--tc,var(--fg));border-radius:4px;padding:10px 12px 16px;margin-bottom:8px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.scm-tc.tn0{--tc:var(--wred)}.scm-tc.tn1{--tc:var(--fg)}.scm-tc.tn2{--tc:var(--t2)}.scm-tc.tn3{--tc:var(--muted)}.scm-tc.scm-ms{--tc:var(--ms)}
+.scm-tc.sel{outline:3px solid var(--li);outline-offset:2px}
+.scm-tc:focus-visible{outline:3px solid var(--li);outline-offset:2px}
+.scm-tc .scm-b{left:12px;right:12px;bottom:8px}
+.scm-tg{--tc:var(--muted);border-style:dashed;color:var(--muted);cursor:default;padding-bottom:12px}
+.scm-tg .scm-btn{position:static;margin-top:8px}
+.scm-ts{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.scm-ts2{border:2px solid var(--fg);border-radius:4px;padding:12px;margin-bottom:12px}
+.scm-ts2 .scm-bar{margin:0 0 10px}
+@media (max-width:640px){
+ .scm-fit,.scm-bd,.scm-lg span:last-child{display:none}
+ .scm-tree{display:block;margin-top:10px}
+}
+
+.scm-zb{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:6px 0 0}
+.scm-zv{min-width:72px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.04em}
+.scm-btn2{border:1px solid var(--li);color:var(--li);background:var(--bg);border-radius:4px;font:700 12px var(--font);letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;min-width:36px;min-height:34px;cursor:pointer}
+.scm-btn2:focus-visible{outline:3px solid var(--li);outline-offset:2px}
+@media (max-width:640px){.scm-zb{display:none}}
+
+.scm-zb{gap:10px}
+.scm-rg{-webkit-appearance:none;appearance:none;width:min(260px,46vw);height:36px;background:transparent;margin:0;touch-action:pan-y;cursor:pointer}
+.scm-rg::-webkit-slider-runnable-track{height:4px;background:var(--fg);border-radius:2px}
+.scm-rg::-moz-range-track{height:4px;background:var(--fg);border-radius:2px}
+.scm-rg::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13px;border-radius:50%;background:var(--bg);border:3px solid var(--fg);box-sizing:border-box}
+.scm-rg::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--bg);border:3px solid var(--fg);box-sizing:border-box}
+.scm-rg:focus-visible::-webkit-slider-thumb{border-color:var(--li);box-shadow:0 0 0 3px var(--li)}
+.scm-rg:focus-visible::-moz-range-thumb{border-color:var(--li);box-shadow:0 0 0 3px var(--li)}
+.scm-zi{font-size:11px;font-weight:700;color:var(--muted)}.scm-zi2{font-size:18px}
 </style>
 
 <script>
@@ -4444,16 +4478,50 @@ function scCard(n,x,y,w,h,L){
   if(n.kind==='o')return '<button type="button" class="scm-c '+n.tn+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', '+pct+' %" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-k"><span>'+tag+'</span><span>'+pct+' %</span></span><span class="scm-n">'+esc(n.title)+'</span><span class="scm-b"><u style="width:'+Math.max(0,Math.min(100,pct))+'%"></u></span></button>';
   return '<button type="button" class="scm-c scm-pr '+(n.ms?'scm-ms':n.tn)+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', '+esc(n.sub)+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-k"><span>'+tag+'</span></span><span class="scm-n" style="font-size:14px;margin-top:8px;-webkit-line-clamp:4">'+esc(n.title)+'</span><span class="scm-s">'+esc(n.sub)+'</span><span class="scm-pc">'+pct+' %</span><span class="scm-b"><u style="width:'+Math.max(0,Math.min(100,pct))+'%"></u></span></button>';
 }
-function scBar(D){
+function scBar(D,cls){
   const n=ui.scSel&&D.N.get(ui.scSel);if(!n||n.kind==='g')return '';
   let b='';
   if(n.kind==='o'){
     const lv=n.i.pluri?'Pluriannuel':LNAME[n.i.level];
-    b='<div class="scm-bar" role="region" aria-label="Élément sélectionné"><div class="scm-bt"><b>'+esc(n.title)+'</b><small>'+esc(lv)+' · '+esc(n.eb)+' · '+n.pct+' %</small></div><div class="btns"><button type="button" class="btn" data-act="open" data-id="'+n.id+'">Fiche</button>'+(OSVL.indexOf(n.i.level)>=0&&!n.i.pluri?'<button type="button" class="btn" data-act="osvr-open" data-id="'+n.id+'">+ Relier un projet ou un rôle</button>':'')+'<button type="button" class="btn" data-act="sc-sel" data-id="'+n.id+'">Fermer</button></div></div>';
+    b='<div class="scm-bar '+(cls||'')+'" role="region" aria-label="Élément sélectionné"><div class="scm-bt"><b>'+esc(n.title)+'</b><small>'+esc(lv)+' · '+esc(n.eb)+' · '+n.pct+' %</small></div><div class="btns"><button type="button" class="btn" data-act="open" data-id="'+n.id+'">Fiche</button>'+(OSVL.indexOf(n.i.level)>=0&&!n.i.pluri?'<button type="button" class="btn" data-act="osvr-open" data-id="'+n.id+'">+ Relier un projet ou un rôle</button>':'')+'<button type="button" class="btn" data-act="sc-sel" data-id="'+n.id+'">Fermer</button></div></div>';
   }else{
-    b='<div class="scm-bar" role="region" aria-label="Élément sélectionné"><div class="scm-bt"><b>'+esc(n.title)+'</b><small>'+esc(n.eb)+' · '+esc(n.sub)+' · '+n.pct+' %</small></div><div class="btns"><button type="button" class="btn" data-act="rp-open" data-k="projet" data-id="'+n.id+'">Fiche</button><button type="button" class="btn" data-act="osv-open" data-k="projet" data-id="'+n.id+'">'+(n.par?'Objectifs servis':'+ Relier à un objectif')+'</button><button type="button" class="btn" data-act="sc-sel" data-id="'+n.id+'">Fermer</button></div></div>';
+    b='<div class="scm-bar '+(cls||'')+'" role="region" aria-label="Élément sélectionné"><div class="scm-bt"><b>'+esc(n.title)+'</b><small>'+esc(n.eb)+' · '+esc(n.sub)+' · '+n.pct+' %</small></div><div class="btns"><button type="button" class="btn" data-act="rp-open" data-k="projet" data-id="'+n.id+'">Fiche</button><button type="button" class="btn" data-act="osv-open" data-k="projet" data-id="'+n.id+'">'+(n.par?'Objectifs servis':'+ Relier à un objectif')+'</button><button type="button" class="btn" data-act="sc-sel" data-id="'+n.id+'">Fermer</button></div></div>';
   }
   return b;
+}
+function scTree(D,L){
+  const LB={0:'Pluriannuel',1:'Année',2:'Trimestre',3:'Mois',4:''};
+  const wOf=n=>{const a=D.links.filter(l=>l.c.id===n.id).map(l=>'« '+esc(l.p.title)+' » '+l.w+' %');return a.length?'<span class="scm-ts">Sert '+a.join(' · ')+'</span>':'';};
+  const card=n=>{
+    const dim=L&&!L.has(n.id)?' scm-dim':'',sel=ui.scSel===n.id?' sel':'',ind=(n.kind==='p'?3:n.row)*10;
+    if(n.kind==='g')return '<div class="scm-tc scm-tg" style="--ml:'+ind+'px;margin-left:'+ind+'px"><span class="scm-k"><span>'+LB[n.row]+'</span></span><span class="scm-n">À décliner ici</span><button type="button" class="scm-btn" data-act="add-child" data-id="'+n.par.id+'">+ Décliner</button></div>';
+    const tag=n.kind==='o'?(n.i.pluri?'Pluriannuel':LNAME[n.i.level])+' · '+n.eb:n.eb+' · '+n.sub,pc=Math.max(0,Math.min(100,n.pct));
+    let h='<button type="button" class="scm-tc '+(n.kind==='p'&&n.ms?'scm-ms':n.tn)+dim+sel+'" style="--ml:'+ind+'px;margin-left:'+ind+'px" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'"><span class="scm-k"><span>'+esc(tag)+'</span><span>'+n.pct+' %</span></span><span class="scm-n">'+esc(n.title)+'</span>'+wOf(n)+'<span class="scm-b"><u style="width:'+pc+'%"></u></span></button>';
+    if(ui.scSel===n.id)h+='<div style="margin-left:'+ind+'px">'+scBar(D,'scm-bt2')+'</div>';
+    return h;
+  };
+  const walk=n=>card(n)+n.kids.map(walk).join('');
+  let h='';
+  D.silos.forEach(S=>{h+='<div class="scm-ts2">'+(S.label?'<p class="scm-sn" style="position:static;margin:0 0 8px">'+esc(S.label)+'</p>':'')+S.root.map(walk).join('')+'</div>';});
+  if(D.orph.length)h+='<div class="scm-ts2"><p class="scm-sn" style="position:static;margin:0 0 8px">Ne servent aucun objectif</p>'+D.orph.map(walk).join('')+'</div>';
+  return '<div class="scm-tree">'+h+'</div>';
+}
+function scmFit(){
+  document.querySelectorAll('.scm-fit').forEach(f=>{
+    const sz=f.firstElementChild,st=sz&&sz.firstElementChild;if(!st)return;
+    const W=+st.dataset.w,H=+st.dataset.h,av=f.clientWidth;if(!av)return;
+    const k=ui.scZoom?ui.scZoom:Math.max(.55,Math.min(1,av/W));ui.scK=k;
+    const rg=document.querySelector('.scm-rg');if(rg&&document.activeElement!==rg)rg.value=Math.round(k*100);
+    const zv=document.querySelector('.scm-zv');if(zv)zv.textContent=(ui.scZoom?'':'Auto ')+Math.round(k*100)+' %';
+    st.style.transform='scale('+k+')';sz.style.width=(W*k)+'px';sz.style.height=(H*k)+'px';
+  });
+}
+window.addEventListener('resize',()=>{try{scmFit();}catch(e){}});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('scm-rg')){ui.scZoom=Math.max(.3,Math.min(1.6,(+t.value)/100));scmFit();}});
+function scZoomSet(d){
+  const cur=ui.scK||1;
+  if(d==='fit')ui.scZoom=null;else ui.scZoom=Math.max(.3,Math.min(1.6,Math.round((cur+(d==='+'?.1:-.1))*10)/10));
+  scmFit();
 }
 function schemaSection(){
   const D=scBuild(),t=new Date(),aux=esc(D.per.year)+' · '+esc(plabel('quarter',D.per.quarter))+' · '+esc(plabel('month',D.per.month));
@@ -4490,9 +4558,11 @@ function schemaSection(){
   LB.forEach((b,r)=>{lab+='<div class="scm-lv" style="top:'+ry(r)+'px;height:'+(r===4?DC:CH)+'px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L23 12 L12 23 L1 12 Z" fill="currentColor"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--paper)">'+(r+1)+'</text></svg>'+esc(b[0])+'<small>'+esc(b[1])+'</small></div>';});
   const al=[];D.N.forEach(n=>{if(n.kind==='o'&&n.tn==='tn0'&&n.row>=1)al.push(n);});
   let h='<section class="sec scm" style="margin-top:14px">'+head;
+  h+='<div class="scm-zb" role="group" aria-label="Taille du schéma"><span class="scm-zi" aria-hidden="true">A</span><input type="range" class="scm-rg" min="30" max="160" step="1" value="100" aria-label="Taille du schéma"><span class="scm-zi scm-zi2" aria-hidden="true">A</span><span class="scm-zv" aria-live="off">Auto</span><button type="button" class="scm-btn2" data-act="sc-zoom" data-d="fit">Ajuster</button></div>';
   h+='<p class="scm-lg"><span><i style="border-color:var(--wred)"></i>En retard</span><span><i style="border-color:var(--fg)"></i>En cours</span><span><i style="border-color:var(--t2)"></i>Avancé</span><span><i style="border-color:var(--muted)"></i>À lancer ou à décliner</span><span><i style="border-color:var(--ms)"></i>Mission</span><span>Chaque flèche va de ce qui sert vers ce qui est servi. Le losange donne la part dans l’objectif servi.</span></p>';
-  h+='<div class="scm-x"><div class="scm-lc" style="height:'+H+'px">'+lab+'</div><div class="scm-sc"><div class="scm-in" style="width:'+W+'px;height:'+H+'px"><svg width="'+W+'" height="'+H+'" aria-hidden="true"><defs><marker id="scma" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>'+paths+'</svg>'+sv+cards+w+'</div></div></div>';
-  h+=scBar(D);
+  h+='<div class="scm-fit"><div class="scm-sz"><div class="scm-x" data-w="'+(W+104)+'" data-h="'+H+'" style="width:'+(W+104)+'px;height:'+H+'px"><div class="scm-lc" style="height:'+H+'px">'+lab+'</div><div class="scm-sc"><div class="scm-in" style="width:'+W+'px;height:'+H+'px"><svg width="'+W+'" height="'+H+'" aria-hidden="true"><defs><marker id="scma" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>'+paths+'</svg>'+sv+cards+w+'</div></div></div></div></div>';
+  h+=scBar(D,'scm-bd');
+  h+=scTree(D,L);
   return h+'</section>';
 }
 function viewPluri(t){
@@ -7166,6 +7236,7 @@ function render(){
   {const gs=document.querySelector('.gscroll');if(gs){if(ui.gfocus||gl0===null){const mk=gs.querySelector('.gh .td');gs.scrollLeft=mk?Math.max(0,mk.offsetLeft-(gs.clientWidth-gs.querySelector('.gh').offsetLeft)*0.3):0;ui.gfocus=false;}else gs.scrollLeft=gl0;}}
   document.body.classList.toggle('wide-on',wideOn());{const wb=document.getElementById('wide-btn');if(wb)wb.setAttribute('aria-pressed',String(wideOn()));}
   restoreFocus(fs);
+  try{scmFit();}catch(e){}
   anApply();if(ui.reveal){const rv0=ui.reveal;ui.reveal=null;setTimeout(()=>anReveal(rv0),0);}
   if(ui._pgTop){ui._pgTop=0;window.scrollTo(0,0);}
   document.documentElement.classList.toggle('fx-off',profile().fx==='off');
@@ -7180,7 +7251,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='169';
+const APP_VER='170';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -7351,6 +7422,7 @@ const handlers={
   'vv-sel':b=>{ui.rvS=b.dataset.d;ui.reveal='.vvdd';render();},
   'vv-open':b=>{handlers['day-open']({dataset:{d:b.dataset.d}});},
   'ac-tog':()=>{try{localStorage.setItem('pdm-ac',acOn()?'0':'1');}catch(e){}acHide();render();},
+  'sc-zoom':b=>{scZoomSet(b.dataset.d);},
   'sc-sel':b=>{ui.scSel=ui.scSel===b.dataset.id?null:b.dataset.id;ui.reveal=ui.scSel?'.scm-bar':null;render();},
   'om-sel':b=>{ui.omSel[b.dataset.k]=b.dataset.id;ui.reveal='.omd2';render();},
   'om-more':b=>{const k=b.dataset.k;ui.omOpen[k]=!ui.omOpen[k];render();},
