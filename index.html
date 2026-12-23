@@ -1897,6 +1897,12 @@ a.abt{display:inline-flex;align-items:center}
 .scm-rg:focus-visible::-webkit-slider-thumb{border-color:var(--li);box-shadow:0 0 0 3px var(--li)}
 .scm-rg:focus-visible::-moz-range-thumb{border-color:var(--li);box-shadow:0 0 0 3px var(--li)}
 .scm-zi{font-size:11px;font-weight:700;color:var(--muted)}.scm-zi2{font-size:18px}
+
+:root{--pjb:#1e3a6e;--chb:#a15c07}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pjb:#8db4f0;--chb:#f0b44c}}
+:root[data-theme="dark"]{--pjb:#8db4f0;--chb:#f0b44c}
+.scm-c.scm-pj,.scm-tc.scm-pj{--tc:var(--pjb)}
+.scm-c.scm-ch,.scm-tc.scm-ch{--tc:var(--chb)}
 </style>
 
 <script>
@@ -2824,11 +2830,12 @@ function osvBy(oid){
   const out=[];
   projList().forEach(p=>{if((p.serves||[]).indexOf(oid)>=0)out.push({k:'projet',e:p});});
   roleList().forEach(r=>{if((r.serves||[]).indexOf(oid)>=0)out.push({k:'role',e:r});});
+  chAll().forEach(h=>{if((h.serves||[]).indexOf(oid)>=0)out.push({k:'challenge',e:h});});
   return out;
 }
 function osvMeta(o){return swatch(domainOf(o))+esc(domainOf(o))+' · '+LNAME[o.level]+' · '+esc(plabel(o.level,o.period));}
 function osvBlock(k,id,e){
-  const L=osvList(e),D=osvDoms(e),nm=k==='role'?'rôle':'projet';
+  const L=osvList(e),D=osvDoms(e),nm=k==='role'?'rôle':k==='challenge'?'challenge':'projet';
   let h='<div class="sec-h2"><h4>Sert mes objectifs</h4><span class="aux">'+L.length+'</span></div>';
   if(L.length)h+='<div class="panel">'+L.map(oid=>{const o=byId.get(oid);return '<div class="osvr"><span class="osvt"><b>'+esc(o.title)+'</b><small>'+osvMeta(o)+'</small></span><button type="button" class="xx" data-act="osv-tog" data-k="'+k+'" data-id="'+id+'" data-o="'+oid+'" aria-label="Ne plus relier à cet objectif">×</button></div>';}).join('')+'</div>';
   else h+='<p class="hint osvw">Ce '+nm+' ne sert encore aucun objectif. Relie-le à un objectif de ton plan pour qu’il compte dans tes domaines.</p>';
@@ -2843,12 +2850,12 @@ function osvCands(cur){
   cur.forEach(id=>{const o=byId.get(id);if(o&&!o.dropped&&!o.pluri&&OSVL.indexOf(o.level)>=0&&C.indexOf(o)<0)C.push(o);});
   return C;
 }
-function osvBack(){const s=ui.sheet;return '<button type="button" class="link" data-act="osv-back">‹ '+(s.k==='role'?'Retour au rôle':'Retour au projet')+'</button>';}
+function osvBack(){const s=ui.sheet;return '<button type="button" class="link" data-act="osv-back">‹ '+(s.k==='role'?'Retour au rôle':s.k==='challenge'?'Retour au challenge':'Retour au projet')+'</button>';}
 function sheetOsv(){
-  const s=ui.sheet,k=s.k,e=(k==='role'?mem.roles:mem.projets)[s.id];
+  const s=ui.sheet,k=s.k,e=(k==='role'?mem.roles:k==='challenge'?mem.habits:mem.projets)[s.id];
   if(!e)return head('Relier','Relier')+'<p class="hint">Cet élément n’existe plus.</p></div>';
   const cur=Array.isArray(e.serves)?e.serves:[],C=osvCands(cur),n=osvList(e).length;
-  let h=head('Relier · '+(k==='role'?'rôle':'projet'),e.title)+osvBack()+'<h3>Quels objectifs sert-il ?</h3><p class="hint">Plusieurs choix possibles, à tous les niveaux.</p>';
+  let h=head('Relier · '+(k==='role'?'rôle':k==='challenge'?'challenge':'projet'),e.title||e.name)+osvBack()+'<h3>Quels objectifs sert-il ?</h3><p class="hint">Plusieurs choix possibles, à tous les niveaux.</p>';
   if(!C.length)h+='<p class="hint">Aucun objectif en cours. Crée d’abord un objectif de l’année, du trimestre ou du mois dans l’onglet Objectifs.</p>';
   h+=lkBox('osv',C.length);
   let lb='';
@@ -2864,28 +2871,39 @@ function sheetOsv(){
 function sheetOsvR(){
   const s=ui.sheet,o=byId.get(s.id);
   if(!o)return head('Relier','Relier')+'<p class="hint">Cet objectif n’existe plus.</p></div>';
-  let h=head('Relier à l’objectif',o.title)+'<button type="button" class="link" data-act="osvr-back">‹ Retour à l’objectif</button><h3>Qui sert cet objectif ?</h3><p class="hint">Projets et rôles. Plusieurs choix possibles.</p>';
-  const P=projList(),R=roleList();
-  if(!P.length&&!R.length)h+='<p class="hint">Aucun projet ni rôle pour l’instant. Crée-les depuis l’onglet Objectifs (« + Projet », « + Rôle »).</p>';
-  const row=(k,e)=>{const on=(e.serves||[]).indexOf(o.id)>=0;return '<button type="button" class="osvc" role="checkbox" aria-checked="'+on+'" data-act="osv-tog" data-k="'+k+'" data-id="'+e.id+'" data-o="'+o.id+'"><i class="osvk"></i><span class="osvt"><b>'+esc(e.title)+'</b><small><span class="cx cx-'+ctxOfE(e)+'">'+CTX[ctxOfE(e)]+'</span> '+(k==='role'?'Rôle':'Projet')+'</small></span></button>';};
-  h+=lkBox('osvr',P.length+R.length);
+  let h=head('Relier à l’objectif',o.title)+'<button type="button" class="link" data-act="osvr-back">‹ Retour à l’objectif</button><h3>Qui sert cet objectif ?</h3><p class="hint">Projets, rôles et challenges. Plusieurs choix possibles.</p>';
+  const P=projList(),R=roleList(),CHL=chAll();
+  if(!P.length&&!R.length&&!CHL.length)h+='<p class="hint">Aucun projet ni rôle pour l’instant. Crée-les depuis l’onglet Objectifs (« + Projet », « + Rôle »).</p>';
+  const row=(k,e)=>{const on=(e.serves||[]).indexOf(o.id)>=0;return '<button type="button" class="osvc" role="checkbox" aria-checked="'+on+'" data-act="osv-tog" data-k="'+k+'" data-id="'+e.id+'" data-o="'+o.id+'"><i class="osvk"></i><span class="osvt"><b>'+esc(k==='challenge'?e.name:e.title)+'</b><small>'+(k==='challenge'?'<span class="cx">Challenge</span>':'<span class="cx cx-'+ctxOfE(e)+'">'+CTX[ctxOfE(e)]+'</span> '+(k==='role'?'Rôle':'Projet'))+'</small></span></button>';};
+  h+=lkBox('osvr',P.length+R.length+CHL.length);
   let lb='';
   if(P.length)lb+='<div class="grp">Projets</div>'+P.map(e=>row('projet',e)).join('');
   if(R.length)lb+='<div class="grp">Rôles</div>'+R.map(e=>row('role',e)).join('');
+  if(CHL.length)lb+='<div class="grp">Challenges</div>'+CHL.map(e=>row('challenge',e)).join('');
   if(lb)h+='<div class="lkl" data-lkl="osvr">'+lb+'</div>';
   const n=osvBy(o.id).length;
   h+='<div class="btns" style="margin-top:14px"><button type="button" class="btn primary" data-act="osvr-back">Terminé · '+n+' relié'+(n>1?'s':'')+'</button></div></div>';
   return h;
 }
+function rpSelOn(k,id){return ui.rpSel===k+':'+id;}
+function rpSelBar(k,id){
+  if(!rpSelOn(k,id))return '';
+  const b=(a,t,x)=>'<button type="button" class="btn" data-act="'+a+'" data-id="'+id+'"'+(x||'')+'>'+t+'</button>';
+  let h='';
+  if(k==='projet'||k==='mission')h=b('pj-page','Fiche',' data-v="fiche"')+b('pj-page','Plan',' data-v="plan"')+b('osv-open','Objectifs servis',' data-k="projet"');
+  else if(k==='role')h=b('rp-open','Fiche',' data-k="role"')+b('osv-open','Objectifs servis',' data-k="role"');
+  else h=b('chopen','Fiche')+b('osv-open','Objectifs servis',' data-k="challenge"');
+  return '<div class="scm-bar rps-bar" role="region" aria-label="Actions"><div class="btns">'+h+b('rp-sel','Fermer',' data-k="'+k+'"')+'</div></div>';
+}
 function osvSrow(x){
-  const e=x.e,z=ctxOfE(e);
-  return '<button type="button" class="osvx" data-act="osv-from" data-k="'+x.k+'" data-id="'+e.id+'"><span class="cx cx-'+z+'">'+CTX[z]+'</span><span class="osvn">'+(x.k==='role'?'Rôle':'Projet')+' · '+esc(e.title)+'</span><span class="osvp">'+(x.k==='projet'?pct(pjProg(e))+' %':'en continu')+'</span></button>';
+  const e=x.e,ch=x.k==='challenge',z=ch?'':ctxOfE(e),kk=x.k==='projet'&&isMs(e)?'mission':x.k;
+  return '<button type="button" class="osvx" data-act="rp-sel" data-k="'+kk+'" data-id="'+e.id+'" aria-pressed="'+rpSelOn(kk,e.id)+'"><span class="cx'+(ch?'':' cx-'+z)+'">'+(ch?'Challenge':CTX[z])+'</span><span class="osvn">'+(x.k==='role'?'Rôle':ch?'Challenge':kk==='mission'?'Mission':'Projet')+' · '+esc(ch?e.name:e.title)+'</span><span class="osvp">'+(x.k==='projet'?pct(pjProg(e))+' %':ch?chCalc(e,dstr(new Date())).pc+' %':'en continu')+'</span></button>'+rpSelBar(kk,e.id);
 }
 function osvObjBlock(it){
   const S=osvBy(it.id);
-  let h='<div class="sec-h2"><h4>Projets et rôles qui le servent</h4><span class="aux">'+S.length+'</span></div>';
-  h+=S.length?'<div class="panel">'+S.map(osvSrow).join('')+'</div>':'<p class="hint osvw">Aucun projet ni rôle ne sert cet objectif.</p>';
-  h+='<button type="button" class="btn wide" data-act="osvr-open" data-id="'+it.id+'" style="margin-top:8px">+ Relier un projet ou un rôle</button>';
+  let h='<div class="sec-h2"><h4>Projets, rôles et challenges qui le servent</h4><span class="aux">'+S.length+'</span></div>';
+  h+=S.length?'<div class="panel">'+S.map(osvSrow).join('')+'</div>':'<p class="hint osvw">Aucun projet, rôle ni challenge ne sert cet objectif.</p>';
+  h+='<button type="button" class="btn wide" data-act="osvr-open" data-id="'+it.id+'" style="margin-top:8px">+ Relier un projet, un rôle ou un challenge</button>';
   return h;
 }
 // ---------- mosaïque des objectifs ----------
@@ -2928,14 +2946,14 @@ function omDetail(i){
   let h='<div class="omd2" aria-live="polite"><div class="omdt"><svg viewBox="0 0 14 14" aria-hidden="true"><polygon points="7,.5 13.5,7 7,13.5 .5,7" style="fill:'+(inf.tn==='tn0'?'var(--wred)':'var(--fg)')+'"/></svg><b>'+esc(i.title)+'</b></div>';
   h+='<div class="omdm">'+(pc?'<span class="chip '+pc.cls+'">'+pc.label+'</span>':'')+'<span>'+swatch(dm)+esc(dm)+'</span><span>'+esc(plabel(i.level,i.period))+'</span><span>'+inf.p+' %</span></div>';
   h+='<div class="omdb"><i style="width:'+inf.p+'%"></i></div>';
-  h+='<div class="omdl"><button type="button" class="btn" data-act="open" data-id="'+i.id+'">Fiche</button>'+(OSVL.indexOf(i.level)>=0?'<button type="button" class="btn" data-act="osvr-open" data-id="'+i.id+'">+ Relier un projet ou un rôle</button>':'')+'</div>';
+  h+='<div class="omdl"><button type="button" class="btn" data-act="open" data-id="'+i.id+'">Fiche</button>'+(OSVL.indexOf(i.level)>=0?'<button type="button" class="btn" data-act="osvr-open" data-id="'+i.id+'">+ Relier un projet, un rôle ou un challenge</button>':'')+'</div>';
   const K=(kids.get(i.id)||[]).filter(c=>!c.dropped&&OML.concat(['day']).indexOf(c.level)>=0&&c.level!=='day'&&!c.pluri);
   if(K.length){
     h+='<div class="omds"><div class="omdh">Déclinaison</div><div class="omk">'+K.map(c=>{const ci=omInfo(c);return '<button type="button" class="omkt '+ci.tn+'" data-act="open" data-id="'+c.id+'" aria-label="'+esc(c.title+', '+ci.p+' %')+'"><span class="ome">'+esc(LSHORT[c.level]||'')+'</span><b>'+esc(plabel(c.level,c.period,true))+'</b>'+omDia(ci.p)+'</button>';}).join('')+'</div></div>';
   }
   if(OSVL.indexOf(i.level)>=0){
-    const all=osvBy(i.id),S=all.filter(x=>ui.ctx==='tout'||ctxOfE(x.e)===ui.ctx);
-    h+='<div class="omds"><div class="omdh">Ce qui sert cet objectif</div><div class="osvl">'+(S.length?S.map(osvSrow).join(''):'<p class="osvz">'+(all.length?'Rien dans cette zone ne sert cet objectif.':'Aucun projet ni rôle ne sert cet objectif.')+'</p>')+'</div></div>';
+    const all=osvBy(i.id),S=all.filter(x=>x.k==='challenge'||ui.ctx==='tout'||ctxOfE(x.e)===ui.ctx);
+    h+='<div class="omds"><div class="omdh">Ce qui sert cet objectif</div><div class="osvl">'+(S.length?S.map(osvSrow).join(''):'<p class="osvz">'+(all.length?'Rien dans cette zone ne sert cet objectif.':'Aucun projet, rôle ni challenge ne sert cet objectif.')+'</p>')+'</div></div>';
   }
   return h+'</div>';
 }
@@ -3178,14 +3196,14 @@ function sheetCbImp(){
 }
 function goalCard(i){
   if(OSVL.indexOf(i.level)<0||i.pluri)return goalRow(i);
-  const all=osvBy(i.id),S=all.filter(x=>ui.ctx==='tout'||ctxOfE(x.e)===ui.ctx);
-  let b='<div class="osvl">'+(S.length?S.map(osvSrow).join(''):'<p class="osvz">'+(all.length?'Rien dans cette zone ne sert cet objectif.':'Aucun projet ni rôle ne sert cet objectif.')+'</p>')+'<button type="button" class="osva" data-act="osvr-open" data-id="'+i.id+'">+ Relier un projet ou un rôle</button></div>';
+  const all=osvBy(i.id),S=all.filter(x=>x.k==='challenge'||ui.ctx==='tout'||ctxOfE(x.e)===ui.ctx);
+  let b='<div class="osvl">'+(S.length?S.map(osvSrow).join(''):'<p class="osvz">'+(all.length?'Rien dans cette zone ne sert cet objectif.':'Aucun projet, rôle ni challenge ne sert cet objectif.')+'</p>')+'<button type="button" class="osva" data-act="osvr-open" data-id="'+i.id+'">+ Relier un projet, un rôle ou un challenge</button></div>';
   return '<div class="gw">'+goalRow(i)+b+'</div>';
 }
 function osvUnlinked(){
-  const P=projList().filter(p=>!osvList(p).length&&(ui.ctx==='tout'||ctxOfE(p)===ui.ctx)),R=roleList().filter(r=>!osvList(r).length&&(ui.ctx==='tout'||ctxOfE(r)===ui.ctx));
-  if(!P.length&&!R.length)return '';
-  return '<section class="sec"><div class="sec-h"><h2>Non reliés à un objectif</h2><span class="aux warn">'+(P.length+R.length)+'</span></div><div class="panel">'+P.map(e=>'<button type="button" class="rpr" data-act="rp-open" data-k="projet" data-id="'+e.id+'"><b>'+esc(e.title)+'</b><small><span class="cx cx-'+ctxOfE(e)+'">'+CTX[ctxOfE(e)]+'</span> Projet · ne sert aucun objectif</small></button>').join('')+R.map(e=>'<button type="button" class="rpr" data-act="rp-open" data-k="role" data-id="'+e.id+'"><b>'+esc(e.title)+'</b><small><span class="cx cx-'+ctxOfE(e)+'">'+CTX[ctxOfE(e)]+'</span> Rôle · ne sert aucun objectif</small></button>').join('')+'</div></section>';
+  const P=projList().filter(p=>!osvList(p).length&&(ui.ctx==='tout'||ctxOfE(p)===ui.ctx)),R=roleList().filter(r=>!osvList(r).length&&(ui.ctx==='tout'||ctxOfE(r)===ui.ctx)),CL=chAll().filter(h=>!osvList(h).length&&chCtxOK(h));
+  if(!P.length&&!R.length&&!CL.length)return '';
+  return '<section class="sec"><div class="sec-h"><h2>Non reliés à un objectif</h2><span class="aux warn">'+(P.length+R.length+CL.length)+'</span></div><div class="panel">'+P.map(e=>'<button type="button" class="rpr" data-act="rp-sel" data-k="'+(isMs(e)?'mission':'projet')+'" data-id="'+e.id+'" aria-pressed="'+rpSelOn(isMs(e)?'mission':'projet',e.id)+'"><b>'+esc(e.title)+'</b><small><span class="cx cx-'+ctxOfE(e)+'">'+CTX[ctxOfE(e)]+'</span> '+(isMs(e)?'Mission':'Projet')+' · ne sert aucun objectif</small></button>'+rpSelBar(isMs(e)?'mission':'projet',e.id)).join('')+R.map(e=>'<button type="button" class="rpr" data-act="rp-sel" data-k="role" data-id="'+e.id+'" aria-pressed="'+rpSelOn('role',e.id)+'"><b>'+esc(e.title)+'</b><small><span class="cx cx-'+ctxOfE(e)+'">'+CTX[ctxOfE(e)]+'</span> Rôle · ne sert aucun objectif</small></button>'+rpSelBar('role',e.id)).join('')+CL.map(e=>'<button type="button" class="rpr" data-act="rp-sel" data-k="challenge" data-id="'+e.id+'" aria-pressed="'+rpSelOn('challenge',e.id)+'"><b>'+esc(e.name)+'</b><small><span class="cx">Challenge</span> Challenge · ne sert aucun objectif</small></button>'+rpSelBar('challenge',e.id)).join('')+'</div></section>';
 }
 // ---------- page du projet (trois colonnes + suivi) ----------
 const wideOn=()=>{try{return localStorage.getItem('pdm-wide')==='1';}catch(e){return false;}};
@@ -3317,7 +3335,7 @@ function pjMosaic(pk,k,RK){
   h+='<div class="pjmd"><div class="pjmt"><svg viewBox="0 0 14 14" aria-hidden="true"><polygon points="7,.5 13.5,7 7,13.5 .5,7" style="fill:'+mk+'"/></svg><b>'+esc(q.title)+'</b></div>'
    +'<small>'+(q.code?esc(q.code)+' · ':'')+(ro?'Rôle : '+esc(ro.title)+' · ':'')+'<span class="rpst'+(st.alert?' alert':st.late?' late':'')+'">'+st.t+'</span>'+(st.L&&st.L.late?' · retard '+st.L.pct+' %':'')+(j.length?' · '+j.filter(x=>x.ok).length+'/'+j.length+' jalons':'')+(q.end?' · fin '+esc(fmtDate(q.end)):'')+(pcx?' · '+pcx+' % fait':'')+(F?'<br>Pilotage : '+PFV[F.v]+' · score '+pfN(F.s):'')+'</small>'
    +(pcx?'<div class="pjbar" aria-hidden="true"><i style="width:'+pcx+'%"></i></div>':'')
-   +'<div class="pjab"><button type="button" class="abt" data-act="pj-page" data-id="'+id+'" data-v="fiche">Fiche</button><button type="button" class="abt" data-act="pj-page" data-id="'+id+'" data-v="plan">Plan</button></div></div>';
+   +'<div class="pjab"><button type="button" class="abt" data-act="pj-page" data-id="'+id+'" data-v="fiche">Fiche</button><button type="button" class="abt" data-act="pj-page" data-id="'+id+'" data-v="plan">Plan</button><button type="button" class="abt" data-act="osv-open" data-k="projet" data-id="'+id+'">Objectifs servis</button></div></div>';
   return h;
 }
 function alb(kind,ic,title,txt,btns,o){
@@ -3330,14 +3348,15 @@ function pjAlertCard(p){
 }
 function msCard(p){
   const st=pjStatus(p),A=pjAct(p),pr=Math.round(pjProg(p)*100),dn=A.filter(actDone).length;
-  return '<button type="button" class="msc" data-act="pj-page" data-id="'+p.id+'" data-v="fiche"><span class="msk"><i class="dmk"></i>Mission'+(p.code?' · '+esc(p.code):'')+'</span><b class="msn">'+esc(p.title)+'</b><small>'+(p.client?'Client : '+esc(p.client)+' · ':'')+esc(CTX[ctxOfE(p)]||'')+' · '+(A.length?dn+' livrable'+(dn>1?'s':'')+' sur '+A.length:'Aucun livrable')+(st.alert?' · <span class="rpst alert">En alerte</span>':st.late?' · <span class="rpst late">En retard</span>':'')+'</small><span class="msbar" aria-hidden="true"><i style="width:'+pr+'%"></i></span></button>';
+  return '<button type="button" class="msc" data-act="rp-sel" data-k="mission" data-id="'+p.id+'" aria-pressed="'+rpSelOn('mission',p.id)+'"><span class="msk"><i class="dmk"></i>Mission'+(p.code?' · '+esc(p.code):'')+'</span><b class="msn">'+esc(p.title)+'</b><small>'+(p.client?'Client : '+esc(p.client)+' · ':'')+esc(CTX[ctxOfE(p)]||'')+' · '+(A.length?dn+' livrable'+(dn>1?'s':'')+' sur '+A.length:'Aucun livrable')+(st.alert?' · <span class="rpst alert">En alerte</span>':st.late?' · <span class="rpst late">En retard</span>':'')+'</small><span class="msbar" aria-hidden="true"><i style="width:'+pr+'%"></i></span></button>'+rpSelBar('mission',p.id);
 }
+const chCtxOK=h=>ui.ctx==='tout'||!h.ctx||!CTX[h.ctx]||h.ctx===ui.ctx;
 function rpPanel(){
-  const R=roleList().filter(r=>ui.ctx==='tout'||ctxOfE(r)===ui.ctx),P=projList().filter(p=>!isMs(p)&&(ui.ctx==='tout'||ctxOfE(p)===ui.ctx)),M=projList().filter(p=>isMs(p)&&(ui.ctx==='tout'||ctxOfE(p)===ui.ctx));
-  const rpHead=foldHeadD('rp','Rôles, projets et missions',String(R.length+P.length+M.length));
+  const R=roleList().filter(r=>ui.ctx==='tout'||ctxOfE(r)===ui.ctx),P=projList().filter(p=>!isMs(p)&&(ui.ctx==='tout'||ctxOfE(p)===ui.ctx)),M=projList().filter(p=>isMs(p)&&(ui.ctx==='tout'||ctxOfE(p)===ui.ctx)),CH=chAll().filter(chCtxOK);
+  const rpHead=foldHeadD('rp','Rôles, projets, missions et challenges',String(R.length+P.length+M.length+CH.length));
   if(foldShut('rp'))return '<section class="sec" style="margin-top:14px">'+rpHead+'</section>';
   let h='<section class="sec" style="margin-top:14px">'+rpHead;
-  if(!R.length&&!P.length&&!M.length)h+='<div class="panel"><p class="empty-line">Un rôle, c’est une activité continue (« tenir mon poste »). Un projet a un début, une fin et des jalons. Une mission est un mandat réalisé pour un client.</p></div>';
+  if(!R.length&&!P.length&&!M.length&&!CH.length)h+='<div class="panel"><p class="empty-line">Un rôle, c’est une activité continue (« tenir mon poste »). Un projet a un début, une fin et des jalons. Une mission est un mandat réalisé pour un client. Un challenge installe un changement de comportement sur une durée limitée.</p></div>';
   else{
     const ks=Object.keys(CTX).filter(k=>ui.ctx==='tout'||k===ui.ctx),PFR=pfRows();
     const AL=pjaTop()?P.filter(p=>pjStatus(p).alert).sort((x,y)=>pjaLate(y).pct-pjaLate(x).pct):[],alid={};AL.forEach(p=>{alid[p.id]=1;});
@@ -3348,13 +3367,14 @@ function rpPanel(){
       let c='<div class="rpc"><div class="rpch"><span class="cx cx-'+k+'">'+CTX[k]+'</span><span class="rpcn">'+(pk.length?plr(pk.length,'projet'):'Aucun projet')+(rk.length?' · '+plr(rk.length,'rôle'):'')+'</span></div><div class="panel">';
       if(!pk.length&&!rk.length)c+='<p class="empty-line">Rien dans « '+CTX[k]+' » pour l’instant.</p>';
       rk.forEach(r=>{const n=rpTasks('role',r.id).length;
-        c+='<div class="rpgp"><button type="button" class="rpr" data-act="rp-open" data-k="role" data-id="'+r.id+'"><b>'+esc(r.title)+'</b><small>Rôle'+(hrsLabel(r)?' · '+esc(hrsLabel(r)):'')+(n?' · '+n+' tâche'+(n>1?'s':'')+' à faire':'')+'</small></button></div>';});
+        c+='<div class="rpgp"><button type="button" class="rpr" data-act="rp-sel" data-k="role" data-id="'+r.id+'" aria-pressed="'+rpSelOn('role',r.id)+'"><b>'+esc(r.title)+'</b><small>Rôle'+(hrsLabel(r)?' · '+esc(hrsLabel(r)):'')+(n?' · '+n+' tâche'+(n>1?'s':'')+' à faire':'')+'</small></button>'+rpSelBar('role',r.id)+'</div>';});
       if(pk.length)c+='<div class="rpgp">'+pjMosaic(pk,k,PFR)+'</div>';
       return c+'</div></div>';
     }).join('')+'</div>';
   }
   if(M.length)h+='<div class="sec-h2" style="margin-top:14px"><h4>Missions</h4><span class="aux">'+M.length+'</span></div>'+M.map(msCard).join('');
-  h+='<div class="btns" style="margin-top:8px"><button class="btn" data-act="rp-new" data-k="projet">+ Projet</button><button class="btn msb2" data-act="rp-new" data-k="mission">+ Mission</button><button class="btn" data-act="rp-new" data-k="role">+ Rôle</button><button class="btn" data-act="tab" data-t="synthese">Pilotage</button></div></section>';
+  if(CH.length){const t0=dstr(new Date());h+='<div class="sec-h2" style="margin-top:14px"><h4>Challenges</h4><span class="aux">'+CH.length+'</span></div>'+CH.map(x=>{const c=chCalc(x,t0),n=osvList(x).length;return '<div class="hcard"><button class="hcard-h" data-act="rp-sel" data-k="challenge" data-id="'+x.id+'" aria-pressed="'+rpSelOn('challenge',x.id)+'"><span class="hn"><b>'+esc(x.name)+'</b><small>'+esc(chSub(c))+(n?' · sert '+n+' objectif'+(n>1?'s':''):' · ne sert aucun objectif')+'</small></span><span class="hr"><span class="hchip">'+esc(chChip(c))+'</span><small>fin le '+esc(fmtDate(c.end))+'</small></span></button>'+chBar(c)+rpSelBar('challenge',x.id)+'</div>';}).join('');}
+  h+='<div class="btns" style="margin-top:8px"><button class="btn" data-act="rp-new" data-k="projet">+ Projet</button><button class="btn msb2" data-act="rp-new" data-k="mission">+ Mission</button><button class="btn" data-act="chnew">+ Challenge</button><button class="btn" data-act="rp-new" data-k="role">+ Rôle</button><button class="btn" data-act="tab" data-t="synthese">Pilotage</button></div></section>';
   return h;
 }
 function rpLinkChips(it){
@@ -4448,6 +4468,15 @@ function scBuild(){
     n.par=S[0];S[0].kids.push(n);
     S.slice(1).forEach(o=>extra.push({c:n,p:o}));
   });
+  const t0=dstr(new Date());
+  chAll().filter(chCtxOK).forEach(h=>{
+    const c=chCalc(h,t0),S=osvList(h).filter(id=>ids.has(id)).map(id=>N.get(id)).sort((a,b)=>b.row-a.row);
+    const n={id:h.id,kind:'p',row:4,e:h,ch:true,ms:false,tn:(c.state==='locked'||c.state==='lost')?'tn0':c.state==='won'?'tn2':c.state==='wait'?'tn3':'tn1',eb:'Challenge',sub:chChip(c),pct:c.pc,title:h.name,kids:[],par:null};
+    N.set(h.id,n);
+    if(!S.length){orph.push(n);return;}
+    n.par=S[0];S[0].kids.push(n);
+    S.slice(1).forEach(o=>extra.push({c:n,p:o}));
+  });
   // trous : objectifs sans rien en dessous
   N.forEach(n=>{if(n.kind==='o'&&n.row>=1&&n.row<=2&&!n.kids.length){const g={id:'g-'+n.id,kind:'g',row:n.row+1,par:n,kids:[],title:'À décliner ici'};n.kids.push(g);}});
   // tri des enfants : objectifs, trous, projets
@@ -4463,7 +4492,7 @@ function scBuild(){
   N.forEach(n=>{if(n.par&&n.kind!=='g'){if(!contrib.has(n.par.id))contrib.set(n.par.id,[]);contrib.get(n.par.id).push({c:n,p:n.par});}});
   extra.forEach(x=>{if(!contrib.has(x.p.id))contrib.set(x.p.id,[]);contrib.get(x.p.id).push({c:x.c,p:x.p,extra:true});});
   contrib.forEach(L=>{const k=L.length,b=Math.floor(100/k);L.forEach((l,ix)=>{l.w=b+(ix===0?100-b*k:0);links.push(l);});});
-  return{per:per,N:N,silos:silos,links:links,orph:orph,empty:!cand.length&&!pls.length&&!P.length};
+  return{per:per,N:N,silos:silos,links:links,orph:orph,empty:!cand.length&&!pls.length&&!P.length&&!chAll().length};
 }
 function scLineage(D,sel){
   const L=new Set();if(!sel||!D.N.get(sel))return null;
@@ -4476,16 +4505,16 @@ function scCard(n,x,y,w,h,L){
   if(n.kind==='g'){return '<div class="scm-c scm-g'+dim+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><div class="scm-k"><span>Aucun objectif</span></div><div class="scm-n">À décliner ici</div><button type="button" class="scm-btn" data-act="add-child" data-id="'+n.par.id+'">+ Décliner</button></div>';}
   const tag=n.kind==='o'?esc(n.eb):esc(n.eb),pct=n.pct;
   if(n.kind==='o')return '<button type="button" class="scm-c '+n.tn+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', '+pct+' %" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-k"><span>'+tag+'</span><span>'+pct+' %</span></span><span class="scm-n">'+esc(n.title)+'</span><span class="scm-b"><u style="width:'+Math.max(0,Math.min(100,pct))+'%"></u></span></button>';
-  return '<button type="button" class="scm-c scm-pr '+(n.ms?'scm-ms':n.tn)+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', '+esc(n.sub)+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-k"><span>'+tag+'</span></span><span class="scm-n" style="font-size:14px;margin-top:8px;-webkit-line-clamp:4">'+esc(n.title)+'</span><span class="scm-s">'+esc(n.sub)+'</span><span class="scm-pc">'+pct+' %</span><span class="scm-b"><u style="width:'+Math.max(0,Math.min(100,pct))+'%"></u></span></button>';
+  return '<button type="button" class="scm-c scm-pr '+(n.ms?'scm-ms':n.ch?'scm-ch':'scm-pj')+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', '+esc(n.sub)+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-k"><span>'+tag+'</span></span><span class="scm-n" style="font-size:14px;margin-top:8px;-webkit-line-clamp:4">'+esc(n.title)+'</span><span class="scm-s">'+esc(n.sub)+'</span><span class="scm-pc">'+pct+' %</span><span class="scm-b"><u style="width:'+Math.max(0,Math.min(100,pct))+'%"></u></span></button>';
 }
 function scBar(D,cls){
   const n=ui.scSel&&D.N.get(ui.scSel);if(!n||n.kind==='g')return '';
   let b='';
   if(n.kind==='o'){
     const lv=n.i.pluri?'Pluriannuel':LNAME[n.i.level];
-    b='<div class="scm-bar '+(cls||'')+'" role="region" aria-label="Élément sélectionné"><div class="scm-bt"><b>'+esc(n.title)+'</b><small>'+esc(lv)+' · '+esc(n.eb)+' · '+n.pct+' %</small></div><div class="btns"><button type="button" class="btn" data-act="open" data-id="'+n.id+'">Fiche</button>'+(OSVL.indexOf(n.i.level)>=0&&!n.i.pluri?'<button type="button" class="btn" data-act="osvr-open" data-id="'+n.id+'">+ Relier un projet ou un rôle</button>':'')+'<button type="button" class="btn" data-act="sc-sel" data-id="'+n.id+'">Fermer</button></div></div>';
+    b='<div class="scm-bar '+(cls||'')+'" role="region" aria-label="Élément sélectionné"><div class="scm-bt"><b>'+esc(n.title)+'</b><small>'+esc(lv)+' · '+esc(n.eb)+' · '+n.pct+' %</small></div><div class="btns"><button type="button" class="btn" data-act="open" data-id="'+n.id+'">Fiche</button>'+(OSVL.indexOf(n.i.level)>=0&&!n.i.pluri?'<button type="button" class="btn" data-act="osvr-open" data-id="'+n.id+'">+ Relier un projet, un rôle ou un challenge</button>':'')+'<button type="button" class="btn" data-act="sc-sel" data-id="'+n.id+'">Fermer</button></div></div>';
   }else{
-    b='<div class="scm-bar '+(cls||'')+'" role="region" aria-label="Élément sélectionné"><div class="scm-bt"><b>'+esc(n.title)+'</b><small>'+esc(n.eb)+' · '+esc(n.sub)+' · '+n.pct+' %</small></div><div class="btns"><button type="button" class="btn" data-act="rp-open" data-k="projet" data-id="'+n.id+'">Fiche</button><button type="button" class="btn" data-act="osv-open" data-k="projet" data-id="'+n.id+'">'+(n.par?'Objectifs servis':'+ Relier à un objectif')+'</button><button type="button" class="btn" data-act="sc-sel" data-id="'+n.id+'">Fermer</button></div></div>';
+    b='<div class="scm-bar '+(cls||'')+'" role="region" aria-label="Élément sélectionné"><div class="scm-bt"><b>'+esc(n.title)+'</b><small>'+esc(n.eb)+' · '+esc(n.sub)+' · '+n.pct+' %</small></div><div class="btns"><button type="button" class="btn" data-act="'+(n.ch?'chopen':'pj-page')+'" data-v="fiche" data-id="'+n.id+'">Fiche</button>'+(n.ch?'':'<button type="button" class="btn" data-act="pj-page" data-v="plan" data-id="'+n.id+'">Plan</button>')+'<button type="button" class="btn" data-act="osv-open" data-k="'+(n.ch?'challenge':'projet')+'" data-id="'+n.id+'">Objectifs servis</button><button type="button" class="btn" data-act="sc-sel" data-id="'+n.id+'">Fermer</button></div></div>';
   }
   return b;
 }
@@ -4496,7 +4525,7 @@ function scTree(D,L){
     const dim=L&&!L.has(n.id)?' scm-dim':'',sel=ui.scSel===n.id?' sel':'',ind=(n.kind==='p'?3:n.row)*10;
     if(n.kind==='g')return '<div class="scm-tc scm-tg" style="--ml:'+ind+'px;margin-left:'+ind+'px"><span class="scm-k"><span>'+LB[n.row]+'</span></span><span class="scm-n">À décliner ici</span><button type="button" class="scm-btn" data-act="add-child" data-id="'+n.par.id+'">+ Décliner</button></div>';
     const tag=n.kind==='o'?(n.i.pluri?'Pluriannuel':LNAME[n.i.level])+' · '+n.eb:n.eb+' · '+n.sub,pc=Math.max(0,Math.min(100,n.pct));
-    let h='<button type="button" class="scm-tc '+(n.kind==='p'&&n.ms?'scm-ms':n.tn)+dim+sel+'" style="--ml:'+ind+'px;margin-left:'+ind+'px" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'"><span class="scm-k"><span>'+esc(tag)+'</span><span>'+n.pct+' %</span></span><span class="scm-n">'+esc(n.title)+'</span>'+wOf(n)+'<span class="scm-b"><u style="width:'+pc+'%"></u></span></button>';
+    let h='<button type="button" class="scm-tc '+(n.kind==='p'?(n.ms?'scm-ms':n.ch?'scm-ch':'scm-pj'):n.tn)+dim+sel+'" style="--ml:'+ind+'px;margin-left:'+ind+'px" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'"><span class="scm-k"><span>'+esc(tag)+'</span><span>'+n.pct+' %</span></span><span class="scm-n">'+esc(n.title)+'</span>'+wOf(n)+'<span class="scm-b"><u style="width:'+pc+'%"></u></span></button>';
     if(ui.scSel===n.id)h+='<div style="margin-left:'+ind+'px">'+scBar(D,'scm-bt2')+'</div>';
     return h;
   };
@@ -4559,7 +4588,7 @@ function schemaSection(){
   const al=[];D.N.forEach(n=>{if(n.kind==='o'&&n.tn==='tn0'&&n.row>=1)al.push(n);});
   let h='<section class="sec scm" style="margin-top:14px">'+head;
   h+='<div class="scm-zb" role="group" aria-label="Taille du schéma"><span class="scm-zi" aria-hidden="true">A</span><input type="range" class="scm-rg" min="30" max="160" step="1" value="100" aria-label="Taille du schéma"><span class="scm-zi scm-zi2" aria-hidden="true">A</span><span class="scm-zv" aria-live="off">Auto</span><button type="button" class="scm-btn2" data-act="sc-zoom" data-d="fit">Ajuster</button></div>';
-  h+='<p class="scm-lg"><span><i style="border-color:var(--wred)"></i>En retard</span><span><i style="border-color:var(--fg)"></i>En cours</span><span><i style="border-color:var(--t2)"></i>Avancé</span><span><i style="border-color:var(--muted)"></i>À lancer ou à décliner</span><span><i style="border-color:var(--ms)"></i>Mission</span><span>Chaque flèche va de ce qui sert vers ce qui est servi. Le losange donne la part dans l’objectif servi.</span></p>';
+  h+='<p class="scm-lg"><span><i style="border-color:var(--wred)"></i>Objectif en retard</span><span><i style="border-color:var(--fg)"></i>En cours</span><span><i style="border-color:var(--t2)"></i>Avancé</span><span><i style="border-color:var(--muted)"></i>À lancer ou à décliner</span><span><i style="border-color:var(--pjb)"></i>Projet</span><span><i style="border-color:var(--ms)"></i>Mission</span><span><i style="border-color:var(--chb)"></i>Challenge</span><span>Chaque flèche va de ce qui sert vers ce qui est servi. Le losange donne la part dans l’objectif servi.</span></p>';
   h+='<div class="scm-fit"><div class="scm-sz"><div class="scm-x" data-w="'+(W+104)+'" data-h="'+H+'" style="width:'+(W+104)+'px;height:'+H+'px"><div class="scm-lc" style="height:'+H+'px">'+lab+'</div><div class="scm-sc"><div class="scm-in" style="width:'+W+'px;height:'+H+'px"><svg width="'+W+'" height="'+H+'" aria-hidden="true"><defs><marker id="scma" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>'+paths+'</svg>'+sv+cards+w+'</div></div></div></div></div>';
   h+=scBar(D,'scm-bd');
   h+=scTree(D,L);
@@ -5433,8 +5462,8 @@ function challengesToday(t){
   return '<section class="sec"><div class="sec-h"><h2>'+ico('flag')+'Challenges du jour</h2><span class="aux">'+nd+'/'+np+' faits</span></div><div class="panel">'+rows+'</div></section>';
 }
 function chSection(t){
-  const today=dstr(t),L=chAll(),n=L.length,full=n>=CH_MAX;
-  let h='<section class="sec"><div class="sec-h"><h2>'+ico('flag')+'Challenges</h2><span class="aux">'+n+'/'+CH_MAX+'</span></div>';
+  const today=dstr(t),L=chAll(),n=L.length,full=false;
+  let h='<section class="sec"><div class="sec-h"><h2>'+ico('flag')+'Challenges</h2><span class="aux">'+n+'</span></div>';
   if(!n)return h+'<div class="panel empty"><p>Un challenge installe une routine sur une durée limitée : un défi, une récompense et un droit à l’erreur de 5 %.</p><button class="btn primary" data-act="chnew">+ Challenge</button></div></section>';
   L.forEach(x=>{
     const c=chCalc(x,today);
@@ -5456,7 +5485,7 @@ function sheetChal(){
   h+='<label class="lab">Moment de la journée</label>'+seg('ch-when',HORD.map(k=>[k,HWHEN[k]]),f.when,'repeat(4,1fr)');
   if(!ed)h+='<p class="hnote">L’habitude est créée dans ta liste dès le départ, avec sa série. Elle y reste après le challenge.</p>';
   if(!ed)h+='<label class="lab" for="ch-rw">Ma récompense</label><input class="in" id="ch-rw" data-hf="reward" value="'+esc(f.reward)+'" placeholder="Ex. Un dîner au restaurant" autocomplete="off"><p class="hint">Écrite maintenant, débloquée à la fin si tu restes dans ton droit à l’erreur.</p>';
-  else h+='<p class="chrw">'+ico('lock')+'<span><b>Récompense</b> · '+esc((hh&&hh.chReward)||'—')+'</span></p>';
+  else h+='<p class="chrw">'+ico('lock')+'<span><b>Récompense</b> · '+esc((hh&&hh.chReward)||'—')+'</span></p>'+(hh?osvBlock('challenge',s.id,hh):'');
   h+='<label class="lab">Si l’obstacle arrive <span class="opt-l">(facultatif)</span></label><div class="fgrid"><div><label class="lab" for="ch-if">Si…</label><input class="in" id="ch-if" data-hf="chIf" value="'+esc(f.chIf)+'" placeholder="Ex. rentre tard" autocomplete="off"></div><div><label class="lab" for="ch-then">Alors…</label><input class="in" id="ch-then" data-hf="chThen" value="'+esc(f.chThen)+'" placeholder="Ex. 10 minutes" autocomplete="off"></div></div>';
   if(!ed){
     const st0=dstr(addDays(new Date(),parseInt(f.st,10)||0)),n=chPlanN(f.len,f.mode,[1,2,3,4,5],st0),m=chMargin(n);
@@ -5471,7 +5500,7 @@ function sheetChBil(){
   const c=chCalc(hh,dstr(new Date())),fin=c.state==='won'||c.state==='lost';
   const ttl=c.state==='won'?'Challenge réussi':c.state==='lost'?'Challenge manqué':'Récompense verrouillée';
   let h=head('Challenge',ttl)+'<h3>'+esc(hh.name)+'</h3><p class="hint" style="margin-top:0">'+esc(ttl)+'</p>';
-  h+='<div class="hcard"><b style="font-size:15px">'+c.done+' jour'+(c.done>1?'s':'')+' faits sur '+c.planned+'</b>'+chBar(c)+'<p class="hint" style="margin:8px 0 0">'+c.miss+' raté'+(c.miss>1?'s':'')+' · droit à l’erreur : '+c.margin+(fin?'':' · fin le '+esc(fmtDate(c.end)))+'</p>'+chReward(hh,c)+'</div>';
+  h+='<div class="hcard"><b style="font-size:15px">'+c.done+' jour'+(c.done>1?'s':'')+' faits sur '+c.planned+'</b>'+chBar(c)+'<p class="hint" style="margin:8px 0 0">'+c.miss+' raté'+(c.miss>1?'s':'')+' · droit à l’erreur : '+c.margin+(fin?'':' · fin le '+esc(fmtDate(c.end)))+'</p>'+chReward(hh,c)+'</div>'+osvBlock('challenge',s.id,hh);
   if(c.state==='won')h+='<p class="hint">Tu es resté dans ton droit à l’erreur. Profite de ta récompense, puis choisis la suite.</p>';
   else h+='<p class="hint">'+(fin?'Tu as dépassé ton droit à l’erreur : la récompense reste verrouillée.':'Tu as dépassé ton droit à l’erreur : la récompense est verrouillée pour l’instant.')+' Tu peux prolonger pour te donner de l’air, ou recommencer plus petit.</p>';
   const lens=CH_LENS.filter(n=>n<=c.len),rl=s.rl||lens[Math.max(0,lens.indexOf(c.len)-1)]||lens[0];
@@ -7251,7 +7280,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='170';
+const APP_VER='173';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -7422,6 +7451,7 @@ const handlers={
   'vv-sel':b=>{ui.rvS=b.dataset.d;ui.reveal='.vvdd';render();},
   'vv-open':b=>{handlers['day-open']({dataset:{d:b.dataset.d}});},
   'ac-tog':()=>{try{localStorage.setItem('pdm-ac',acOn()?'0':'1');}catch(e){}acHide();render();},
+  'rp-sel':b=>{const v=b.dataset.k+':'+b.dataset.id;ui.rpSel=ui.rpSel===v?null:v;ui.reveal=ui.rpSel?'.rps-bar':null;render();},
   'sc-zoom':b=>{scZoomSet(b.dataset.d);},
   'sc-sel':b=>{ui.scSel=ui.scSel===b.dataset.id?null:b.dataset.id;ui.reveal=ui.scSel?'.scm-bar':null;render();},
   'om-sel':b=>{ui.omSel[b.dataset.k]=b.dataset.id;ui.reveal='.omd2';render();},
@@ -7494,7 +7524,7 @@ const handlers={
   },
   'tr-del':b=>{ui.confirmDel='t'+b.dataset.id;render();},
   'tr-del-yes':b=>{save('trips',b.dataset.id,null,'delete');ui.sheet=null;ui.confirmDel=null;if(!db)render();toast('Trajet supprimé.');},
-  chnew:()=>{if(chAll().length>=CH_MAX){toast('Trois challenges au maximum.');return;}ui.confirmDel=null;ui.sheet={type:'chal',id:null,f:{name:'',len:21,mode:'daily',st:'0',when:'matin',reward:'',chIf:'',chThen:''}};render();setTimeout(()=>{const e=document.getElementById('ch-name');if(e)e.focus();},60);},
+  chnew:()=>{ui.confirmDel=null;ui.sheet={type:'chal',id:null,f:{name:'',len:21,mode:'daily',st:'0',when:'matin',reward:'',chIf:'',chThen:''}};render();setTimeout(()=>{const e=document.getElementById('ch-name');if(e)e.focus();},60);},
   chopen:b=>{const h0=mem.habits[b.dataset.id];if(!h0||!h0.ch)return;const h=Object.assign({id:b.dataset.id},h0),c=chCalc(h,dstr(new Date()));ui.confirmDel=null;
     if(c.state==='won'||c.state==='lost'||c.state==='locked'){ui.sheet={type:'chbil',id:b.dataset.id};}
     else ui.sheet={type:'chal',id:b.dataset.id,f:{name:h.name||'',when:h.when||'libre',chIf:h.chIf||'',chThen:h.chThen||''}};render();},
@@ -7510,7 +7540,7 @@ const handlers={
     if(s.id){save('habits',s.id,{name:name,when:f.when,chIf:(f.chIf||'').trim(),chThen:(f.chThen||'').trim()},'update');ui.sheet=null;ui.confirmDel=null;if(!db)render();toast('Challenge enregistré.');return;}
     const rw=(f.reward||'').trim();
     if(!rw){toast('Écris ta récompense avant de lancer.');return;}
-    if(chAll().length>=CH_MAX){toast('Trois challenges au maximum.');return;}
+    
     const st=dstr(addDays(new Date(),parseInt(f.st,10)||0)),days=f.mode==='days'?[1,2,3,4,5]:[];
     save('habits',newId('h'),{name:name,ch:1,chLen:f.len,chStart:st,chReward:rw,chIf:(f.chIf||'').trim(),chThen:(f.chThen||'').trim(),mode:f.mode==='days'?'days':'daily',days:days,times:0,when:f.when,target:0,unit:'',itemId:'',remind:false,rtime:'07:00',active:true,order:Date.now(),createdAt:Date.now(),start:st},'set');
     ui.sheet=null;ui.confirmDel=null;if(!db)render();toast('Challenge lancé. Bon courage.');
@@ -9013,9 +9043,9 @@ Object.assign(submits,{
 });
 Object.assign(handlers,{
   'osv-open':b=>{ui.sheet={type:'osv',k:b.dataset.k,id:b.dataset.id};render();},
-  'osv-back':()=>{const s=ui.sheet;ui.sheet={type:s.k==='role'?'role':'projet',id:s.id};ui.pjTab='fiche';render();},
+  'osv-back':()=>{const s=ui.sheet;if(s.k==='challenge'){handlers.chopen({dataset:{id:s.id}});return;}ui.sheet={type:s.k==='role'?'role':'projet',id:s.id};ui.pjTab='fiche';render();},
   'osv-tog':b=>{
-    const k=b.dataset.k,coll=k==='role'?'roles':'projets',e=mem[coll][b.dataset.id];if(!e)return;
+    const k=b.dataset.k,coll=k==='role'?'roles':k==='challenge'?'habits':'projets',e=mem[coll][b.dataset.id];if(!e)return;
     const cur=Array.isArray(e.serves)?e.serves:[],o=b.dataset.o;
     rpSet(coll,b.dataset.id,'serves',cur.indexOf(o)>=0?cur.filter(x=>x!==o):cur.concat([o]));render();
   },
@@ -9024,6 +9054,7 @@ Object.assign(handlers,{
   'osv-from':b=>{
     const cur=ui.sheet;
     if(cur&&cur.type==='item')ui.back={label:'Retour à l’objectif',sheet:{type:'item',id:cur.id},prev:null,leavePage:true};else ui.back=null;
+    if(b.dataset.k==='challenge'){handlers.chopen({dataset:{id:b.dataset.id}});return;}
     ui.sheet={type:b.dataset.k==='role'?'role':'projet',id:b.dataset.id};ui.pjTab='fiche';ui.confirmDel=null;
     render();
   }
