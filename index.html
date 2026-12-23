@@ -1903,6 +1903,54 @@ a.abt{display:inline-flex;align-items:center}
 :root[data-theme="dark"]{--pjb:#8db4f0;--chb:#f0b44c}
 .scm-c.scm-pj,.scm-tc.scm-pj{--tc:var(--pjb)}
 .scm-c.scm-ch,.scm-tc.scm-ch{--tc:var(--chb)}
+
+/* ---- section Objectifs v174 ---- */
+.ob-sum{display:grid;gap:10px;margin:14px 0 16px}
+.ob-sum.s4{grid-template-columns:repeat(4,minmax(0,1fr))}.ob-sum.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ob-k{display:flex;align-items:baseline;gap:10px;border:2px solid var(--tc);border-radius:4px;background:none;color:var(--fg);padding:10px 14px}
+.ob-k b{font-size:26px;line-height:1;color:var(--tc)}.ob-k span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tc)}
+.ob-k.tn0,.ob-r.tn0,.ob-det.tn0,.ob-mini.tn0{--tc:var(--chb)}.ob-k.tn1,.ob-r.tn1,.ob-det.tn1,.ob-mini.tn1{--tc:var(--pjb)}.ob-k.tn2,.ob-r.tn2,.ob-det.tn2,.ob-mini.tn2{--tc:var(--ms)}.ob-k.tn3,.ob-r.tn3,.ob-det.tn3,.ob-mini.tn3{--tc:var(--muted)}
+.ob-tabs{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;margin-top:6px;-webkit-overflow-scrolling:touch}
+.ob-tt{flex:0 0 auto;display:flex;align-items:center;gap:10px;border:0;border-bottom:2px solid color-mix(in srgb,var(--fg) 35%,transparent);border-radius:0;background:none;color:var(--fg);padding:8px 14px 10px;font:inherit;text-align:left;cursor:pointer;min-width:150px;min-height:44px}
+.ob-tt b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.ob-tt small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.ob-tt.on{border-bottom:4px solid var(--fg);padding-bottom:8px}
+.ob-tt.ob-tout{margin-left:auto;border-bottom-color:var(--li);color:var(--li);min-width:0}.ob-tt.ob-tout.on{border-bottom-width:4px}.ob-tout b,.ob-tout small{color:var(--li)}
+.ob-open{margin-top:14px}
+.ob-g8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.ob-dh{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:20px 0 10px}.ob-dh small{margin-left:auto;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);font-size:12px}
+.ob-r{position:relative;display:flex;flex-direction:column;box-sizing:border-box;aspect-ratio:3/4.1;border:2px solid var(--tc);border-radius:4px;background:none;color:var(--fg);padding:10px 10px 12px;font:inherit;text-align:left;cursor:pointer;min-width:0;overflow:hidden}
+.ob-r>span:not(.ob-f){position:relative;z-index:1}
+.ob-f{position:absolute;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--tc) 24%,transparent);z-index:0}
+.ob-r.sel{box-shadow:inset 0 0 0 2px var(--tc)}
+.ob-e{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tc)}
+.ob-e i{width:7px;height:7px;transform:rotate(45deg);background:var(--tc);flex:none}
+.ob-r.tn3 .ob-e i,.ob-r.tn2 .ob-e i{background:none;border:2px solid var(--tc);box-sizing:border-box}
+.ob-n{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:600;line-height:1.25;margin-top:8px;flex:1 1 auto;min-height:0;overflow-wrap:anywhere;hyphens:auto}
+.ob-s{font-size:11px;color:var(--muted);margin-top:6px}
+.ob-pc{font-size:22px;font-weight:700;margin:2px 0 0}
+.ob-add{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;aspect-ratio:3/4.1;border:2px dashed var(--muted);border-radius:4px;background:none;color:var(--muted);font:700 10px var(--font);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;min-width:0}
+.ob-add b{font-size:22px;font-weight:400}
+.ob-det{border:2px solid var(--tc);border-radius:4px;padding:18px;margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.ob-det .eb{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tc)}
+.ob-det h3{margin:6px 0 10px;font-size:19px;line-height:1.25}
+.ob-det .meta{font-size:12px;color:var(--muted)}
+.ob-b{height:4px;background:color-mix(in srgb,var(--fg) 14%,transparent);position:relative;margin:12px 0 4px}.ob-b u{position:absolute;left:0;top:0;bottom:0;background:var(--tc)}
+.ob-sh{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}.ob-mini+.ob-sh,.ob-det p+.ob-sh,.ob-sh+.osvl+.ob-sh,.ob-det .meta+.ob-sh{margin-top:16px}
+.ob-mini{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;border:2px solid var(--tc);border-radius:4px;background:none;color:var(--fg);padding:8px 10px;margin-bottom:6px;font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.ob-mini span:last-child{margin-left:auto;font-weight:700}
+.ob-mini em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tc)}
+.ob-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--li);border-radius:4px;background:none;color:var(--li);font:700 12px var(--font);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ob-btn:hover{background:var(--hover)}.ob-btn.sq{width:40px;padding:0}.ob-btn.wd{width:100%;margin-top:12px}
+.ob-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ob-pn{display:flex;justify-content:center;align-items:center;gap:18px;margin:14px 0 4px}.ob-pn .pl{text-align:center;min-width:180px}.ob-pn .pl b{display:block;font-size:17px}.ob-pn .pl small{display:block;font-size:12px;color:var(--muted)}
+.ob-today{display:flex;justify-content:center;margin-top:8px}
+.seg.lvseg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;background:none;border:0;border-radius:0;margin-top:14px}
+.seg.lvseg button{min-height:40px;padding:0 6px;border:1px solid var(--li);border-radius:4px;background:none;color:var(--li);font:700 12px var(--font);letter-spacing:.08em;text-transform:uppercase;box-shadow:none}
+.seg.lvseg button:hover{background:var(--hover)}
+.seg.lvseg button[aria-pressed="true"]{background:var(--li);color:var(--paper);border-color:var(--li);border-bottom-color:var(--li)}
+@media (max-width:900px){.ob-g8{grid-template-columns:repeat(3,minmax(0,1fr))}.ob-det{grid-template-columns:1fr;gap:4px}.ob-r,.ob-add{aspect-ratio:3/4.6}.ob-sum.s4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ob-sum.s3{gap:6px}.ob-sum.s3 .ob-k{padding:8px 8px;gap:6px;flex-direction:column;align-items:flex-start}}
+@media (max-width:640px){.seg.lvseg{gap:5px}.seg.lvseg button{font-size:11px;letter-spacing:.04em;padding:0 2px}.ob-pn{gap:12px}.ob-pn .pl{min-width:140px}}
 </style>
 
 <script>
@@ -2329,7 +2377,7 @@ const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 // ---------- état ----------
 const mem={items:{},quotas:{},agenda:{},reviews:{},profile:{},wins:{},budget:{},revues:{},models:{},habits:{},hlog:{},excuses:{},traces:{},notes:{},fnotes:{},cds:{},inbox:{},roles:{},projets:{},contacts:{},timer:{},trips:{}};
 let items=[],byId=new Map(),kids=new Map();let hCache=null;
-const ui={cbSave:true,omSel:{},omOpen:{},rvLater:{},tab:'aujourdhui',level:'week',keys:{},sheet:null,draft:{},qaCat:'tache',newCat:'tache',status:'loading',readOnly:false,canSample:false,aiBusy:false,confirmDel:null};
+const ui={cbSave:true,omSel:{},omOpen:{},obCat:{},obAll:{},rvLater:{},tab:'aujourdhui',level:'week',keys:{},sheet:null,draft:{},qaCat:'tache',newCat:'tache',status:'loading',readOnly:false,canSample:false,aiBusy:false,confirmDel:null};
 LEVELS.forEach(l=>{ui.keys[l]=keyOf(l,new Date());});
 ui.tMode='day';ui.pkey=weekKey(new Date());ui.focus=false;try{ui.focus=localStorage.getItem('pdm-focus')==='1';}catch(e){}
 ui.bLevel='week';ui.bkeys={};ui.rLevel='day';ui.rkeys={};ui.bKind='depense';
@@ -4436,7 +4484,7 @@ function isPlaceholder(c,pl){return !c.done&&!c.deliv&&!measures(c).length&&!(ki
 function jnDefDate(pl){const y=Math.min(Math.max(new Date().getFullYear(),pl.pluri.from),pl.pluri.to);return y+'-12-31';}
 function pluriBounds(pl,y){if(y<pl.pluri.from||y-pl.pluri.from>4)return false;if(y>pl.pluri.to)save('items',pl.id,{pluri:{from:pl.pluri.from,to:y},due:y+'-12-31'},'update');return true;}
 function etapeChip(i){const par=i.parentId&&byId.get(i.parentId);if(!par||!par.pluri)return '';const sk=pluriKids(par),k=sk.findIndex(x=>x.id===i.id);return k<0?'':'<span class="chip">Étape '+(k+1)+'/'+sk.length+'</span>';}
-function lvSeg(lv){return '<div class="seg" style="grid-template-columns:repeat(6,1fr)" role="group" aria-label="Niveau">'+['pluri'].concat(LEVELS).map(l=>'<button data-act="lvl" data-l="'+l+'" aria-pressed="'+(l===lv)+'">'+(l==='pluri'?'Pluri.':LSHORT[l])+'</button>').join('')+'</div>';}
+function lvSeg(lv){return '<div class="seg lvseg" role="group" aria-label="Niveau">'+['pluri'].concat(LEVELS).map(l=>'<button data-act="lvl" data-l="'+l+'" aria-pressed="'+(l===lv)+'">'+(l==='pluri'?'Pluri.':LSHORT[l])+'</button>').join('')+'</div>';}
 function pluriCard(it){
   const sk=pluriKids(it),n=sk.length||1,p=Math.round(prog(it)*100),cy=new Date().getFullYear(),a=it.pluri.from,b=it.pluri.to;
   const k=cy>=a&&cy<=b?cy-a+1:0;
@@ -4594,16 +4642,84 @@ function schemaSection(){
   h+=scTree(D,L);
   return h+'</section>';
 }
+// ---------- section Objectifs : catégories, rectangles qui se remplissent, détail ----------
+const OB_RK={tn0:0,tn1:1,tn3:2,tn2:3};
+const OB_CL='<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><polyline points="9,2 4,7 9,12" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const OB_CR='<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><polyline points="5,2 10,7 5,12" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+function obKeepTabs(){const e=document.querySelector('.ob-tabs');ui._obSL=e?e.scrollLeft:null;}
+function obInfo(i){
+  if(i.level==='day'&&!i.pluri){
+    const td=dstr(new Date()),late=!i.done&&ISO.test(i.period)&&i.period<td,pc=i.done?100:Math.max(0,Math.min(99,avPc(i)||0));
+    return{p:pc,tn:i.done?'tn2':late?'tn0':'tn1',eb:i.done?'Fait':late?'En retard':pc>0?'En cours':'À faire'};
+  }
+  const n=omInfo(i);return{p:n.p,tn:n.tn,eb:n.eb};
+}
+function obNav(lv,key,cur){
+  return '<div class="ob-pn"><button type="button" class="ob-btn sq" data-act="prev" aria-label="Période précédente">'+OB_CL+'</button><div class="pl"><b>'+esc(plabel(lv,key))+'</b><small>'+LNAME[lv]+(cur?' · en cours':'')+'</small></div><button type="button" class="ob-btn sq" data-act="next" aria-label="Période suivante">'+OB_CR+'</button></div>'+(cur?'':'<div class="ob-today"><button type="button" class="ob-btn" data-act="today">Période en cours</button></div>');
+}
+function obCard(x,sel,k,lv){
+  const i=x.i,n=x.n;let m;
+  if(i.pluri)m=i.pluri.from+' → '+i.pluri.to;
+  else if(lv==='day')m=domainOf(i);
+  else{const kd=(kids.get(i.id)||[]).filter(c=>!c.dropped).length,sv=OSVL.indexOf(i.level)>=0?osvBy(i.id).length:0;m=(lv==='week'?plr(kd,'action'):kd+' sous-obj.')+(sv?' · '+sv+' relié'+(sv>1?'s':''):'');}
+  return '<button type="button" class="ob-r '+n.tn+(sel===i.id?' sel':'')+'" data-act="ob-sel" data-k="'+esc(k)+'" data-id="'+i.id+'" aria-pressed="'+(sel===i.id)+'" aria-label="'+esc(i.title+', '+n.eb+', '+n.p+' %')+'"><span class="ob-e"><i></i>'+esc(n.eb)+'</span><span class="ob-n">'+esc(i.title)+'</span><span class="ob-s">'+esc(m)+'</span><span class="ob-pc">'+n.p+' %</span><span class="ob-f" style="height:'+n.p+'%"></span></button>';
+}
+function obDetail(i){
+  const n=obInfo(i),isP=!!i.pluri,isD=i.level==='day'&&!isP,par=i.parentId&&byId.get(i.parentId),dm=domainOf(i);
+  const K=isP?pluriKids(i):(kids.get(i.id)||[]).filter(c=>!c.dropped);
+  let h='<div class="ob-det '+n.tn+'" aria-live="polite"><div>';
+  h+='<div class="eb">'+(isP?'Pluriannuel':esc(LNAME[i.level]))+' · '+esc(n.eb)+'</div><h3>'+esc(i.title)+'</h3>';
+  h+='<div class="meta">'+swatch(dm)+esc(dm)+' · '+(isP?i.pluri.from+' → '+i.pluri.to:esc(plabel(i.level,i.period)))+(par&&!isP?' · sert « '+esc(par.title)+' »':'')+'</div>';
+  h+='<div class="ob-b"><u style="width:'+n.p+'%"></u></div><div class="meta">'+n.p+' % d’avancement'+(isP&&i.goal?' · Résultat visé : '+esc(i.goal):'')+'</div>';
+  h+='<div class="ob-act"><button type="button" class="ob-btn" data-act="open" data-id="'+i.id+'">Fiche</button>';
+  if(isD)h+='<button type="button" class="ob-btn" data-act="toggle" data-id="'+i.id+'">'+(i.done?'Rouvrir':'Marquer faite')+'</button>';
+  else if(isP)h+='<button type="button" class="ob-btn" data-act="jal-new" data-id="'+i.id+'">+ Jalon</button>';
+  else h+='<button type="button" class="ob-btn" data-act="add-child" data-id="'+i.id+'">+ '+(i.level==='week'?'Action':'Décliner')+'</button>';
+  if(!isP&&OSVL.indexOf(i.level)>=0)h+='<button type="button" class="ob-btn" data-act="osvr-open" data-id="'+i.id+'" title="Relier un projet, un rôle ou un challenge">+ Relier</button>';
+  h+='</div></div><div>';
+  if(isD){
+    h+='<div class="ob-sh">Action</div><div class="panel">'+actRow(i)+'</div>';
+  }else{
+    h+='<div class="ob-sh">'+(isP?'Jalons':'Déclinaison')+' · '+K.length+'</div>';
+    h+=K.length?K.slice(0,8).map(c=>{const ci=obInfo(c);return '<button type="button" class="ob-mini '+ci.tn+'" data-act="open" data-id="'+c.id+'"><em>'+esc(isP?c.period:(LSHORT[c.level]||''))+'</em><span>'+esc(c.title)+'</span><span>'+ci.p+' %</span></button>';}).join('')+(K.length>8?'<p class="meta">+ '+(K.length-8)+' autre'+(K.length-8>1?'s':'')+' dans la fiche</p>':''):'<p class="meta">Rien en dessous pour l’instant.</p>';
+    if(!isP&&OSVL.indexOf(i.level)>=0){
+      const all=osvBy(i.id),S=all.filter(x=>x.k==='challenge'||ui.ctx==='tout'||ctxOfE(x.e)===ui.ctx);
+      h+='<div class="ob-sh">Ce qui le sert · '+S.length+'</div><div class="osvl">'+(S.length?S.map(osvSrow).join(''):'<p class="osvz">'+(all.length?'Rien dans cette zone ne sert cet objectif.':'Aucun projet, rôle ni challenge ne sert cet objectif.')+'</p>')+'</div>';
+    }
+  }
+  return h+'</div></div>';
+}
+function objBoard(list,lv,key){
+  const k=lv+':'+key,isD=lv==='day',noun=isD?'action':'objectif',doms=getDomains().concat(['Autre']),g={};
+  const all=list.map(i=>({i:i,n:obInfo(i)}));
+  all.forEach(x=>{const d=domainOf(x.i);(g[d]=g[d]||[]).push(x);});
+  Object.keys(g).forEach(d=>g[d].sort((a,b)=>OB_RK[a.n.tn]-OB_RK[b.n.tn]||ord(a.i,b.i)));
+  const order=doms.filter(d=>g[d]).concat(Object.keys(g).filter(d=>doms.indexOf(d)<0));
+  const ALL=!!ui.obAll[k]&&order.length>1,od=order.indexOf(ui.obCat[k])>=0?ui.obCat[k]:order[0];
+  const ids=ALL?all.map(x=>x.i.id):g[od].map(x=>x.i.id);
+  const sel=ids.indexOf(ui.omSel[k])>=0?ui.omSel[k]:(ALL?g[order[0]][0].i.id:g[od][0].i.id);
+  const cnt=tn=>all.filter(x=>x.n.tn===tn).length;
+  const CT=isD?[['tn0','En retard'],['tn1','À faire'],['tn2','Faites']]:[['tn0','En retard'],['tn1','En cours'],['tn2','Avancés'],['tn3','À décliner']];
+  let h='<div class="ob-sum s'+CT.length+'">'+CT.map(c=>'<div class="ob-k '+c[0]+'"><b>'+cnt(c[0])+'</b><span>'+c[1]+'</span></div>').join('')+'</div>';
+  let tabs='',body='';
+  const addT=lv==='pluri'?'<button type="button" class="ob-add" data-act="pluri-new"><b>+</b>Ajouter</button>':'<button type="button" class="ob-add" data-act="new" data-l="'+lv+'" data-p="'+esc(key)+'"><b>+</b>Ajouter</button>';
+  order.forEach(d=>{
+    const a=g[d],avg=Math.round(a.reduce((q,x)=>q+x.n.p,0)/a.length),on=!ALL&&d===od;
+    tabs+='<button type="button" class="ob-tt'+(on?' on':'')+'" data-act="ob-cat" data-k="'+esc(k)+'" data-d="'+esc(d)+'" aria-pressed="'+on+'">'+swatch(d)+'<span><b>'+esc(d)+'</b><small>'+plr(a.length,noun)+' · '+avg+' %</small></span></button>';
+    if(ALL||d===od)body+='<div class="ob-open">'+(ALL?'<div class="ob-dh">'+swatch(d)+esc(d)+'<small>'+plr(a.length,noun)+' · '+avg+' % en moyenne</small></div>':'')+'<div class="ob-g8">'+a.map(x=>obCard(x,sel,k,lv)).join('')+addT+'</div>'+(a.some(x=>x.i.id===sel)?obDetail(byId.get(sel)):'')+'</div>';
+  });
+  h+='<div class="ob-tabs">'+tabs+(order.length>1?'<button type="button" class="ob-tt ob-tout'+(ALL?' on':'')+'" data-act="ob-all" data-k="'+esc(k)+'" aria-pressed="'+ALL+'"><span><b>Tout</b><small>'+(ALL?'Replier':'Déplier')+'</small></span></button>':'')+'</div>'+body;
+  return h;
+}
 function viewPluri(t){
   const list=items.filter(i=>i.pluri&&!i.dropped).sort(ord);
   let h=lvSeg('pluri');
+  const y0=list.length?Math.min.apply(null,list.map(i=>i.pluri.from)):t.getFullYear(),y1=list.length?Math.max.apply(null,list.map(i=>i.pluri.to)):t.getFullYear();
+  h+='<div class="ob-pn"><div class="pl"><b>'+y0+' → '+y1+'</b><small>Sur plusieurs années</small></div></div>';
   h+='<section class="sec" style="margin-top:14px">';
-  if(!list.length)h+='<div class="panel empty"><p>Un objectif qui dépasse l’année, sur 2 à 5 ans : tu poses le résultat final puis des jalons datés, autant que nécessaire. Chaque jalon se décline ensuite en trimestres, mois, semaines et actions.</p></div>';
-  else{
-    const gr={};list.forEach(i=>{const d=getDomains().includes(i.domain)?i.domain:'Autre';(gr[d]=gr[d]||[]).push(i);});
-    getDomains().concat(['Autre']).forEach(d=>{if(gr[d])h+='<div class="dom">'+swatch(d)+esc(d)+'</div><div class="gcards">'+gr[d].map(pluriCard).join('')+'</div>';});
-  }
-  h+='<button class="btn primary wide" data-act="pluri-new">+ Ajouter un objectif pluriannuel</button></section>';
+  if(!list.length)h+='<div class="panel empty"><p>Un objectif qui dépasse l’année, sur 2 à 5 ans : tu poses le résultat final puis des jalons datés, autant que nécessaire. Chaque jalon se décline ensuite en trimestres, mois, semaines et actions.</p></div><button type="button" class="ob-btn wd" data-act="pluri-new">+ Ajouter un objectif pluriannuel</button>';
+  else h+=objBoard(list,'pluri','pluri');
+  h+='</section>';
   return schemaSection()+objFold('Objectifs',String(list.length),h)+rpPanel()+planCheck();
 }
 const PP_INF=/^[a-z']*?(?:er|ir|re)\b/;
@@ -4938,18 +5054,12 @@ function viewGoals(t){
   const list=items.filter(i=>i.level===lv&&i.period===key&&!i.dropped&&!i.pluri&&ctxOK(i)).sort(lv==='day'?((a,b)=>((a.done?1:0)-(b.done?1:0))||ord(a,b)):ord);
   const dropped=items.filter(i=>i.level===lv&&i.period===key&&i.dropped&&!i.pluri);
   const cur=keyOf(lv,t)===key;
-  let h=lvSeg(lv);
-  h+='<div class="pnav"><button data-act="prev" aria-label="Période précédente">‹</button><div class="pl"><b>'+esc(plabel(lv,key))+'</b><small>'+LNAME[lv]+(cur?' · en cours':'')+'</small></div><button data-act="next" aria-label="Période suivante">›</button></div>';
-  if(!cur)h+='<button class="link" data-act="today">Revenir à la période en cours</button>';
+  let h=lvSeg(lv)+obNav(lv,key,cur);
   h+='<section class="sec" style="margin-top:14px">';
   if(!list.length){
-    h+='<div class="panel empty"><p>'+(lv==='year'?'Pose ici ce que tu veux avoir accompli en '+esc(key)+'. Tu le déclineras ensuite en trimestres, mois, semaines et jours, et l’avancement remontera tout seul.':lv==='day'?'Aucune action ce jour-là.':'Aucun objectif pour cette période. Ajoute-en un, ou ouvre un objectif du niveau au-dessus et décline-le.')+'</p></div>';
-  }else if(lv==='day'){
-    h+='<div class="panel">'+list.map(actRow).join('')+'</div>';
-  }else{
-    h+=objMosaic(list,lv,key);
-  }
-  h+='<button class="btn primary wide" data-act="new" data-l="'+lv+'" data-p="'+key+'">+ Ajouter '+(lv==='day'?'une action':'un objectif')+'</button>'+(lv==='day'?'<button type="button" class="planbtn" data-act="plan-open">Planifier plusieurs tâches d’un coup</button>':'')+'</section>';
+    h+='<div class="panel empty"><p>'+(lv==='year'?'Pose ici ce que tu veux avoir accompli en '+esc(key)+'. Tu le déclineras ensuite en trimestres, mois, semaines et jours, et l’avancement remontera tout seul.':lv==='day'?'Aucune action ce jour-là.':'Aucun objectif pour cette période. Ajoute-en un, ou ouvre un objectif du niveau au-dessus et décline-le.')+'</p></div><button type="button" class="ob-btn wd" data-act="new" data-l="'+lv+'" data-p="'+key+'">+ Ajouter '+(lv==='day'?'une action':'un objectif')+'</button>';
+  }else h+=objBoard(list,lv,key);
+  h+=(lv==='day'?'<button type="button" class="planbtn" data-act="plan-open">Planifier plusieurs tâches d’un coup</button>':'')+'</section>';
   if(dropped.length){
     h+='<section class="sec"><div class="sec-h"><h2>Abandonnés</h2></div><div class="panel">'+dropped.map(i=>'<button class="grow" data-act="open" data-id="'+i.id+'"><span class="gt"><s>'+esc(i.title)+'</s></span><span class="chain">'+(i.dropReason?esc(i.dropReason)+' · ':'')+'Toucher pour reprendre</span></button>').join('')+'</div></section>';
   }
@@ -7266,6 +7376,7 @@ function render(){
   document.body.classList.toggle('wide-on',wideOn());{const wb=document.getElementById('wide-btn');if(wb)wb.setAttribute('aria-pressed',String(wideOn()));}
   restoreFocus(fs);
   try{scmFit();}catch(e){}
+  try{if(ui._obSL!=null){const e=document.querySelector('.ob-tabs');if(e)e.scrollLeft=ui._obSL;ui._obSL=null;}}catch(e){}
   anApply();if(ui.reveal){const rv0=ui.reveal;ui.reveal=null;setTimeout(()=>anReveal(rv0),0);}
   if(ui._pgTop){ui._pgTop=0;window.scrollTo(0,0);}
   document.documentElement.classList.toggle('fx-off',profile().fx==='off');
@@ -7280,7 +7391,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='173';
+const APP_VER='174';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -7456,6 +7567,9 @@ const handlers={
   'sc-sel':b=>{ui.scSel=ui.scSel===b.dataset.id?null:b.dataset.id;ui.reveal=ui.scSel?'.scm-bar':null;render();},
   'om-sel':b=>{ui.omSel[b.dataset.k]=b.dataset.id;ui.reveal='.omd2';render();},
   'om-more':b=>{const k=b.dataset.k;ui.omOpen[k]=!ui.omOpen[k];render();},
+  'ob-sel':b=>{obKeepTabs();ui.omSel[b.dataset.k]=b.dataset.id;ui.reveal='.ob-det';render();},
+  'ob-cat':b=>{obKeepTabs();ui.obCat[b.dataset.k]=b.dataset.d;ui.obAll[b.dataset.k]=false;render();},
+  'ob-all':b=>{obKeepTabs();ui.obAll[b.dataset.k]=!ui.obAll[b.dataset.k];render();},
   'pjm-sel':b=>{ui.pjMo=ui.pjMo||{};ui.pjMo[b.dataset.k]=b.dataset.id;ui.reveal='.pjmd';render();},
   'pf-sel':b=>{ui.pfSel=ui.pfSel===b.dataset.id?null:b.dataset.id;render();},
   'pf-dec':b=>{save('projets',b.dataset.id,{dec:b.dataset.v||null},'update');},
