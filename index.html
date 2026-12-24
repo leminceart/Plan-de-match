@@ -1990,7 +1990,7 @@ a.abt{display:inline-flex;align-items:center}
 .dqt .dqn{font-size:clamp(11px,1.6vw,19px);font-weight:700;line-height:1.15;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dqt .dqg{width:100%;height:4px;background:color-mix(in srgb,var(--fg) 14%,transparent);position:relative;margin-top:2px}.dqt .dqg u{position:absolute;left:0;top:0;bottom:0;background:var(--tc)}
 .dqt .dqs{font-size:clamp(9px,1vw,12px);color:var(--muted);line-height:1.2}
-.dqt .dqv{margin-top:3px;display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:0 10px;border:1px solid var(--li);border-radius:4px;color:var(--li);font:700 clamp(8px,.85vw,11px) var(--font);letter-spacing:.08em;text-transform:uppercase}
+.dqt .dqv{margin-top:3px;display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:0 10px;border:1px solid var(--pjb);border-radius:4px;color:var(--pjb);font:700 clamp(8px,.85vw,11px) var(--font);letter-spacing:.08em;text-transform:uppercase}
 @media (max-width:640px){.dqt .dqi{display:none}.dqt .dqm{display:none}.dqt .dqc{left:24%;right:24%;top:20%;bottom:18%;gap:2px}.dqt .dqn{font-size:12px}.dqt .dqk{font-size:8px;letter-spacing:.08em}.dqt .dqv{min-height:24px;padding:0 8px;font-size:9px}.dqt .dqs{font-size:11px;font-weight:700;color:var(--fg)}}
 .dqt.q-pj{--tc:var(--pjb)}.dqt.q-ms{--tc:var(--ms)}.dqt.q-ch{--tc:var(--chb)}
 .dqh{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:22px 0 6px}.dqh small{margin-left:auto;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);font-size:12px}
@@ -2041,6 +2041,63 @@ body.dual #sheet .sheet[data-slot="1"]{left:50%;right:0;margin-right:auto;margin
 #sheet .sheet .seg button[aria-pressed="true"],#sheet .sheet .seg button.on{background:transparent;color:var(--pjb);border:2px solid var(--pjb)}
 #sheet .sheet a,#sheet .sheet .link{color:var(--pjb)}
 #sheet .sheet [style*="--warn-l"],#sheet .sheet .warnl{background:transparent!important;border:1px solid var(--chb)}
+/* barre flottante : fond opaque (celui de la page) pour ne rien laisser transparaître derrière */
+.dqbar.rps-bar,.scm-bar.rps-bar,.scm-bar{background:var(--bg);margin:0}
+.dqbar.rps-bar{border-color:var(--tc)}
+/* ===== alertes : charte (pas de blanc, pas de rouge ; ambre pour l'alerte, bleu foncé pour l'info) ===== */
+.alb{--tn:var(--chb);background:transparent;border:2px solid var(--tn)}
+.alb.i{--tn:var(--pjb)}.alb.o{--tn:var(--ok)}
+.alb .at,.alb.w .at,.alb.i .at,.alb.o .at{background:transparent;color:var(--tn);border:2px solid var(--tn)}
+.alb .ak,.alb.w .ak,.alb.i .ak,.alb.o .ak{color:var(--tn)}
+.alb .abt,.alb .aab button{background:transparent;color:var(--pjb);border:1px solid var(--pjb);border-radius:4px}
+.alb .abt.f{border-width:2px}
+/* la zone d'alerte : l'alerte au milieu de la bande */
+.pjz .rpg{justify-items:center}
+.pjz .pjzp{width:min(100%,760px)}
+.pjz .alb{margin:0 auto}
+.pjz .sec-h2{justify-content:center;text-align:center;gap:14px;flex-wrap:wrap}
+
+/* ===== v181 : objectifs à instruire, détail, conversion ===== */
+.scm-ins{--tc:var(--chb)}
+.scm-c.scm-ins:not(.scm-u),.scm-tc.scm-ins:not(.scm-u){border-style:dashed}
+.scm-c.scm-ins.scm-u,.scm-tc.scm-ins.scm-u{border-bottom:2px dashed var(--chb)}
+.scm-bi{position:absolute;left:11px;bottom:8px;border:1px solid var(--pjb);color:var(--pjb);border-radius:4px;font:700 11px var(--font);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;background:transparent;cursor:pointer}
+.scm-c.scm-u .scm-bi{left:4px}
+.scm-tc .scm-bi{position:static;display:inline-block;margin-top:8px}
+.scm-ch{position:absolute;right:4px;bottom:2px;width:28px;height:24px;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;border-radius:4px}
+.scm-ch:hover{color:var(--pjb)}
+.scm-tc .scm-ch{bottom:6px}
+.scm-ib{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 4px;padding:10px 14px;border:2px solid var(--chb);border-radius:4px;background:transparent}
+.scm-ib span{font-size:14px}.scm-ib b{color:var(--chb)}
+.scm-il{list-style:none;margin:0 0 8px;padding:0;border:1px dashed var(--chb);border-radius:4px}
+.scm-il li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-top:1px solid var(--line)}.scm-il li:first-child{border-top:0}
+.scm-il small{display:block;color:var(--muted);font-size:12px}
+.scm-bar.open,.dqbar.open{max-height:min(72vh,620px);overflow:auto}
+.scm-bar .btn svg,.dqbar .btn svg{vertical-align:-1px;margin-left:4px}
+.scm-bar .btn[aria-expanded="true"] svg,.dqbar .btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.scm-det,.scm-det ul{list-style:none;margin:0;padding:0}
+.scm-det{flex:1 1 100%;border-top:1px solid var(--line);padding-top:10px;font-size:13px}
+.scm-det ul{margin-left:12px;padding-left:12px;border-left:1px solid color-mix(in srgb,var(--fg) 25%,transparent)}
+.scm-det li{margin:6px 0}.scm-det b{font-size:13.5px}.scm-det small{color:var(--muted);margin-left:8px}
+.det-a>span:before,.det-t:before{content:"";display:inline-block;width:6px;height:6px;background:var(--pjb);transform:rotate(45deg);margin-right:8px;vertical-align:1px}
+.det-t:before{background:transparent;border:1px solid var(--pjb)}.det-t.ok:before{background:var(--pjb)}
+.det-a.ok>span,.det-t.ok{text-decoration:line-through;color:var(--muted)}
+.det-n{color:var(--muted);font-style:italic}
+.cv-h{font:700 20px var(--font);margin:6px 0 2px}.cv-sub{margin:0 0 4px;color:var(--muted);font-size:14px}
+.cvl{border:1px solid color-mix(in srgb,var(--fg) 35%,transparent);border-radius:4px;margin-top:12px;max-height:260px;overflow:auto}
+.cvl .grp{padding:8px 14px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line)}.cvl .grp:first-child{border-top:0}
+.cvr[aria-checked="true"]{outline:2px solid var(--pjb);outline-offset:-2px}
+.cvr[aria-checked="true"] .osvk{background:var(--pjb);border-color:var(--pjb);transform:rotate(45deg) scale(.7)}
+.cvr .osvk{border-radius:2px}
+.cvg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cv-all{list-style:none;margin:0;padding:0;border:1px solid color-mix(in srgb,var(--fg) 35%,transparent);border-radius:4px;max-height:240px;overflow:auto}.cv-all li{padding:8px 12px;border-top:1px solid var(--line)}.cv-all li:first-child{border-top:0}.cv-all small{display:block;color:var(--muted)}
+.cv-btns{margin-top:16px}
+.scm-ib .btn,.scm-il .btn{color:var(--pjb);border-color:var(--pjb);background:transparent}
+.scm-ins .scm-n{-webkit-line-clamp:2}
+.scm-c .scm-bi{bottom:7px}
+.scm-bi{font-size:10px;letter-spacing:.05em;padding:3px 6px}
+.scm-c .scm-ch{right:2px}
+.cvg>div{min-width:0}.cvg .in{min-width:0;width:100%;box-sizing:border-box}
 </style>
 
 <script>
@@ -3035,6 +3092,56 @@ function sheetOsv(){
   h+='<div class="btns" style="margin-top:14px"><button type="button" class="btn primary" data-act="osv-back">Terminé · '+n+' objectif'+(n>1?'s':'')+'</button></div></div>';
   return h;
 }
+function convHasEx(kind){
+  if(kind==='act')return projList().some(p=>pjAct(p).length);
+  if(kind==='ch')return chAll().length>0||hAll().some(h=>!h.ch);
+  if(kind==='ms')return projList().some(isMs);
+  return roleList().length>0;
+}
+function convInit(o,all){
+  const rg=range(o.level,o.period),prj=projList().filter(p=>!isMs(p)&&p.statut!=='cloture'),ed=prj.find(p=>/école du projet/i.test(p.title))||prj[0],today=dstr(new Date()),e=rg[1]<today?today:rg[1];
+  return{type:'conv',oid:o.id,all:!!all,kind:'act',mode:(all||!convHasEx('act'))?'new':'ex',f:{pid:ed?ed.id:'',name:o.title,s:today,e:e,task:'',hk:'ch',hn:o.title,hs:today,he:e,reward:'',ctx:(ui.ctx!=='tout'?ui.ctx:ctxOf(o))||'freelance',ttl:o.title,an:o.title,ae:e,xe:e,pk:''}};
+}
+function sheetConv(){
+  const s=ui.sheet,o=byId.get(s.oid);
+  if(!o)return head('Objectif','Objectif')+'<p class="hint">Cet objectif n’existe plus.</p></div>';
+  const f=s.f,tg=convTarget(o),pa=byId.get(tg.tid);
+  const seg=(act,opts,cur,cols)=>'<div class="seg cvs" style="grid-template-columns:repeat('+cols+',1fr);margin-top:0" role="group">'+opts.map(x=>'<button type="button" data-act="'+act+'" data-v="'+x[0]+'" aria-pressed="'+(x[0]===cur)+'">'+x[1]+'</button>').join('')+'</div>';
+  const inp=(k,lab,type,ph)=>'<label class="lab">'+lab+'</label><input class="in" type="'+(type||'text')+'" data-hf="'+k+'" value="'+esc(f[k]||'')+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'>';
+  const row=(v,t,sm)=>'<button type="button" class="osvc cvr" role="radio" aria-checked="'+(f.pk===v)+'" data-act="conv-pick" data-v="'+esc(v)+'"><i class="osvk"></i><span class="osvt"><b>'+esc(t)+'</b><small>'+sm+'</small></span></button>';
+  const prj=projList().filter(p=>!isMs(p)&&p.statut!=='cloture');
+  const pjSel='<label class="lab">Projet</label><select class="in" data-hf="pid">'+prj.map(p=>'<option value="'+p.id+'"'+(p.id===f.pid?' selected':'')+'>'+esc(p.title)+'</option>').join('')+'</select>';
+  const ctxSel='<label class="lab">Zone d’action</label><select class="in" data-hf="ctx">'+Object.keys(CTX).map(k=>'<option value="'+k+'"'+(k===f.ctx?' selected':'')+'>'+esc(CTX[k])+'</option>').join('')+'</select>';
+  let h=head(LNAME[o.level]+' · '+plabel(o.level,o.period),'Convertir un objectif en action');
+  h+='<h3 class="cv-h">Convertir un objectif en action</h3><p class="cv-sub">'+esc(o.title)+'</p>';
+  if(s.all){
+    const L=objLeaves(o.id).filter(l=>l.id!==o.id&&!oDirect(l.id));
+    h+='<p class="hint">Chaque objectif du bas de cette branche qui n’a pas d’activité datée devient une activité du projet choisi, avec la fin de sa période comme échéance. Ces objectifs sont archivés (tu peux les restaurer) et l’activité sert l’objectif au-dessus.</p>';
+    h+=pjSel+'<label class="lab">'+L.length+' objectif'+(L.length>1?'s':'')+' converti'+(L.length>1?'s':'')+'</label><ul class="cv-all">'+L.map(l=>'<li><b>'+esc(l.title)+'</b><small>échéance '+esc(fmtDate(range(l.level,l.period)[1]))+'</small></li>').join('')+'</ul>';
+  }else{
+    h+='<label class="lab">Le lier à</label>'+seg('conv-kind',[['act','Une activité'],['ch','Un challenge ou une habitude'],['ms','Une mission'],['fn','Une fonction']],s.kind,2);
+    h+='<div style="margin-top:10px"></div>'+seg('conv-mode',[['ex',s.kind==='ch'?'Existant':'Existante'],['new',s.kind==='ch'?'Nouveau':'Nouvelle']],s.mode,2);
+    if(s.mode==='ex'){
+      let lst='';
+      if(s.kind==='act'){projList().forEach(p=>{const A=pjAct(p);if(!A.length)return;lst+='<div class="grp">'+esc(p.title)+'</div>'+A.map(a=>row(p.id+'|'+a.id,a.t,(a.e?'échéance '+esc(fmtDate(a.e)):'sans échéance'))).join('');});}
+      else if(s.kind==='ch'){chAll().forEach(c=>{lst+=row(c.id,c.name,'Challenge');});hAll().filter(x=>!x.ch).forEach(c=>{lst+=row(c.id,c.name,'Habitude');});}
+      else if(s.kind==='ms'){projList().filter(isMs).forEach(m=>{const n=pjAct(m).filter(a=>a.e).length;lst+=row(m.id,m.title,n?n+' activité'+(n>1?'s':'')+' datée'+(n>1?'s':''):'aucune activité datée');});}
+      else{roleList().forEach(r=>{lst+=row(r.id,r.title,'Fonction · '+esc(CTX[ctxOfE(r)]||''));});}
+      h+=lst?'<div class="cvl" role="radiogroup">'+lst+'</div>':'<p class="hint">Rien d’existant ici : passe à « Nouvelle ».</p>';
+      let need=false;
+      if(s.kind==='act'&&f.pk){const a=pjAct(mem.projets[f.pk.split('|')[0]]||{}).find(x=>x.id===f.pk.split('|')[1]);need=a&&!a.e;if(need)h+='<p class="hint">Cette activité n’a pas d’échéance : sans échéance, elle ne suffit pas pour instruire l’objectif.</p>'+inp('xe','Échéance de l’activité','date');}
+      if(s.kind==='ms'&&f.pk&&mem.projets[f.pk]&&!pjAct(mem.projets[f.pk]).some(a=>a.e))h+='<p class="hint">Cette mission n’a pas d’activité datée. Ajoute-en une :</p>'+inp('an','Activité')+inp('ae','Échéance','date');
+    }else{
+      if(s.kind==='act')h+=pjSel+inp('name','Nom de l’activité')+'<div class="cvg"><div>'+inp('s','Début','date')+'</div><div>'+inp('e','Échéance (obligatoire)','date')+'</div></div>'+inp('task','Première tâche (facultatif)');
+      else if(s.kind==='ch')h+='<label class="lab">Type</label>'+seg('conv-hk',[['ch','Challenge (durée fixée)'],['hab','Habitude (récurrente)']],f.hk,2)+inp('hn','Nom')+'<div class="cvg"><div>'+inp('hs','Début','date')+'</div>'+(f.hk==='ch'?'<div>'+inp('he','Fin','date')+'</div>':'')+'</div>'+(f.hk==='ch'?inp('reward','Récompense (facultatif)'):'');
+      else if(s.kind==='ms')h+=inp('ttl','Nom de la mission')+ctxSel+inp('an','Première activité')+inp('ae','Échéance de cette activité','date');
+      else h+=inp('ttl','Nom de la fonction')+ctxSel;
+    }
+    h+='<p class="hint" style="margin-top:12px">'+(tg.arch?'L’objectif est archivé (tu peux le restaurer) et ce que tu lies sert l’objectif au-dessus : « '+esc(pa?pa.title:'')+' ».':'Ce que tu lies sert cet objectif.')+'</p>';
+  }
+  h+='<div class="btns cv-btns"><button type="button" class="btn primary" data-act="conv-go">'+(s.all?'Tout convertir':'Convertir en action')+'</button><button type="button" class="btn" data-act="close">Annuler</button></div></div>';
+  return h;
+}
 function sheetOsvR(){
   const s=ui.sheet,o=byId.get(s.id);
   if(!o)return head('Relier','Relier')+'<p class="hint">Cet objectif n’existe plus.</p></div>';
@@ -3057,11 +3164,12 @@ function rpSelBar(k,id){
   if(!rpSelOn(k,id))return '';
   const b=(a,t,x)=>'<button type="button" class="btn" data-act="'+a+'" data-id="'+id+'"'+(x||'')+'>'+t+'</button>';
   let h='';
-  if(k==='projet'||k==='mission')h=b('pj-page','Fiche',' data-v="fiche"')+b('pj-page','Plan',' data-v="plan"')+b('osv-open','Objectifs servis',' data-k="projet"');
+  const opn=ui.rpOpen===k+':'+id;
+  if(k==='projet'||k==='mission')h=b('pj-page','Fiche',' data-v="fiche"')+b('pj-page','Plan',' data-v="plan"')+b('osv-open','Objectifs servis',' data-k="projet"')+b('rp-tog','Détail '+scChev,' data-k="'+k+'" aria-expanded="'+opn+'"');
   else if(k==='role')h=b('rp-open','Fiche',' data-k="role"')+b('osv-open','Objectifs servis',' data-k="role"');
   else h=b('chopen','Fiche')+b('osv-open','Objectifs servis',' data-k="challenge"');
   const e=k==='challenge'?(mem.habits[id]&&Object.assign({title:mem.habits[id].name},mem.habits[id])):mem.projets[id],q=k==='challenge'?'q-ch':k==='mission'?'q-ms':k==='projet'?'q-pj':'';
-  if(q)return '<div class="dqbar rps-bar '+q+'" role="region" aria-label="Actions"><b>'+esc(e?e.title:'')+'</b>'+h+b('rp-sel','Fermer',' data-k="'+k+'"')+'</div>';
+  if(q)return '<div class="dqbar rps-bar '+q+(opn?' open':'')+'" role="region" aria-label="Actions"><b>'+esc(e?e.title:'')+'</b>'+h+b('rp-sel','Fermer',' data-k="'+k+'"')+(opn&&e&&k!=='challenge'?'<ul class="scm-det">'+scDetProj(Object.assign({id:id},e),'')+'</ul>':'')+'</div>';
   return '<div class="scm-bar rps-bar" role="region" aria-label="Actions"><div class="btns">'+h+b('rp-sel','Fermer',' data-k="'+k+'"')+'</div></div>';
 }
 function osvSrow(x){
@@ -4630,6 +4738,46 @@ function pluriCard(it){
    +'<span class="chain">'+(it.goal?'Résultat visé : '+esc(it.goal):esc(it.domain||''))+'</span></button>';
 }
 // ---------- vue d’ensemble : qui sert quoi (schéma en silos) ----------
+// ---------- objectifs à instruire : au moins une activité datée (ou fonction, challenge, habitude) ----------
+const actDated=(p,oid)=>pjAct(p).filter(a=>a.e&&(!a.gid||a.gid===oid));
+function oDirect(oid){
+  return osvBy(oid).some(x=>x.k==='role'||x.k==='challenge'||(x.k==='projet'&&actDated(x.e,oid).length>0))||hAll().some(h=>!h.ch&&(h.serves||[]).indexOf(oid)>=0);
+}
+function convTarget(o){
+  const pa=o.parentId&&byId.get(o.parentId);
+  if(pa&&!pa.dropped&&!pa.pluri&&OSVL.indexOf(pa.level)>=0)return{tid:pa.id,arch:true};
+  return{tid:o.id,arch:false};
+}
+function objKids(id){return items.filter(i=>i.parentId===id&&!i.dropped&&!i.pluri&&OSVL.indexOf(i.level)>=0).sort(ord);}
+function objLeaves(id){const k=objKids(id);return k.length?k.reduce((a,x)=>a.concat(objLeaves(x.id)),[]):[byId.get(id)];}
+function scDetProj(p,oid){
+  const acts=pjAct(p).filter(a=>!oid||!a.gid||a.gid===oid).slice().sort((a,b)=>String(a.e||'9').localeCompare(String(b.e||'9')));
+  let h='<li class="det-e"><b>'+esc(p.title)+'</b><small>'+(isMs(p)?'Mission':'Projet')+'</small><ul>';
+  if(!acts.length)h+='<li class="det-n">Aucune activité</li>';
+  acts.forEach(a=>{
+    const T=items.filter(i=>i.level==='day'&&!i.dropped&&i.pid===p.id&&i.aid===a.id).sort(ord);
+    h+='<li class="det-a'+(a.st==='fait'?' ok':'')+'"><span>'+esc(a.t)+'</span><small>'+(a.e?'échéance '+esc(fmtDate(a.e)):'sans échéance')+'</small>';
+    if(T.length)h+='<ul>'+T.map(t=>'<li class="det-t'+(t.done?' ok':'')+'">'+esc(t.title)+'</li>').join('')+'</ul>';
+    h+='</li>';
+  });
+  return h+'</ul></li>';
+}
+function scDetCh(h){const c=chCalc(h,dstr(new Date()));return '<li class="det-e"><b>'+esc(h.name)+'</b><small>Challenge · '+esc(fmtDate(c.st))+' → '+esc(fmtDate(c.end))+' · '+esc(chChip(c))+'</small></li>';}
+function scDetObj(n){
+  const i=n.i||n,lv=i.pluri?'Pluriannuel':LNAME[i.level]+' '+plabel(i.level,i.period);
+  let h='<li class="det-o"><b>'+esc(i.title)+'</b><small>'+esc(lv)+'</small><ul>',any=false;
+  osvBy(i.id).forEach(x=>{any=true;if(x.k==='projet')h+=scDetProj(x.e,i.id);else if(x.k==='role')h+='<li class="det-e"><b>'+esc(x.e.title)+'</b><small>Fonction</small></li>';else h+=scDetCh(x.e);});
+  hAll().filter(x=>!x.ch&&(x.serves||[]).indexOf(i.id)>=0).forEach(x=>{any=true;h+='<li class="det-e"><b>'+esc(x.name)+'</b><small>Habitude</small></li>';});
+  objKids(i.id).forEach(k=>{any=true;h+=scDetObj(k);});
+  if(!any)h+='<li class="det-n">Rien n’est encore fixé pour atteindre cet objectif.</li>';
+  return h+'</ul></li>';
+}
+function scDetail(n){
+  if(n.kind==='o')return '<ul class="scm-det">'+scDetObj(n)+'</ul>';
+  if(n.ch)return '<ul class="scm-det">'+scDetCh(n.e)+'</ul>';
+  return '<ul class="scm-det">'+scDetProj(n.e,'')+'</ul>';
+}
+const scChev='<svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><polyline points="2,5 7,10 12,5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
 function scBuild(){
   const t=new Date(),per={year:keyOf('year',t),quarter:keyOf('quarter',t),month:keyOf('month',t)},LI={year:1,quarter:2,month:3};
   const inSc=i=>i.level==='year'?(+i.period>=+per.year):per[i.level]===i.period;
@@ -4662,8 +4810,12 @@ function scBuild(){
     n.par=S[0];S[0].kids.push(n);
     S.slice(1).forEach(o=>extra.push({c:n,p:o}));
   });
+  // état « à instruire »
+  const insCalc=n=>{if(n.kind!=='o')return true;if(n.ins!==undefined)return n.ins;if(n.i.pluri||n.row<1){n.ins=true;return true;}const ko=n.kids.filter(x=>x.kind==='o');ko.forEach(insCalc);n.ins=oDirect(n.id)||ko.some(x=>x.ins);return n.ins;};
+  N.forEach(n=>{if(n.kind==='o')insCalc(n);});
+  const insList=[];N.forEach(n=>{if(n.kind==='o'&&n.ins===false&&!n.kids.some(x=>x.kind==='o'))insList.push(n);});
   // trous : objectifs sans rien en dessous
-  N.forEach(n=>{if(n.kind==='o'&&n.row>=1&&n.row<=2&&!n.kids.length&&!(n.i.level==='year'&&+n.i.period>+per.year)){const g={id:'g-'+n.id,kind:'g',row:n.row+1,par:n,kids:[],title:'À décliner ici'};n.kids.push(g);}});
+  N.forEach(n=>{if(n.kind==='o'&&n.ins!==false&&n.row>=1&&n.row<=2&&!n.kids.length&&!(n.i.level==='year'&&+n.i.period>+per.year)){const g={id:'g-'+n.id,kind:'g',row:n.row+1,par:n,kids:[],title:'À décliner ici'};n.kids.push(g);}});
   // tri des enfants : objectifs, trous, projets
   N.forEach(n=>{const r=k=>k.kind==='o'?0:k.kind==='g'?1:2;n.kids.sort((a,b)=>r(a)-r(b)||(a.kind==='o'&&b.kind==='o'&&a.i.level==='year'&&b.i.level==='year'?(+a.i.period-+b.i.period):0));});
   const silos=[];
@@ -4677,7 +4829,7 @@ function scBuild(){
   N.forEach(n=>{if(n.par&&n.kind!=='g'){if(!contrib.has(n.par.id))contrib.set(n.par.id,[]);contrib.get(n.par.id).push({c:n,p:n.par});}});
   extra.forEach(x=>{if(!contrib.has(x.p.id))contrib.set(x.p.id,[]);contrib.get(x.p.id).push({c:x.c,p:x.p,extra:true});});
   contrib.forEach(L=>{const k=L.length,b=Math.floor(100/k);L.forEach((l,ix)=>{l.w=b+(ix===0?100-b*k:0);links.push(l);});});
-  return{per:per,yrs:yrs,N:N,silos:silos,links:links,orph:orph,empty:!cand.length&&!pls.length&&!P.length&&!chAll().length};
+  return{per:per,yrs:yrs,N:N,ins:insList,silos:silos,links:links,orph:orph,empty:!cand.length&&!pls.length&&!P.length&&!chAll().length};
 }
 function scLineage(D,sel){
   const L=new Set();if(!sel||!D.N.get(sel))return null;
@@ -4689,18 +4841,21 @@ function scCard(n,x,y,w,h,L){
   const dim=L&&!L.has(n.id)?' scm-dim':'',sel=ui.scSel===n.id?' sel':'';
   if(n.kind==='g'){return '<div class="scm-c scm-g'+(n.row>=2?' scm-u':'')+dim+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><div class="scm-k"><span>Aucun objectif</span></div><div class="scm-n">À décliner ici</div><button type="button" class="scm-btn" data-act="add-child" data-id="'+n.par.id+'">+ Décliner</button></div>';}
   const tag=n.kind==='o'&&n.i.level==='year'&&!n.i.pluri?esc(n.i.period)+' · '+esc(n.eb):esc(n.eb),pct=n.pct;
-  if(n.kind==='o')return '<button type="button" class="scm-c '+n.tn+(n.row>=2?' scm-u':'')+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', '+pct+' %" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-f'+(pct>=100?' f100':'')+'" style="height:'+Math.max(0,Math.min(100,pct))+'%"></span><span class="scm-k"><span>'+tag+'</span><span>'+pct+' %</span></span><span class="scm-n">'+esc(n.title)+'</span><span class="scm-b"><u style="width:'+Math.max(0,Math.min(100,pct))+'%"></u></span></button>';
-  return '<button type="button" class="scm-c scm-pr '+(n.ms?'scm-ms':n.ch?'scm-ch':'scm-pj')+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', '+esc(n.sub)+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-f'+(pct>=100?' f100':'')+'" style="height:'+Math.max(0,Math.min(100,pct))+'%"></span><span class="scm-k"><span>'+tag+'</span></span><span class="scm-n" style="font-size:14px;margin-top:8px;-webkit-line-clamp:4">'+esc(n.title)+'</span><span class="scm-s">'+esc(n.sub)+'</span><span class="scm-pc">'+pct+' %</span><span class="scm-b"><u style="width:'+Math.max(0,Math.min(100,pct))+'%"></u></span></button>';
+  const chev='<span class="scm-ch" role="button" tabindex="0" data-act="sc-tog" data-id="'+n.id+'" aria-label="Détail : activités et tâches">'+scChev+'</span>';
+  if(n.kind==='o'&&n.ins===false){const leaf=!n.kids.some(x=>x.kind==='o');return '<button type="button" class="scm-c scm-ins '+n.tn+(n.row>=2?' scm-u':'')+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', à instruire : aucune activité datée" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-k"><span>'+tag+'</span><span>À instruire</span></span><span class="scm-n">'+esc(n.title)+'</span><span class="scm-bi" role="button" tabindex="0" data-act="conv-open" data-id="'+n.id+'"'+(leaf?'':' data-all="1"')+'>'+(leaf?'+ Instruire':'+ Tout instruire')+'</span>'+chev+'</button>';}
+  if(n.kind==='o')return '<button type="button" class="scm-c '+n.tn+(n.row>=2?' scm-u':'')+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', '+pct+' %" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-f'+(pct>=100?' f100':'')+'" style="height:'+Math.max(0,Math.min(100,pct))+'%"></span><span class="scm-k"><span>'+tag+'</span><span>'+pct+' %</span></span><span class="scm-n">'+esc(n.title)+'</span><span class="scm-b"><u style="width:'+Math.max(0,Math.min(100,pct))+'%"></u></span>'+chev+'</button>';
+  return '<button type="button" class="scm-c scm-pr '+(n.ms?'scm-ms':n.ch?'scm-ch':'scm-pj')+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', '+esc(n.sub)+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-f'+(pct>=100?' f100':'')+'" style="height:'+Math.max(0,Math.min(100,pct))+'%"></span><span class="scm-k"><span>'+tag+'</span></span><span class="scm-n" style="font-size:14px;margin-top:8px;-webkit-line-clamp:4">'+esc(n.title)+'</span><span class="scm-s">'+esc(n.sub)+'</span><span class="scm-pc">'+pct+' %</span><span class="scm-b"><u style="width:'+Math.max(0,Math.min(100,pct))+'%"></u></span>'+chev+'</button>';
 }
 function scBar(D,cls){
   const n=ui.scSel&&D.N.get(ui.scSel);if(!n||n.kind==='g')return '';
   let b='';
   if(n.kind==='o'){
     const lv=n.i.pluri?'Pluriannuel':LNAME[n.i.level];
-    b='<div class="scm-bar '+(cls||'')+'" role="region" aria-label="Élément sélectionné"><div class="scm-bt"><b>'+esc(n.title)+'</b><small>'+esc(lv)+' · '+esc(n.eb)+' · '+n.pct+' %</small></div><div class="btns"><button type="button" class="btn" data-act="open" data-id="'+n.id+'">Fiche</button>'+(OSVL.indexOf(n.i.level)>=0&&!n.i.pluri?'<button type="button" class="btn" data-act="osvr-open" data-id="'+n.id+'"><span>+ Relier<span class="scm-lg"> un projet, une fonction ou un challenge</span></span></button>':'')+'<button type="button" class="btn" data-act="sc-sel" data-id="'+n.id+'">Fermer</button></div></div>';
+    b='<div class="scm-bar '+(cls||'')+'" role="region" aria-label="Élément sélectionné"><div class="scm-bt"><b>'+esc(n.title)+'</b><small>'+esc(lv)+' · '+esc(n.eb)+' · '+n.pct+' %</small></div><div class="btns"><button type="button" class="btn" data-act="open" data-id="'+n.id+'">Fiche</button>'+(n.ins===false?'<button type="button" class="btn" data-act="conv-open" data-id="'+n.id+'"'+(n.kids.some(x=>x.kind==='o')?' data-all="1"':'')+'>'+(n.kids.some(x=>x.kind==='o')?'Tout instruire':'Instruire')+'</button>':'')+'<button type="button" class="btn" data-act="sc-tog" data-id="'+n.id+'" aria-expanded="'+(ui.scOpen===n.id)+'">Détail '+scChev+'</button>'+(OSVL.indexOf(n.i.level)>=0&&!n.i.pluri?'<button type="button" class="btn" data-act="osvr-open" data-id="'+n.id+'"><span>+ Relier<span class="scm-lg"> un projet, une fonction ou un challenge</span></span></button>':'')+'<button type="button" class="btn" data-act="sc-sel" data-id="'+n.id+'">Fermer</button></div></div>';
   }else{
-    b='<div class="scm-bar '+(cls||'')+'" role="region" aria-label="Élément sélectionné"><div class="scm-bt"><b>'+esc(n.title)+'</b><small>'+esc(n.eb)+' · '+esc(n.sub)+' · '+n.pct+' %</small></div><div class="btns"><button type="button" class="btn" data-act="'+(n.ch?'chopen':'pj-page')+'" data-v="fiche" data-id="'+n.id+'">Fiche</button>'+(n.ch?'':'<button type="button" class="btn" data-act="pj-page" data-v="plan" data-id="'+n.id+'">Plan</button>')+'<button type="button" class="btn" data-act="osv-open" data-k="'+(n.ch?'challenge':'projet')+'" data-id="'+n.id+'">Objectifs servis</button><button type="button" class="btn" data-act="sc-sel" data-id="'+n.id+'">Fermer</button></div></div>';
+    b='<div class="scm-bar '+(cls||'')+'" role="region" aria-label="Élément sélectionné"><div class="scm-bt"><b>'+esc(n.title)+'</b><small>'+esc(n.eb)+' · '+esc(n.sub)+' · '+n.pct+' %</small></div><div class="btns"><button type="button" class="btn" data-act="'+(n.ch?'chopen':'pj-page')+'" data-v="fiche" data-id="'+n.id+'">Fiche</button><button type="button" class="btn" data-act="sc-tog" data-id="'+n.id+'" aria-expanded="'+(ui.scOpen===n.id)+'">Détail '+scChev+'</button>'+(n.ch?'':'<button type="button" class="btn" data-act="pj-page" data-v="plan" data-id="'+n.id+'">Plan</button>')+'<button type="button" class="btn" data-act="osv-open" data-k="'+(n.ch?'challenge':'projet')+'" data-id="'+n.id+'">Objectifs servis</button><button type="button" class="btn" data-act="sc-sel" data-id="'+n.id+'">Fermer</button></div></div>';
   }
+  if(ui.scOpen===n.id){b=b.replace('class="scm-bar ','class="scm-bar open ').replace(/<\/div><\/div>$/,'</div>'+scDetail(n)+'</div>');}
   return b;
 }
 function scTree(D,L){
@@ -4710,7 +4865,8 @@ function scTree(D,L){
     const dim=L&&!L.has(n.id)?' scm-dim':'',sel=ui.scSel===n.id?' sel':'',ind=(n.kind==='p'?3:n.row)*10;
     if(n.kind==='g')return '<div class="scm-tc scm-tg" style="--ml:'+ind+'px;margin-left:'+ind+'px"><span class="scm-k"><span>'+LB[n.row]+'</span></span><span class="scm-n">À décliner ici</span><button type="button" class="scm-btn" data-act="add-child" data-id="'+n.par.id+'">+ Décliner</button></div>';
     const tag=n.kind==='o'?(n.i.pluri?'Pluriannuel':LNAME[n.i.level]+(n.i.level==='year'?' '+n.i.period:''))+' · '+n.eb:n.eb+' · '+n.sub,pc=Math.max(0,Math.min(100,n.pct));
-    let h='<button type="button" class="scm-tc '+(n.kind==='p'?(n.ms?'scm-ms':n.ch?'scm-ch':'scm-pj'):n.tn+(n.row>=2?' scm-u':''))+dim+sel+'" style="--ml:'+ind+'px;margin-left:'+ind+'px" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'"><span class="scm-f'+(pc>=100?' f100':'')+'" style="height:'+pc+'%"></span><span class="scm-k"><span>'+esc(tag)+'</span><span>'+n.pct+' %</span></span><span class="scm-n">'+esc(n.title)+'</span>'+wOf(n)+'<span class="scm-b"><u style="width:'+pc+'%"></u></span></button>';
+    const chev='<span class="scm-ch" role="button" tabindex="0" data-act="sc-tog" data-id="'+n.id+'" aria-label="Détail : activités et tâches">'+scChev+'</span>',isI=n.kind==='o'&&n.ins===false,leaf=!n.kids.some(x=>x.kind==='o');
+    let h='<button type="button" class="scm-tc '+(n.kind==='p'?(n.ms?'scm-ms':n.ch?'scm-ch':'scm-pj'):n.tn+(n.row>=2?' scm-u':''))+(isI?' scm-ins':'')+dim+sel+'" style="--ml:'+ind+'px;margin-left:'+ind+'px" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'">'+(isI?'':'<span class="scm-f'+(pc>=100?' f100':'')+'" style="height:'+pc+'%"></span>')+'<span class="scm-k"><span>'+esc(tag)+'</span><span>'+(isI?'À instruire':n.pct+' %')+'</span></span><span class="scm-n">'+esc(n.title)+'</span>'+wOf(n)+(isI?'<span class="scm-bi" role="button" tabindex="0" data-act="conv-open" data-id="'+n.id+'"'+(leaf?'':' data-all="1"')+'>'+(leaf?'+ Instruire':'+ Tout instruire')+'</span>':'<span class="scm-b"><u style="width:'+pc+'%"></u></span>')+chev+'</button>';
     if(ui.scSel===n.id)h+='<div style="margin-left:'+ind+'px">'+scBar(D,'scm-bt2')+'</div>';
     return h;
   };
@@ -4748,7 +4904,7 @@ function schemaSection(){
   const head=foldHeadD('sc','Vue d’ensemble : qui sert quoi',aux);
   if(foldShut('sc'))return '<section class="sec" style="margin-top:14px">'+head+'</section>';
   if(D.empty)return '<section class="sec" style="margin-top:14px">'+head+'<div class="panel"><p class="empty-line">Aucun objectif ni projet pour l’année, le trimestre et le mois en cours. Crée un objectif pour voir apparaître qui sert quoi.</p></div></section>';
-  const CW=168,GC=12,SP=12,SG=14,CH=92,GAPR=60,DC=150,PW=128,RH=CH+GAPR,ry=r=>SP+r*RH;
+  const CW=168,GC=12,SP=12,SG=14,CH=114,GAPR=60,DC=150,PW=128,RH=CH+GAPR,ry=r=>SP+r*RH;
   const L=scLineage(D,ui.scSel);
   let x0=0;const silos=D.silos;
   silos.forEach(S=>{S.x=x0;S.w=S.nc*(CW+GC)-GC+2*SP;x0+=S.w+SG;});
@@ -4779,7 +4935,11 @@ function schemaSection(){
   const al=[];D.N.forEach(n=>{if(n.kind==='o'&&n.tn==='tn0'&&n.row>=1)al.push(n);});
   let h='<section class="sec scm" style="margin-top:14px">'+head;
   h+='<div class="scm-zb" role="group" aria-label="Taille du schéma"><span class="scm-zi" aria-hidden="true">A</span><input type="range" class="scm-rg" min="30" max="160" step="1" value="100" aria-label="Taille du schéma"><span class="scm-zi scm-zi2" aria-hidden="true">A</span><span class="scm-zv" aria-live="off">Auto</span><button type="button" class="scm-btn2" data-act="sc-zoom" data-d="fit">Ajuster</button></div>';
-  h+='<p class="scm-lg"><span><i style="border-color:var(--wred)"></i>Objectif en retard</span><span><i style="border-color:var(--fg)"></i>En cours</span><span><i style="border-color:var(--t2)"></i>Avancé</span><span><i style="border-color:var(--muted)"></i>À lancer ou à décliner</span><span><i style="border-color:var(--pjb)"></i>Projet</span><span><i style="border-color:var(--ms)"></i>Mission</span><span><i style="border-color:var(--chb)"></i>Challenge</span><span>Chaque flèche va de ce qui sert vers ce qui est servi. Le losange donne la part dans l’objectif servi.</span></p>';
+  h+='<p class="scm-lg"><span><i style="border-color:var(--wred)"></i>Objectif en retard</span><span><i style="border-color:var(--fg)"></i>En cours</span><span><i style="border-color:var(--t2)"></i>Avancé</span><span><i style="border-color:var(--muted)"></i>À lancer ou à décliner</span><span><i style="border-color:var(--pjb)"></i>Projet</span><span><i style="border-color:var(--ms)"></i>Mission</span><span><i style="border-color:var(--chb)"></i>Challenge</span><span><i style="border-color:var(--chb);border-style:dashed"></i>À instruire</span><span>Chaque flèche va de ce qui sert vers ce qui est servi. Le losange donne la part dans l’objectif servi.</span></p>';
+  if(D.ins.length){
+    h+='<div class="scm-ib"><span><b>'+D.ins.length+' objectif'+(D.ins.length>1?'s':'')+' à instruire</b> : aucune activité datée pour '+(D.ins.length>1?'les ':'l’')+'atteindre</span><button type="button" class="btn" data-act="sc-ins" aria-expanded="'+(!!ui.scIns)+'">'+(ui.scIns?'Masquer la liste':'Voir les objectifs à instruire')+'</button></div>';
+    if(ui.scIns)h+='<ul class="scm-il">'+D.ins.map(n=>'<li><span><b>'+esc(n.title)+'</b><small>'+esc(n.i.pluri?'Pluriannuel':LNAME[n.i.level]+' '+plabel(n.i.level,n.i.period))+'</small></span><button type="button" class="btn" data-act="conv-open" data-id="'+n.id+'">Instruire</button></li>').join('')+'</ul>';
+  }
   h+='<div class="scm-fit"><div class="scm-sz"><div class="scm-x" data-w="'+(W+104)+'" data-h="'+H+'" style="width:'+(W+104)+'px;height:'+H+'px"><div class="scm-lc" style="height:'+H+'px">'+lab+'</div><div class="scm-sc"><div class="scm-in" style="width:'+W+'px;height:'+H+'px"><svg width="'+W+'" height="'+H+'" aria-hidden="true"><defs><marker id="scma" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>'+paths+'</svg>'+sv+cards+w+'</div></div></div></div></div>';
   h+=scBar(D,'scm-bd');
   h+=scTree(D,L);
@@ -7348,7 +7508,7 @@ function sheetFoot(){
   if(t==='rdv'&&s.rep)return '<div class="btns2"><button class="btn" data-act="rdv-rep-back">Retour</button><button class="btn primary" data-act="rdv-rep-go"'+(ui.rdvBusy?' disabled':'')+'>'+(ui.rdvBusy?'Envoi…':'Reporter')+'</button></div>';
   if(t==='rdv')return '<div class="btns2"><button class="btn" data-act="close">'+(s.gid?'Fermer':'Annuler')+'</button><button class="btn primary" data-act="rdv-save"'+(ui.rdvBusy?' disabled':'')+'>'+(ui.rdvBusy?'Envoi…':(s.f&&s.f.inv&&s.f.inv.length?(s.gid?'Enregistrer':'Enregistrer')+' et inviter '+s.f.inv.length:(s.gid?'Enregistrer':'Ajouter à Google Agenda')))+'</button></div>';
   if(t==='tmend'||t==='avanc'||t==='pwk'||t==='tmask'||t==='rvsum'||t==='rvfiche'||t==='rvodj'||t==='rvcr')return '';
-  if(t==='new'||t==='decline'||t==='sv'||t==='svnext'||t==='search')return '';
+  if(t==='new'||t==='decline'||t==='sv'||t==='svnext'||t==='search'||t==='conv')return '';
   if(s.snap)return (sheetDirty()?'<div class="dirty"><i></i>Modifications faites. Annuler les défait.</div>':'')+'<div class="btns2"><button class="btn" data-act="sh-cancel">Annuler</button><button class="btn primary" data-act="sh-ok">Valider</button></div>';
   return '<div class="btns2"><button class="btn primary" data-act="close">Fermer</button></div>';
 }
@@ -7382,7 +7542,7 @@ function buildSheets(prev){
 }
 function sheetHtml(){
   const t=ui.sheet.type;
-  return t==='crs'?sheetCrs():t==='nfin'?sheetNfin():t==='sdtf'?sheetSdtF():t==='sdtrun'?sheetSdtRun():t==='sdtev'?sheetSdtEv():t==='newtk'?sheetNewTk():t==='prio'?sheetPrio():t==='rvhub'?sheetRvHub():t==='tmend'?sheetTmEnd():t==='avanc'?sheetAv():t==='pwk'?sheetPwk():t==='tmask'?sheetTmAsk():t==='rvsum'?sheetRvSum():t==='rvfiche'?sheetRvFiche():t==='rvodj'?sheetRvOdj():t==='rvcr'?sheetRvCr():t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='osv'?sheetOsv():t==='osvr'?sheetOsvR():t==='svnext'?sheetSvNext():t==='tki'?sheetTki():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='inbox'?sheetInbox():t==='aff'?sheetAff():t==='rpnew'?sheetRpNew():t==='role'?sheetRole():t==='projet'?sheetProjet():t==='act'?sheetAct():t==='pobj'?sheetPobj():t==='prev'?sheetPrev():t==='habit'?sheetHabit():t==='trip'?sheetTrip():t==='chal'?sheetChal():t==='chbil'?sheetChBil():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='jalon-new'?sheetJalonNew():t==='pluri-ext'?sheetPluriExt():t==='pluri-att'?sheetPluriAtt():t==='plan'?sheetPlan():t==='rit'?sheetRit():t==='ld'?sheetLd():t==='tb'?sheetTb():t==='next'?sheetNext():t==='aft'?sheetAft():t==='rrev'?sheetRrev():t==='rvl'?sheetRvl():t==='rdvlot'?sheetRdvLot():t==='ibmulti'?sheetIbMulti():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='cb'?sheetCb():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
+  return t==='conv'?sheetConv():t==='crs'?sheetCrs():t==='nfin'?sheetNfin():t==='sdtf'?sheetSdtF():t==='sdtrun'?sheetSdtRun():t==='sdtev'?sheetSdtEv():t==='newtk'?sheetNewTk():t==='prio'?sheetPrio():t==='rvhub'?sheetRvHub():t==='tmend'?sheetTmEnd():t==='avanc'?sheetAv():t==='pwk'?sheetPwk():t==='tmask'?sheetTmAsk():t==='rvsum'?sheetRvSum():t==='rvfiche'?sheetRvFiche():t==='rvodj'?sheetRvOdj():t==='rvcr'?sheetRvCr():t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='osv'?sheetOsv():t==='osvr'?sheetOsvR():t==='svnext'?sheetSvNext():t==='tki'?sheetTki():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='inbox'?sheetInbox():t==='aff'?sheetAff():t==='rpnew'?sheetRpNew():t==='role'?sheetRole():t==='projet'?sheetProjet():t==='act'?sheetAct():t==='pobj'?sheetPobj():t==='prev'?sheetPrev():t==='habit'?sheetHabit():t==='trip'?sheetTrip():t==='chal'?sheetChal():t==='chbil'?sheetChBil():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='jalon-new'?sheetJalonNew():t==='pluri-ext'?sheetPluriExt():t==='pluri-att'?sheetPluriAtt():t==='plan'?sheetPlan():t==='rit'?sheetRit():t==='ld'?sheetLd():t==='tb'?sheetTb():t==='next'?sheetNext():t==='aft'?sheetAft():t==='rrev'?sheetRrev():t==='rvl'?sheetRvl():t==='rdvlot'?sheetRdvLot():t==='ibmulti'?sheetIbMulti():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='cb'?sheetCb():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
 }
 
 // ---------- rendu ----------
@@ -7562,7 +7722,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='180';
+const APP_VER='181';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -7733,9 +7893,12 @@ const handlers={
   'vv-sel':b=>{ui.rvS=b.dataset.d;ui.reveal='.vvdd';render();},
   'vv-open':b=>{handlers['day-open']({dataset:{d:b.dataset.d}});},
   'ac-tog':()=>{try{localStorage.setItem('pdm-ac',acOn()?'0':'1');}catch(e){}acHide();render();},
-  'rp-sel':b=>{const v=b.dataset.k+':'+b.dataset.id;ui.rpSel=ui.rpSel===v?null:v;ui.reveal=ui.rpSel?'.dqt.sel':null;render();},
+  'rp-sel':b=>{ui.rpOpen=null;const v=b.dataset.k+':'+b.dataset.id;ui.rpSel=ui.rpSel===v?null:v;if(ui.rpSel)ui.scSel=null;ui.reveal=ui.rpSel?'.dqt.sel':null;render();},
   'sc-zoom':b=>{scZoomSet(b.dataset.d);},
-  'sc-sel':b=>{ui.scSel=ui.scSel===b.dataset.id?null:b.dataset.id;ui.reveal=ui.scSel?'.scm-c.sel,.scm-tc.sel':null;render();},
+  'sc-tog':b=>{const id=b.dataset.id;ui.rpSel=null;if(ui.scSel!==id){ui.scSel=id;ui.scOpen=id;}else ui.scOpen=ui.scOpen===id?null:id;render();},
+  'sc-ins':()=>{ui.scIns=!ui.scIns;render();},
+  'rp-tog':b=>{const v=b.dataset.k+':'+b.dataset.id;ui.rpOpen=ui.rpOpen===v?null:v;render();},
+  'sc-sel':b=>{ui.scOpen=null;ui.scSel=ui.scSel===b.dataset.id?null:b.dataset.id;if(ui.scSel)ui.rpSel=null;ui.reveal=ui.scSel?'.scm-c.sel,.scm-tc.sel':null;render();},
   'om-sel':b=>{ui.omSel[b.dataset.k]=b.dataset.id;ui.reveal='.omd2';render();},
   'om-more':b=>{const k=b.dataset.k;ui.omOpen[k]=!ui.omOpen[k];render();},
   'ob-sel':b=>{obKeepTabs();ui.omSel[b.dataset.k]=b.dataset.id;ui.reveal='.ob-det';render();},
@@ -9330,6 +9493,62 @@ Object.assign(submits,{
   subtask:f=>{const par=byId.get(f.dataset.id),t=(ui.draft['sub-new']||'').trim();if(!par)return;if(!t){toast('Écris la sous-tâche.');return;}addItem({title:t,level:'day',period:par.period&&ISO.test(par.period)?par.period:'backlog',cat:'tache',extra:{pid:par.pid,aid:par.aid||'',sup:par.id}});if(par.done)save('items',par.id,{done:false,doneAt:null},'update');ui.draft['sub-new']='';if(!db)render();}
 });
 Object.assign(handlers,{
+  'conv-open':b=>{const o=byId.get(b.dataset.id);if(!o)return;ui.scSel=null;ui.scOpen=null;ui.sheet=convInit(o,!!b.dataset.all);render();},
+  'conv-kind':b=>{const s=ui.sheet;s.kind=b.dataset.v;s.f.pk='';s.mode=convHasEx(s.kind)?'ex':'new';render();},
+  'conv-mode':b=>{const s=ui.sheet;s.mode=b.dataset.v;s.f.pk='';render();},
+  'conv-hk':b=>{ui.sheet.f.hk=b.dataset.v;render();},
+  'conv-pick':b=>{ui.sheet.f.pk=b.dataset.v;render();},
+  'conv-go':()=>{
+    const s=ui.sheet,o=byId.get(s.oid);if(!o)return;const f=s.f,tg=convTarget(o),ISOD=x=>/^\d{4}-\d{2}-\d{2}$/.test(x||'');
+    const uniq=a=>a.filter((x,i)=>a.indexOf(x)===i);
+    const serveAdd=(coll,id,tid)=>{const e=mem[coll]&&mem[coll][id];if(!e)return;rpSet(coll,id,'serves',uniq((e.serves||[]).concat([tid])));};
+    const mkAct=(name,st,e,gid,task)=>({id:newId('a'),t:name,oid:'',s:st||'',e:e,st:'afaire',gid:gid});
+    const arch=ob=>{save('items',ob.id,{dropped:true,dropReason:'converti en action'},'update');};
+    let msg='Objectif converti en action.';
+    if(s.all){
+      const pid=f.pid,p=mem.projets[pid];if(!p){toast('Choisis un projet.');return;}
+      const L=objLeaves(o.id).filter(l=>l.id!==o.id&&!oDirect(l.id));if(!L.length){toast('Rien à convertir.');return;}
+      const acts=(p.act||[]).slice(),tids=[];
+      L.forEach(l=>{const t=convTarget(l);acts.push(mkAct(l.title,dstr(new Date()),range(l.level,l.period)[1],t.tid));tids.push(t.tid);if(t.arch)arch(l);});
+      rpSet('projets',pid,'act',acts);rpSet('projets',pid,'serves',uniq((p.serves||[]).concat(tids)));
+      msg=L.length+' objectif'+(L.length>1?'s':'')+' converti'+(L.length>1?'s':'')+' en activités.';
+    }else if(s.kind==='act'){
+      if(s.mode==='ex'){
+        if(!f.pk){toast('Choisis une activité.');return;}
+        const pr=f.pk.split('|'),p=mem.projets[pr[0]];if(!p)return;const a=pjAct(p).find(x=>x.id===pr[1]);if(!a)return;
+        let e=a.e;if(!e){if(!ISOD(f.xe)){toast('Fixe une échéance pour cette activité.');return;}e=f.xe;}
+        rpSet('projets',p.id||pr[0],'act',pjAct(p).map(x=>x.id===a.id?Object.assign({},x,{e:e,gid:tg.tid}):x));serveAdd('projets',pr[0],tg.tid);
+      }else{
+        const p=mem.projets[f.pid],nm=(f.name||'').trim();if(!p){toast('Choisis un projet.');return;}if(!nm){toast('Donne un nom à l’activité.');return;}if(!ISOD(f.e)){toast('Fixe une échéance : elle est obligatoire pour instruire l’objectif.');return;}
+        const a=mkAct(nm,ISOD(f.s)?f.s:'',f.e,tg.tid);
+        rpSet('projets',f.pid,'act',pjAct(p).concat([a]));serveAdd('projets',f.pid,tg.tid);
+        if((f.task||'').trim())addItem({title:f.task.trim(),level:'day',period:dstr(new Date()),cat:'tache',extra:{pid:f.pid,aid:a.id}});
+      }
+    }else if(s.kind==='ch'){
+      if(s.mode==='ex'){if(!f.pk){toast('Choisis un challenge ou une habitude.');return;}serveAdd('habits',f.pk,tg.tid);}
+      else{
+        const nm=(f.hn||'').trim();if(!nm){toast('Donne un nom.');return;}
+        const st=ISOD(f.hs)?f.hs:dstr(new Date()),id=newId('h');
+        const base={name:nm,mode:'daily',days:[],times:0,when:'libre',target:0,unit:'',itemId:'',remind:false,rtime:'07:00',active:true,order:Date.now(),createdAt:Date.now(),start:st,serves:[tg.tid]};
+        if(f.hk==='ch'){const len=ISOD(f.he)?Math.max(1,chDiff(f.he,st)+1):21;Object.assign(base,{ch:1,chLen:len,chStart:st,chReward:(f.reward||'').trim(),chIf:'',chThen:''});}
+        save('habits',id,base,'set');
+      }
+    }else if(s.kind==='ms'){
+      if(s.mode==='ex'){
+        if(!f.pk){toast('Choisis une mission.');return;}const m=mem.projets[f.pk];if(!m)return;
+        if(!pjAct(m).some(a=>a.e)){if(!(f.an||'').trim()||!ISOD(f.ae)){toast('Ajoute une activité datée à cette mission.');return;}rpSet('projets',f.pk,'act',pjAct(m).concat([mkAct(f.an.trim(),dstr(new Date()),f.ae,tg.tid)]));}
+        serveAdd('projets',f.pk,tg.tid);
+      }else{
+        const t=(f.ttl||'').trim();if(!t){toast('Donne un nom à la mission.');return;}if(!(f.an||'').trim()||!ISOD(f.ae)){toast('Ajoute une première activité avec une échéance.');return;}
+        const id=newId('p');save('projets',id,{title:t,ctx:f.ctx,order:Date.now(),createdAt:Date.now(),code:pjNextCode(true),kind:'mission',jal:[],serves:[tg.tid],act:[mkAct(f.an.trim(),dstr(new Date()),f.ae,tg.tid)]},'set');
+      }
+    }else{
+      if(s.mode==='ex'){if(!f.pk){toast('Choisis une fonction.');return;}serveAdd('roles',f.pk,tg.tid);}
+      else{const t=(f.ttl||'').trim();if(!t){toast('Donne un nom à la fonction.');return;}save('roles',newId('r'),{title:t,ctx:f.ctx,order:Date.now(),createdAt:Date.now(),hrs:{days:[0,1,2,3,4],s:'',e:''},serves:[tg.tid]},'set');}
+    }
+    if(tg.arch&&!s.all)arch(o);
+    ui.sheet=null;ui.scSel=null;ui.scOpen=null;render();toast(msg);
+  },
   'osv-open':b=>{ui.sheet={type:'osv',k:b.dataset.k,id:b.dataset.id};render();},
   'osv-back':()=>{const s=ui.sheet;if(s.k==='challenge'){handlers.chopen({dataset:{id:s.id}});return;}ui.sheet={type:s.k==='role'?'role':'projet',id:s.id};ui.pjTab='fiche';render();},
   'osv-tog':b=>{
