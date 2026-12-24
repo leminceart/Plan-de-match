@@ -1834,7 +1834,8 @@ a.abt{display:inline-flex;align-items:center}
 .scm-fit{overflow-x:auto;overflow-y:hidden}
 .scm-sz{position:relative}
 .scm-x{position:absolute;left:0;top:0;transform-origin:0 0}
-.scm-lc{position:absolute;left:0;top:0;width:104px}
+.scm-lc{position:absolute;left:0;top:0;width:104px;z-index:6;background:var(--bg);will-change:transform}
+.scm-lc.stuck{box-shadow:1px 0 0 color-mix(in srgb,var(--fg) 25%,transparent)}
 .scm-sc{margin-left:104px}
 .scm-in{position:relative}
 .scm-in>svg{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible;color:var(--fg)}
@@ -1852,6 +1853,7 @@ a.abt{display:inline-flex;align-items:center}
 .scm-k{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tc,var(--muted))}
 .scm-k>span:first-child:before{content:"";display:inline-block;width:7px;height:7px;transform:rotate(45deg);background:currentColor;margin-right:7px;vertical-align:1px}
 .scm-g .scm-k>span:first-child:before{display:none}
+.scm-k>span{white-space:nowrap}.scm-k>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}.scm-k>span+span{margin-left:6px;flex:0 0 auto}
 .scm-n{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:600;line-height:1.25;margin-top:5px}
 .scm-b{position:absolute;left:11px;right:11px;bottom:9px;height:4px;background:color-mix(in srgb,var(--fg) 14%,transparent)}
 .scm-b u{position:absolute;left:0;top:0;bottom:0;background:var(--tc,var(--fg))}
@@ -4548,9 +4550,11 @@ function pluriCard(it){
 // ---------- vue d’ensemble : qui sert quoi (schéma en silos) ----------
 function scBuild(){
   const t=new Date(),per={year:keyOf('year',t),quarter:keyOf('quarter',t),month:keyOf('month',t)},LI={year:1,quarter:2,month:3};
-  const cand=items.filter(i=>!i.dropped&&!i.pluri&&LI[i.level]&&per[i.level]===i.period&&ctxOK(i)).sort(ord);
+  const inSc=i=>i.level==='year'?(+i.period>=+per.year):per[i.level]===i.period;
+  const cand=items.filter(i=>!i.dropped&&!i.pluri&&LI[i.level]&&inSc(i)&&ctxOK(i)).sort(ord);
+  const yrs=[+per.year];cand.forEach(i=>{if(i.level==='year'&&yrs.indexOf(+i.period)<0)yrs.push(+i.period);});yrs.sort((a,b)=>a-b);
   const ids=new Set(cand.map(i=>i.id));
-  const pls=items.filter(i=>i.pluri&&!i.dropped&&i.pluri.from<=+per.year&&+per.year<=i.pluri.to).sort(ord);
+  const pls=items.filter(i=>i.pluri&&!i.dropped&&+per.year<=i.pluri.to).sort(ord);
   const pid=new Set(pls.map(i=>i.id));
   const N=new Map(),links=[];
   const oNode=(i,row)=>{const n=omInfo(i);return{id:i.id,kind:'o',row:row,i:i,tn:n.tn,eb:n.eb,pct:n.p,title:i.title,kids:[],par:null};};
@@ -4577,9 +4581,9 @@ function scBuild(){
     S.slice(1).forEach(o=>extra.push({c:n,p:o}));
   });
   // trous : objectifs sans rien en dessous
-  N.forEach(n=>{if(n.kind==='o'&&n.row>=1&&n.row<=2&&!n.kids.length){const g={id:'g-'+n.id,kind:'g',row:n.row+1,par:n,kids:[],title:'À décliner ici'};n.kids.push(g);}});
+  N.forEach(n=>{if(n.kind==='o'&&n.row>=1&&n.row<=2&&!n.kids.length&&!(n.i.level==='year'&&+n.i.period>+per.year)){const g={id:'g-'+n.id,kind:'g',row:n.row+1,par:n,kids:[],title:'À décliner ici'};n.kids.push(g);}});
   // tri des enfants : objectifs, trous, projets
-  N.forEach(n=>{const r=k=>k.kind==='o'?0:k.kind==='g'?1:2;n.kids.sort((a,b)=>r(a)-r(b));});
+  N.forEach(n=>{const r=k=>k.kind==='o'?0:k.kind==='g'?1:2;n.kids.sort((a,b)=>r(a)-r(b)||(a.kind==='o'&&b.kind==='o'&&a.i.level==='year'&&b.i.level==='year'?(+a.i.period-+b.i.period):0));});
   const silos=[];
   pls.forEach(i=>silos.push({root:[N.get(i.id)],label:''}));
   const free=[];N.forEach(n=>{if(n.kind==='o'&&n.row>=1&&!n.par)free.push(n);});
@@ -4591,7 +4595,7 @@ function scBuild(){
   N.forEach(n=>{if(n.par&&n.kind!=='g'){if(!contrib.has(n.par.id))contrib.set(n.par.id,[]);contrib.get(n.par.id).push({c:n,p:n.par});}});
   extra.forEach(x=>{if(!contrib.has(x.p.id))contrib.set(x.p.id,[]);contrib.get(x.p.id).push({c:x.c,p:x.p,extra:true});});
   contrib.forEach(L=>{const k=L.length,b=Math.floor(100/k);L.forEach((l,ix)=>{l.w=b+(ix===0?100-b*k:0);links.push(l);});});
-  return{per:per,N:N,silos:silos,links:links,orph:orph,empty:!cand.length&&!pls.length&&!P.length&&!chAll().length};
+  return{per:per,yrs:yrs,N:N,silos:silos,links:links,orph:orph,empty:!cand.length&&!pls.length&&!P.length&&!chAll().length};
 }
 function scLineage(D,sel){
   const L=new Set();if(!sel||!D.N.get(sel))return null;
@@ -4602,7 +4606,7 @@ function scLineage(D,sel){
 function scCard(n,x,y,w,h,L){
   const dim=L&&!L.has(n.id)?' scm-dim':'',sel=ui.scSel===n.id?' sel':'';
   if(n.kind==='g'){return '<div class="scm-c scm-g'+dim+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><div class="scm-k"><span>Aucun objectif</span></div><div class="scm-n">À décliner ici</div><button type="button" class="scm-btn" data-act="add-child" data-id="'+n.par.id+'">+ Décliner</button></div>';}
-  const tag=n.kind==='o'?esc(n.eb):esc(n.eb),pct=n.pct;
+  const tag=n.kind==='o'&&n.i.level==='year'&&!n.i.pluri?esc(n.i.period)+' · '+esc(n.eb):esc(n.eb),pct=n.pct;
   if(n.kind==='o')return '<button type="button" class="scm-c '+n.tn+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', '+pct+' %" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-k"><span>'+tag+'</span><span>'+pct+' %</span></span><span class="scm-n">'+esc(n.title)+'</span><span class="scm-b"><u style="width:'+Math.max(0,Math.min(100,pct))+'%"></u></span></button>';
   return '<button type="button" class="scm-c scm-pr '+(n.ms?'scm-ms':n.ch?'scm-ch':'scm-pj')+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', '+esc(n.sub)+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-k"><span>'+tag+'</span></span><span class="scm-n" style="font-size:14px;margin-top:8px;-webkit-line-clamp:4">'+esc(n.title)+'</span><span class="scm-s">'+esc(n.sub)+'</span><span class="scm-pc">'+pct+' %</span><span class="scm-b"><u style="width:'+Math.max(0,Math.min(100,pct))+'%"></u></span></button>';
 }
@@ -4623,7 +4627,7 @@ function scTree(D,L){
   const card=n=>{
     const dim=L&&!L.has(n.id)?' scm-dim':'',sel=ui.scSel===n.id?' sel':'',ind=(n.kind==='p'?3:n.row)*10;
     if(n.kind==='g')return '<div class="scm-tc scm-tg" style="--ml:'+ind+'px;margin-left:'+ind+'px"><span class="scm-k"><span>'+LB[n.row]+'</span></span><span class="scm-n">À décliner ici</span><button type="button" class="scm-btn" data-act="add-child" data-id="'+n.par.id+'">+ Décliner</button></div>';
-    const tag=n.kind==='o'?(n.i.pluri?'Pluriannuel':LNAME[n.i.level])+' · '+n.eb:n.eb+' · '+n.sub,pc=Math.max(0,Math.min(100,n.pct));
+    const tag=n.kind==='o'?(n.i.pluri?'Pluriannuel':LNAME[n.i.level]+(n.i.level==='year'?' '+n.i.period:''))+' · '+n.eb:n.eb+' · '+n.sub,pc=Math.max(0,Math.min(100,n.pct));
     let h='<button type="button" class="scm-tc '+(n.kind==='p'?(n.ms?'scm-ms':n.ch?'scm-ch':'scm-pj'):n.tn)+dim+sel+'" style="--ml:'+ind+'px;margin-left:'+ind+'px" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'"><span class="scm-k"><span>'+esc(tag)+'</span><span>'+n.pct+' %</span></span><span class="scm-n">'+esc(n.title)+'</span>'+wOf(n)+'<span class="scm-b"><u style="width:'+pc+'%"></u></span></button>';
     if(ui.scSel===n.id)h+='<div style="margin-left:'+ind+'px">'+scBar(D,'scm-bt2')+'</div>';
     return h;
@@ -4642,8 +4646,14 @@ function scmFit(){
     const rg=document.querySelector('.scm-rg');if(rg&&document.activeElement!==rg)rg.value=Math.round(k*100);
     const zv=document.querySelector('.scm-zv');if(zv)zv.textContent=(ui.scZoom?'':'Auto ')+Math.round(k*100)+' %';
     st.style.transform='scale('+k+')';sz.style.width=(W*k)+'px';sz.style.height=(H*k)+'px';
+    scmStick(f);
   });
 }
+function scmStick(f){
+  const sz=f&&f.firstElementChild,st=sz&&sz.firstElementChild,lc=st&&st.querySelector('.scm-lc');if(!lc)return;
+  const k=ui.scK||1,x=f.scrollLeft;lc.style.transform='translateX('+(x/k)+'px)';lc.classList.toggle('stuck',x>1);
+}
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('scm-fit'))scmStick(t);},true);
 window.addEventListener('resize',()=>{try{scmFit();}catch(e){}try{if(DQC&&dqCols()!==DQC)render();}catch(e){}});
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('scm-rg')){ui.scZoom=Math.max(.3,Math.min(1.6,(+t.value)/100));scmFit();}});
 function scZoomSet(d){
@@ -4682,7 +4692,7 @@ function schemaSection(){
     paths+='<path d="M'+x1+' '+y1+' L'+x1+' '+ym+' L'+x2+' '+ym+' L'+x2+' '+(y2+2)+'" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#scma)"'+(hot?'':' opacity=".18"')+'/>';
     w+='<span class="scm-w'+(hot?'':' scm-dim')+'" style="left:'+(x1-18)+'px;top:'+(y1-36)+'px">'+l.w+'</span>';
   });
-  const LB=[['Pluriannuel','plusieurs années'],['Année',D.per.year],['Trimestre',plabel('quarter',D.per.quarter)],['Mois',plabel('month',D.per.month)],['Projets et missions','qui servent les objectifs']];
+  const LB=[['Pluriannuel','plusieurs années'],['Année',D.yrs.length>3?D.yrs[0]+' → '+D.yrs[D.yrs.length-1]:D.yrs.join(' · ')],['Trimestre',plabel('quarter',D.per.quarter)],['Mois',plabel('month',D.per.month)],['Projets et missions','qui servent les objectifs']];
   LB.forEach((b,r)=>{lab+='<div class="scm-lv" style="top:'+ry(r)+'px;height:'+(r===4?DC:CH)+'px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L23 12 L12 23 L1 12 Z" fill="currentColor"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--paper)">'+(r+1)+'</text></svg>'+esc(b[0])+'<small>'+esc(b[1])+'</small></div>';});
   const al=[];D.N.forEach(n=>{if(n.kind==='o'&&n.tn==='tn0'&&n.row>=1)al.push(n);});
   let h='<section class="sec scm" style="margin-top:14px">'+head;
@@ -7453,7 +7463,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='177';
+const APP_VER='178';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
