@@ -2098,6 +2098,57 @@ body.dual #sheet .sheet[data-slot="1"]{left:50%;right:0;margin-right:auto;margin
 .scm-bi{font-size:10px;letter-spacing:.05em;padding:3px 6px}
 .scm-c .scm-ch{right:2px}
 .cvg>div{min-width:0}.cvg .in{min-width:0;width:100%;box-sizing:border-box}
+
+/* ===== v182 : page projet / mission — contours fins, sans fonds, boutons pleins ===== */
+.pjpg{--li-d:var(--li);--pl:color-mix(in srgb,var(--fg) 62%,transparent)}
+.pjpg[data-ms]{--li:var(--ms);--li-d:var(--ms);--on-li:var(--on-ms);--li-l:transparent}
+.pjpg .panel,.pjpg .pjrvf,.pjpg .lkl{background:transparent;border:1px solid var(--pl);border-radius:4px}
+.pjpg .in,.pjpg textarea.in,.pjpg select.in{background:transparent;border:1px solid var(--pl);border-radius:4px}
+.pjpg .in:focus{border-color:var(--li);outline:0;box-shadow:0 0 0 1px var(--li)}
+.pjpg .jin{border-color:transparent}
+.pjpg .mic{background:transparent;border:1px solid var(--pl);color:var(--li)}
+.pjpg .btn{border:0;background:var(--li);color:var(--on-li);text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;font-weight:700;border-radius:4px}
+.pjpg .btn:hover{filter:brightness(1.08)}
+.pjpg .pjtitle{font-size:20px}
+.pjpg .chips{background:transparent;padding:0;gap:0;border-radius:0;border-bottom:1px solid var(--pl)}
+.pjpg .chips button{background:transparent;border-radius:0;color:var(--muted);border-bottom:4px solid transparent;margin-bottom:-1px}
+.pjpg .chips button[aria-pressed="true"]{background:transparent;color:var(--li);border-bottom-color:var(--li)}
+.pjpg .lko[aria-checked="true"]{background:transparent;box-shadow:inset 0 0 0 1px var(--li)}
+.pjpg .pjt button{background:transparent;border:0;border-bottom:1px solid var(--pl);border-radius:0;color:var(--muted)}
+.pjpg .pjt button[aria-pressed="true"]{background:transparent;color:var(--li);border-bottom:4px solid var(--li)}
+.pjpg .pjch b{background:transparent!important;color:var(--li)!important;border:1px solid var(--li);padding:3px 9px}
+.pjpg .pjband{border-top:1px solid var(--pl)}
+.pjpg .pjk{background:transparent;border:1px solid var(--pl)}
+.pjpg .pjk.g b{color:var(--li)}
+.pjpg .pjb2,.pjpg .bar{background:var(--track)}.pjpg .pjb2 i,.pjpg .bar i{background:var(--li)}
+.pjpg .ast,.pjpg .rpst,.pjpg .cx{background:transparent;border:1px solid currentColor}
+.pjpg .pjg{background:transparent;color:var(--li);border-top:1px solid var(--line);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase}
+.pjpg .pjg:first-child{border-top:0}
+.pjpg .pjg span{box-shadow:0 2px 0 var(--li);padding-bottom:2px}
+.pjpg .pjg.no{background:transparent}.pjpg .pjg small{opacity:1;color:var(--muted)}
+.pjpg .pjo,.pjpg .acr{align-items:flex-start;gap:9px}
+.pjpg .pjo{display:grid;grid-template-columns:auto 1fr;column-gap:9px}.pjpg .pjo .pcode{grid-row:1/3}.pjpg .pjo .bar{grid-column:2}
+.pcode{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--li);padding-top:2px}
+.pcode::before{content:"";width:7px;height:7px;background:var(--li);transform:rotate(45deg)}
+.pjpg .acr .pcode{padding-top:3px}
+.pjal{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:12px;padding:11px 12px;border:2px solid var(--chb);border-radius:4px;background:transparent;color:var(--fg);font:inherit;cursor:pointer}
+.pjal i{flex:none;width:10px;height:10px;background:var(--chb);transform:rotate(45deg)}
+.pjal .tx{flex:1;min-width:0}.pjal b{display:block;color:var(--chb);font-weight:700}.pjal small{color:var(--muted);font-size:12.5px}
+.pjal .n{flex:none;font-weight:700;color:var(--chb);border:1px solid var(--chb);border-radius:4px;padding:1px 8px}
+.pjal .go{flex:none;border:1px solid var(--li);color:var(--li);border-radius:4px;padding:6px 10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.pjpg .sec{background:transparent}
+.pjpg .qa,.pjpg .pjk,.pjpg .pad{background:transparent}
+.pjpg .tksub{background:transparent;color:var(--li);border-top:1px solid var(--line);font-size:11.5px}
+.pjpg .grp{background:transparent;color:var(--li)}
+.pjpg .xx{background:transparent;border:1px solid var(--pl);color:var(--fg)}
+.pjpg .chip,.pjpg .dom{background:transparent;border:1px solid var(--pl);color:var(--fg)}
+.pjpg .lkr{background:transparent;border-width:1px}
+.pjpg .cx{color:var(--fg)}
+.pjpg .sec{border:0}.pjpg .sec-h{border-color:var(--pl)}.pjpg .cx{border-color:var(--pl)}
+.pjal{border-width:1px}
+.pjpg .pjg span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.pjpg .pjg small{flex:none}
+.pjpg .pjal .tx b{white-space:nowrap}
 </style>
 
 <script>
@@ -3493,7 +3544,7 @@ function pjTasksCol(p,id){
   const B=tkPjBody(p),done=pjTasksAll(id).filter(i=>i.done).length;
   let h='<div class="panel pjtk">'+B.h+'</div>';
   h+='<form class="qa" data-submit="pjtask" data-id="'+id+'" style="margin-top:8px"><div class="mf"><input class="in" id="pj-tk" data-draft="pj-tk" value="'+esc(dv('pj-tk'))+'" placeholder="Nouvelle tâche du projet…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle tâche du projet">'+micBtn('pj-tk')+'</div><button class="btn primary" type="submit">Ajouter</button></form>';
-  h+='<p class="hint">Une tâche ajoutée ici n’a pas de jour : elle se rattache ensuite à une activité, ou se planifie, depuis sa fiche.'+(done?' '+done+' tâche'+(done>1?'s':'')+' terminée'+(done>1?'s':'')+'.':'')+'</p>';
+  h+='<p class="hint">Une tâche ajoutée ici n’a pas de jour : elle se rattache ensuite à '+(isMs(p)?'un livrable':'une activité')+', ou se planifie, depuis sa fiche.'+(done?' '+done+' tâche'+(done>1?'s':'')+' terminée'+(done>1?'s':'')+'.':'')+'</p>';
   return h;
 }
 function pjElapsed(p){
@@ -3565,8 +3616,8 @@ function pjPage(){
   const ms=isMs(p);
   let h='<div class="pjpg" data-tab="'+tab+'"'+(ms?' data-ms="1"':'')+'><button type="button" class="link" data-act="'+(lp?'back-go':'pjpage-back')+'">‹ '+(lp?esc(ui.back.label):'Retour aux '+(ms?'missions':'projets'))+'</button>';
   h+='<input class="in pjtitle" id="pj-title" data-commit="rptitle" data-k="projet" data-id="'+id+'" value="'+esc(p.title)+'" aria-label="Nom '+(ms?'de la mission':'du projet')+'">'+pjHeader(p,id);
-  h+='<div class="pjt pjt4" role="group" aria-label="Sections '+(ms?'de la mission':'du projet')+'">'+[['fiche','Fiche'],['plan',ms?'Livrables':'Plan'],['taches','Tâches'],['suivi','Suivi']].map(x=>'<button type="button" data-act="pj-tab" data-v="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
-  h+='<div class="pj3"><div class="pjc" data-s="fiche"><div class="pjch k1"><b>Fiche</b><small>Ne bouge presque jamais</small></div>'+pjFiche(p,id)+'</div>';
+  h+='<div class="pjt pjt4" role="group" aria-label="Sections '+(ms?'de la mission':'du projet')+'">'+[['fiche',ms?'Fiche mission':'Fiche projet'],['plan',ms?'Livrables':'Plan'],['taches','Tâches'],['suivi','Suivi']].map(x=>'<button type="button" data-act="pj-tab" data-v="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
+  h+='<div class="pj3"><div class="pjc" data-s="fiche"><div class="pjch k1"><b>'+(ms?'Fiche mission':'Fiche projet')+'</b><small>Ne bouge presque jamais</small></div>'+pjFiche(p,id)+'</div>';
   h+='<div class="pjc" data-s="plan"><div class="pjch k2"><b>'+(ms?'Livrables':'Plan')+'</b><small>Évolue de temps en temps</small></div>'+pjPlan(p,id)+'</div>';
   h+='<div class="pjc" data-s="taches"><div class="pjch k3"><b>Tâches</b><small>Change tout le temps</small></div>'+pjTasksCol(p,id)+'</div></div>';
   h+='<div class="pjband" data-s="suivi"><div class="pjch k4"><b>Suivi</b><small>Le tableau de bord '+(ms?'de la mission':'du projet')+'</small></div>'+pjSuivi(p,id)+pjJournal(p,id)+pjDone(p,id)+'</div></div>';
@@ -3805,9 +3856,9 @@ function pjFiche(p,id){
   h+='<div class="btns" style="margin-top:14px">'+(ui.confirmDel==='rp'+id?'<button class="btn danger" data-act="rp-del-yes" data-k="projet" data-id="'+id+'">Confirmer la suppression</button>':'<button class="btn" data-act="rp-del" data-id="'+id+'">Supprimer '+(isMs(p)?'cette mission':'ce projet')+'</button>')+'</div>';
   return h;
 }
-function actRowP(p,a){
+function actRowP(p,a,code){
   const L=actLeaf(p.id,a.id),late=actLate(a),per=(a.s?fmtDate(a.s):'')+(a.s&&a.e?' → ':'')+(a.e?fmtDate(a.e):'');
-  return '<button type="button" class="acr" data-act="act-open" data-pid="'+p.id+'" data-a="'+a.id+'"><span class="tx"><b>'+esc(a.t)+'</b><small>'+(per?esc(per)+' · ':'')+L.d+'/'+L.t+' tâche'+(L.t>1?'s':'')+'</small></span><span class="ast'+(late?' late':a.st==='fait'?' ok':a.st==='encours'?' en':'')+'">'+(late?'En retard':acstL(p,a.st||'afaire'))+'</span></button>';
+  return '<button type="button" class="acr" data-act="act-open" data-pid="'+p.id+'" data-a="'+a.id+'">'+(code?'<span class="pcode">'+code+'</span>':'')+'<span class="tx"><b>'+esc(a.t)+'</b><small>'+(per?esc(per)+' · ':'')+L.d+'/'+L.t+' tâche'+(L.t>1?'s':'')+'</small></span><span class="ast'+(late?' late':a.st==='fait'?' ok':a.st==='encours'?' en':'')+'">'+(late?'En retard':acstL(p,a.st||'afaire'))+'</span></button>';
 }
 function pjPlan(p,id){
   const h=pjPlan0(p,id);if(!isMs(p))return h;
@@ -3817,17 +3868,18 @@ function pjPlan(p,id){
 function pjPlan0(p,id){
   const O=pjObj(p),A=pjAct(p),J=(p.jal||[]).slice().sort((a,b)=>String(a.d||'9').localeCompare(String(b.d||'9')));
   let h='<div class="sec-h2"><h4>Objectifs-projet</h4><span class="aux">'+O.length+'</span></div>';
-  h+=O.length?'<div class="panel">'+O.map(o=>{const pr=objProg(p,o),n=A.filter(a=>a.oid===o.id).length;return '<button type="button" class="pjo" data-act="pobj-open" data-pid="'+id+'" data-o="'+o.id+'"><b>'+esc(o.t)+'</b><small>'+(Number(o.tgt)>0?esc(o.ind||'Indicateur')+' · '+(Number(o.cur)||0)+' / '+Number(o.tgt):n+' activité'+(n>1?'s':'')+' · '+pct(pr)+' %')+'</small>'+barH(pr)+'</button>';}).join('')+'</div>':'<p class="hint">Un objectif-projet dit ce que le projet doit atteindre, avec un indicateur si tu en as un (« sites équipés 4 / 10 »). Il est distinct de tes objectifs de plan.</p>';
+  h+=O.length?'<div class="panel">'+O.map((o,oi)=>{const pr=objProg(p,o),n=A.filter(a=>a.oid===o.id).length;return '<button type="button" class="pjo" data-act="pobj-open" data-pid="'+id+'" data-o="'+o.id+'"><span class="pcode">OP'+(oi+1)+'</span><b>'+esc(o.t)+'</b><small>'+(Number(o.tgt)>0?esc(o.ind||'Indicateur')+' · '+(Number(o.cur)||0)+' / '+Number(o.tgt):n+' activité'+(n>1?'s':'')+' · '+pct(pr)+' %')+'</small>'+barH(pr)+'</button>';}).join('')+'</div>':'<p class="hint">Un objectif-projet dit ce que le projet doit atteindre, avec un indicateur si tu en as un (« sites équipés 4 / 10 »). Il est distinct de tes objectifs de plan.</p>';
   h+='<form class="qa" data-submit="pjoadd" data-id="'+id+'" style="margin-top:8px"><div class="mf"><input class="in" id="pj-on" data-draft="pj-on" value="'+esc(dv('pj-on'))+'" placeholder="Nouvel objectif-projet…" autocomplete="off" aria-label="Nouvel objectif-projet">'+micBtn('pj-on')+'</div><button class="btn wide" type="submit">+ Objectif-projet</button></form>';
   h+='<div class="sec-h2"><h4>Activités</h4><span class="aux">'+A.length+'</span></div>';
   if(A.length){
     h+='<div class="panel">';
-    O.forEach(o=>{const L=A.filter(a=>a.oid===o.id);if(!L.length)return;h+='<div class="pjg"><span>'+esc(trunc(o.t,34))+'</span><small>'+L.length+'</small></div>'+L.map(a=>actRowP(p,a)).join('');});
-    const N=A.filter(a=>!O.some(o=>o.id===a.oid));if(N.length)h+=(isMs(p)?'':'<div class="pjg no"><span>Sans objectif-projet</span><small>'+N.length+'</small></div>')+N.map(a=>actRowP(p,a)).join('');
+    let an=0;const AP=isMs(p)?'L':'A';
+    O.forEach((o,oi)=>{const L=A.filter(a=>a.oid===o.id);if(!L.length)return;h+='<div class="pjg"><span>OP'+(oi+1)+' · '+esc(o.t)+'</span><small>'+L.length+'</small></div>'+L.map(a=>actRowP(p,a,AP+(++an))).join('');});
+    const N=A.filter(a=>!O.some(o=>o.id===a.oid));if(N.length)h+=(isMs(p)?'':'<div class="pjg no"><span>Sans objectif-projet</span><small>'+N.length+'</small></div>')+N.map(a=>actRowP(p,a,AP+(++an))).join('');
     h+='</div>';
   }
   const orph=pjTasksAll(id).filter(i=>!i.aid||!A.some(a=>a.id===i.aid)).filter(i=>!i.sup||!pjTasksAll(id).some(x=>x.id===i.sup));
-  if(orph.length)h+='<div class="panel" style="margin-top:8px"><button type="button" class="acr" data-act="act-open" data-pid="'+id+'" data-a=""><span class="tx"><b>Tâches sans activité</b><small>À rattacher à une activité</small></span><span class="ast">'+orph.length+'</span></button></div>';
+  if(orph.length)h+='<button type="button" class="pjal" data-act="act-open" data-pid="'+id+'" data-a=""><i aria-hidden="true"></i><span class="tx"><b>Tâches sans activité</b><small>À rattacher à une activité</small></span><span class="n">'+orph.length+'</span><span class="go">Rattacher</span></button>';
   h+='<form class="qa" data-submit="pjaadd" data-id="'+id+'" style="margin-top:8px"><div class="mf"><input class="in" id="pj-an" data-draft="pj-an" value="'+esc(dv('pj-an'))+'" placeholder="Nouvelle activité…" autocomplete="off" aria-label="Nouvelle activité">'+micBtn('pj-an')+'</div><button class="btn wide" type="submit">Ajouter l’activité</button></form>';
   h+='<div class="sec-h2"><h4>Jalons</h4><span class="aux">'+J.filter(x=>x.ok).length+'/'+J.length+' atteints</span></div>';
   h+=J.length?'<div class="panel">'+J.map(x=>'<div class="rpms rpe'+(x.ok?' dn':'')+'"><button type="button" class="dm" data-act="pj-ms" data-id="'+id+'" data-j="'+x.id+'" aria-pressed="'+!!x.ok+'" aria-label="'+(x.ok?'Marquer non atteint':'Marquer atteint')+'"></button><div class="mt"><input class="in jin" data-commit="pjmt" data-id="'+id+'" data-j="'+x.id+'" value="'+esc(x.t)+'" aria-label="Nom du jalon" autocomplete="off"><input class="in jin jdt" type="date" data-commit="pjmd" data-id="'+id+'" data-j="'+x.id+'" value="'+esc(x.d||'')+'" aria-label="Date du jalon"></div><button type="button" class="xx" data-act="pj-ms-del" data-id="'+id+'" data-j="'+x.id+'" aria-label="Retirer ce jalon">×</button></div>').join('')+'</div>':'<p class="hint">Un jalon est une étape clé avec une date : « Cadrage validé », « Prototype présenté »…</p>';
@@ -7722,7 +7774,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='181';
+const APP_VER='182';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
