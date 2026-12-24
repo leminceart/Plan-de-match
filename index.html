@@ -1523,9 +1523,9 @@ header.hrel{position:relative;padding-right:60px}header.hrel .srchbtn{position:a
 .pjbar{height:4px;background:var(--track);border-radius:2px;margin:10px 0 0 22px;position:relative}.pjbar i{position:absolute;left:0;top:0;bottom:0;background:var(--fg);opacity:.85;border-radius:2px}
 .pjab{display:flex;gap:8px;margin:12px 0 2px 22px}
 .abt{position:relative;font:inherit;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1.5px solid currentColor;background:transparent;color:var(--fg);border-radius:2px;cursor:pointer}.abt::after{content:"";position:absolute;inset:-9px -4px}
-:root{--ink:#1b2230;--ink-2:#6b6b6b;--ink-3:#9aa0a6;--wred:var(--ko);--on-wred:#fff;--on-gred:#fff;--ring:var(--li);--t2:color-mix(in srgb,var(--fg) 66%,var(--paper))}
-:root[data-theme="dark"]{--wred:var(--ko);--on-wred:#1f0a12;--on-gred:#2a0b09;--t2:color-mix(in srgb,var(--fg) 58%,var(--paper))}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--wred:var(--ko);--on-wred:#1f0a12;--on-gred:#2a0b09;--t2:color-mix(in srgb,var(--fg) 58%,var(--paper))}}
+:root{--ink:#1b2230;--ink-2:#6b6b6b;--ink-3:#9aa0a6;--wred:var(--chb);--on-wred:#fff;--on-gred:#fff;--ring:var(--li);--t2:color-mix(in srgb,var(--fg) 66%,var(--paper))}
+:root[data-theme="dark"]{--wred:var(--chb);--on-wred:#241503;--on-gred:#2a0b09;--t2:color-mix(in srgb,var(--fg) 58%,var(--paper))}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--wred:var(--chb);--on-wred:#241503;--on-gred:#2a0b09;--t2:color-mix(in srgb,var(--fg) 58%,var(--paper))}}
 
 :root{--on-warn:#fff}
 :root[data-theme="dark"]{--on-warn:#2e2410}
@@ -1847,6 +1847,19 @@ a.abt{display:inline-flex;align-items:center}
 .scm-c{position:absolute;box-sizing:border-box;display:block;text-align:left;font:inherit;color:var(--fg);background:none;border:2px solid var(--tc,var(--fg));border-radius:4px;padding:10px 11px;overflow:hidden;z-index:2;cursor:pointer;min-height:0;-webkit-appearance:none;appearance:none}
 .scm-c.tn0{--tc:var(--wred)}.scm-c.tn1{--tc:var(--fg)}.scm-c.tn2{--tc:var(--t2)}.scm-c.tn3{--tc:var(--muted)}.scm-c.scm-ms{--tc:var(--ms)}
 .scm-c:focus-visible{outline:3px solid var(--li);outline-offset:2px}
+/* à partir du trimestre : pas de cadre, un simple soulignement */
+.scm-c,.scm-tc{isolation:isolate;background:var(--bg)}
+/* le remplissage monte du bas, avec le contour ; le fond opaque masque les lignes de liaison derrière les textes */
+.scm-f{position:absolute;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--tc,var(--fg)) 14%,transparent)}
+.scm-c .scm-b,.scm-tc .scm-b{display:none}
+/* bloc souligné : le contour monte avec le remplissage et se ferme à 100 % */
+.scm-u .scm-f{box-sizing:border-box;border:2px solid var(--tc,var(--fg));border-bottom:0;border-top-width:0}
+.scm-u .scm-f.f100{border-top-width:2px}
+.scm-c.scm-u,.scm-tc.scm-u{border:0;border-bottom:2px solid var(--tc,var(--fg));border-radius:0}
+.scm-c.scm-u{padding:10px 4px 18px}.scm-tc.scm-u{padding:10px 4px 18px}
+.scm-c.scm-u.scm-g,.scm-tc.scm-u.scm-g{border-bottom:2px dashed var(--muted)}
+.scm-c.scm-u.sel,.scm-tc.scm-u.sel{outline:0;border-bottom:4px solid var(--pjb)}
+.scm-c.scm-u .scm-btn{left:4px}
 .scm-c.sel{outline:3px solid var(--li);outline-offset:2px}
 .scm-g{--tc:var(--muted);border:2px dashed var(--muted);color:var(--muted);cursor:default}
 .scm-dim{opacity:.3}
@@ -1867,6 +1880,13 @@ a.abt{display:inline-flex;align-items:center}
 .scm-bar{margin-top:12px;border:2px solid var(--li);border-radius:4px;padding:12px 14px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .scm-bt b{display:block;font-size:15px}.scm-bt small{color:var(--muted);font-size:13px}
 .scm-bar .btns{margin:0}
+/* fenêtre flottante : l'action reste à portée du regard, sans défilement */
+.scm-bar,.dqbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));width:min(780px,calc(100vw - 32px));box-sizing:border-box;margin:0;z-index:65;background:var(--bg);border:2px solid var(--pjb);box-shadow:0 10px 30px rgba(0,0,0,.22);animation:fbin .16s ease-out}
+.scm-bar .btn,.dqbar .btn{white-space:nowrap;background:transparent;border:1px solid var(--pjb);color:var(--pjb);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.scm-ts2 .scm-bar{margin:0}
+@keyframes fbin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (max-width:640px){.scm-bar,.dqbar{bottom:calc(12px + env(safe-area-inset-bottom,0px));width:calc(100vw - 24px);padding:10px 12px;gap:8px}.scm-bar .btns{flex-wrap:nowrap;width:100%}.scm-bar .btn{flex:1 1 0;min-width:0;padding:8px 6px;font-size:11px}.scm-lg{display:none}}
+@media (prefers-reduced-motion:reduce){.scm-bar,.dqbar{animation:none}}
 
 .scm-tree{display:none}
 .scm-tc{position:relative;display:block;box-sizing:border-box;width:calc(100% - var(--ml,0px));text-align:left;font:inherit;color:var(--fg);background:none;border:2px solid var(--tc,var(--fg));border-radius:4px;padding:10px 12px 16px;margin-bottom:8px;cursor:pointer;-webkit-appearance:none;appearance:none}
@@ -1977,9 +1997,50 @@ a.abt{display:inline-flex;align-items:center}
 .dqbar{background:transparent;display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px;padding:12px 14px;border:2px solid var(--tc);border-radius:4px}.dqbar b{display:block;flex:1 1 100%;font-size:15px}
 .dqbar.q-pj{--tc:var(--pjb)}.dqbar.q-ms{--tc:var(--ms)}.dqbar.q-ch{--tc:var(--chb)}
 .dqbar .btn{min-height:40px}
+.dqbar{border-color:var(--tc)}
 .rpsec .btn:not(.primary),.dqbar .btn{background:transparent}
 .dqx{margin:6px 0 4px}
 
+/* ===== boîtes de dialogue : au centre (légèrement à droite), fondu, jamais collées au bas ===== */
+.dlg{display:contents}
+#sheet .sheet{position:fixed;top:0;bottom:0;left:min(4vw,48px);right:0;margin:auto;width:calc(100vw - 32px - min(4vw,48px));height:fit-content;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);border-radius:6px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.30)}
+#sheet .sheet.sday{height:calc(100dvh - 48px)}
+#sheet .sh-top::before{display:none}
+#sheet .sheet:not(.has-f) .sh-body{padding-bottom:20px}
+@media (max-width:640px){#sheet .sheet{left:0;right:0;width:calc(100vw - 20px);max-height:calc(100dvh - 32px)}#sheet .sheet.sday{height:calc(100dvh - 32px)}}
+@media (prefers-reduced-motion:no-preference){#sheet .sheet{animation:dlgin .2s cubic-bezier(.2,.7,.2,1) both}@keyframes dlgin{from{opacity:0;scale:.97}to{opacity:1;scale:1}}}
+#sheet .sheet.nan{animation:none!important}
+#sheet .dlg~.dlg .scrim{display:none}
+body.dual .it2,body.dual .it2.it3{display:block}
+body.dual .itr,body.dual .it3>.k2c,body.dual .it3>.k3c{border-left:0;padding-left:0}
+/* deux boîtes : côte à côte, au milieu de l'écran */
+body.dual #sheet .sheet{width:calc(50vw - 22px);max-width:640px}
+body.dual #sheet .sheet[data-slot="0"]{left:0;right:50%;margin-left:auto;margin-right:6px}
+body.dual #sheet .sheet[data-slot="1"]{left:50%;right:0;margin-right:auto;margin-left:6px}
+@media (max-width:900px){
+ body.dual #sheet .sheet[data-slot]{width:calc(100vw - 44px);max-width:none;left:0;right:0;margin:auto;z-index:71}
+ body.dual #sheet .sheet[data-slot="0"]{transform:translate(-8px,-14px)}
+ body.dual #sheet .sheet[data-slot="1"]{transform:translate(8px,14px)}
+ body.dual #sheet .sheet[data-slot].front{z-index:72}
+}
+
+/* ===== charte graphique dans les boîtes de dialogue : fond gris de la page, contours, bleu foncé, aucun aplat blanc ===== */
+#sheet .sheet{--paper:var(--bg);--field:transparent;--hover:color-mix(in srgb,var(--fg) 7%,transparent);--li:var(--pjb);--li-d:var(--pjb);--li-l:transparent;--on-li:var(--bg);--track:color-mix(in srgb,var(--fg) 16%,transparent);background:var(--bg);border:2px solid var(--fg);border-radius:4px;box-shadow:none}
+#sheet .sheet .sh-top,#sheet .sheet .sh-f{background:var(--bg)}
+#sheet .sheet .sh-body{background:var(--bg);background-image:none}
+#sheet .sheet .sh-h .tag{color:var(--pjb)}
+#sheet .sheet .x{background:transparent;border:1px solid var(--pjb);color:var(--pjb);border-radius:4px}
+#sheet .sheet .btn,#sheet .sheet .abt,#sheet .sheet .crumb,#sheet .sheet .donebtn,#sheet .sheet .mic,#sheet .sheet .mini,#sheet .sheet .fmb,#sheet .sheet button.fld{background:transparent;color:var(--pjb);border:1px solid var(--pjb);border-radius:4px}
+#sheet .sheet .btn.primary,#sheet .sheet .abt.f,#sheet .sheet .fmb.hl{background:transparent;color:var(--pjb);border:2px solid var(--pjb);text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:700}
+#sheet .sheet .btn:hover,#sheet .sheet .abt:hover,#sheet .sheet .fmb:hover,#sheet .sheet .mini:hover{background:color-mix(in srgb,var(--pjb) 10%,transparent);color:var(--pjb)}
+#sheet .sheet .in,#sheet .sheet input:not([type=checkbox]):not([type=radio]):not([type=range]),#sheet .sheet select,#sheet .sheet textarea{background:transparent;border:1px solid color-mix(in srgb,var(--fg) 45%,transparent);border-radius:4px;color:var(--fg)}
+#sheet .sheet .chip,#sheet .sheet .chips.wrapc,#sheet .sheet .panel,#sheet .sheet .seg,#sheet .sheet .fmbar{background:transparent}
+#sheet .sheet .chip{border:1px solid color-mix(in srgb,var(--fg) 40%,transparent);color:var(--fg)}
+#sheet .sheet .chip.am{border-color:var(--pjb);color:var(--pjb)}
+#sheet .sheet .cx{background:transparent;color:var(--fg);border:1px solid color-mix(in srgb,var(--fg) 45%,transparent)}
+#sheet .sheet .seg button[aria-pressed="true"],#sheet .sheet .seg button.on{background:transparent;color:var(--pjb);border:2px solid var(--pjb)}
+#sheet .sheet a,#sheet .sheet .link{color:var(--pjb)}
+#sheet .sheet [style*="--warn-l"],#sheet .sheet .warnl{background:transparent!important;border:1px solid var(--chb)}
 </style>
 
 <script>
@@ -2289,6 +2350,7 @@ setTimeout(pull,900);
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s);
+
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const trunc=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s;};
 
@@ -2406,7 +2468,27 @@ const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 // ---------- état ----------
 const mem={items:{},quotas:{},agenda:{},reviews:{},profile:{},wins:{},budget:{},revues:{},models:{},habits:{},hlog:{},excuses:{},traces:{},notes:{},fnotes:{},cds:{},inbox:{},roles:{},projets:{},contacts:{},timer:{},trips:{}};
 let items=[],byId=new Map(),kids=new Map();let hCache=null;
-const ui={cbSave:true,omSel:{},omOpen:{},obCat:{},obAll:{},rvLater:{},tab:'aujourdhui',level:'week',keys:{},sheet:null,draft:{},qaCat:'tache',newCat:'tache',status:'loading',readOnly:false,canSample:false,aiBusy:false,confirmDel:null};
+const ui={_slot:0,_slot2:0,cbSave:true,omSel:{},omOpen:{},obCat:{},obAll:{},rvLater:{},tab:'aujourdhui',level:'week',keys:{},sheet:null,draft:{},qaCat:'tache',newCat:'tache',status:'loading',readOnly:false,canSample:false,aiBusy:false,confirmDel:null};
+/* boîtes de dialogue : deux peuvent être ouvertes ; ui.sheet = celle qui a le focus (ui._s), ui._s2 = l'autre */
+(function(){
+  const NO={day:1,projet:1,cal:1,avanc:1,conf:1},skey=o=>o.type+'|'+(o.id||o.pid||o.d||'');
+  Object.defineProperty(ui,'sheet',{configurable:true,enumerable:true,get(){return ui._s||null;},set(v){
+    v=v||null;const cur=ui._s||null,o2=ui._s2||null;
+    if(v&&o2&&v!==o2&&skey(v)===skey(o2)){ui._s=v;ui._slot=ui._slot2;ui._s2=null;return;}
+    if(v&&cur&&v!==cur&&!o2&&ui._spawn&&v.type!==cur.type&&!v.back&&!cur.back&&!NO[v.type]&&!NO[cur.type]&&!ui.back&&!ui.cal){ui._s2=cur;ui._slot2=0;ui._s=v;ui._slot=1;return;}
+    if(v&&!cur)ui._slot=o2?1-ui._slot2:0;
+    ui._s=v;
+  }});
+})();
+function focusSlot(t){
+  if(!ui._s2||!t||!t.closest)return;
+  const sh=t.closest('#sheet .sheet');if(!sh)return;
+  if(+sh.dataset.slot===(ui._slot||0))return;
+  const a=ui._s,as=ui._slot;ui._s=ui._s2;ui._slot=ui._slot2;ui._s2=a;ui._slot2=as;
+  document.querySelectorAll('#sheet .sheet').forEach(e=>e.classList.toggle('front',+e.dataset.slot===ui._slot));
+}
+document.addEventListener('pointerdown',e=>focusSlot(e.target),true);
+document.addEventListener('focusin',e=>focusSlot(e.target),true);
 LEVELS.forEach(l=>{ui.keys[l]=keyOf(l,new Date());});
 ui.tMode='day';ui.pkey=weekKey(new Date());ui.focus=false;try{ui.focus=localStorage.getItem('pdm-focus')==='1';}catch(e){}
 ui.bLevel='week';ui.bkeys={};ui.rLevel='day';ui.rkeys={};ui.bKind='depense';
@@ -2736,7 +2818,7 @@ function mvCard(acts){
   }
   return h;
 }
-// ---------- Rôles : rythme de revue, suivi, rattachements ----------
+// ---------- Fonctions : rythme de revue, suivi, rattachements ----------
 const RVJ={1:'lundi',2:'mardi',3:'mercredi',4:'jeudi',5:'vendredi',6:'samedi',0:'dimanche'},RVF={w:'Chaque semaine',m:'Chaque mois',q:'Chaque trimestre'},RVM={w:'hebdomadaire',m:'mensuelle',q:'trimestrielle'};
 function rvAddM(ds,n){const d=parseD(ds),x=new Date(d.getFullYear(),d.getMonth()+n,1),m=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(d.getDate(),m));return dstr(x);}
 function rvDue(r){const v=r&&r.rv;if(!v||!v.f)return '';const b=v.last||v.since||'';if(!ISO.test(b))return '';
@@ -2748,20 +2830,20 @@ function rvIdle(r,t){const v=r.rv||{},a=rvLastDone(r.id),b=v.last&&ISO.test(v.la
 function rvOn(r){return !!(r.rv&&r.rv.f&&r.rv.al!==false);}
 function rvAlerts(R,t){const out=[];R.forEach(r=>{if(!rvOn(r))return;const l=rvLate(r,t);
   if(l!==null&&l>=3)out.push({r:r,t:'Revue en retard : '+r.title,x:plr(l,'jour','jours')+' de retard · revue '+RVM[r.rv.f]+(r.rv.f==='w'?' prévue chaque '+RVJ[r.rv.d==null?5:r.rv.d]:'')+'.',ic:'clock'});
-  else{const i=rvIdle(r,t);if(i>=21)out.push({r:r,t:'Rôle délaissé : '+r.title,x:'Aucune tâche faite ni revue depuis '+plr(i,'jour','jours')+'.',ic:'warn'});}});return out;}
+  else{const i=rvIdle(r,t);if(i>=21)out.push({r:r,t:'Fonction délaissée : '+r.title,x:'Aucune tâche faite ni revue depuis '+plr(i,'jour','jours')+'.',ic:'warn'});}});return out;}
 function rvBtns(id){return '<button type="button" class="abt f" data-act="rv-open" data-id="'+id+'">Faire la revue</button><button type="button" class="abt" data-act="rp-open" data-k="role" data-id="'+id+'">Fiche</button>';}
-function rvAlertBlock(R,t){const A=rvAlerts(R,t);if(!A.length)return '';return '<div class="rvz" role="region" aria-label="Rôles à surveiller">'+A.map(a=>alb('w',a.ic,esc(a.t),esc(a.x),rvBtns(a.r.id))).join('')+'</div>';}
+function rvAlertBlock(R,t){const A=rvAlerts(R,t);if(!A.length)return '';return '<div class="rvz" role="region" aria-label="Fonctions à surveiller">'+A.map(a=>alb('w',a.ic,esc(a.t),esc(a.x),rvBtns(a.r.id))).join('')+'</div>';}
 function rvToday(t){
   if(t!==dstr(new Date()))return '';
   const L=roleList().filter(r=>rvOn(r)&&(ui.ctx==='tout'||ctxOfE(r)===ui.ctx)).map(r=>({r:r,l:rvLate(r,t)})).filter(x=>x.l!==null&&x.l>=0&&x.l<3);
-  return L.map(x=>alb('i','cal','Revue du rôle '+(x.l?'à faire':'prévue aujourd’hui'),esc(x.r.title)+' · 5 minutes.','<button type="button" class="abt f" data-act="rv-open" data-id="'+x.r.id+'">Commencer</button>',{compact:true,role:'status'})).join('');
+  return L.map(x=>alb('i','cal','Revue de la fonction '+(x.l?'à faire':'prévue aujourd’hui'),esc(x.r.title)+' · 5 minutes.','<button type="button" class="abt f" data-act="rv-open" data-id="'+x.r.id+'">Commencer</button>',{compact:true,role:'status'})).join('');
 }
-function rvChips(act,cur,attrs){const R=roleList();if(!R.length)return '<p class="hint">Aucun rôle pour l’instant.</p>';return '<div class="chips wrapc" role="group" aria-label="Rôle"><button type="button" data-act="'+act+'"'+attrs+' data-v="" aria-pressed="'+(!cur)+'">Aucun</button>'+R.map(r=>'<button type="button" data-act="'+act+'"'+attrs+' data-v="'+r.id+'" aria-pressed="'+(cur===r.id)+'">'+esc(trunc(r.title,26))+'</button>').join('')+'</div>';}
+function rvChips(act,cur,attrs){const R=roleList();if(!R.length)return '<p class="hint">Aucune fonction pour l’instant.</p>';return '<div class="chips wrapc" role="group" aria-label="Fonction"><button type="button" data-act="'+act+'"'+attrs+' data-v="" aria-pressed="'+(!cur)+'">Aucun</button>'+R.map(r=>'<button type="button" data-act="'+act+'"'+attrs+' data-v="'+r.id+'" aria-pressed="'+(cur===r.id)+'">'+esc(trunc(r.title,26))+'</button>').join('')+'</div>';}
 function roSection(id,r){
   const v=r.rv||{},f=v.f||'',t=dstr(new Date());
-  let h='<div class="sec-h2"><h4>Rythme de revue</h4></div><p class="hint" style="margin:0 0 6px">Un rôle n’a pas de fin : tu fixes à quelle cadence tu fais le point dessus.</p>';
+  let h='<div class="sec-h2"><h4>Rythme de revue</h4></div><p class="hint" style="margin:0 0 6px">Une fonction n’a pas de fin : tu fixes à quelle cadence tu fais le point dessus.</p>';
   h+='<div class="seg" style="grid-template-columns:repeat(3,1fr);margin-top:0" role="group" aria-label="Rythme">'+['w','m','q'].map(k=>'<button type="button" data-act="rv-freq" data-id="'+id+'" data-v="'+k+'" aria-pressed="'+(f===k)+'">'+RVF[k]+'</button>').join('')+'</div>';
-  if(!f)return h+'<p class="hint">Aucun rythme : le rôle n’est pas suivi par des revues.</p>';
+  if(!f)return h+'<p class="hint">Aucun rythme : la fonction n’est pas suivie par des revues.</p>';
   if(f==='w')h+='<label class="lab">Jour de la revue</label><div class="dow" role="group" aria-label="Jour de la revue">'+MD.map(d=>'<button type="button" data-act="rv-dow" data-id="'+id+'" data-d="'+d+'" aria-pressed="'+((v.d==null?5:+v.d)===d)+'" aria-label="'+MDN[d]+'">'+MDL[d]+'</button>').join('')+'</div>';
   h+='<div class="rrow"><div><b>Me prévenir si je la délaisse</b><small>Alerte dès 3 jours de retard</small></div><button type="button" class="tgl sq" data-act="rv-al" data-id="'+id+'" aria-pressed="'+(v.al!==false)+'" aria-label="Me prévenir si je la délaisse"></button></div>';
   const l=rvLate(r,t),due=rvDue(r);
@@ -2772,7 +2854,7 @@ function roSection(id,r){
 function roLinked(id){
   const M=Object.keys(mem.models).map(k=>Object.assign({id:k},mem.models[k])).filter(m=>m&&m.rid===id&&m.title),H=hAll(true).filter(x=>x.rid===id),t=dstr(new Date());
   let h='<div class="sec-h2"><h4>Actions et habitudes</h4><span class="aux">'+(M.length+H.length)+'</span></div>';
-  if(!M.length&&!H.length)return h+'<p class="hint">Rattache une action récurrente ou une habitude à ce rôle depuis sa fiche : elle compte alors pour lui.</p>';
+  if(!M.length&&!H.length)return h+'<p class="hint">Rattache une action récurrente ou une habitude à cette fonction depuis sa fiche : elle compte alors pour lui.</p>';
   h+='<div class="panel">'+M.map(m=>{const it=mem.items['r_'+m.id+'_'+t],tg=it&&!it.dropped?(it.done?'<span class="rot o">Fait</span>':'<span class="rot w">Aujourd’hui</span>'):'';return '<button type="button" class="rol" data-act="open-model" data-id="'+m.id+'"><span><b>'+esc(m.title)+'</b><small>'+esc(daysTxt(m))+(m.active===false?' · en pause':'')+'</small></span>'+tg+'</button>';}).join('')
    +H.map(x=>'<button type="button" class="rol" data-act="hedit" data-id="'+x.id+'"><span><b>'+esc(x.name)+'</b><small>Habitude · '+(x.mode==='days'?'jours choisis':x.mode==='times'?(x.times||3)+' fois par semaine':'tous les jours')+'</small></span></button>').join('')+'</div>';
   return h;
@@ -2789,11 +2871,11 @@ function rvSuivi(id,r){
   return h;
 }
 function sheetRrev(){
-  const S=ui.sheet,r=mem.roles[S.id];if(!r)return head('Revue','Revue')+'<p class="hint">Ce rôle n’existe plus.</p></div>';
+  const S=ui.sheet,r=mem.roles[S.id];if(!r)return head('Revue','Revue')+'<p class="hint">Cette fonction n’existe plus.</p></div>';
   const miss=r.miss||[],F=ui.rvF&&ui.rvF.id===S.id?ui.rvF:(ui.rvF={id:S.id,h:[]}),nx=(()=>{const x=Object.assign({},r.rv||{},{last:dstr(new Date())});return rvDue({rv:x});})();
-  let h=head('Revue du rôle',r.title)+'<h3>'+esc(r.title)+'</h3>';
+  let h=head('Revue de la fonction',r.title)+'<h3>'+esc(r.title)+'</h3>';
   if(miss.length)h+='<div class="sec-h2"><h4>Missions tenues cette fois</h4><span class="aux">'+F.h.length+' sur '+miss.length+'</span></div><div class="panel">'+miss.map((m,i)=>'<button type="button" class="rck'+(F.h.indexOf(i)>=0?' on':'')+'" data-act="rv-tog" data-i="'+i+'" role="checkbox" aria-checked="'+(F.h.indexOf(i)>=0)+'"><i></i><span>'+esc(m)+'</span></button>').join('')+'</div>';
-  else h+='<p class="hint">Ce rôle n’a pas encore d’attributions. Ajoutes-en dans sa fiche pour suivre ce que tu tiens d’une revue à l’autre.</p>';
+  else h+='<p class="hint">Cette fonction n’a pas encore d’attributions. Ajoutes-en dans sa fiche pour suivre ce que tu tiens d’une revue à l’autre.</p>';
   h+='<label class="lab" for="rv-note">Note de revue <span class="opt-l">(facultatif)</span></label><input class="in" id="ro-note" data-draft="ro-note" value="'+esc(dv('ro-note'))+'" autocomplete="off" enterkeyhint="done">';
   if(nx)h+='<p class="hint">Prochaine revue : '+esc(fmtDate(nx).replace(/\.$/,''))+'.</p>';
   return h+'</div>';
@@ -2821,9 +2903,9 @@ function actRow(i,o){
 }
 function qaParent(goals){const v=ui.draft['qa-parent'];if(v!==undefined)return v;return goals.length===1?goals[0].id:'';}
 function qaKindBlock(goals,others,par){
-  const k=ui.qaKind&&ui.qaKind!=='obj'?ui.qaKind:'pj',KS=[['pj','folder','Projet'],['ms','folder','Mission'],['ch','target','Challenge'],['rl','user','Rôle']];
+  const k=ui.qaKind&&ui.qaKind!=='obj'?ui.qaKind:'pj',KS=[['pj','folder','Projet'],['ms','folder','Mission'],['ch','target','Challenge'],['rl','user','Fonction']];
   let h='<div class="seg qak" style="grid-template-columns:repeat(4,1fr);margin:0" role="group" aria-label="Rattacher la tâche à">'+KS.map(x=>'<button type="button" data-act="qa-kind" data-v="'+x[0]+'" aria-pressed="'+(k===x[0])+'">'+ico(x[1])+'<span>'+x[2]+'</span></button>').join('')+'</div>';
-  const L=k==='pj'?projList().filter(p=>!isMs(p)):k==='ms'?projList().filter(isMs):k==='ch'?chAll().map(c=>Object.assign({title:c.name},c)):roleList(),cur=ui.qaLink||'',pre=k==='rl'?'r:':k==='ch'?'c:':'p:',nm={pj:'projet',ms:'mission',ch:'challenge',rl:'rôle'}[k],art=k==='pj'||k==='ms'||k==='ch'?'Aucun '+nm:'Aucun rôle';
+  const L=k==='pj'?projList().filter(p=>!isMs(p)):k==='ms'?projList().filter(isMs):k==='ch'?chAll().map(c=>Object.assign({title:c.name},c)):roleList(),cur=ui.qaLink||'',pre=k==='rl'?'r:':k==='ch'?'c:':'p:',nm={pj:'projet',ms:'mission',ch:'challenge',rl:'fonction'}[k],art=k==='pj'||k==='ms'||k==='ch'?'Aucun '+nm:'Aucune fonction';
   if(!L.length)return h+'<div class="qanone"><p class="hint" style="margin:0">'+art+' pour l’instant.</p><button type="button" class="btn" data-act="'+(k==='ch'?'chnew':'qa-new')+'" data-k="'+(k==='pj'?'projet':k==='ms'?'mission':'role')+'">'+ico('folder')+'Nouveau '+nm+'</button></div>';
   return h+lkBox('qalk-'+k,L.length)+'<div class="lkl qlk" data-lkl="qalk-'+k+'" role="radiogroup" aria-label="'+esc(nm)+'"><button type="button" class="lko" data-act="qa-link" data-v="" role="radio" aria-checked="'+(!cur)+'"><span class="lkr" aria-hidden="true"></span><span class="lkt"><b>Aucun</b><small>Pas de rattachement</small></span></button>'
    +L.map(e=>'<button type="button" class="lko" data-act="qa-link" data-v="'+pre+e.id+'" role="radio" aria-checked="'+(cur===pre+e.id)+'"><span class="lkr" aria-hidden="true"></span><span class="lkt"><b>'+esc(e.title)+'</b><small>'+(e.code?esc(e.code)+' · ':'')+esc(CTX[ctxOfE(e)]||'')+'</small></span></button>').join('')
@@ -2841,7 +2923,7 @@ function quickAdd(goals){
 const RQK='pdm-rdvq';
 function rqGet(){try{const r=localStorage.getItem(RQK);return r&&r!=='[]'?(JSON.parse(r)||[]):[];}catch(e){return[];}}
 function rqSet(a){try{localStorage.setItem(RQK,JSON.stringify(a));}catch(e){}}
-// ---------- contextes, rôles, projets ----------
+// ---------- contextes, fonctions, projets ----------
 const CTX={vie:'Vie',emploi:'Emploi',freelance:'Freelance'};
 const ZONE={vie:'Vie personnelle',emploi:'Emploi salarié',freelance:'Freelance / Entrepreneuriat'};
 try{ui.ctx=localStorage.getItem('pdm-ctx')||'tout';}catch(e){ui.ctx='tout';}
@@ -2851,12 +2933,12 @@ function roleList(){return Object.keys(mem.roles).map(id=>Object.assign({id:id},
 function projList(){return Object.keys(mem.projets).map(id=>Object.assign({id:id},mem.projets[id])).filter(r=>!r.archived).sort(ord);}
 function ctxOfE(e){return e.ctx&&CTX[e.ctx]?e.ctx:((e.roleId&&mem.roles[e.roleId]&&mem.roles[e.roleId].ctx&&CTX[mem.roles[e.roleId].ctx])?mem.roles[e.roleId].ctx:'emploi');}
 function rpOf(i){return i.rid&&mem.roles[i.rid]?{k:'role',e:mem.roles[i.rid],id:i.rid}:(i.pid&&mem.projets[i.pid]?{k:'projet',e:mem.projets[i.pid],id:i.pid}:(i.cid&&mem.habits[i.cid]?{k:'challenge',e:Object.assign({title:mem.habits[i.cid].name},mem.habits[i.cid]),id:i.cid}:null));}
-function rpLab(r){return r.k==='role'?'Rôle':r.k==='challenge'?'Challenge':isMs(r.e)?'Mission':'Projet';}
+function rpLab(r){return r.k==='role'?'Fonction':r.k==='challenge'?'Challenge':isMs(r.e)?'Mission':'Projet';}
 function linkEx(v){const k=String(v||'').charAt(0),id=String(v||'').slice(2);return k==='p'&&mem.projets[id]?{pid:id}:k==='r'&&mem.roles[id]?{rid:id}:k==='c'&&mem.habits[id]?{cid:id}:null;}
 function linkSel(key,cur){
   const P=projList().filter(p=>!isMs(p)),M=projList().filter(isMs),C=chAll(),R=roleList();
   const og=(t,a,pre,f)=>a.length?'<optgroup label="'+t+'">'+a.map(e=>'<option value="'+pre+e.id+'"'+(cur===pre+e.id?' selected':'')+'>'+esc(f(e))+'</option>').join('')+'</optgroup>':'';
-  return '<select class="in" id="'+key+'" data-draft="'+key+'" aria-label="Rattachement"><option value="">Aucun rattachement</option>'+og('Projets',P,'p:',e=>e.title)+og('Missions',M,'p:',e=>e.title)+og('Challenges',C,'c:',e=>e.name)+og('Rôles',R,'r:',e=>e.title)+'</select>';
+  return '<select class="in" id="'+key+'" data-draft="'+key+'" aria-label="Rattachement"><option value="">Aucun rattachement</option>'+og('Projets',P,'p:',e=>e.title)+og('Missions',M,'p:',e=>e.title)+og('Challenges',C,'c:',e=>e.name)+og('Fonctions',R,'r:',e=>e.title)+'</select>';
 }
 function ctxOf(i){
   if(i.ctx&&CTX[i.ctx])return i.ctx;
@@ -2907,7 +2989,7 @@ function pjStatus(p){
 }
 function rpTasks(k,id){return items.filter(i=>i.level==='day'&&!i.dropped&&!i.done&&(k==='role'?i.rid===id:k==='challenge'?i.cid===id:i.pid===id)).sort((a,b)=>String(a.period).localeCompare(String(b.period))||ord(a,b));}
 function rpSet(coll,id,field,arr){const e=mem[coll]&&mem[coll][id];save(coll,id,{[field]:arr},'update');if(db&&e)e[field]=arr;}
-// ---------- objectifs servis (projets et rôles → objectifs du plan) ----------
+// ---------- objectifs servis (projets et fonctions → objectifs du plan) ----------
 const OSVL=['year','quarter','month'];
 function osvList(e){return (e&&Array.isArray(e.serves)?e.serves:[]).filter(id=>{const o=byId.get(id);return o&&!o.dropped&&!o.pluri&&OSVL.indexOf(o.level)>=0;});}
 function osvDoms(e){const r=[];osvList(e).forEach(id=>{const d=domainOf(byId.get(id));if(r.indexOf(d)<0)r.push(d);});return r;}
@@ -2920,7 +3002,7 @@ function osvBy(oid){
 }
 function osvMeta(o){return swatch(domainOf(o))+esc(domainOf(o))+' · '+LNAME[o.level]+' · '+esc(plabel(o.level,o.period));}
 function osvBlock(k,id,e){
-  const L=osvList(e),D=osvDoms(e),nm=k==='role'?'rôle':k==='challenge'?'challenge':'projet';
+  const L=osvList(e),D=osvDoms(e),nm=k==='role'?'fonction':k==='challenge'?'challenge':'projet';
   let h='<div class="sec-h2"><h4>Sert mes objectifs</h4><span class="aux">'+L.length+'</span></div>';
   if(L.length)h+='<div class="panel">'+L.map(oid=>{const o=byId.get(oid);return '<div class="osvr"><span class="osvt"><b>'+esc(o.title)+'</b><small>'+osvMeta(o)+'</small></span><button type="button" class="xx" data-act="osv-tog" data-k="'+k+'" data-id="'+id+'" data-o="'+oid+'" aria-label="Ne plus relier à cet objectif">×</button></div>';}).join('')+'</div>';
   else h+='<p class="hint osvw">Ce '+nm+' ne sert encore aucun objectif. Relie-le à un objectif de ton plan pour qu’il compte dans tes domaines.</p>';
@@ -2935,12 +3017,12 @@ function osvCands(cur){
   cur.forEach(id=>{const o=byId.get(id);if(o&&!o.dropped&&!o.pluri&&OSVL.indexOf(o.level)>=0&&C.indexOf(o)<0)C.push(o);});
   return C;
 }
-function osvBack(){const s=ui.sheet;return '<button type="button" class="link" data-act="osv-back">‹ '+(s.k==='role'?'Retour au rôle':s.k==='challenge'?'Retour au challenge':'Retour au projet')+'</button>';}
+function osvBack(){const s=ui.sheet;return '<button type="button" class="link" data-act="osv-back">‹ '+(s.k==='role'?'Retour à la fonction':s.k==='challenge'?'Retour au challenge':'Retour au projet')+'</button>';}
 function sheetOsv(){
   const s=ui.sheet,k=s.k,e=(k==='role'?mem.roles:k==='challenge'?mem.habits:mem.projets)[s.id];
   if(!e)return head('Relier','Relier')+'<p class="hint">Cet élément n’existe plus.</p></div>';
   const cur=Array.isArray(e.serves)?e.serves:[],C=osvCands(cur),n=osvList(e).length;
-  let h=head('Relier · '+(k==='role'?'rôle':k==='challenge'?'challenge':'projet'),e.title||e.name)+osvBack()+'<h3>Quels objectifs sert-il ?</h3><p class="hint">Plusieurs choix possibles, à tous les niveaux.</p>';
+  let h=head('Relier · '+(k==='role'?'fonction':k==='challenge'?'challenge':'projet'),e.title||e.name)+osvBack()+'<h3>Quels objectifs sert-il ?</h3><p class="hint">Plusieurs choix possibles, à tous les niveaux.</p>';
   if(!C.length)h+='<p class="hint">Aucun objectif en cours. Crée d’abord un objectif de l’année, du trimestre ou du mois dans l’onglet Objectifs.</p>';
   h+=lkBox('osv',C.length);
   let lb='';
@@ -2956,14 +3038,14 @@ function sheetOsv(){
 function sheetOsvR(){
   const s=ui.sheet,o=byId.get(s.id);
   if(!o)return head('Relier','Relier')+'<p class="hint">Cet objectif n’existe plus.</p></div>';
-  let h=head('Relier à l’objectif',o.title)+'<button type="button" class="link" data-act="osvr-back">‹ Retour à l’objectif</button><h3>Qui sert cet objectif ?</h3><p class="hint">Projets, rôles et challenges. Plusieurs choix possibles.</p>';
+  let h=head('Relier à l’objectif',o.title)+'<button type="button" class="link" data-act="osvr-back">‹ Retour à l’objectif</button><h3>Qui sert cet objectif ?</h3><p class="hint">Projets, fonctions et challenges. Plusieurs choix possibles.</p>';
   const P=projList(),R=roleList(),CHL=chAll();
-  if(!P.length&&!R.length&&!CHL.length)h+='<p class="hint">Aucun projet ni rôle pour l’instant. Crée-les depuis l’onglet Objectifs (« + Projet », « + Rôle »).</p>';
-  const row=(k,e)=>{const on=(e.serves||[]).indexOf(o.id)>=0;return '<button type="button" class="osvc" role="checkbox" aria-checked="'+on+'" data-act="osv-tog" data-k="'+k+'" data-id="'+e.id+'" data-o="'+o.id+'"><i class="osvk"></i><span class="osvt"><b>'+esc(k==='challenge'?e.name:e.title)+'</b><small>'+(k==='challenge'?'<span class="cx">Challenge</span>':'<span class="cx cx-'+ctxOfE(e)+'">'+CTX[ctxOfE(e)]+'</span> '+(k==='role'?'Rôle':'Projet'))+'</small></span></button>';};
+  if(!P.length&&!R.length&&!CHL.length)h+='<p class="hint">Aucun projet ni fonction pour l’instant. Crée-les depuis l’onglet Objectifs (« + Projet », « + Fonction »).</p>';
+  const row=(k,e)=>{const on=(e.serves||[]).indexOf(o.id)>=0;return '<button type="button" class="osvc" role="checkbox" aria-checked="'+on+'" data-act="osv-tog" data-k="'+k+'" data-id="'+e.id+'" data-o="'+o.id+'"><i class="osvk"></i><span class="osvt"><b>'+esc(k==='challenge'?e.name:e.title)+'</b><small>'+(k==='challenge'?'<span class="cx">Challenge</span>':'<span class="cx cx-'+ctxOfE(e)+'">'+CTX[ctxOfE(e)]+'</span> '+(k==='role'?'Fonction':'Projet'))+'</small></span></button>';};
   h+=lkBox('osvr',P.length+R.length+CHL.length);
   let lb='';
   if(P.length)lb+='<div class="grp">Projets</div>'+P.map(e=>row('projet',e)).join('');
-  if(R.length)lb+='<div class="grp">Rôles</div>'+R.map(e=>row('role',e)).join('');
+  if(R.length)lb+='<div class="grp">Fonctions</div>'+R.map(e=>row('role',e)).join('');
   if(CHL.length)lb+='<div class="grp">Challenges</div>'+CHL.map(e=>row('challenge',e)).join('');
   if(lb)h+='<div class="lkl" data-lkl="osvr">'+lb+'</div>';
   const n=osvBy(o.id).length;
@@ -2984,13 +3066,13 @@ function rpSelBar(k,id){
 }
 function osvSrow(x){
   const e=x.e,ch=x.k==='challenge',z=ch?'':ctxOfE(e),kk=x.k==='projet'&&isMs(e)?'mission':x.k;
-  return '<button type="button" class="osvx" data-act="rp-sel" data-k="'+kk+'" data-id="'+e.id+'" aria-pressed="'+rpSelOn(kk,e.id)+'"><span class="cx'+(ch?'':' cx-'+z)+'">'+(ch?'Challenge':CTX[z])+'</span><span class="osvn">'+(x.k==='role'?'Rôle':ch?'Challenge':kk==='mission'?'Mission':'Projet')+' · '+esc(ch?e.name:e.title)+'</span><span class="osvp">'+(x.k==='projet'?pct(pjProg(e))+' %':ch?chCalc(e,dstr(new Date())).pc+' %':'en continu')+'</span></button>'+rpSelBar(kk,e.id);
+  return '<button type="button" class="osvx" data-act="rp-sel" data-k="'+kk+'" data-id="'+e.id+'" aria-pressed="'+rpSelOn(kk,e.id)+'"><span class="cx'+(ch?'':' cx-'+z)+'">'+(ch?'Challenge':CTX[z])+'</span><span class="osvn">'+(x.k==='role'?'Fonction':ch?'Challenge':kk==='mission'?'Mission':'Projet')+' · '+esc(ch?e.name:e.title)+'</span><span class="osvp">'+(x.k==='projet'?pct(pjProg(e))+' %':ch?chCalc(e,dstr(new Date())).pc+' %':'en continu')+'</span></button>'+rpSelBar(kk,e.id);
 }
 function osvObjBlock(it){
   const S=osvBy(it.id);
-  let h='<div class="sec-h2"><h4>Projets, rôles et challenges qui le servent</h4><span class="aux">'+S.length+'</span></div>';
-  h+=S.length?'<div class="panel">'+S.map(osvSrow).join('')+'</div>':'<p class="hint osvw">Aucun projet, rôle ni challenge ne sert cet objectif.</p>';
-  h+='<button type="button" class="btn wide" data-act="osvr-open" data-id="'+it.id+'" style="margin-top:8px">+ Relier un projet, un rôle ou un challenge</button>';
+  let h='<div class="sec-h2"><h4>Projets, fonctions et challenges qui le servent</h4><span class="aux">'+S.length+'</span></div>';
+  h+=S.length?'<div class="panel">'+S.map(osvSrow).join('')+'</div>':'<p class="hint osvw">Aucun projet, fonction ni challenge ne sert cet objectif.</p>';
+  h+='<button type="button" class="btn wide" data-act="osvr-open" data-id="'+it.id+'" style="margin-top:8px">+ Relier un projet, une fonction ou un challenge</button>';
   return h;
 }
 // ---------- mosaïque des objectifs ----------
@@ -3033,14 +3115,14 @@ function omDetail(i){
   let h='<div class="omd2" aria-live="polite"><div class="omdt"><svg viewBox="0 0 14 14" aria-hidden="true"><polygon points="7,.5 13.5,7 7,13.5 .5,7" style="fill:'+(inf.tn==='tn0'?'var(--wred)':'var(--fg)')+'"/></svg><b>'+esc(i.title)+'</b></div>';
   h+='<div class="omdm">'+(pc?'<span class="chip '+pc.cls+'">'+pc.label+'</span>':'')+'<span>'+swatch(dm)+esc(dm)+'</span><span>'+esc(plabel(i.level,i.period))+'</span><span>'+inf.p+' %</span></div>';
   h+='<div class="omdb"><i style="width:'+inf.p+'%"></i></div>';
-  h+='<div class="omdl"><button type="button" class="btn" data-act="open" data-id="'+i.id+'">Fiche</button>'+(OSVL.indexOf(i.level)>=0?'<button type="button" class="btn" data-act="osvr-open" data-id="'+i.id+'">+ Relier un projet, un rôle ou un challenge</button>':'')+'</div>';
+  h+='<div class="omdl"><button type="button" class="btn" data-act="open" data-id="'+i.id+'">Fiche</button>'+(OSVL.indexOf(i.level)>=0?'<button type="button" class="btn" data-act="osvr-open" data-id="'+i.id+'">+ Relier un projet, une fonction ou un challenge</button>':'')+'</div>';
   const K=(kids.get(i.id)||[]).filter(c=>!c.dropped&&OML.concat(['day']).indexOf(c.level)>=0&&c.level!=='day'&&!c.pluri);
   if(K.length){
     h+='<div class="omds"><div class="omdh">Déclinaison</div><div class="omk">'+K.map(c=>{const ci=omInfo(c);return '<button type="button" class="omkt '+ci.tn+'" data-act="open" data-id="'+c.id+'" aria-label="'+esc(c.title+', '+ci.p+' %')+'"><span class="ome">'+esc(LSHORT[c.level]||'')+'</span><b>'+esc(plabel(c.level,c.period,true))+'</b>'+omDia(ci.p)+'</button>';}).join('')+'</div></div>';
   }
   if(OSVL.indexOf(i.level)>=0){
     const all=osvBy(i.id),S=all.filter(x=>x.k==='challenge'||ui.ctx==='tout'||ctxOfE(x.e)===ui.ctx);
-    h+='<div class="omds"><div class="omdh">Ce qui sert cet objectif</div><div class="osvl">'+(S.length?S.map(osvSrow).join(''):'<p class="osvz">'+(all.length?'Rien dans cette zone ne sert cet objectif.':'Aucun projet, rôle ni challenge ne sert cet objectif.')+'</p>')+'</div></div>';
+    h+='<div class="omds"><div class="omdh">Ce qui sert cet objectif</div><div class="osvl">'+(S.length?S.map(osvSrow).join(''):'<p class="osvz">'+(all.length?'Rien dans cette zone ne sert cet objectif.':'Aucun projet, fonction ni challenge ne sert cet objectif.')+'</p>')+'</div></div>';
   }
   return h+'</div>';
 }
@@ -3284,13 +3366,13 @@ function sheetCbImp(){
 function goalCard(i){
   if(OSVL.indexOf(i.level)<0||i.pluri)return goalRow(i);
   const all=osvBy(i.id),S=all.filter(x=>x.k==='challenge'||ui.ctx==='tout'||ctxOfE(x.e)===ui.ctx);
-  let b='<div class="osvl">'+(S.length?S.map(osvSrow).join(''):'<p class="osvz">'+(all.length?'Rien dans cette zone ne sert cet objectif.':'Aucun projet, rôle ni challenge ne sert cet objectif.')+'</p>')+'<button type="button" class="osva" data-act="osvr-open" data-id="'+i.id+'">+ Relier un projet, un rôle ou un challenge</button></div>';
+  let b='<div class="osvl">'+(S.length?S.map(osvSrow).join(''):'<p class="osvz">'+(all.length?'Rien dans cette zone ne sert cet objectif.':'Aucun projet, fonction ni challenge ne sert cet objectif.')+'</p>')+'<button type="button" class="osva" data-act="osvr-open" data-id="'+i.id+'">+ Relier un projet, une fonction ou un challenge</button></div>';
   return '<div class="gw">'+goalRow(i)+b+'</div>';
 }
 function osvUnlinked(){
   const P=projList().filter(p=>!osvList(p).length&&(ui.ctx==='tout'||ctxOfE(p)===ui.ctx)),R=roleList().filter(r=>!osvList(r).length&&(ui.ctx==='tout'||ctxOfE(r)===ui.ctx)),CL=chAll().filter(h=>!osvList(h).length&&chCtxOK(h));
   if(!P.length&&!R.length&&!CL.length)return '';
-  return '<section class="sec"><div class="sec-h"><h2>Non reliés à un objectif</h2><span class="aux warn">'+(P.length+R.length+CL.length)+'</span></div><div class="panel">'+P.map(e=>'<button type="button" class="rpr" data-act="rp-sel" data-k="'+(isMs(e)?'mission':'projet')+'" data-id="'+e.id+'" aria-pressed="'+rpSelOn(isMs(e)?'mission':'projet',e.id)+'"><b>'+esc(e.title)+'</b><small><span class="cx cx-'+ctxOfE(e)+'">'+CTX[ctxOfE(e)]+'</span> '+(isMs(e)?'Mission':'Projet')+' · ne sert aucun objectif</small></button>'+rpSelBar(isMs(e)?'mission':'projet',e.id)).join('')+R.map(e=>'<button type="button" class="rpr" data-act="rp-sel" data-k="role" data-id="'+e.id+'" aria-pressed="'+rpSelOn('role',e.id)+'"><b>'+esc(e.title)+'</b><small><span class="cx cx-'+ctxOfE(e)+'">'+CTX[ctxOfE(e)]+'</span> Rôle · ne sert aucun objectif</small></button>'+rpSelBar('role',e.id)).join('')+CL.map(e=>'<button type="button" class="rpr" data-act="rp-sel" data-k="challenge" data-id="'+e.id+'" aria-pressed="'+rpSelOn('challenge',e.id)+'"><b>'+esc(e.name)+'</b><small><span class="cx">Challenge</span> Challenge · ne sert aucun objectif</small></button>'+rpSelBar('challenge',e.id)).join('')+'</div></section>';
+  return '<section class="sec"><div class="sec-h"><h2>Non reliés à un objectif</h2><span class="aux warn">'+(P.length+R.length+CL.length)+'</span></div><div class="panel">'+P.map(e=>'<button type="button" class="rpr" data-act="rp-sel" data-k="'+(isMs(e)?'mission':'projet')+'" data-id="'+e.id+'" aria-pressed="'+rpSelOn(isMs(e)?'mission':'projet',e.id)+'"><b>'+esc(e.title)+'</b><small><span class="cx cx-'+ctxOfE(e)+'">'+CTX[ctxOfE(e)]+'</span> '+(isMs(e)?'Mission':'Projet')+' · ne sert aucun objectif</small></button>'+rpSelBar(isMs(e)?'mission':'projet',e.id)).join('')+R.map(e=>'<button type="button" class="rpr" data-act="rp-sel" data-k="role" data-id="'+e.id+'" aria-pressed="'+rpSelOn('role',e.id)+'"><b>'+esc(e.title)+'</b><small><span class="cx cx-'+ctxOfE(e)+'">'+CTX[ctxOfE(e)]+'</span> Fonction · ne sert aucun objectif</small></button>'+rpSelBar('role',e.id)).join('')+CL.map(e=>'<button type="button" class="rpr" data-act="rp-sel" data-k="challenge" data-id="'+e.id+'" aria-pressed="'+rpSelOn('challenge',e.id)+'"><b>'+esc(e.name)+'</b><small><span class="cx">Challenge</span> Challenge · ne sert aucun objectif</small></button>'+rpSelBar('challenge',e.id)).join('')+'</div></section>';
 }
 // ---------- page du projet (trois colonnes + suivi) ----------
 const wideOn=()=>{try{return localStorage.getItem('pdm-wide')==='1';}catch(e){return false;}};
@@ -3420,7 +3502,7 @@ function pjMosaic(pk,k,RK){
   const q=mem.projets[sel]?Object.assign({id:sel},mem.projets[sel]):L[0],st=pjStatus(q),j=q.jal||[],id=q.id,pcx=Math.round(pjProg(q)*100),ro=q.roleId&&mem.roles[q.roleId]?mem.roles[q.roleId]:null;
   const F=RK.find(x=>x.id===id),mk=(id===top&&hero)||(F&&F.v==='a')?'var(--wred)':'var(--fg)';
   h+='<div class="pjmd"><div class="pjmt"><svg viewBox="0 0 14 14" aria-hidden="true"><polygon points="7,.5 13.5,7 7,13.5 .5,7" style="fill:'+mk+'"/></svg><b>'+esc(q.title)+'</b></div>'
-   +'<small>'+(q.code?esc(q.code)+' · ':'')+(ro?'Rôle : '+esc(ro.title)+' · ':'')+'<span class="rpst'+(st.alert?' alert':st.late?' late':'')+'">'+st.t+'</span>'+(st.L&&st.L.late?' · retard '+st.L.pct+' %':'')+(j.length?' · '+j.filter(x=>x.ok).length+'/'+j.length+' jalons':'')+(q.end?' · fin '+esc(fmtDate(q.end)):'')+(pcx?' · '+pcx+' % fait':'')+(F?'<br>Pilotage : '+PFV[F.v]+' · score '+pfN(F.s):'')+'</small>'
+   +'<small>'+(q.code?esc(q.code)+' · ':'')+(ro?'Fonction : '+esc(ro.title)+' · ':'')+'<span class="rpst'+(st.alert?' alert':st.late?' late':'')+'">'+st.t+'</span>'+(st.L&&st.L.late?' · retard '+st.L.pct+' %':'')+(j.length?' · '+j.filter(x=>x.ok).length+'/'+j.length+' jalons':'')+(q.end?' · fin '+esc(fmtDate(q.end)):'')+(pcx?' · '+pcx+' % fait':'')+(F?'<br>Pilotage : '+PFV[F.v]+' · score '+pfN(F.s):'')+'</small>'
    +(pcx?'<div class="pjbar" aria-hidden="true"><i style="width:'+pcx+'%"></i></div>':'')
    +'<div class="pjab"><button type="button" class="abt" data-act="pj-page" data-id="'+id+'" data-v="fiche">Fiche</button><button type="button" class="abt" data-act="pj-page" data-id="'+id+'" data-v="plan">Plan</button><button type="button" class="abt" data-act="osv-open" data-k="projet" data-id="'+id+'">Objectifs servis</button></div></div>';
   return h;
@@ -3457,23 +3539,23 @@ function msCard(p){
 const chCtxOK=h=>ui.ctx==='tout'||!h.ctx||!CTX[h.ctx]||h.ctx===ui.ctx;
 function rpPanel(){
   const R=roleList().filter(r=>ui.ctx==='tout'||ctxOfE(r)===ui.ctx),P=projList().filter(p=>!isMs(p)&&(ui.ctx==='tout'||ctxOfE(p)===ui.ctx)),M=projList().filter(p=>isMs(p)&&(ui.ctx==='tout'||ctxOfE(p)===ui.ctx)),CH=chAll().filter(chCtxOK);
-  const rpHead=foldHeadD('rp','Rôles, projets, missions et challenges',String(R.length+P.length+M.length+CH.length));
+  const rpHead=foldHeadD('rp','Fonctions, projets, missions et challenges',String(R.length+P.length+M.length+CH.length));
   if(foldShut('rp'))return '<section class="sec" style="margin-top:14px">'+rpHead+'</section>';
   let h='<section class="sec rpsec" style="margin-top:14px">'+rpHead;
-  if(!R.length&&!P.length&&!M.length&&!CH.length)h+='<div class="panel"><p class="empty-line">Un rôle, c’est une activité continue (« tenir mon poste »). Un projet a un début, une fin et des jalons. Une mission est un mandat réalisé pour un client. Un challenge installe un changement de comportement sur une durée limitée.</p></div>';
+  if(!R.length&&!P.length&&!M.length&&!CH.length)h+='<div class="panel"><p class="empty-line">Une fonction, c’est une activité continue (« tenir mon poste »). Un projet a un début, une fin et des jalons. Une mission est un mandat réalisé pour un client. Un challenge installe un changement de comportement sur une durée limitée.</p></div>';
   else{
     const ks=Object.keys(CTX).filter(k=>ui.ctx==='tout'||k===ui.ctx),PFR=pfRows();
     const AL=pjaTop()?P.filter(p=>pjStatus(p).alert).sort((x,y)=>pjaLate(y).pct-pjaLate(x).pct):[],alid={};AL.forEach(p=>{alid[p.id]=1;});
     h+=rvAlertBlock(R,dstr(new Date()));
     if(AL.length)h+='<div class="pjz" role="region" aria-label="Zone d’alerte"><div class="sec-h2"><h4>Zone d’alerte</h4><span class="aux">'+AL.length+(AL.length>1?' projets dépassent':' projet dépasse')+' leur seuil de retard</span></div><div class="rpg" data-n="'+Math.min(3,AL.length)+'">'+AL.map(p=>'<div class="pjzp">'+pjAlertCard(p)+'</div>').join('')+'</div></div>';
     const t0=dstr(new Date()),PP=P.filter(p=>!alid[p.id]);
-    if(R.length){h+=dqGroup('Rôles',R.length);R.forEach(r=>{const n=rpTasks('role',r.id).length;
-      h+='<div class="rpgp"><button type="button" class="rpr" data-act="rp-sel" data-k="role" data-id="'+r.id+'" aria-pressed="'+rpSelOn('role',r.id)+'"><b>'+esc(r.title)+'</b><small>Rôle'+(hrsLabel(r)?' · '+esc(hrsLabel(r)):'')+(n?' · '+n+' tâche'+(n>1?'s':'')+' à faire':'')+'</small></button>'+rpSelBar('role',r.id)+'</div>';});}
+    if(R.length){h+=dqGroup('Fonctions',R.length);R.forEach(r=>{const n=rpTasks('role',r.id).length;
+      h+='<div class="rpgp"><button type="button" class="rpr" data-act="rp-sel" data-k="role" data-id="'+r.id+'" aria-pressed="'+rpSelOn('role',r.id)+'"><b>'+esc(r.title)+'</b><small>Fonction'+(hrsLabel(r)?' · '+esc(hrsLabel(r)):'')+(n?' · '+n+' tâche'+(n>1?'s':'')+' à faire':'')+'</small></button>'+rpSelBar('role',r.id)+'</div>';});}
     if(PP.length)h+=dqGroup('Projets',PP.length)+dqLattice(PP.map(p=>dqTile('pj','projet',p.id,'Projet',p.title,Math.round(pjProg(p)*100),(p.end?'fin '+fmtDate(p.end)+' · ':'')+dqMeta(p),['pj-page','fiche'])),'projet',PP.map(p=>p.id));
     if(M.length)h+=dqGroup('Missions',M.length)+dqLattice(M.map(p=>dqTile('ms','mission',p.id,'Mission',p.title,Math.round(pjProg(p)*100),dqMeta(p),['pj-page','fiche'])),'mission',M.map(p=>p.id));
     if(CH.length)h+=dqGroup('Challenges',CH.length)+dqLattice(CH.map(x=>{const c=chCalc(x,t0);return dqTile('ch','challenge',x.id,'Challenge',x.name,Math.max(0,Math.min(100,Math.round(c.pc||0))),(c.end?'fin '+fmtDate(c.end)+' · ':'')+dqMeta(x),['chopen','']);}),'challenge',CH.map(x=>x.id));
   }
-  h+='<div class="btns" style="margin-top:8px"><button class="btn" data-act="rp-new" data-k="projet">+ Projet</button><button class="btn msb2" data-act="rp-new" data-k="mission">+ Mission</button><button class="btn" data-act="chnew">+ Challenge</button><button class="btn" data-act="rp-new" data-k="role">+ Rôle</button><button class="btn" data-act="tab" data-t="synthese">Pilotage</button></div></section>';
+  h+='<div class="btns" style="margin-top:8px"><button class="btn" data-act="rp-new" data-k="projet">+ Projet</button><button class="btn msb2" data-act="rp-new" data-k="mission">+ Mission</button><button class="btn" data-act="chnew">+ Challenge</button><button class="btn" data-act="rp-new" data-k="role">+ Fonction</button><button class="btn" data-act="tab" data-t="synthese">Pilotage</button></div></section>';
   return h;
 }
 function rpLinkChips(it){
@@ -3481,14 +3563,14 @@ function rpLinkChips(it){
   const rp=rpOf(it),cur=rp?(rp.k==='role'?'r:':rp.k==='challenge'?'c:':'p:')+rp.id:'';
   const row=(v,t,sub)=>'<button type="button" class="lko" data-act="rp-link" data-id="'+it.id+'" data-v="'+v+'" role="radio" aria-checked="'+(cur===v)+'" aria-pressed="'+(cur===v)+'"><span class="lkr" aria-hidden="true"></span><span class="lkt"><b>'+esc(t)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>';
   const sub=e=>CTX[ctxOfE(e)]||'';
-  return '<label class="lab">Projet, mission, challenge ou rôle</label>'+lkBox('rplk',R.length+P.length+M.length+C.length)+'<div class="lkl" data-lkl="rplk" role="radiogroup" aria-label="Rattachement">'+row('','Aucun','Pas de rattachement')
+  return '<label class="lab">Projet, mission, challenge ou fonction</label>'+lkBox('rplk',R.length+P.length+M.length+C.length)+'<div class="lkl" data-lkl="rplk" role="radiogroup" aria-label="Rattachement">'+row('','Aucun','Pas de rattachement')
     +(P.length?'<div class="grp">'+ico('folder')+'Projets</div>'+P.map(p=>row('p:'+p.id,p.title,sub(p))).join(''):'')
     +(M.length?'<div class="grp">'+ico('folder')+'Missions</div>'+M.map(p=>row('p:'+p.id,p.title,sub(p))).join(''):'')
     +(C.length?'<div class="grp">'+ico('target')+'Challenges</div>'+C.map(c=>row('c:'+c.id,c.name,chSub(chCalc(c,dstr(new Date()))))).join(''):'')
-    +(R.length?'<div class="grp">'+ico('user')+'Rôles</div>'+R.map(r=>row('r:'+r.id,r.title,sub(r))).join(''):'')+'</div>';
+    +(R.length?'<div class="grp">'+ico('user')+'Fonctions</div>'+R.map(r=>row('r:'+r.id,r.title,sub(r))).join(''):'')+'</div>';
 }
 function ctxWhy(it){
-  const r=rpOf(it);if(r)return (r.k==='role'?'le rôle':'le projet')+' « '+trunc(r.e.title,38)+' »';
+  const r=rpOf(it);if(r)return (r.k==='role'?'la fonction':'le projet')+' « '+trunc(r.e.title,38)+' »';
   const a=ancestors(it).find(x=>x.ctx&&CTX[x.ctx]);if(a)return 'l’objectif « '+trunc(a.title,38)+' »';
   return '';
 }
@@ -3515,10 +3597,10 @@ function pjCodeBlock(p,id){
 function sheetRpNew(){
   const s=ui.sheet,k=s.k,isM=k==='mission',isP=k==='projet'||isM;
   const cx=ui.draft['rp-ctx']||(ui.ctx!=='tout'?ui.ctx:''),R=roleList(),rr=ui.draft['rp-role']||'';
-  let h=head('Nouveau',isM?'Nouvelle mission':isP?'Nouveau projet':'Nouveau rôle')+'<h3>'+(isM?'Nouvelle mission':isP?'Nouveau projet':'Nouveau rôle')+'</h3><p class="hint">'+(isM?'Une mission est un mandat réalisé pour un client ou un groupe : des tâches, des livrables, un début et une fin. Elle appartient à une zone d’action, comme un projet.':isP?'Un projet a un début, une fin, des objectifs-projet et des jalons. Il appartient à une zone d’action (ta vie personnelle, ton emploi salarié ou ton freelance / entrepreneuriat) et sert un ou plusieurs de tes objectifs.':'Un rôle est une activité continue, sans fin ni pourcentage : « tenir mon poste », « gérer mes clients ».')+'</p>';
-  h+='<form data-submit="rpcreate"><label class="lab" for="rp-title">'+(isM?'Nom de la mission':isP?'Nom du projet':'Nom du rôle')+'</label><div class="mf"><input class="in" id="rp-title" data-draft="rp-title" value="'+esc(dv('rp-title'))+'" autocomplete="off" placeholder="'+(isM?'Ex. Structuration de la PME Aladin':isP?'Ex. Mise en service de l’outil de suivi':'Ex. Poste salarié, Missions freelance')+'">'+micBtn('rp-title')+'</div>'+(isM?'<label class="lab" for="rp-client">Client / bénéficiaire</label><input class="in" id="rp-client" data-draft="rp-client" value="'+esc(dv('rp-client'))+'" autocomplete="off" placeholder="Ex. PME Aladin, Groupe Dèkpo">':'');
+  let h=head('Nouveau',isM?'Nouvelle mission':isP?'Nouveau projet':'Nouvelle fonction')+'<h3>'+(isM?'Nouvelle mission':isP?'Nouveau projet':'Nouvelle fonction')+'</h3><p class="hint">'+(isM?'Une mission est un mandat réalisé pour un client ou un groupe : des tâches, des livrables, un début et une fin. Elle appartient à une zone d’action, comme un projet.':isP?'Un projet a un début, une fin, des objectifs-projet et des jalons. Il appartient à une zone d’action (ta vie personnelle, ton emploi salarié ou ton freelance / entrepreneuriat) et sert un ou plusieurs de tes objectifs.':'Une fonction est une activité continue, sans fin ni pourcentage : « tenir mon poste », « gérer mes clients ».')+'</p>';
+  h+='<form data-submit="rpcreate"><label class="lab" for="rp-title">'+(isM?'Nom de la mission':isP?'Nom du projet':'Nom de la fonction')+'</label><div class="mf"><input class="in" id="rp-title" data-draft="rp-title" value="'+esc(dv('rp-title'))+'" autocomplete="off" placeholder="'+(isM?'Ex. Structuration de la PME Aladin':isP?'Ex. Mise en service de l’outil de suivi':'Ex. Poste salarié, Missions freelance')+'">'+micBtn('rp-title')+'</div>'+(isM?'<label class="lab" for="rp-client">Client / bénéficiaire</label><input class="in" id="rp-client" data-draft="rp-client" value="'+esc(dv('rp-client'))+'" autocomplete="off" placeholder="Ex. PME Aladin, Groupe Dèkpo">':'');
   h+='<label class="lab">Zone d’action</label>'+ctxChips(cx,'rp-ctx-draft','',true)+(cx?'':'<p class="hint">Choisis la zone : c’est obligatoire.</p>');
-  if(isP&&R.length)h+='<label class="lab">Rattaché au rôle <span class="opt-l">(facultatif)</span></label><div class="chips wrapc" role="group" aria-label="Rôle"><button type="button" data-act="rp-role-draft" data-v="" aria-pressed="'+(!rr)+'">Aucun</button>'+R.map(r=>'<button type="button" data-act="rp-role-draft" data-v="'+r.id+'" aria-pressed="'+(rr===r.id)+'">'+esc(trunc(r.title,26))+'</button>').join('')+'</div>';
+  if(isP&&R.length)h+='<label class="lab">Rattaché à la fonction <span class="opt-l">(facultatif)</span></label><div class="chips wrapc" role="group" aria-label="Fonction"><button type="button" data-act="rp-role-draft" data-v="" aria-pressed="'+(!rr)+'">Aucun</button>'+R.map(r=>'<button type="button" data-act="rp-role-draft" data-v="'+r.id+'" aria-pressed="'+(rr===r.id)+'">'+esc(trunc(r.title,26))+'</button>').join('')+'</div>';
   if(isP)h+='<p class="hint">Code '+(isM?'de la mission':'du projet')+' : <b>'+esc(pjNextCode(isM))+'</b>, attribué automatiquement. Tu pourras le modifier ensuite dans la fiche.</p>';
   h+='<div class="btns"><button class="btn primary'+(isM?' msb':'')+'" type="submit">Créer</button></div></form></div>';
   return h;
@@ -3530,22 +3612,22 @@ function rpTaskBlock(k,id){
   return h;
 }
 function sheetRole(){
-  const id=ui.sheet.id,r=mem.roles[id];if(!r)return head('Rôle','Rôle')+'<p class="hint">Ce rôle n’existe plus.</p></div>';
+  const id=ui.sheet.id,r=mem.roles[id];if(!r)return head('Fonction','Fonction')+'<p class="hint">Cette fonction n’existe plus.</p></div>';
   const days=(r.hrs&&r.hrs.days)||[],miss=r.miss||[];
-  let h=head('Rôle',r.title);
+  let h=head('Fonction',r.title);
   if(ui.back&&ui.back.sheet)h+='<button type="button" class="link" data-act="back-go">‹ '+esc(ui.back.label)+'</button>';
-  h+='<label class="lab" for="rl-title">Nom du rôle</label><input class="in" id="rl-title" data-commit="rptitle" data-k="role" data-id="'+id+'" value="'+esc(r.title)+'">';
+  h+='<label class="lab" for="rl-title">Nom de la fonction</label><input class="in" id="rl-title" data-commit="rptitle" data-k="role" data-id="'+id+'" value="'+esc(r.title)+'">';
   h+='<label class="lab">Zone d’action</label>'+ctxChips(ctxOfE(r),'rp-ctx',' data-k="role" data-id="'+id+'"',true);
   h+=osvBlock('role',id,r);
   h+=roSection(id,r);
   h+='<div class="sec-h2"><h4>Horaires</h4></div><div class="dow" role="group" aria-label="Jours">'+DOWN.map((n,i)=>'<button type="button" data-act="rh-day" data-id="'+id+'" data-d="'+i+'" aria-pressed="'+days.includes(i)+'">'+n.charAt(0)+'</button>').join('')+'</div>';
-  h+='<div class="fgrid"><div><label class="lab" for="rl-s">Début</label><input class="in" type="time" id="rl-s" data-commit="rhs" data-id="'+id+'" value="'+esc((r.hrs&&r.hrs.s)||'')+'"></div><div><label class="lab" for="rl-e">Fin</label><input class="in" type="time" id="rl-e" data-commit="rhe" data-id="'+id+'" value="'+esc((r.hrs&&r.hrs.e)||'')+'"></div></div><p class="hint">Facultatif. Sert à situer ce rôle dans ta journée.</p>';
-  h+='<div class="sec-h2"><h4>Attributions</h4></div>'+(miss.length?'<div class="panel">'+miss.map((m,i)=>'<div class="rpms"><span class="mt">'+esc(m)+'</span><button type="button" class="xx" data-act="rm-del" data-id="'+id+'" data-i="'+i+'" aria-label="Retirer cette attribution">×</button></div>').join('')+'</div>':'<p class="hint">Ce que ce rôle te demande, en quelques lignes.</p>');
+  h+='<div class="fgrid"><div><label class="lab" for="rl-s">Début</label><input class="in" type="time" id="rl-s" data-commit="rhs" data-id="'+id+'" value="'+esc((r.hrs&&r.hrs.s)||'')+'"></div><div><label class="lab" for="rl-e">Fin</label><input class="in" type="time" id="rl-e" data-commit="rhe" data-id="'+id+'" value="'+esc((r.hrs&&r.hrs.e)||'')+'"></div></div><p class="hint">Facultatif. Sert à situer cette fonction dans ta journée.</p>';
+  h+='<div class="sec-h2"><h4>Attributions</h4></div>'+(miss.length?'<div class="panel">'+miss.map((m,i)=>'<div class="rpms"><span class="mt">'+esc(m)+'</span><button type="button" class="xx" data-act="rm-del" data-id="'+id+'" data-i="'+i+'" aria-label="Retirer cette attribution">×</button></div>').join('')+'</div>':'<p class="hint">Ce que cette fonction te demande, en quelques lignes.</p>');
   h+='<form class="qa" data-submit="rmadd" data-id="'+id+'" style="margin-top:8px"><div class="mf"><input class="in" id="rm-new" data-draft="rm-new" value="'+esc(dv('rm-new'))+'" placeholder="Ajouter une attribution…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle attribution">'+micBtn('rm-new')+'</div><button class="btn" type="submit">Ajouter</button></form>';
   h+=roLinked(id);
   h+=rvSuivi(id,r);
   h+=rpTaskBlock('role',id);
-  h+='<div class="btns" style="margin-top:14px">'+(ui.confirmDel==='rp'+id?'<button class="btn danger" data-act="rp-del-yes" data-k="role" data-id="'+id+'">Confirmer la suppression</button>':'<button class="btn" data-act="rp-del" data-id="'+id+'">Supprimer ce rôle</button>')+'</div></div>';
+  h+='<div class="btns" style="margin-top:14px">'+(ui.confirmDel==='rp'+id?'<button class="btn danger" data-act="rp-del-yes" data-k="role" data-id="'+id+'">Confirmer la suppression</button>':'<button class="btn" data-act="rp-del" data-id="'+id+'">Supprimer cette fonction</button>')+'</div></div>';
   return h;
 }
 const PJST={cadrage:'Cadrage',encours:'En cours',suspendu:'Suspendu',cloture:'Clôturé'};
@@ -3600,7 +3682,7 @@ function pjFiche(p,id){
   h+=pjaBlock(p,id);
   h+='<label class="lab">Zone d’action</label>'+ctxChips(ctxOfE(p),'rp-ctx',' data-k="projet" data-id="'+id+'"',true);
   h+=osvBlock('projet',id,p);
-  if(R.length)h+='<label class="lab">Rattaché au rôle <span class="opt-l">(facultatif)</span></label><div class="chips wrapc" role="group" aria-label="Rôle"><button type="button" data-act="pj-role" data-id="'+id+'" data-v="" aria-pressed="'+(!p.roleId)+'">Aucun</button>'+R.map(r=>'<button type="button" data-act="pj-role" data-id="'+id+'" data-v="'+r.id+'" aria-pressed="'+(p.roleId===r.id)+'">'+esc(trunc(r.title,26))+'</button>').join('')+'</div>';
+  if(R.length)h+='<label class="lab">Rattaché à la fonction <span class="opt-l">(facultatif)</span></label><div class="chips wrapc" role="group" aria-label="Fonction"><button type="button" data-act="pj-role" data-id="'+id+'" data-v="" aria-pressed="'+(!p.roleId)+'">Aucun</button>'+R.map(r=>'<button type="button" data-act="pj-role" data-id="'+id+'" data-v="'+r.id+'" aria-pressed="'+(p.roleId===r.id)+'">'+esc(trunc(r.title,26))+'</button>').join('')+'</div>';
   h+='<div class="fgrid"><div>'+(isMs(p)?pjIn('client',id,p,'Client / bénéficiaire','Ex. PME Aladin, Groupe Dèkpo')+'</div><div>'+pjIn('chef',id,p,'Responsable de mission','Ex. Moi'):pjIn('chef',id,p,'Chef de projet','Ex. Moi')+'</div><div>'+pjIn('client',id,p,'Commanditaire','Ex. Direction'))+'</div></div>';
   h+='<div class="fgrid"><div><label class="lab" for="pj-s">Début</label><input class="in" type="date" id="pj-s" data-commit="pjs" data-id="'+id+'" value="'+esc(p.start||'')+'"></div><div><label class="lab" for="pj-e">Fin</label><input class="in" type="date" id="pj-e" data-commit="pje" data-id="'+id+'" value="'+esc(p.end||'')+'"></div></div>';
   h+=pjTa('ctxt',id,p,'Contexte et justification',isMs(p)?'Pourquoi cette mission existe':'Pourquoi ce projet existe');
@@ -3609,7 +3691,7 @@ function pjFiche(p,id){
   const PP=pjPar(p);
   h+='<div class="sec-h2"><h4>Équipe et parties prenantes</h4><span class="aux">'+PP.length+'</span></div>';
   if(PP.length)h+='<div class="panel">'+PP.map(x=>'<div class="kvr"><span>'+esc(x.n)+'</span><b>'+esc(x.r||'')+'</b><button type="button" class="xx" data-act="pj-par-del" data-id="'+id+'" data-j="'+x.id+'" aria-label="Retirer">×</button></div>').join('')+'</div>';
-  h+='<form class="qa" data-submit="pjpadd" data-id="'+id+'" style="margin-top:8px"><div class="fgrid"><div><input class="in" id="pj-pn" data-draft="pj-pn" value="'+esc(dv('pj-pn'))+'" placeholder="Nom ou structure" autocomplete="off" aria-label="Nom"></div><div><input class="in" id="pj-pr" data-draft="pj-pr" value="'+esc(dv('pj-pr'))+'" placeholder="Rôle" autocomplete="off" aria-label="Rôle"></div></div><button class="btn wide" type="submit" style="margin-top:6px">Ajouter</button></form>';
+  h+='<form class="qa" data-submit="pjpadd" data-id="'+id+'" style="margin-top:8px"><div class="fgrid"><div><input class="in" id="pj-pn" data-draft="pj-pn" value="'+esc(dv('pj-pn'))+'" placeholder="Nom ou structure" autocomplete="off" aria-label="Nom"></div><div><input class="in" id="pj-pr" data-draft="pj-pr" value="'+esc(dv('pj-pr'))+'" placeholder="Fonction" autocomplete="off" aria-label="Fonction"></div></div><button class="btn wide" type="submit" style="margin-top:6px">Ajouter</button></form>';
   h+='<div class="sec-h2"><h4>Budget</h4><span class="aux">FCFA</span></div><div class="fgrid"><div>'+pjIn('bp',id,p,'Prévu','0','n')+'</div><div>'+pjIn('bd',id,p,'Dépensé','0','n')+'</div></div>';
   if(Number(p.bp)>0)h+='<p class="hint">'+pct((Number(p.bd)||0)/Number(p.bp))+' % du budget dépensé.</p>';
   h+='<div class="btns" style="margin-top:14px">'+(ui.confirmDel==='rp'+id?'<button class="btn danger" data-act="rp-del-yes" data-k="projet" data-id="'+id+'">Confirmer la suppression</button>':'<button class="btn" data-act="rp-del" data-id="'+id+'">Supprimer '+(isMs(p)?'cette mission':'ce projet')+'</button>')+'</div>';
@@ -3711,7 +3793,7 @@ function pjTaskBlock(it){
   h+='<form class="qa" data-submit="subtask" data-id="'+it.id+'" style="margin-top:8px"><div class="mf"><input class="in" id="sub-new" data-draft="sub-new" value="'+esc(dv('sub-new'))+'" placeholder="Nouvelle sous-tâche…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle sous-tâche">'+micBtn('sub-new')+'</div><button class="btn" type="submit">Ajouter la sous-tâche</button></form>';
   return h;
 }
-// ---------- onglet Tâches (par rôle et par projet) ----------
+// ---------- onglet Tâches (par fonction et par projet) ----------
 let TKC={};try{TKC=JSON.parse(localStorage.getItem('pdm-tkc')||'{}')||{};}catch(e){TKC={};}
 const tkOpen=k=>!TKC[k];
 const cxc=c=>({vie:'v',emploi:'e',freelance:'f'})[c]||'v';
@@ -3764,14 +3846,14 @@ function viewTaches(t){
   h+='<form class="qa tkadd" data-submit="tkadd"><div class="mf"><input class="in" id="tk-new" data-draft="tk-new" value="'+esc(dv('tk-new'))+'" placeholder="Nouvelle tâche à dispatcher…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle tâche">'+micBtn('tk-new')+'</div><button class="btn primary" type="submit">Ajouter</button></form>';
   let total=0,secs='';
   const nd=disp.length+notes.length;total+=nd;
-  secs+=tkSec('disp','g','À dispatcher',nd,nd?notes.map(tkRowNote).join('')+tkTop(disp).map(i=>tkTree(i,{aff:1,cx:1})).join(''):'<p class="tke">Rien à dispatcher. Les tâches que tu notes ici sans rôle ni projet apparaissent dans cette section.</p>');
+  secs+=tkSec('disp','g','À dispatcher',nd,nd?notes.map(tkRowNote).join('')+tkTop(disp).map(i=>tkTree(i,{aff:1,cx:1})).join(''):'<p class="tke">Rien à dispatcher. Les tâches que tu notes ici sans fonction ni projet apparaissent dans cette section.</p>');
   Rs.forEach(r=>{
     const own=rpTasks('role',r.id),sub=Ps.filter(p=>p.roleId===r.id&&nested(p)),c=ctxOfE(r);
     let n=own.length,body=tkTop(own).map(i=>tkTree(i)).join('');
     sub.forEach(p=>{const B=tkPjBody(p);n+=B.n;body+=tkPjSub(p)+B.h;});
     if(!own.length&&!sub.length)body='<p class="tke">Aucune tâche pour l’instant.</p>';
     total+=n;
-    secs+=tkSec('r:'+r.id,cxc(c),CTX[c]+' · '+esc(r.title),n,body,'<button type="button" class="tkfoot" data-act="rp-open" data-k="role" data-id="'+r.id+'">Ouvrir le rôle ›</button>');
+    secs+=tkSec('r:'+r.id,cxc(c),CTX[c]+' · '+esc(r.title),n,body,'<button type="button" class="tkfoot" data-act="rp-open" data-k="role" data-id="'+r.id+'">Ouvrir la fonction ›</button>');
   });
   Ps.filter(p=>!nested(p)).forEach(p=>{
     const B=tkPjBody(p),c=ctxOfE(p);total+=B.n;
@@ -3792,7 +3874,7 @@ function sheetAff(){
   const known=cur===td||cur===tm||cur==='backlog'||!ISO.test(cur||'');
   let h=head('Affecter',it.title)+'<h3>'+esc(it.title)+'</h3>';
   h+=ctxItemBlock(it);
-  h+=rpLinkChips(it)||'<p class="hint">Crée d’abord un rôle ou un projet dans l’onglet Objectifs pour pouvoir y rattacher cette tâche.</p>';
+  h+=rpLinkChips(it)||'<p class="hint">Crée d’abord une fonction ou un projet dans l’onglet Objectifs pour pouvoir y rattacher cette tâche.</p>';
   h+='<label class="lab">Jour <span class="opt-l">(facultatif)</span></label><div class="chips wrapc" role="group" aria-label="Jour">'+dchip('backlog','Sans jour')+dchip(td,'Aujourd’hui')+dchip(tm,'Demain')+(known?'':'<button type="button" aria-pressed="true">'+esc(fmtDate(cur))+'</button>')+'</div>';
   h+='<label class="ibd"><span>Choisir une date</span><input class="in" type="date" min="'+td+'" data-commit="affdate" data-id="'+id+'" aria-label="Choisir une date"></label>';
   h+='</div>';
@@ -3975,7 +4057,7 @@ function rvBlock(e,ds){
   }
   return h+'</div>';
 }
-// toutes les tâches (autres jours, sans rôle ni projet) et les notes sans jour, pour lier à un rendez-vous
+// toutes les tâches (autres jours, sans fonction ni projet) et les notes sans jour, pour lier à un rendez-vous
 function lkCands(day,skip,ref){
   const out=[];
   items.forEach(i=>{
@@ -4460,8 +4542,8 @@ function foldHead(k,title,aux){const o=foldOpen(k);return '<div class="sec-h"><h
 function planCheck(){
   const P=planIssues();if(!P.dups.length&&!P.nomes.length)return '';
   const nP=P.dups.length+P.nomes.length;
-  if(!foldOpen('plan'))return '<section class="sec" style="margin-top:14px">'+foldHead('plan','Contrôle du plan',nP+' point'+(nP>1?'s':''))+'</section>';
-  let h='<section class="sec" style="margin-top:14px">'+foldHead('plan','Contrôle du plan',nP+' point'+(nP>1?'s':''))+'<div class="panel">';
+  if(!foldOpen('plan'))return '<section class="sec" style="margin-top:14px">'+foldHead('plan','Contfonction du plan',nP+' point'+(nP>1?'s':''))+'</section>';
+  let h='<section class="sec" style="margin-top:14px">'+foldHead('plan','Contfonction du plan',nP+' point'+(nP>1?'s':''))+'<div class="panel">';
   if(P.dups.length){
     h+='<div class="pad"><b>Doublons</b><p class="hint" style="margin:4px 0 0">Le même objectif existe deux fois. La fusion garde celui qui est avancé et rattache tout ce qui dépend de l’autre.</p></div>';
     h+=P.dups.map(g=>'<div class="rrow" style="margin:0;padding:6px 14px;border-top:1px solid var(--line2)"><span style="min-width:0"><b style="font-weight:600;overflow-wrap:anywhere">'+esc(g[0].title)+'</b><small>'+LNAME[g[0].level]+' · '+esc(plabel(g[0].level,g[0].period,true))+' · '+g.length+' fois</small></span><button class="btn" data-act="merge" data-ids="'+g.map(x=>x.id).join(',')+'">Fusionner</button></div>').join('');
@@ -4605,17 +4687,17 @@ function scLineage(D,sel){
 }
 function scCard(n,x,y,w,h,L){
   const dim=L&&!L.has(n.id)?' scm-dim':'',sel=ui.scSel===n.id?' sel':'';
-  if(n.kind==='g'){return '<div class="scm-c scm-g'+dim+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><div class="scm-k"><span>Aucun objectif</span></div><div class="scm-n">À décliner ici</div><button type="button" class="scm-btn" data-act="add-child" data-id="'+n.par.id+'">+ Décliner</button></div>';}
+  if(n.kind==='g'){return '<div class="scm-c scm-g'+(n.row>=2?' scm-u':'')+dim+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><div class="scm-k"><span>Aucun objectif</span></div><div class="scm-n">À décliner ici</div><button type="button" class="scm-btn" data-act="add-child" data-id="'+n.par.id+'">+ Décliner</button></div>';}
   const tag=n.kind==='o'&&n.i.level==='year'&&!n.i.pluri?esc(n.i.period)+' · '+esc(n.eb):esc(n.eb),pct=n.pct;
-  if(n.kind==='o')return '<button type="button" class="scm-c '+n.tn+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', '+pct+' %" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-k"><span>'+tag+'</span><span>'+pct+' %</span></span><span class="scm-n">'+esc(n.title)+'</span><span class="scm-b"><u style="width:'+Math.max(0,Math.min(100,pct))+'%"></u></span></button>';
-  return '<button type="button" class="scm-c scm-pr '+(n.ms?'scm-ms':n.ch?'scm-ch':'scm-pj')+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', '+esc(n.sub)+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-k"><span>'+tag+'</span></span><span class="scm-n" style="font-size:14px;margin-top:8px;-webkit-line-clamp:4">'+esc(n.title)+'</span><span class="scm-s">'+esc(n.sub)+'</span><span class="scm-pc">'+pct+' %</span><span class="scm-b"><u style="width:'+Math.max(0,Math.min(100,pct))+'%"></u></span></button>';
+  if(n.kind==='o')return '<button type="button" class="scm-c '+n.tn+(n.row>=2?' scm-u':'')+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', '+pct+' %" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-f'+(pct>=100?' f100':'')+'" style="height:'+Math.max(0,Math.min(100,pct))+'%"></span><span class="scm-k"><span>'+tag+'</span><span>'+pct+' %</span></span><span class="scm-n">'+esc(n.title)+'</span><span class="scm-b"><u style="width:'+Math.max(0,Math.min(100,pct))+'%"></u></span></button>';
+  return '<button type="button" class="scm-c scm-pr '+(n.ms?'scm-ms':n.ch?'scm-ch':'scm-pj')+dim+sel+'" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'" aria-label="'+esc(n.title)+', '+esc(n.eb)+', '+esc(n.sub)+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><span class="scm-f'+(pct>=100?' f100':'')+'" style="height:'+Math.max(0,Math.min(100,pct))+'%"></span><span class="scm-k"><span>'+tag+'</span></span><span class="scm-n" style="font-size:14px;margin-top:8px;-webkit-line-clamp:4">'+esc(n.title)+'</span><span class="scm-s">'+esc(n.sub)+'</span><span class="scm-pc">'+pct+' %</span><span class="scm-b"><u style="width:'+Math.max(0,Math.min(100,pct))+'%"></u></span></button>';
 }
 function scBar(D,cls){
   const n=ui.scSel&&D.N.get(ui.scSel);if(!n||n.kind==='g')return '';
   let b='';
   if(n.kind==='o'){
     const lv=n.i.pluri?'Pluriannuel':LNAME[n.i.level];
-    b='<div class="scm-bar '+(cls||'')+'" role="region" aria-label="Élément sélectionné"><div class="scm-bt"><b>'+esc(n.title)+'</b><small>'+esc(lv)+' · '+esc(n.eb)+' · '+n.pct+' %</small></div><div class="btns"><button type="button" class="btn" data-act="open" data-id="'+n.id+'">Fiche</button>'+(OSVL.indexOf(n.i.level)>=0&&!n.i.pluri?'<button type="button" class="btn" data-act="osvr-open" data-id="'+n.id+'">+ Relier un projet, un rôle ou un challenge</button>':'')+'<button type="button" class="btn" data-act="sc-sel" data-id="'+n.id+'">Fermer</button></div></div>';
+    b='<div class="scm-bar '+(cls||'')+'" role="region" aria-label="Élément sélectionné"><div class="scm-bt"><b>'+esc(n.title)+'</b><small>'+esc(lv)+' · '+esc(n.eb)+' · '+n.pct+' %</small></div><div class="btns"><button type="button" class="btn" data-act="open" data-id="'+n.id+'">Fiche</button>'+(OSVL.indexOf(n.i.level)>=0&&!n.i.pluri?'<button type="button" class="btn" data-act="osvr-open" data-id="'+n.id+'"><span>+ Relier<span class="scm-lg"> un projet, une fonction ou un challenge</span></span></button>':'')+'<button type="button" class="btn" data-act="sc-sel" data-id="'+n.id+'">Fermer</button></div></div>';
   }else{
     b='<div class="scm-bar '+(cls||'')+'" role="region" aria-label="Élément sélectionné"><div class="scm-bt"><b>'+esc(n.title)+'</b><small>'+esc(n.eb)+' · '+esc(n.sub)+' · '+n.pct+' %</small></div><div class="btns"><button type="button" class="btn" data-act="'+(n.ch?'chopen':'pj-page')+'" data-v="fiche" data-id="'+n.id+'">Fiche</button>'+(n.ch?'':'<button type="button" class="btn" data-act="pj-page" data-v="plan" data-id="'+n.id+'">Plan</button>')+'<button type="button" class="btn" data-act="osv-open" data-k="'+(n.ch?'challenge':'projet')+'" data-id="'+n.id+'">Objectifs servis</button><button type="button" class="btn" data-act="sc-sel" data-id="'+n.id+'">Fermer</button></div></div>';
   }
@@ -4628,7 +4710,7 @@ function scTree(D,L){
     const dim=L&&!L.has(n.id)?' scm-dim':'',sel=ui.scSel===n.id?' sel':'',ind=(n.kind==='p'?3:n.row)*10;
     if(n.kind==='g')return '<div class="scm-tc scm-tg" style="--ml:'+ind+'px;margin-left:'+ind+'px"><span class="scm-k"><span>'+LB[n.row]+'</span></span><span class="scm-n">À décliner ici</span><button type="button" class="scm-btn" data-act="add-child" data-id="'+n.par.id+'">+ Décliner</button></div>';
     const tag=n.kind==='o'?(n.i.pluri?'Pluriannuel':LNAME[n.i.level]+(n.i.level==='year'?' '+n.i.period:''))+' · '+n.eb:n.eb+' · '+n.sub,pc=Math.max(0,Math.min(100,n.pct));
-    let h='<button type="button" class="scm-tc '+(n.kind==='p'?(n.ms?'scm-ms':n.ch?'scm-ch':'scm-pj'):n.tn)+dim+sel+'" style="--ml:'+ind+'px;margin-left:'+ind+'px" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'"><span class="scm-k"><span>'+esc(tag)+'</span><span>'+n.pct+' %</span></span><span class="scm-n">'+esc(n.title)+'</span>'+wOf(n)+'<span class="scm-b"><u style="width:'+pc+'%"></u></span></button>';
+    let h='<button type="button" class="scm-tc '+(n.kind==='p'?(n.ms?'scm-ms':n.ch?'scm-ch':'scm-pj'):n.tn+(n.row>=2?' scm-u':''))+dim+sel+'" style="--ml:'+ind+'px;margin-left:'+ind+'px" data-act="sc-sel" data-id="'+n.id+'" aria-pressed="'+(ui.scSel===n.id)+'"><span class="scm-f'+(pc>=100?' f100':'')+'" style="height:'+pc+'%"></span><span class="scm-k"><span>'+esc(tag)+'</span><span>'+n.pct+' %</span></span><span class="scm-n">'+esc(n.title)+'</span>'+wOf(n)+'<span class="scm-b"><u style="width:'+pc+'%"></u></span></button>';
     if(ui.scSel===n.id)h+='<div style="margin-left:'+ind+'px">'+scBar(D,'scm-bt2')+'</div>';
     return h;
   };
@@ -4739,7 +4821,7 @@ function obDetail(i){
   if(isD)h+='<button type="button" class="ob-btn" data-act="toggle" data-id="'+i.id+'">'+(i.done?'Rouvrir':'Marquer faite')+'</button>';
   else if(isP)h+='<button type="button" class="ob-btn" data-act="jal-new" data-id="'+i.id+'">+ Jalon</button>';
   else if(i.level!=='week')h+='<button type="button" class="ob-btn" data-act="add-child" data-id="'+i.id+'">+ Décliner</button>';
-  if(!isP&&OSVL.indexOf(i.level)>=0)h+='<button type="button" class="ob-btn" data-act="osvr-open" data-id="'+i.id+'" title="Relier un projet, un rôle ou un challenge">+ Relier</button>';
+  if(!isP&&OSVL.indexOf(i.level)>=0)h+='<button type="button" class="ob-btn" data-act="osvr-open" data-id="'+i.id+'" title="Relier un projet, une fonction ou un challenge">+ Relier</button>';
   h+='</div></div><div>';
   if(isD){
     h+='<div class="ob-sh">Action</div><div class="panel">'+actRow(i)+'</div>'+rpLinkChips(i);
@@ -4748,15 +4830,15 @@ function obDetail(i){
     h+=K.length?K.slice(0,8).map(c=>{const ci=obInfo(c);return '<button type="button" class="ob-mini '+ci.tn+'" data-act="open" data-id="'+c.id+'"><em>'+esc(isP?c.period:(LSHORT[c.level]||''))+'</em><span>'+esc(c.title)+'</span><span>'+ci.p+' %</span></button>';}).join('')+(K.length>8?'<p class="meta">+ '+(K.length-8)+' autre'+(K.length-8>1?'s':'')+' dans la fiche</p>':''):'<p class="meta">Rien en dessous pour l’instant.</p>';
     if(!isP&&OSVL.indexOf(i.level)>=0){
       const all=osvBy(i.id),S=all.filter(x=>x.k==='challenge'||ui.ctx==='tout'||ctxOfE(x.e)===ui.ctx);
-      h+='<div class="ob-sh">Ce qui le sert · '+S.length+'</div><div class="osvl">'+(S.length?S.map(osvSrow).join(''):'<p class="osvz">'+(all.length?'Rien dans cette zone ne sert cet objectif.':'Aucun projet, rôle ni challenge ne sert cet objectif.')+'</p>')+'</div>';
+      h+='<div class="ob-sh">Ce qui le sert · '+S.length+'</div><div class="osvl">'+(S.length?S.map(osvSrow).join(''):'<p class="osvz">'+(all.length?'Rien dans cette zone ne sert cet objectif.':'Aucun projet, fonction ni challenge ne sert cet objectif.')+'</p>')+'</div>';
     }
   }
   return h+'</div></div>';
 }
 function objBoard(list,lv,key){
-  const k=lv+':'+key,isD=lv==='day',noun=isD?'action':'objectif',doms=isD?['Projets','Missions','Challenges','Rôles','Sans rattachement']:getDomains().concat(['Autre']),g={};
+  const k=lv+':'+key,isD=lv==='day',noun=isD?'action':'objectif',doms=isD?['Projets','Missions','Challenges','Fonctions','Sans rattachement']:getDomains().concat(['Autre']),g={};
   const all=list.map(i=>({i:i,n:obInfo(i)}));
-  const catOf=i=>{if(!isD)return domainOf(i);const r=rpOf(i);return r?(r.k==='role'?'Rôles':r.k==='challenge'?'Challenges':isMs(r.e)?'Missions':'Projets'):'Sans rattachement';};
+  const catOf=i=>{if(!isD)return domainOf(i);const r=rpOf(i);return r?(r.k==='role'?'Fonctions':r.k==='challenge'?'Challenges':isMs(r.e)?'Missions':'Projets'):'Sans rattachement';};
   all.forEach(x=>{const d=catOf(x.i);(g[d]=g[d]||[]).push(x);});
   Object.keys(g).forEach(d=>g[d].sort((a,b)=>OB_RK[a.n.tn]-OB_RK[b.n.tn]||ord(a.i,b.i)));
   const order=doms.filter(d=>g[d]).concat(Object.keys(g).filter(d=>doms.indexOf(d)<0));
@@ -4881,7 +4963,7 @@ function sheetPlan(){
   const td=dstr(new Date()),goals=parentCands('day',td);
   h+='<p class="hint">Dicte ou colle tout ce que tu veux faire, avec les jours. Je range chaque tâche à sa date. Exemple : « Lundi : appeler le client et envoyer le devis. Du 3 au 5 décembre : préparer l’atelier. »</p>';
   h+='<div class="mf"><textarea class="in" id="pp-text" data-draft="pp-text" rows="7" aria-label="Tâches et dates" placeholder="Lundi : … Mercredi : … Du 3 au 5 décembre : …">'+esc(dv('pp-text'))+'</textarea>'+micBtn('pp-text')+'</div>';
-  h+='<label class="lab" for="pp-link">Rattacher à un projet, une mission, un challenge ou un rôle (facultatif)</label>'+linkSel('pp-link',dv('pp-link'));
+  h+='<label class="lab" for="pp-link">Rattacher à un projet, une mission, un challenge ou une fonction (facultatif)</label>'+linkSel('pp-link',dv('pp-link'));
   h+='<div class="btns"><button class="btn primary" data-act="plan-check">Voir comment je les range</button></div><p class="hint">Rien n’est enregistré avant ta validation.</p></div>';
   return h;
 }
@@ -5183,7 +5265,7 @@ function viewBilan(t){
   const goals=items.filter(i=>i.level==='week'&&i.period===wk&&!i.dropped).sort(ord);
   goals.forEach(g=>{h+=goalRow(g);});
   const orph=items.filter(i=>i.level==='day'&&!i.dropped&&!rpOf(i)&&i.period>=dstr(s)&&i.period<=dstr(addDays(s,6))).length;
-  if(orph)h+='<div class="pad"><span class="warn">'+orph+' action'+(orph>1?'s':'')+' de la semaine ne sont rattachée'+(orph>1?'s':'')+' à aucun projet, mission, challenge ni rôle.</span></div>';
+  if(orph)h+='<div class="pad"><span class="warn">'+orph+' action'+(orph>1?'s':'')+' de la semaine ne sont rattachée'+(orph>1?'s':'')+' à aucun projet, mission, challenge ni fonction.</span></div>';
   qsum:{
     const qs=quotaList();if(!qs.length)break qsum;
     h+='<div class="pad">'+qs.map(q=>{const v=(q.values&&q.values[wk])||0;return '<div class="qh"><span class="qt">'+esc(q.title)+' '+qChip(q,v)+'</span><span class="qv">'+fmt(v)+' / '+fmt(q.target||0)+' '+unitLabel(q.unit)+'</span></div>';}).join('')+'</div>';
@@ -5810,7 +5892,7 @@ function sheetHabit(){
   h+='<label class="lab" for="hf-item">Objectif lié (facultatif)</label>'+pickField('hf-item',objs,f.itemId,{commit:'hfitem',aria:'Objectif lié',ph:'Aucun'})+'';
   h+='<div class="rrow"><div><b>Rappel'+(f.remind?' à '+esc(f.rtime||'07:00'):'')+'</b><small>Une notification via ton agenda, aux jours prévus</small></div><button type="button" class="tgl" data-act="hf-remind" aria-pressed="'+!!f.remind+'" aria-label="Rappel"></button></div>';
   if(f.remind)h+='<label class="lab" for="hf-rtime">Heure du rappel</label><input class="in" id="hf-rtime" type="time" data-hf="rtime" value="'+esc(f.rtime||'07:00')+'">';
-  if(s.id)h+='<label class="lab">Rôle <span class="opt-l">(facultatif)</span></label>'+rvChips('hrid',(mem.habits[s.id]||{}).rid||'',' data-id="'+s.id+'"');
+  if(s.id)h+='<label class="lab">Fonction <span class="opt-l">(facultatif)</span></label>'+rvChips('hrid',(mem.habits[s.id]||{}).rid||'',' data-id="'+s.id+'"');
   h+='<div class="hnote">'+esc(hPreview(f))+'</div>';
   if(s.id)h+='<div class="btns" style="margin-top:16px"><button class="btn" data-act="harch" data-id="'+s.id+'">Archiver</button>'+(ui.confirmDel==='h'+s.id?'<button class="btn danger" data-act="hdel-yes" data-id="'+s.id+'">Confirmer la suppression</button>':'<button class="btn" data-act="hdel" data-id="'+s.id+'">Supprimer</button>')+'</div><p class="hint">Supprimer efface aussi l’historique de cette habitude. Archiver la masque et garde l’historique.</p>';
   return h+'</div>';
@@ -6708,7 +6790,7 @@ function sheetModel(){
    +'<div><div class="lab">Priorité</div>'+prSeg('mprio-set',prOf(m),' data-id="'+id+'"')+'</div>'
    +'<div><label class="lab" for="m-dur">Durée (minutes)</label><input class="in" type="number" inputmode="numeric" min="0" step="5" id="m-dur" data-commit="mdur" data-id="'+id+'" value="'+(m.dur>0?m.dur:'')+'"></div>'
    +'<div><label class="lab" for="m-dom">Domaine</label><select class="in" id="m-dom" data-commit="mdom" data-id="'+id+'"><option value="">Aucun</option>'+getDomains().map(d=>'<option'+(m.domain===d?' selected':'')+'>'+esc(d)+'</option>').join('')+'</select></div></div>';
-  h+='<label class="lab">Rôle <span class="opt-l">(facultatif)</span></label>'+rvChips('mrid',m.rid||'',' data-id="'+id+'"')+'<p class="hint">Chaque fois qu’elle s’ajoute à ta journée, l’action compte pour ce rôle.</p>';
+  h+='<label class="lab">Fonction <span class="opt-l">(facultatif)</span></label>'+rvChips('mrid',m.rid||'',' data-id="'+id+'"')+'<p class="hint">Chaque fois qu’elle s’ajoute à ta journée, l’action compte pour cette fonction.</p>';
   h+='<div class="btns"><button class="btn" data-act="mactive" data-id="'+id+'">'+(m.active===false?'Reprendre':'Mettre en pause')+'</button>'+(ui.confirmDel==='m'+id?'<button class="btn danger" data-act="mdel-yes" data-id="'+id+'">Confirmer la suppression</button>':'<button class="btn" data-act="mdel" data-id="'+id+'">Supprimer</button>')+'</div><p class="hint">Supprimer ou mettre en pause n’efface pas les actions déjà créées.</p></div>';
   return h;
 }
@@ -7011,7 +7093,7 @@ function sheetProfile(){
    +'<div class="sec-h2"><h4>Couleur par domaine</h4></div><div class="seg" style="grid-template-columns:repeat(2,1fr);margin-top:0" role="group" aria-label="Couleur par domaine"><button type="button" data-act="dcol-set" data-v="off" aria-pressed="'+(p.dcol!=='on')+'">Une seule couleur</button><button type="button" data-act="dcol-set" data-v="on" aria-pressed="'+(p.dcol==='on')+'">Une couleur par domaine</button></div><div class="dcpal">'+getDomains().map(d=>'<span class="chip">'+swatch(d)+esc(d)+'</span>').join('')+'</div><p class="hint" style="margin:6px 0 0">Chaque domaine garde sa teinte sur les objectifs, les actions, le Gantt et les graphiques. Elle s’accorde au thème bleu ou bordeaux. Le rouge reste réservé au retard.</p>'
    +'<div class="sec-h2"><h4>Animations</h4></div><div class="seg" style="grid-template-columns:repeat(2,1fr);margin-top:0" role="group" aria-label="Animations"><button type="button" data-act="fx-set" data-v="on" aria-pressed="'+(p.fx!=='off')+'">Activées</button><button type="button" data-act="fx-set" data-v="off" aria-pressed="'+(p.fx==='off')+'">Réduites</button></div><p class="hint" style="margin:6px 0 0">Réduites coupe les effets (confettis, rebonds). Elles se coupent aussi si ton téléphone est réglé sur « Réduire les animations ».</p>'
    +'<div class="sec-h2"><h4>Alerte de retard des projets</h4></div><div class="rrow"><div><b>Alerter quand un projet prend du retard</b><small>Le retard d’un projet = la part de ses jalons et activités dont l’échéance est passée et qui ne sont pas terminés.</small></div><button type="button" class="tgl" data-act="pja-off" aria-pressed="'+pjaOn()+'" aria-label="Alerte de retard des projets"></button></div>'
-   +(pjaOn()?'<label class="lab" for="pja-g">Règle générale : alerte à partir de (% de retard)</label><input class="in" id="pja-g" type="number" inputmode="numeric" min="5" max="100" step="5" data-commit="pjagen" value="'+pjaGen()+'"><div class="rrow"><div><b>Remonter les projets en alerte</b><small>Ils s’affichent en haut de Rôles et projets, dans la zone d’alerte.</small></div><button type="button" class="tgl" data-act="pja-top" aria-pressed="'+pjaTop()+'" aria-label="Remonter les projets en alerte"></button></div><p class="hint" style="margin:6px 0 0">Chaque projet peut avoir sa propre règle (dans sa fiche) : elle passe avant la règle générale.</p>':'')
+   +(pjaOn()?'<label class="lab" for="pja-g">Règle générale : alerte à partir de (% de retard)</label><input class="in" id="pja-g" type="number" inputmode="numeric" min="5" max="100" step="5" data-commit="pjagen" value="'+pjaGen()+'"><div class="rrow"><div><b>Remonter les projets en alerte</b><small>Ils s’affichent en haut de Fonctions et projets, dans la zone d’alerte.</small></div><button type="button" class="tgl" data-act="pja-top" aria-pressed="'+pjaTop()+'" aria-label="Remonter les projets en alerte"></button></div><p class="hint" style="margin:6px 0 0">Chaque projet peut avoir sa propre règle (dans sa fiche) : elle passe avant la règle générale.</p>':'')
    +'<div class="sec-h2"><h4>Prévision du jour</h4></div><div class="seg" style="grid-template-columns:repeat(2,1fr);margin-top:0" role="group" aria-label="Prévision du jour"><button type="button" data-act="pv-set" data-v="on" aria-pressed="'+(p.prev!=='off')+'">Automatique</button><button type="button" data-act="pv-set" data-v="off" aria-pressed="'+(p.prev==='off')+'">Sur demande</button></div><p class="hint" style="margin:6px 0 0">Automatique : elle s’ouvre à la première ouverture de la journée. Sur demande : touche « Prévision du jour » en haut de Aujourd’hui.</p>'
    +'<div class="sec-h2"><h4>Ma journée de travail</h4></div><p class="hint" style="margin:0 0 8px">Sert à calculer ton temps libre : la plage de la journée moins tes rendez-vous.</p><div class="fgrid"><div><label class="lab" for="pf-ws" style="margin-top:0">Début</label><input class="in" type="time" id="pf-ws" data-commit="pf" data-field="workStart" value="'+esc(p.workStart||'06:00')+'"></div><div><label class="lab" for="pf-we" style="margin-top:0">Fin</label><input class="in" type="time" id="pf-we" data-commit="pf" data-field="workEnd" value="'+esc(p.workEnd||'22:00')+'"></div></div><label class="lab" for="pf-dd">Durée comptée pour une tâche sans durée</label><select class="in" id="pf-dd" data-commit="pf" data-field="defDur">'+[15,30,45,60,90].map(n=>'<option value="'+n+'"'+(n===defDur()?' selected':'')+'>'+fmtMin(n)+'</option>').join('')+'</select>'
    +'<div class="rrow"><div><b>Tenir compte de mes écarts habituels</b><small>La Prévision du jour compte tes durées avec l’écart mesuré par le minuteur, par catégorie (au moins 5 tâches mesurées).</small></div><button type="button" class="tgl" data-act="gap-tgl" aria-pressed="'+gapOn()+'" aria-label="Tenir compte de mes écarts habituels"></button></div>'
@@ -7022,7 +7104,7 @@ function sheetProfile(){
    +'<div class="rrow"><div><b>Suite de la journée</b><small>Quand tu termines un minuteur, je te montre en carrousel les prochains rendez-vous et tâches, avec un bouton pour les démarrer.</small></div><button type="button" class="tgl" data-act="nx-tgl" aria-pressed="'+nextOn()+'" aria-label="Suite de la journée"></button></div>'
    +'<div class="sec-h2"><h4>Importer des tâches</h4></div><p class="hint" style="margin:0 0 8px">Ajoute d’un coup une liste de tâches préparée dans Excel ou Google Sheets (fichier .csv), avec un aperçu avant l’import.</p><div class="btns"><button class="btn" type="button" data-act="tki-open">Importer un fichier CSV</button></div>'
    +'<div class="sec-h2"><h4>Carnet d’adresses</h4></div><p class="hint" style="margin:0 0 8px">Les adresses proposées quand tu invites quelqu’un à un rendez-vous ou à un Google Meet.</p><div class="btns"><button class="btn" type="button" data-act="cb-open">Ouvrir le carnet · '+plr(cbList().length,'contact')+'</button></div>'
-   +'<div class="sec-h2"><h4>Suggestions de mots</h4></div><p class="hint" style="margin:0 0 8px">Pendant que tu écris, l’outil propose la fin des mots que tu as déjà utilisés, ainsi que les noms de tes projets, rôles et contacts. Rien ne quitte ton appareil.</p><div class="btns"><button class="btn" type="button" data-act="ac-tog" role="switch" aria-checked="'+acOn()+'">'+(acOn()?'Activées · toucher pour couper':'Coupées · toucher pour activer')+'</button></div>'
+   +'<div class="sec-h2"><h4>Suggestions de mots</h4></div><p class="hint" style="margin:0 0 8px">Pendant que tu écris, l’outil propose la fin des mots que tu as déjà utilisés, ainsi que les noms de tes projets, fonctions et contacts. Rien ne quitte ton appareil.</p><div class="btns"><button class="btn" type="button" data-act="ac-tog" role="switch" aria-checked="'+acOn()+'">'+(acOn()?'Activées · toucher pour couper':'Coupées · toucher pour activer')+'</button></div>'
    +dataSafety()
    +'<div class="sec-h2"><h4>Mes domaines</h4></div><p class="hint" style="margin:0 0 8px">Les grands domaines de ta vie, utilisés dans les objectifs, la synthèse, les victoires. Renommer un domaine met à jour tout ce qui l’utilise.</p>'
    +getDomains().map((d,i)=>'<div class="cur" style="grid-template-columns:auto 1fr auto;margin-bottom:6px">'+swatch(d).replace('style="','style="width:18px;height:18px;margin:0;')+'<input class="in" id="dom-'+i+'" data-commit="domname" data-i="'+i+'" value="'+esc(d)+'" aria-label="Domaine '+(i+1)+'"><button class="mini" data-act="dom-del" data-i="'+i+'" aria-label="Retirer">Retirer</button></div>').join('')
@@ -7188,7 +7270,7 @@ function sheetNew(){
   h+='<form data-submit="new"><label class="lab" for="new-title">'+(lv==='day'?'Action':'Objectif')+'</label><div class="mf"><input class="in" id="new-title" data-draft="new-title" value="'+esc(dv('new-title'))+'" autocomplete="off" placeholder="'+(lv==='day'?'Ce que je fais':'Ce que je veux atteindre')+'">'+micBtn('new-title')+'</div>';
   h+='<label class="lab" for="new-desc">Description <span class="opt-l">(facultatif)</span></label><div class="mf"><textarea class="in dsc-in" id="new-desc" rows="3" data-draft="new-desc" placeholder="'+(lv==='day'?'Détails utiles : contexte, étapes, lien, numéro…':'Pourquoi c’est important, comment y arriver…')+'">'+esc(dv('new-desc'))+'</textarea>'+micBtn('new-desc')+'</div>';
   if(lv==='day'){
-    h+='<label class="lab" for="new-link">Projet, mission, challenge ou rôle <span class="opt-l">(facultatif)</span></label>'+linkSel('new-link',dv('new-link'));
+    h+='<label class="lab" for="new-link">Projet, mission, challenge ou fonction <span class="opt-l">(facultatif)</span></label>'+linkSel('new-link',dv('new-link'));
   }
   if(idx>0&&lv!=='day'){
     h+='<label class="lab" for="new-parent">Sert l’objectif</label>'+pickField('new-parent',cands,par,{aria:'Objectif servi'});
@@ -7270,8 +7352,8 @@ function sheetFoot(){
   if(s.snap)return (sheetDirty()?'<div class="dirty"><i></i>Modifications faites. Annuler les défait.</div>':'')+'<div class="btns2"><button class="btn" data-act="sh-cancel">Annuler</button><button class="btn primary" data-act="sh-ok">Valider</button></div>';
   return '<div class="btns2"><button class="btn primary" data-act="close">Fermer</button></div>';
 }
-function wrapSheet(){
-  const sh=document.querySelector('#sheet .sheet');if(!sh||!ui.sheet)return;
+function wrapSheet(root){
+  const sh=(root||document).querySelector('.sheet');if(!sh||!ui.sheet)return;
   sh.classList.toggle('wide',ui.sheet.type==='item'||(ui.sheet.type==='crs'&&ui.sheet.step==='paste'));sh.classList.toggle('sday',ui.sheet.type==='day');
   const hd=sh.querySelector('.sh-h');if(!hd)return;
   const top=document.createElement('div');top.className='sh-top';sh.insertBefore(top,hd);top.appendChild(hd);
@@ -7280,6 +7362,23 @@ function wrapSheet(){
   sh.appendChild(body);
   const f=sheetFoot();
   if(f){const el=document.createElement('div');el.className='sh-f';el.innerHTML=f;sh.appendChild(el);sh.classList.add('has-f');}
+}
+let SIDN=0;
+function buildSheets(prev){
+  const host=$('#sheet');host.innerHTML='';
+  const L=[];if(ui._s)L.push({o:ui._s,slot:ui._slot||0,main:true});if(ui._s2)L.push({o:ui._s2,slot:ui._slot2||0});
+  L.sort((a,b)=>a.slot-b.slot);
+  L.forEach(it=>{
+    const box=document.createElement('div');box.className='dlg';
+    const keep=ui._s;if(!it.main)ui._s=it.o;
+    box.innerHTML=safeView(sheetHtml);
+    let ok=!!ui._s;
+    if(ok){try{wrapSheet(box);}catch(e){ok=false;}}
+    if(!it.main){if(!ok)ui._s2=null;ui._s=keep;if(!ok)return;}
+    const sh=box.querySelector('.sheet');
+    if(sh){sh.dataset.slot=it.slot;sh.classList.toggle('front',!!it.main);if(prev[it.slot])sh.classList.add('nan');}
+    host.appendChild(box);
+  });
 }
 function sheetHtml(){
   const t=ui.sheet.type;
@@ -7319,7 +7418,7 @@ function banHtml(t){
   const tab=ui.tab,n=isoWeek(t).w;let ey='Plan de match',ti='Bilan',sb='Ce qui est fait, ce qui reste, ce que je retiens.';
   if(tab==='habitudes'){const s0=weekStart(weekKey(t)),e0=addDays(s0,6);ey='Suivi';ti='Habitudes';sb='Semaine '+n+' · '+s0.getDate()+(s0.getMonth()!==e0.getMonth()?' '+MONTHS[s0.getMonth()]:'')+' au '+e0.getDate()+' '+MONTHS[e0.getMonth()];}
   else if(tab==='objectifs'){ti='Objectifs';sb='De l’année au jour, chaque niveau sert celui du dessus.';}
-  else if(tab==='taches'){ti='Tâches';sb='Toutes tes tâches, rangées par rôle et par projet.';}
+  else if(tab==='taches'){ti='Tâches';sb='Toutes tes tâches, rangées par fonction et par projet.';}
   else if(tab==='gantt'){ti='Gantt';sb='Tes objectifs dans le temps, de l’année au mois.';}
   else if(tab==='budget'){ti='Budget';sb='Prévu, réel et écarts, en FCFA.';}
   else if(tab==='synthese'){ti='Synthèse';sb='Où tu en es, ce qui dérape, ce qui progresse.';}
@@ -7348,7 +7447,7 @@ function headerHtml0(t){
   const ey=t=>'<div class="eyebrow">'+t+'</div>';
   if(ui.tab==='aujourdhui')return '<header class="hd2"><div>'+ey(nm?greet+' '+esc(nm):'Plan de match')+'<h1>'+cap(DAYS[t.getDay()])+' '+t.getDate()+' '+MONTHS[t.getMonth()]+'</h1><div class="sub">Semaine '+n+' · '+t.getFullYear()+(p.devise?' · <i>'+esc(p.devise)+'</i>':'')+'</div></div><button type="button" class="btn calbtn" data-act="cal-open">'+ico('cal')+'Calendrier</button></header>';
   if(ui.tab==='habitudes'){const s0=weekStart(weekKey(t)),e0=addDays(s0,6);return '<header>'+ey('Suivi')+'<h1>Habitudes</h1><div class="sub">Semaine '+n+' · '+s0.getDate()+(s0.getMonth()!==e0.getMonth()?' '+MONTHS[s0.getMonth()]:'')+' au '+e0.getDate()+' '+MONTHS[e0.getMonth()]+'</div></header>';}
-  if(ui.tab==='taches')return '<header>'+ey('Plan de match')+'<h1>Tâches</h1><div class="sub">Toutes tes tâches, rangées par rôle et par projet.</div></header>';
+  if(ui.tab==='taches')return '<header>'+ey('Plan de match')+'<h1>Tâches</h1><div class="sub">Toutes tes tâches, rangées par fonction et par projet.</div></header>';
   if(ui.tab==='objectifs')return '<header>'+ey('Plan de match')+'<h1>Objectifs</h1><div class="sub">De l’année au jour, chaque niveau sert celui du dessus.</div></header>';
   if(ui.tab==='gantt')return '<header>'+ey('Plan de match')+'<h1>Gantt</h1><div class="sub">Tes objectifs dans le temps, de l’année au mois.</div></header>';
   if(ui.tab==='budget')return '<header>'+ey('Plan de match')+'<h1>Budget</h1><div class="sub">Prévu, réel et écarts, en FCFA.</div></header>';
@@ -7420,6 +7519,7 @@ function safeView(fn){
   }
 }
 function render(){
+  if(!ui._s&&ui._s2){ui._s=ui._s2;ui._slot=ui._slot2;ui._s2=null;}
   ui._hasCtx=hasCtx();
   if(ui.sheet&&ui.sheet.type==='day'){const was=!!ui.dayPg;ui.dayPg={d:ui.sheet.d,prev:ui.sheet.prev||(was?ui.dayPg.prev:null)};ui.sheet=null;if(!was){ui.tab='aujourdhui';ui.page=null;ui.tMode='day';ui._pgTop=1;try{if(location.hash!=='#aujourdhui')location.hash='aujourdhui';}catch(e){}}}
   if(ui.sheet&&ui.sheet.type==='projet'){const nid=ui.sheet.id;if(!ui.page){ui._pgScroll=window.scrollY;ui._pgTop=1;}else if(ui.page.id!==nid)ui._pgTop=1;ui.page={id:nid,t:(ui.page&&ui.page.id===nid)?ui.page.t:Date.now()};ui.sheet=null;}
@@ -7435,15 +7535,14 @@ function render(){
   h+=(isT?'</div></div>':'')+'<p class="sign">Designé par l’École du projet</p>';
   $('#main').innerHTML=h;
   {const mb=document.getElementById('me-btn');if(mb)mb.textContent=initials();}
-  const hadSh=!!document.querySelector('#sheet .sheet');
-  $('#sheet').innerHTML=ui.sheet?safeView(sheetHtml):'';wrapSheet();
-  if(hadSh){const s0=document.querySelector('#sheet .sheet');if(s0)s0.classList.add('nan');}
+  const prevSh={};document.querySelectorAll('#sheet .sheet').forEach(e=>{const b=e.querySelector('.sh-body');prevSh[e.dataset.slot]={st:b?b.scrollTop:0};});
+  buildSheets(prevSh);
   if(ui.sheet&&ui.sheet.anim)ui.sheet.anim=false;
   if(ui.status==='ok'&&!ui._pvDone){ui._pvDone=true;setTimeout(pvAuto,400);}
-  document.body.classList.toggle('lock',!!ui.sheet);
+  document.body.classList.toggle('lock',!!ui.sheet);document.body.classList.toggle('dual',!!(ui._s&&ui._s2));
   {const bb=document.querySelector('.nav button[data-t="bilan"]');if(bb){let dd=bb.querySelector('.bdg');const n=ui.status==='loading'?0:missedDays(t).length;if(n){if(!dd){dd=document.createElement('i');dd.className='bdg';bb.style.position='relative';bb.appendChild(dd);}dd.textContent=n>9?'9+':String(n);dd.setAttribute('aria-label',n+' bilan'+(n>1?'s':'')+' en retard');}else if(dd)dd.remove();}}
   document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.t===ui.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-  const sh=document.querySelector('.sh-body');if(sh&&old)sh.scrollTop=st;fzFix(fzp);
+  const sh=document.querySelector('.sh-body');if(sh&&old)sh.scrollTop=st;document.querySelectorAll('#sheet .sheet').forEach(e=>{const pv=prevSh[e.dataset.slot],bd=e.querySelector('.sh-body');if(pv&&bd)bd.scrollTop=pv.st;});fzFix(fzp);
   {const gs=document.querySelector('.gscroll');if(gs){if(ui.gfocus||gl0===null){const mk=gs.querySelector('.gh .td');gs.scrollLeft=mk?Math.max(0,mk.offsetLeft-(gs.clientWidth-gs.querySelector('.gh').offsetLeft)*0.3):0;ui.gfocus=false;}else gs.scrollLeft=gl0;}}
   document.body.classList.toggle('wide-on',wideOn());{const wb=document.getElementById('wide-btn');if(wb)wb.setAttribute('aria-pressed',String(wideOn()));}
   restoreFocus(fs);
@@ -7463,7 +7562,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='178';
+const APP_VER='180';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -7634,9 +7733,9 @@ const handlers={
   'vv-sel':b=>{ui.rvS=b.dataset.d;ui.reveal='.vvdd';render();},
   'vv-open':b=>{handlers['day-open']({dataset:{d:b.dataset.d}});},
   'ac-tog':()=>{try{localStorage.setItem('pdm-ac',acOn()?'0':'1');}catch(e){}acHide();render();},
-  'rp-sel':b=>{const v=b.dataset.k+':'+b.dataset.id;ui.rpSel=ui.rpSel===v?null:v;ui.reveal=ui.rpSel?'.rps-bar':null;render();},
+  'rp-sel':b=>{const v=b.dataset.k+':'+b.dataset.id;ui.rpSel=ui.rpSel===v?null:v;ui.reveal=ui.rpSel?'.dqt.sel':null;render();},
   'sc-zoom':b=>{scZoomSet(b.dataset.d);},
-  'sc-sel':b=>{ui.scSel=ui.scSel===b.dataset.id?null:b.dataset.id;ui.reveal=ui.scSel?'.scm-bar':null;render();},
+  'sc-sel':b=>{ui.scSel=ui.scSel===b.dataset.id?null:b.dataset.id;ui.reveal=ui.scSel?'.scm-c.sel,.scm-tc.sel':null;render();},
   'om-sel':b=>{ui.omSel[b.dataset.k]=b.dataset.id;ui.reveal='.omd2';render();},
   'om-more':b=>{const k=b.dataset.k;ui.omOpen[k]=!ui.omOpen[k];render();},
   'ob-sel':b=>{obKeepTabs();ui.omSel[b.dataset.k]=b.dataset.id;ui.reveal='.ob-det';render();},
@@ -8387,7 +8486,7 @@ const submits={
     if(k==='role')d.hrs={days:[0,1,2,3,4],s:'',e:''};else{const rr=ui.draft['rp-role'];if(rr)d.roleId=rr;d.jal=[];}
     save(k==='role'?'roles':'projets',id,d,'set');
     delete ui.draft['rp-title'];delete ui.draft['rp-ctx'];delete ui.draft['rp-role'];delete ui.draft['rp-client'];
-    if(ui.sheet&&ui.sheet.from==='qa'){ui.qaKind=k==='role'?'rl':'pj';ui.qaLink=(k==='role'?'r:':'p:')+id;ui.sheet=null;render();toast((k==='role'?'Rôle créé':(k==='mission'?'Mission créée':'Projet créé')+(d.code?' ('+d.code+')':''))+' et choisi pour ta tâche.');return;}
+    if(ui.sheet&&ui.sheet.from==='qa'){ui.qaKind=k==='role'?'rl':'pj';ui.qaLink=(k==='role'?'r:':'p:')+id;ui.sheet=null;render();toast((k==='role'?'Fonction créée':(k==='mission'?'Mission créée':'Projet créé')+(d.code?' ('+d.code+')':''))+' et choisi pour ta tâche.');return;}
     ui.sheet={type:k==='role'?'role':'projet',id:id};render();
   },
   rmadd:f=>{const id=f.dataset.id,r=mem.roles[id],t=(ui.draft['rm-new']||'').trim();if(!r||!t)return;rpSet('roles',id,'miss',(r.miss||[]).concat([t]));ui.draft['rm-new']='';},
@@ -10124,7 +10223,7 @@ function ctxHeader(it){
     up.push(esc(plabel(par.level,par.period)));
     h+='<button class="cxr" type="button" data-act="open" data-id="'+par.id+'"><span class="cxi">'+ico('target')+'</span><span class="cxt"><small>Ancien rattachement à un objectif · à reclasser</small><b>'+esc(par.title)+'</b><em>'+up.join(' › ')+'</em></span><span class="cxg">'+ico('chr')+'</span></button>';
   }else{
-    h+='<div class="cxr no"><span class="cxi">'+ico('target')+'</span><span class="cxt"><small>Rattachement</small><b>Aucun</b><em class="wn">Rattache cette tâche à un projet, une mission, un challenge ou un rôle, plus bas.</em></span></div>';
+    h+='<div class="cxr no"><span class="cxi">'+ico('target')+'</span><span class="cxt"><small>Rattachement</small><b>Aucun</b><em class="wn">Rattache cette tâche à un projet, une mission, un challenge ou une fonction, plus bas.</em></span></div>';
   }
   if(rp){
     let sub='';
@@ -10141,7 +10240,7 @@ function fzChain(it){
     if(it.pid&&it.aid){L=items.filter(x=>base(x)&&x.pid===it.pid&&x.aid===it.aid);kind='projet';}
     else if(it.pid){L=items.filter(x=>base(x)&&x.pid===it.pid);kind='projet';}
     else if(it.parentId){L=items.filter(x=>base(x)&&x.parentId===it.parentId);kind='objectif';}
-    else if(it.rid){L=items.filter(x=>base(x)&&x.rid===it.rid);kind='rôle';}
+    else if(it.rid){L=items.filter(x=>base(x)&&x.rid===it.rid);kind='fonction';}
     else return null;
   }
   L=L.filter(x=>!x.dropped||x.id===it.id);
@@ -10160,7 +10259,7 @@ function fzHtml(it){
     const inner='<span class="fzd">'+(x.done&&!cur?ico('ck'):'')+'</span><small>'+esc(d)+'</small><b>'+esc(x.title)+'</b>'+(cur?'<em>Cette tâche</em>':late?'<em>En retard</em>':'');
     return cur?'<div class="fzn '+cls+'" role="listitem" aria-current="step">'+inner+'</div>':'<button type="button" class="fzn '+cls+'" role="listitem" data-act="open" data-id="'+x.id+'">'+inner+'</button>';
   };
-  const ttl=C.kind==='tâche'?'Dans le fil de la tâche':C.kind==='projet'?'Dans le fil du projet':C.kind==='objectif'?'Dans le fil de l’objectif':'Dans le fil du rôle';
+  const ttl=C.kind==='tâche'?'Dans le fil de la tâche':C.kind==='projet'?'Dans le fil du projet':C.kind==='objectif'?'Dans le fil de l’objectif':'Dans le fil de la fonction';
   return '<div class="sec-h2" style="margin-top:16px"><h4>'+ttl+'</h4><span class="aux">'+idx+' avant · '+(L.length-1-idx)+' après</span></div><div class="fzw" data-id="'+it.id+'" data-sc="'+Math.max(0,idx-from-3)+'"><div class="fz" role="list">'+L.slice(from,to).map((x,k)=>node(x,k)).join('')+'</div></div>';
 }
 function fzFix(prev){
@@ -11480,7 +11579,7 @@ document.addEventListener('focusout',e=>{const n=e.relatedTarget;if(tPend&&e.tar
 document.addEventListener('click',()=>{if(tPend)tFlush();},true);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){tFlush();flushField();}});
 window.addEventListener('pagehide',()=>{tFlush();flushField();});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=handlers[b.dataset.act];if(f){e.preventDefault();anGrab(b);f(b,e);}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=handlers[b.dataset.act];if(f){e.preventDefault();anGrab(b);ui._spawn=!!b.closest('#sheet .sheet')&&!/back|prev|next|retour|close|cancel|save|yes|del|apply/.test(b.dataset.act);try{f(b,e);}finally{ui._spawn=false;}}});
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-submit]');if(!f)return;e.preventDefault();const s=submits[f.dataset.submit];if(s)s(f);});
 // ---------- l'affichage reste là où se pose le regard ----------
 // Ce que l'on touche garde sa place à l'écran quand le contenu change de taille ; le détail demandé est amené dans la zone visible.
@@ -11515,7 +11614,7 @@ function anUnpad(){const m=document.getElementById('main');if(m&&m.style.minHeig
 function anReveal(sel){
   try{
     const els=Array.from(document.querySelectorAll(sel)).filter(e=>e.getBoundingClientRect().width>0);const el=els[0];if(!el)return;
-    const r=el.getBoundingClientRect(),vh=window.innerHeight,top=70,bot=16;
+    const r=el.getBoundingClientRect(),vh=window.innerHeight,top=70,fb=Array.from(document.querySelectorAll('.scm-bar,.dqbar')).find(x=>x.getBoundingClientRect().width>0),bot=16+(fb?fb.offsetHeight+36+0:0);
     if(r.top<top||r.bottom>vh-bot){const sb=el.closest('.sh-body');if(sb)el.scrollIntoView({block:'nearest'});else{const d=r.height>vh-top-bot?r.top-top:(r.top<top?r.top-top:r.bottom-(vh-bot));window.scrollBy(0,d);}}
   }catch(e){}
 }
