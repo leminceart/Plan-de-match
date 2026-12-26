@@ -2335,10 +2335,10 @@ function updateEvent(cal,id,s){return needW()||getToken(true).then(function(t){r
 function removeEvent(cal,id){return needW()||getToken(true).then(function(t){return apix('DELETE',evPath(cal,id),t);});}
 function authorize(){token=null;setCfg({write:true});return getToken(true,true).catch(function(e){setCfg({write:false});token=null;throw e;});}
 function calendars(interactive){return getToken(interactive).then(function(t){return api('/users/me/calendarList?minAccessRole=reader&maxResults=250',t);}).then(function(j){return (j.items||[]).map(function(c){return{id:c.id,name:c.summaryOverride||c.summary||c.id,primary:!!c.primary};});});}
-function fetchEvents(days,interactive){
+function fetchEvents(days,interactive,back){
   return getToken(interactive).then(function(tok){
-    var c=cfg(),ids=(c.cals&&c.cals.length)?c.cals:['primary'];
-    var t0=new Date();t0.setHours(0,0,0,0);var t1=new Date(t0.getTime());t1.setDate(t1.getDate()+days);
+    var c=cfg(),ids=(c.cals&&c.cals.length)?c.cals.slice():['primary'];if(ids.indexOf('primary')<0)ids.push('primary');var seen={};
+    var t0=new Date();t0.setHours(0,0,0,0);t0.setDate(t0.getDate()-(back||0));var t1=new Date();t1.setHours(0,0,0,0);t1.setDate(t1.getDate()+days);
     var out=[];
     function page(i,pt){
       if(i>=ids.length)return Promise.resolve(out);
@@ -2346,6 +2346,7 @@ function fetchEvents(days,interactive){
       return api('/calendars/'+encodeURIComponent(ids[i])+'/events'+q,tok).then(function(j){
         (j.items||[]).forEach(function(ev){
           if(ev.status==='cancelled'||ev.eventType==='workingLocation')return;
+          if(ev.id){if(seen[ev.id])return;seen[ev.id]=1;}
           var me=(ev.attendees||[]).filter(function(a){return a.self;})[0];if(me&&me.responseStatus==='declined')return;
           var loc=ev.location?String(ev.location).split('\n')[0]:'';
           var extra={};
@@ -4562,10 +4563,11 @@ async function rdvResume(gr){
     back(rdvErr(e));gSync(false);
   }
 }
+const AGW=365,AGB=365;
 async function rdvRefresh(dateStr){
+  for(let i=0;i<24&&ui.gBusy;i++)await new Promise(r=>setTimeout(r,250));
   await gSync(false);
-  const hz=parseInt(ui.draft['ics-h']||'14',10)||14;
-  return dateStr&&dateStr>=dstr(addDays(new Date(),hz));
+  return dateStr&&(dateStr>=dstr(addDays(new Date(),AGW))||dateStr<dstr(addDays(new Date(),-AGB)));
 }
 const VFK=['mj','pw','ess','act','rp','sv','rdv','hab','ch','cap','quo','bud','cd','nt','az-pja','az-yb','az-due','az-rit','az-exc','az-data','az-fu'];
 const VFDEF=['mj','ess','act','rp','sv','rdv','hab','ch','pw','cap','quo','bud','cd','nt'];
@@ -6841,13 +6843,16 @@ function icsHit(r,sd,d){
   if(r.freq==='YEARLY'){const y=d.getFullYear()-sd.getFullYear();return y%r.iv===0&&d.getMonth()===sd.getMonth()&&d.getDate()===sd.getDate();}
   return false;
 }
-function icsDays(inst,n){
-  const w0=new Date(),first=new Date(w0.getFullYear(),w0.getMonth(),w0.getDate());
-  const days={};for(let k=0;k<n;k++)days[dstr(addDays(first,k))]=[];
+function icsDays(inst,n,back){
+  back=back||0;
+  const w0=new Date(),today=new Date(w0.getFullYear(),w0.getMonth(),w0.getDate()),first=addDays(today,-back),span=n+back;
+  const days={};for(let k=0;k<span;k++)days[dstr(addDays(first,k))]=[];
   const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+  const idx=d=>Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-first)/86400000);
   inst.forEach(x=>{
     const st=x.st,en=x.en,base={title:x.title||'(sans titre)'};if(x.place)base.place=x.place;if(x.att)base.att=x.att;if(x.meet)base.meet=x.meet;if(x.dsc)base.dsc=x.dsc;if(x.gid){base.gid=x.gid;base.gcal=x.gcal;base.gst=st.toISOString();base.gen=en.toISOString();base.gall=!!x.allDay;}
-    for(let k=0;k<n;k++){
+    const k0=Math.max(0,idx(st)),k1=Math.min(span-1,idx(en));
+    for(let k=k0;k<=k1;k++){
       const day=addDays(first,k),ds=dstr(day),a=new Date(day.getFullYear(),day.getMonth(),day.getDate()),b=new Date(day.getFullYear(),day.getMonth(),day.getDate()+1);
       if(x.allDay){if(st<b&&en>a)days[ds].push(Object.assign({s:'Journée',e:''},base));continue;}
       if(en<=st){if(st>=a&&st<b)days[ds].push(Object.assign({s:hm(st),e:''},base));continue;}
@@ -6891,10 +6896,17 @@ function icsBuild(text,span){
   });
   return icsDays(inst,n);
 }
-function applyAgenda(days,hz){
-  const keys=Object.keys(days).sort().slice(0,hz),now=Date.now();
-  keys.forEach(k=>save('agenda',k,{events:days[k],syncedAt:now},'set'));
-  return keys.length;
+function applyAgenda(days,hz,wide){
+  const today=dstr(new Date()),all=Object.keys(days).sort(),core=all.filter(k=>k>=today).slice(0,hz),cs={},now=Date.now();
+  core.forEach(k=>{cs[k]=1;save('agenda',k,{events:days[k],syncedAt:now},'set');});
+  if(wide)all.forEach(k=>{
+    if(cs[k])return;
+    const had=(mem.agenda[k]||{}).events||[],ev=days[k];
+    if(!ev.length&&!had.length)return;
+    if(JSON.stringify(had)===JSON.stringify(ev))return;
+    save('agenda',k,{events:ev,syncedAt:now},'set');
+  });
+  return core.length;
 }
 // ---------- synchronisation Google Agenda (version autonome seulement) ----------
 function gErr(e){
@@ -6910,13 +6922,14 @@ function gErr(e){
 async function gSync(interactive){
   const G=window.__GSYNC;if(!G||ui.gBusy)return;
   const hz=parseInt(ui.draft['ics-h']||'14',10)||14;
+  const win=Math.max(hz,AGW);
   ui.gBusy=true;ui.gMsg='Synchronisation…';render();
   try{
-    const inst=await G.fetch(hz,interactive);
-    const r=icsDays(inst,hz);
+    const inst=await G.fetch(win,interactive,AGB);
+    const r=icsDays(inst,win,AGB);
     try{trDiffAgenda(r.days,hz);}catch(e){}
-    applyAgenda(r.days,hz);
-    ui.gMsg='Agenda synchronisé : '+r.total+' rendez-vous sur '+hz+' jours.';ui.gNeeds=false;ui.gOk=Date.now();
+    applyAgenda(r.days,hz,true);
+    ui.gMsg='Agenda synchronisé : '+r.total+' rendez-vous, de '+AGB+' jours passés à '+win+' jours à venir.';ui.gNeeds=false;ui.gOk=Date.now();
   }catch(e){
     ui.gNeeds=true;ui.gMsg=gErr(e);
     const c=e&&e.code;ui.gTapOK=(c==='popup_failed_to_open'||c==='popup'||c==='interaction_required'||c==='immediate_failed'||c==='auth');
@@ -7811,7 +7824,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='184';
+const APP_VER='186';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
