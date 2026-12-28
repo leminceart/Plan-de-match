@@ -2234,6 +2234,26 @@ body.hasbar{padding-bottom:55vh}
 .tkv .tkcol .tkh{flex-wrap:wrap;row-gap:2px;align-content:center;padding-top:8px;padding-bottom:8px}
 .tkv .tkcol .tkh .tkt{flex:1 1 100%}
 .tkv .tkcol .tkh small{flex:1 1 100%;text-align:left}
+/* v191 : boîte flottante Dates / Rattacher sur la page Tâches */
+.tkv .act .tkqb{flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-right:8px;padding:0;border:1px solid var(--pl);border-radius:4px;background:transparent;color:var(--li);cursor:pointer}
+.tkv .act .tkqb .ti{width:18px;height:18px}
+.tkv .act .tkqb.on,.tkv .act .tkqb:hover{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.dqbar.tkq{align-items:center}
+.dqbar.tkq .tkq-pn{flex:1 1 100%;border-top:1px solid var(--line);margin-top:4px;padding-top:6px;text-align:left}
+.dqbar.tkq .tkq-pn .lab{margin-top:8px}
+.dqbar.tkq .tkq-pn .chips button{background:transparent;border:1px solid var(--pl);color:var(--fg)}
+.dqbar.tkq .tkq-pn .chips button[aria-pressed="true"]{border-color:var(--li);color:var(--li);box-shadow:inset 0 0 0 1px var(--li)}
+.dqbar.tkq .tkq-pn .lkl{max-height:34vh;overflow:auto}
+.dqbar.tkq,.dqbar.tkq .tkq-pn{background:var(--bg)}
+.dqbar.tkq .in,.dqbar.tkq .chips,.dqbar.tkq .lkl,.dqbar.tkq .lko,.dqbar.tkq .lkb,.dqbar.tkq .lkb .in{background:transparent}
+.dqbar.tkq .in{border:1px solid var(--pl)}
+.dqbar.tkq .lkl{border:1px solid var(--pl)}
+.dqbar.tkq .lkl .grp{background:transparent;color:var(--li);border-bottom:1px solid var(--li);font-size:11.5px;letter-spacing:.07em}
+.dqbar.tkq .lko[aria-checked="true"]{background:transparent;box-shadow:inset 0 0 0 1px var(--li)}
+@media (max-width:640px){.dqbar.tkq .btn{flex:1 1 44%;padding-left:8px;padding-right:8px}}
+.dqbar.rps-bar.tkq{animation:none;transform:translateX(-50%);overflow:auto;box-sizing:border-box}
+.dqbar.rps-bar.tkq.tkq-b{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.dqbar.rps-bar.tkq.tkq-t{top:70px;bottom:auto}
 </style>
 
 <script>
@@ -4132,7 +4152,44 @@ function tkRow(i,o){
   {const dl=dlOf(i),td0=dstr(new Date());if(tkLate(i,td0)){const n=dl?-dlGap(i,td0):Math.max(1,Math.round((parseD(td0)-parseD(i.period))/864e5));parts.push('<b class="warn">en retard de '+plr(n,'jour','jours')+'</b>');}else if(dl)parts.push('deadline '+esc(fmtDate(dl)));}
   if(i.dur||trvOf(i))parts.push((i.dur?i.dur+' min':'')+(trvOf(i)?(i.dur?' + ':'')+trvOf(i)+' dépl.':''));
   const par=i.parentId&&byId.get(i.parentId);if(o.par&&par)parts.push('→ '+esc(trunc(par.title,34)));
-  return '<div class="act'+(prOf(i)==='basse'?' prlo':'')+(i.pid?' sq':'')+(o.sub?' sub':'')+(o.done?' is-done':'')+'"><button class="chk" data-act="toggle" data-id="'+i.id+'" aria-pressed="'+!!o.done+'" aria-label="'+(o.done?'Marquer non fait':'Marquer fait')+'"></button><button class="atx" data-act="open" data-id="'+i.id+'"><span class="t">'+prSign(i)+esc(i.title)+'</span><span class="m">'+parts.join(' · ')+'</span>'+(o.n?subBar(o.n,o.d):'')+'</button>'+(o.aff?'<button type="button" class="tkaff" data-act="aff-open" data-k="i" data-id="'+i.id+'">Affecter</button>':'')+(o.n?'<button type="button" class="sbt" data-act="sub-fold" data-id="'+i.id+'" aria-expanded="'+!!o.open+'" aria-label="'+(o.open?'Replier':'Déplier')+' les sous-tâches ('+o.d+' sur '+o.n+' faites)">'+ico('down')+'</button>':'')+'</div>';
+  return '<div class="act'+(ui.tkSel&&ui.tkSel.id===i.id?' tkq-on':'')+(prOf(i)==='basse'?' prlo':'')+(i.pid?' sq':'')+(o.sub?' sub':'')+(o.done?' is-done':'')+'"><button class="chk" data-act="toggle" data-id="'+i.id+'" aria-pressed="'+!!o.done+'" aria-label="'+(o.done?'Marquer non fait':'Marquer fait')+'"></button><button class="atx" data-act="open" data-id="'+i.id+'"><span class="t">'+prSign(i)+esc(i.title)+'</span><span class="m">'+parts.join(' · ')+'</span>'+(o.n?subBar(o.n,o.d):'')+'</button>'+(o.nq?'':'<button type="button" class="tkqb'+(ui.tkSel&&ui.tkSel.id===i.id?' on':'')+'" data-act="tk-sel" data-id="'+i.id+'" aria-pressed="'+!!(ui.tkSel&&ui.tkSel.id===i.id)+'" aria-label="Dates et rattachement : '+esc(i.title)+'">'+ico('cal')+'</button>')+(o.aff?'<button type="button" class="tkaff" data-act="aff-open" data-k="i" data-id="'+i.id+'">Affecter</button>':'')+(o.n?'<button type="button" class="sbt" data-act="sub-fold" data-id="'+i.id+'" aria-expanded="'+!!o.open+'" aria-label="'+(o.open?'Replier':'Déplier')+' les sous-tâches ('+o.d+' sur '+o.n+' faites)">'+ico('down')+'</button>':'')+'</div>';
+}
+function tkqPlace(){
+  const bar=document.querySelector('.dqbar.tkq'),row=document.querySelector('.act.tkq-on');
+  if(!bar||!row){return;}
+  const vh=window.innerHeight,top0=70,gap=34,bot=16;
+  bar.classList.remove('tkq-t');bar.classList.add('tkq-b');bar.style.maxHeight='none';
+  const H=Math.min(bar.offsetHeight,Math.round(vh*.7));
+  let r=row.getBoundingClientRect();
+  const fitB=()=>vh-bot-H>=r.bottom+gap, fitT=()=>r.top-gap>=top0+H;
+  if(r.bottom>0&&r.top<vh&&!fitB()){
+    if(r.top>top0+40){window.scrollBy(0,r.top-110);r=row.getBoundingClientRect();}
+  }
+  if(fitB()){bar.classList.add('tkq-b');bar.classList.remove('tkq-t');bar.style.maxHeight=H+'px';}
+  else if(fitT()){bar.classList.add('tkq-t');bar.classList.remove('tkq-b');bar.style.maxHeight=H+'px';}
+  else{
+    const aB=vh-bot-(r.bottom+gap),aT=r.top-gap-top0;
+    if(aB>=aT){bar.classList.add('tkq-b');bar.classList.remove('tkq-t');bar.style.maxHeight=Math.max(150,aB)+'px';}
+    else{bar.classList.add('tkq-t');bar.classList.remove('tkq-b');bar.style.maxHeight=Math.max(150,aT)+'px';}
+  }
+}
+function tkQBar(){
+  const s=ui.tkSel,it=s&&byId.get(s.id);
+  if(!it||it.level!=='day'){ui.tkSel=null;return '';}
+  const td=dstr(new Date()),tm=dstr(addDays(new Date(),1)),cur=it.period,v=s.v;
+  const b=(a,t,x)=>'<button type="button" class="btn" data-act="'+a+'" data-id="'+it.id+'"'+(x||'')+'>'+t+'</button>';
+  const dchip=(val,l)=>'<button type="button" data-act="aff-day" data-id="'+it.id+'" data-v="'+val+'" aria-pressed="'+(cur===val)+'">'+l+'</button>';
+  let h='<div class="dqbar rps-bar tkq q-pj open" role="region" aria-label="Dates et rattachement"><b>'+esc(it.title)+'</b>'
+    +b('tkq-v','Date '+scChev,' data-v="date" aria-expanded="'+(v==='date')+'"')+b('tkq-v','Rattacher '+scChev,' data-v="rat" aria-expanded="'+(v==='rat')+'"')+b('tkq-fiche','Fiche')+b('tkq-x','Fermer');
+  if(v==='date'){
+    const known=cur===td||cur===tm||cur==='backlog'||!ISO.test(cur||'');
+    h+='<div class="tkq-pn"><label class="lab">Jour prévu</label><div class="chips wrapc" role="group" aria-label="Jour prévu">'+dchip('backlog','Sans jour')+dchip(td,'Aujourd’hui')+dchip(tm,'Demain')+(known?'':'<button type="button" aria-pressed="true">'+esc(fmtDate(cur))+'</button>')+'</div>'
+      +'<div class="fgrid"><div><label class="lab" for="tq-date">Choisir une date</label><input class="in" type="date" id="tq-date" data-commit="date" data-id="'+it.id+'" value="'+esc(ISO.test(it.period||'')?it.period:'')+'"></div><div><label class="lab" for="tq-dl">Deadline</label><input class="in" type="date" id="tq-dl" data-commit="dl" data-id="'+it.id+'" value="'+esc(dlOf(it))+'"></div></div>'+dlHint(it)+'</div>';
+  }else if(v==='rat'){
+    const par=it.parentId&&byId.get(it.parentId);
+    h+='<div class="tkq-pn">'+(par&&par.level!=='day'?'<p class="hint">Cette tâche était liée à l’objectif « '+esc(trunc(par.title,40))+' ». En la rattachant, son projet, sa mission, sa fonction ou son challenge servira cet objectif à sa place.</p>':'')+(rpLinkChips(it)||'<p class="hint">Crée d’abord une fonction ou un projet dans l’onglet Objectifs pour pouvoir y rattacher cette tâche.</p>')+'</div>';
+  }
+  return h+'</div>';
 }
 function tkRowNote(x){
   return '<div class="act"><button class="chk" data-act="ib-open" data-id="'+x.id+'" aria-pressed="false" aria-label="Ouvrir"></button><button class="atx" data-act="ib-open" data-id="'+x.id+'"><span class="t">'+esc(x.title)+'</span><span class="m">sans jour · note rapide</span></button><button type="button" class="tkaff" data-act="aff-open" data-k="n" data-id="'+x.id+'">Affecter</button></div>';
@@ -4176,7 +4233,7 @@ function viewTaches(t){
   h+='<div class="tktop"><form class="qa tkadd" data-submit="tkadd"><div class="mf"><input class="in" id="tk-new" data-draft="tk-new" value="'+esc(dv('tk-new'))+'" placeholder="Nouvelle tâche à dispatcher…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle tâche">'+micBtn('tk-new')+'</div><button class="btn primary" type="submit">Ajouter</button></form><div class="tkpad"><button type="button" class="btn" data-act="pad-open">Point à date</button></div></div>';
   let total=0;
   const nd=disp.length+notes.length;total+=nd;
-  const dsp=tkSec('disp','g','À dispatcher',nd,nd?notes.map(tkRowNote).join('')+tkTop(disp).map(i=>tkTree(i,{aff:1,cx:1})).join(''):'<p class="tke">Rien à dispatcher. Les tâches que tu notes ici sans fonction ni projet apparaissent dans cette section.</p>').replace('<section class="tks">','<section class="tks tkdisp">');
+  const dsp=tkSec('disp','g','À dispatcher',nd,nd?notes.map(tkRowNote).join('')+tkTop(disp).map(i=>tkTree(i,{cx:1})).join(''):'<p class="tke">Rien à dispatcher. Les tâches que tu notes ici sans fonction ni projet apparaissent dans cette section.</p>').replace('<section class="tks">','<section class="tks tkdisp">');
   const col=(title,n,body,empty)=>'<div class="tkcol"><div class="tkch"><span>'+title+'</span><small>'+n+' tâche'+(n>1?'s':'')+'</small></div>'+(body||'<p class="tke tkce">'+empty+'</p>')+'</div>';
   const Pj=Ps.filter(p=>!isMs(p)),Ms=Ps.filter(isMs);
   const pjSec=p=>{const B=tkPjBody(p),c=ctxOfE(p);return{n:B.n,h:tkSec('p:'+p.id,cxc(c)+(isMs(p)?' tms':' tpj'),esc(p.title),B.n,tkPjSub(p,1)+B.h,'<button type="button" class="tkfoot" data-act="rp-open" data-k="projet" data-id="'+p.id+'">Ouvrir '+(isMs(p)?'la mission':'le projet')+' ›</button>',CTX[c])};};
@@ -4195,7 +4252,7 @@ function viewTaches(t){
   });
   total+=cP.n+cM.n+nF+nC;
   const grid='<div class="tkgrid">'+col('Projets',cP.n,cP.h,'Aucun projet.')+col('Missions',cM.n,cM.h,'Aucune mission.')+col('Fonctions',nF,hF,'Aucune fonction.')+col('Challenges et autres',nC,hC,'Aucune tâche liée à un challenge.')+'</div>';
-  return '<div class="tkv">'+h+dsp+grid+'</div>';
+  return '<div class="tkv">'+h+dsp+grid+'</div>'+tkQBar();
 }
 function sheetAff(){
   const id=ui.sheet.id,it=byId.get(id);
@@ -8029,6 +8086,7 @@ function render(){
   try{scmFit();}catch(e){}
   try{if(ui._obSL!=null){const e=document.querySelector('.ob-tabs');if(e)e.scrollLeft=ui._obSL;ui._obSL=null;}}catch(e){}
   anApply();if(ui.reveal){const rv0=ui.reveal;ui.reveal=null;setTimeout(()=>anReveal(rv0),0);}
+  try{tkqPlace();}catch(e){}
   try{selArrow();setTimeout(selArrow,120);setTimeout(selArrow,520);}catch(e){}
   if(ui._pgTop){ui._pgTop=0;window.scrollTo(0,0);}
   document.documentElement.classList.toggle('fx-off',profile().fx==='off');
@@ -8043,7 +8101,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='190';
+const APP_VER='191';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -9762,6 +9820,10 @@ function srFilters(){
 }
 
 Object.assign(handlers,{
+  'tk-sel':b=>{const id=b.dataset.id;ui.tkSel=ui.tkSel&&ui.tkSel.id===id?null:{id:id,v:'date'};render();},
+  'tkq-v':b=>{if(ui.tkSel)ui.tkSel.v=ui.tkSel.v===b.dataset.v?'':b.dataset.v;render();},
+  'tkq-x':b=>{ui.tkSel=null;render();},
+  'tkq-fiche':b=>{const id=b.dataset.id;ui.tkSel=null;handlers.open({dataset:{id:id}});},
   'tk-toggle':b=>{const k=b.dataset.k;if(TKC[k])delete TKC[k];else TKC[k]=1;try{localStorage.setItem('pdm-tkc',JSON.stringify(TKC));}catch(e){}render();},
   'aff-open':b=>{
     const id=b.dataset.id;
@@ -12200,7 +12262,7 @@ function selArrow(){
       window.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);
     }
     const vis=q=>Array.from(document.querySelectorAll(q)).find(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;});
-    const bar=vis('.scm-bar,.dqbar'),card=bar&&vis('.scm-c.sel,.scm-tc.sel,.dqt.sel');
+    const bar=vis('.scm-bar,.dqbar'),card=bar&&vis('.scm-c.sel,.scm-tc.sel,.dqt.sel,.act.tkq-on');
     document.body.classList.toggle('hasbar',!!bar);
     const sv=AR.svg,pa=sv.firstChild,hd=sv.lastChild;
     if(!bar||!card){sv.style.display='none';AR.key='';return;}
