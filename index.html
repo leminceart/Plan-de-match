@@ -2218,6 +2218,22 @@ body.hasbar{padding-bottom:55vh}
 @media (max-width:700px){.tkv .tktop{grid-template-columns:1fr}.tkv .tkadd.qa{display:grid}.tkv .tkpad .btn{width:100%}}
 .tkv .tkadd .in{background:transparent;border:1px solid var(--pl)}
 .osvr .xx:disabled{opacity:.3;cursor:not-allowed}
+/* v190b : Tâches — une colonne par type */
+.tkv .tkdisp{margin-bottom:22px}
+.tkv .tkdisp .tkb{column-count:3;column-gap:16px}
+.tkv .tkdisp .tkb>*{break-inside:avoid}
+.tkv .tkdisp .tkb>.tke{column-span:all}
+.tkv .tkgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.tkv .tkcol{min-width:0}
+.tkv .tkch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 10px;padding:0 0 6px;border-bottom:1px solid var(--pl);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg)}
+.tkv .tkch small{font-weight:600;letter-spacing:.03em;text-transform:none;color:var(--muted)}
+.tkv .tkcol .tks{margin:0 0 12px}
+.tkv .tkce{border:1px dashed var(--pl);border-radius:4px;padding:12px 14px;margin:0;color:var(--muted)}
+@media (max-width:1000px){.tkv .tkgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tkv .tkdisp .tkb{column-count:2}}
+@media (max-width:640px){.tkv .tkgrid{grid-template-columns:minmax(0,1fr)}.tkv .tkdisp .tkb{column-count:1}}
+.tkv .tkcol .tkh{flex-wrap:wrap;row-gap:2px;align-content:center;padding-top:8px;padding-bottom:8px}
+.tkv .tkcol .tkh .tkt{flex:1 1 100%}
+.tkv .tkcol .tkh small{flex:1 1 100%;text-align:left}
 </style>
 
 <script>
@@ -4158,27 +4174,28 @@ function viewTaches(t){
   const notes=ibAll();
   let h=ctxBar();
   h+='<div class="tktop"><form class="qa tkadd" data-submit="tkadd"><div class="mf"><input class="in" id="tk-new" data-draft="tk-new" value="'+esc(dv('tk-new'))+'" placeholder="Nouvelle tâche à dispatcher…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle tâche">'+micBtn('tk-new')+'</div><button class="btn primary" type="submit">Ajouter</button></form><div class="tkpad"><button type="button" class="btn" data-act="pad-open">Point à date</button></div></div>';
-  let total=0,secs='';
+  let total=0;
   const nd=disp.length+notes.length;total+=nd;
-  secs+=tkSec('disp','g','À dispatcher',nd,nd?notes.map(tkRowNote).join('')+tkTop(disp).map(i=>tkTree(i,{aff:1,cx:1})).join(''):'<p class="tke">Rien à dispatcher. Les tâches que tu notes ici sans fonction ni projet apparaissent dans cette section.</p>');
-  Rs.forEach(r=>{
-    const own=rpTasks('role',r.id),sub=Ps.filter(p=>p.roleId===r.id&&nested(p)),c=ctxOfE(r);
-    let n=own.length,body=tkTop(own).map(i=>tkTree(i)).join('');
-    sub.forEach(p=>{const B=tkPjBody(p);n+=B.n;body+=tkPjSub(p)+B.h;});
-    if(!own.length&&!sub.length)body='<p class="tke">Aucune tâche pour l’instant.</p>';
-    total+=n;
-    secs+=tkSec('r:'+r.id,cxc(c)+' tfn','Fonction · '+esc(r.title),n,body,'<button type="button" class="tkfoot" data-act="rp-open" data-k="role" data-id="'+r.id+'">Ouvrir la fonction ›</button>',CTX[c]);
-  });
-  Ps.filter(p=>!nested(p)).forEach(p=>{
-    const B=tkPjBody(p),c=ctxOfE(p);total+=B.n;
-    secs+=tkSec('p:'+p.id,cxc(c)+(isMs(p)?' tms':' tpj'),(isMs(p)?'Mission · ':'Projet · ')+esc(p.title),B.n,tkPjSub(p,1)+B.h,'<button type="button" class="tkfoot" data-act="rp-open" data-k="projet" data-id="'+p.id+'">Ouvrir '+(isMs(p)?'la mission':'le projet')+' ›</button>',CTX[c]);
-  });
+  const dsp=tkSec('disp','g','À dispatcher',nd,nd?notes.map(tkRowNote).join('')+tkTop(disp).map(i=>tkTree(i,{aff:1,cx:1})).join(''):'<p class="tke">Rien à dispatcher. Les tâches que tu notes ici sans fonction ni projet apparaissent dans cette section.</p>').replace('<section class="tks">','<section class="tks tkdisp">');
+  const col=(title,n,body,empty)=>'<div class="tkcol"><div class="tkch"><span>'+title+'</span><small>'+n+' tâche'+(n>1?'s':'')+'</small></div>'+(body||'<p class="tke tkce">'+empty+'</p>')+'</div>';
+  const Pj=Ps.filter(p=>!isMs(p)),Ms=Ps.filter(isMs);
+  const pjSec=p=>{const B=tkPjBody(p),c=ctxOfE(p);return{n:B.n,h:tkSec('p:'+p.id,cxc(c)+(isMs(p)?' tms':' tpj'),esc(p.title),B.n,tkPjSub(p,1)+B.h,'<button type="button" class="tkfoot" data-act="rp-open" data-k="projet" data-id="'+p.id+'">Ouvrir '+(isMs(p)?'la mission':'le projet')+' ›</button>',CTX[c])};};
+  const mk=L=>{let n=0,h='';L.forEach(p=>{const x=pjSec(p);n+=x.n;h+=x.h;});return{n:n,h:h};};
+  const cP=mk(Pj),cM=mk(Ms);
+  let nF=0,hF='';
+  Rs.forEach(r=>{const own=rpTasks('role',r.id),c=ctxOfE(r);nF+=own.length;
+    hF+=tkSec('r:'+r.id,cxc(c)+' tfn',esc(r.title),own.length,own.length?tkTop(own).map(i=>tkTree(i)).join(''):'<p class="tke">Aucune tâche pour l’instant.</p>','<button type="button" class="tkfoot" data-act="rp-open" data-k="role" data-id="'+r.id+'">Ouvrir la fonction ›</button>',CTX[c]);});
+  let nC=0,hC='';
+  chAll().forEach(hb=>{const own=rpTasks('challenge',hb.id);if(!own.length)return;nC+=own.length;
+    hC+=tkSec('c:'+hb.id,'tfn','Challenge · '+esc(hb.name),own.length,tkTop(own).map(i=>tkTree(i)).join(''),'');});
   const ob=all.filter(i=>!rpOf(i)&&i.parentId&&byId.get(i.parentId)&&ctxOK(i)).sort(ord);
   Object.keys(CTX).forEach(c=>{
     const L=ob.filter(i=>ctxOf(i)===c);if(!L.length)return;
-    total+=L.length;secs+=tkSec('o:'+c,cxc(c)+' tfn','À rattacher',L.length,'<p class="tke">Ces tâches étaient liées directement à un objectif. Ouvre chacune et choisis son projet, sa mission, sa fonction ou son challenge : il servira l’objectif à sa place.</p>'+tkTop(L).map(i=>tkTree(i,{par:1})).join(''),'',CTX[c]);
+    nC+=L.length;hC+=tkSec('o:'+c,cxc(c)+' tfn','À rattacher',L.length,'<p class="tke">Ces tâches étaient liées directement à un objectif. Ouvre chacune et choisis son projet, sa mission, sa fonction ou son challenge : il servira l’objectif à sa place.</p>'+tkTop(L).map(i=>tkTree(i,{par:1})).join(''),'',CTX[c]);
   });
-  return '<div class="tkv">'+h+'<div class="tkcols">'+secs+'</div></div>';
+  total+=cP.n+cM.n+nF+nC;
+  const grid='<div class="tkgrid">'+col('Projets',cP.n,cP.h,'Aucun projet.')+col('Missions',cM.n,cM.h,'Aucune mission.')+col('Fonctions',nF,hF,'Aucune fonction.')+col('Challenges et autres',nC,hC,'Aucune tâche liée à un challenge.')+'</div>';
+  return '<div class="tkv">'+h+dsp+grid+'</div>';
 }
 function sheetAff(){
   const id=ui.sheet.id,it=byId.get(id);
