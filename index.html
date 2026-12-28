@@ -1927,6 +1927,8 @@ a.abt{display:inline-flex;align-items:center}
 .scm-c.scm-ch,.scm-tc.scm-ch{--tc:var(--chb)}
 
 :root{--pl:color-mix(in srgb,var(--fg) 62%,transparent)}
+.panel.xfp{background:transparent;border:1px solid var(--pl);border-radius:4px}
+.xfp .kvr{background:transparent}
 /* ---- fonctions en carrés (section Fonctions, projets, missions et challenges) ---- */
 .sqx{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:6px 0 4px}
 .dqt.dqsq{clip-path:none;flex:0 0 calc(100% / var(--c));width:calc(100% / var(--c));border:0;border-radius:0;padding:6px}
@@ -1947,6 +1949,20 @@ a.abt{display:inline-flex;align-items:center}
 .scm-c.scm-fn .scm-s{display:block;font-size:11px;color:var(--muted);margin-top:2px}
 .scm-c.scm-fn .scm-pc{display:block;font-size:14px;font-weight:700;margin:6px 0 0;padding-right:22px}
 .scm-c.scm-fn .scm-k>span:first-child:before{border-radius:0;transform:none;width:7px;height:7px}
+
+/* alertes côte à côte */
+.alrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;margin:0 0 14px}
+.alrow>.rvz,.alrow>.pjz{margin:0;min-width:0}
+.alrow .pjz .sec-h2{justify-content:flex-start;text-align:left}
+.alrow .pjz .rpg{grid-template-columns:minmax(0,1fr)!important;justify-items:stretch}
+.alrow .pjz .pjzp{width:100%}
+.alrow{align-items:stretch}
+.alrow .alb{border-width:2px}
+.alrow>.alcol,.alrow>.pjz{display:flex;flex-direction:column;min-width:0;margin:0}
+.alrow .sec-h2{margin:0 0 8px;min-height:28px}
+.alrow .alcol .rvz,.alrow .pjz .rpg{flex:1 1 auto;display:grid;grid-auto-rows:1fr;margin:0}
+.alrow .alcol .rvz .alb,.alrow .pjzp,.alrow .pjzp .alb{height:100%;box-sizing:border-box}
+@media (max-width:900px){.alrow{grid-template-columns:minmax(0,1fr)}}
 
 /* ---- section Objectifs v174 ---- */
 .ob-sum{display:grid;gap:10px;margin:14px 0 16px}
@@ -2708,7 +2724,7 @@ let items=[],byId=new Map(),kids=new Map();let hCache=null;
 const ui={_slot:0,_slot2:0,cbSave:true,omSel:{},omOpen:{},obCat:{},obAll:{},rvLater:{},tab:'aujourdhui',level:'week',keys:{},sheet:null,draft:{},qaCat:'tache',newCat:'tache',status:'loading',readOnly:false,canSample:false,aiBusy:false,confirmDel:null};
 /* boîtes de dialogue : deux peuvent être ouvertes ; ui.sheet = celle qui a le focus (ui._s), ui._s2 = l'autre */
 (function(){
-  const NO={day:1,projet:1,cal:1,avanc:1,conf:1},skey=o=>o.type+'|'+(o.id||o.pid||o.d||'');
+  const NO={day:1,projet:1,cal:1,avanc:1,conf:1,xf:1},skey=o=>o.type+'|'+(o.id||o.pid||o.d||'');
   Object.defineProperty(ui,'sheet',{configurable:true,enumerable:true,get(){return ui._s||null;},set(v){
     v=v||null;const cur=ui._s||null,o2=ui._s2||null;
     if(v&&o2&&v!==o2&&skey(v)===skey(o2)){ui._s=v;ui._slot=ui._slot2;ui._s2=null;return;}
@@ -3860,8 +3876,9 @@ function rpPanel(){
   else{
     const ks=Object.keys(CTX).filter(k=>ui.ctx==='tout'||k===ui.ctx),PFR=pfRows();
     const AL=pjaTop()?P.filter(p=>pjStatus(p).alert).sort((x,y)=>pjaLate(y).pct-pjaLate(x).pct):[],alid={};AL.forEach(p=>{alid[p.id]=1;});
-    h+=rvAlertBlock(R,dstr(new Date()));
-    if(AL.length)h+='<div class="pjz" role="region" aria-label="Zone d’alerte"><div class="sec-h2"><h4>Zone d’alerte</h4><span class="aux">'+AL.length+(AL.length>1?' projets dépassent':' projet dépasse')+' leur seuil de retard</span></div><div class="rpg" data-n="'+Math.min(3,AL.length)+'">'+AL.map(p=>'<div class="pjzp">'+pjAlertCard(p)+'</div>').join('')+'</div></div>';
+    const rvB=rvAlertBlock(R,dstr(new Date()));let pjB='';
+    if(AL.length)pjB='<div class="pjz" role="region" aria-label="Zone d’alerte"><div class="sec-h2"><h4>Zone d’alerte</h4><span class="aux">'+AL.length+(AL.length>1?' projets dépassent':' projet dépasse')+' leur seuil de retard</span></div><div class="rpg" data-n="'+Math.min(3,AL.length)+'">'+AL.map(p=>'<div class="pjzp">'+pjAlertCard(p)+'</div>').join('')+'</div></div>';
+    h+=(rvB&&pjB)?'<div class="alrow"><div class="alcol"><div class="sec-h2"><h4>Fonctions à surveiller</h4><span class="aux">'+rvAlerts(R,dstr(new Date())).length+(rvAlerts(R,dstr(new Date())).length>1?' revues en retard ou délaissées':' revue en retard ou délaissée')+'</span></div>'+rvB+'</div>'+pjB+'</div>':rvB+pjB;
     const t0=dstr(new Date()),PP=P.filter(p=>!alid[p.id]);
     if(R.length)h+=dqGroup('Fonctions',R.length)+dqSqGrid(R);
     if(PP.length)h+=dqGroup('Projets',PP.length)+dqLattice(PP.map(p=>dqTile('pj','projet',p.id,'Projet',p.title,Math.round(pjProg(p)*100),(p.end?'fin '+fmtDate(p.end)+' · ':'')+dqMeta(p),['pj-page','fiche'])),'projet',PP.map(p=>p.id));
@@ -3901,6 +3918,90 @@ const actDone=a=>!!a&&(a.st==='fait'||a.st==='valide');
 const acstL=(p,k)=>isMs(p)?(ACST_M[k]||k):(ACST[k]||k);
 const msFix=(h,pairs)=>pairs.reduce((x,q)=>x.split(q[0]).join(q[1]),h);
 function pjNextCode(ms){const y=new Date().getFullYear(),pf=ms?'MS':'PX';let mx=0;Object.keys(mem.projets||{}).forEach(id=>{const m=new RegExp('^'+pf+'-(\\d{4})-(\\d+)$').exec(String((mem.projets[id]||{}).code||'').trim());if(m&&Number(m[1])===y)mx=Math.max(mx,Number(m[2]));});return pf+'-'+y+'-'+pad(mx+1);}
+
+// ---------- transformer : projet, mission, fonction ----------
+const XFL={projet:'projet',mission:'mission',role:'fonction'},XFN={projet:'En projet',mission:'En mission',role:'En fonction'};
+function xfKind(k,id){return k==='role'?'role':isMs(mem.projets[id])?'mission':'projet';}
+function xfBlock(k,id){
+  const cur=xfKind(k,id),T=['projet','mission','role'].filter(x=>x!==cur);
+  return '<div class="sec-h2"><h4>Transformer</h4></div><p class="hint">'+(cur==='role'?'Cette fonction peut devenir un projet ou une mission : les tâches, les objectifs servis et les rattachements la suivent.':'Ce'+(cur==='mission'?'tte mission':' projet')+' peut devenir '+(cur==='mission'?'un projet':'une mission')+' ou une fonction. Un récapitulatif te sera montré avant de valider.')+'</p><div class="btns">'+T.map(t=>'<button type="button" class="btn" data-act="xf-open" data-k="'+cur+'" data-id="'+id+'" data-to="'+t+'">'+XFN[t]+'</button>').join('')+'</div>';
+}
+function xfLines(p){
+  const L=[],ms=isMs(p),f=d=>d?fmtDate(d):'…';
+  if(p.client)L.push((ms?'Client : ':'Commanditaire : ')+p.client);
+  if(p.chef)L.push((ms?'Responsable de mission : ':'Chef de projet : ')+p.chef);
+  if(p.start||p.end)L.push('Période : '+f(p.start)+' → '+f(p.end));
+  if(p.goal)L.push('Objectif général : '+p.goal);
+  if(p.liv)L.push('Livrables attendus : '+p.liv);
+  pjObj(p).forEach(o=>L.push('Objectif-projet : '+o.t));
+  pjPh(p).forEach(h=>L.push('Phase : '+h.t+((h.s||h.e)?' ('+f(h.s)+' → '+f(h.e)+')':'')));
+  pjAct(p).forEach(a=>L.push((ms?'Livrable : ':'Activité : ')+a.t+(a.e?' (échéance '+fmtDate(a.e)+')':'')));
+  (p.jal||[]).forEach(j=>L.push('Jalon : '+j.t+(j.d?' ('+fmtDate(j.d)+')':'')+(j.ok?', atteint':'')));
+  if(Number(p.bp)>0)L.push('Budget : '+Number(p.bp)+' FCFA prévus, '+(Number(p.bd)||0)+' dépensés');
+  pjPar(p).forEach(x=>L.push('Partie prenante : '+x.n+(x.r?' ('+x.r+')':'')));
+  return L.map(x=>trunc(String(x).replace(/\s+/g,' '),170));
+}
+function xfPlan(from,id,to){
+  const R={tasks:0,serves:0,lines:[],lost:[],code:'',title:''};
+  if(from==='role'){
+    const r=mem.roles[id]||{};R.title=r.title||'';R.tasks=items.filter(i=>i.level==='day'&&!i.dropped&&i.rid===id).length;R.serves=osvList(r).length;
+    const L=[];const hl=hrsLabel(r);if(hl)L.push('Horaires de la fonction : '+hl);(r.miss||[]).forEach(m=>L.push(m));
+    R.lines=L.map(x=>trunc(x,170));if(r.rv&&r.rv.f)R.lost.push('La revue périodique de la fonction');
+    R.linkedP=Object.keys(mem.projets).filter(q=>mem.projets[q].roleId===id).length;
+    R.code=pjNextCode(to==='mission');
+  }else{
+    const p=mem.projets[id]||{};R.title=p.title||'';R.tasks=items.filter(i=>i.level==='day'&&!i.dropped&&i.pid===id).length;R.serves=osvList(p).length;
+    if(to==='role'){R.lines=xfLines(Object.assign({id:id},p));R.lost.push('Le suivi d’avancement, l’alerte de retard et le code '+(p.code||''));}
+    else{R.code=pjNextCode(to==='mission');R.oldCode=p.code||'';if(to==='projet'&&pjPh(p).length)R.keep=pjPh(p).length+' phase'+(pjPh(p).length>1?'s':'')+' gardée'+(pjPh(p).length>1?'s':'')+' en réserve, non affichée'+(pjPh(p).length>1?'s':'')+' dans un projet';}
+  }
+  return R;
+}
+function sheetXf(){
+  const s=ui.sheet,from=s.k,id=s.id,to=s.to,ok=from==='role'?mem.roles[id]:mem.projets[id];
+  if(!ok)return head('Transformer','Transformer')+'<p class="hint">Cet élément n’existe plus.</p></div>';
+  const P=xfPlan(from,id,to),pl=(n,a,b)=>n+' '+(n>1?b:a);
+  let h=head('Transformer','Transformer « '+P.title+' »')+'<button type="button" class="link" data-act="xf-no">‹ Annuler</button>';
+  h+='<h3 style="margin-top:8px">« '+esc(P.title)+' » devient '+(to==='role'?'une fonction':to==='mission'?'une mission':'un projet')+'</h3>';
+  h+='<div class="btns" style="margin:10px 0 4px"><button type="button" class="btn primary" data-act="xf-yes">Transformer</button><button type="button" class="btn" data-act="xf-no">Annuler</button></div>';
+  h+='<div class="sec-h2"><h4>Ce qui suit</h4></div><div class="panel xfp"><div class="kvr"><span>Tâches</span><b>'+P.tasks+'</b></div><div class="kvr"><span>Objectifs servis</span><b>'+P.serves+'</b></div>'+(from==='role'&&P.linkedP?'<div class="kvr"><span>Projets rattachés à cette fonction</span><b>'+P.linkedP+'</b></div>':'')+'<div class="kvr"><span>Nom et zone d’action</span><b>conservés</b></div></div>';
+  if(from!=='role'&&to!=='role'){
+    h+='<div class="sec-h2"><h4>Ce qui change</h4></div><div class="panel xfp"><div class="kvr"><span>Code</span><b>'+esc(P.oldCode||'aucun')+' → '+esc(P.code)+'</b></div>'+(to==='mission'?'<div class="kvr"><span>Activités</span><b>deviennent des livrables</b></div>':'<div class="kvr"><span>Livrables</span><b>deviennent des activités</b></div>')+'</div>';
+    if(P.keep)h+='<p class="hint">'+esc(P.keep.charAt(0).toUpperCase()+P.keep.slice(1))+' : elles réapparaissent si tu repasses en mission.</p>';
+    h+='<p class="hint">Tu pourras revenir en arrière à tout moment : rien n’est perdu.</p>';
+  }else{
+    h+='<div class="sec-h2"><h4>'+(to==='role'?'Gardé en note dans la fonction':'Gardé en note dans le contexte')+'</h4><span class="aux">'+P.lines.length+'</span></div>';
+    h+=P.lines.length?'<div class="panel xfp">'+P.lines.slice(0,8).map(x=>'<div class="kvr"><span>'+esc(x)+'</span></div>').join('')+(P.lines.length>8?'<div class="kvr"><span>… et '+(P.lines.length-8)+' autre'+(P.lines.length-8>1?'s':'')+'</span></div>':'')+'</div>':'<p class="hint">Rien à garder : le plan est vide.</p>';
+    if(to==='role')h+='<p class="hint">Ces lignes sont écrites dans les attributions de la fonction. Les tâches perdent leur activité, leur livrable et leur phase.</p>';
+    else h+='<p class="hint">Ces lignes sont ajoutées au « Contexte et justification » '+(to==='mission'?'de la nouvelle mission':'du nouveau projet')+'. Le plan est à reconstruire.</p>';
+    if(P.lost.length)h+='<div class="sec-h2"><h4>Ne suit pas</h4></div><div class="panel xfp">'+P.lost.map(x=>'<div class="kvr"><span>'+esc(x)+'</span></div>').join('')+'</div>';
+    h+='<p class="hint"><b>Cette transformation ne se défait pas toute seule :</b> revenir en arrière recrée l’élément, mais pas son plan d’origine.</p>';
+  }
+  return h+'</div>';
+}
+function xfDo(from,id,to){
+  const P=xfPlan(from,id,to);
+  if(from!=='role'&&to!=='role'){
+    save('projets',id,{kind:to==='mission'?'mission':'',code:P.code},'update');
+    ui.sheet={type:'projet',id:id};ui.pjTab='fiche';return;
+  }
+  if(from==='role'){
+    const r=mem.roles[id],np=newId('p'),ms=to==='mission',L=[];
+    const hl=hrsLabel(r);if(hl)L.push('Horaires de la fonction : '+hl);(r.miss||[]).forEach(m=>L.push(m));
+    const d={title:r.title,ctx:ctxOfE(r),order:Date.now(),createdAt:Date.now(),code:pjNextCode(ms),jal:[],serves:(r.serves||[]).slice()};
+    if(ms)d.kind='mission';if(L.length)d.ctxt=L.join('\n');
+    save('projets',np,d,'set');
+    items.filter(i=>i.level==='day'&&i.rid===id).forEach(i=>save('items',i.id,{pid:np,rid:'',aid:'',ph:''},'update'));
+    Object.keys(mem.projets).forEach(q=>{if(mem.projets[q].roleId===id)save('projets',q,{roleId:''},'update');});
+    save('roles',id,null,'delete');
+    ui.sheet={type:'projet',id:np};ui.pjTab='fiche';return;
+  }
+  const p=mem.projets[id],nr=newId('r');
+  const d={title:p.title,ctx:ctxOfE(p),order:Date.now(),createdAt:Date.now(),hrs:{days:[],s:'',e:''},serves:(p.serves||[]).slice(),miss:P.lines.slice()};
+  save('roles',nr,d,'set');
+  items.filter(i=>i.level==='day'&&i.pid===id).forEach(i=>save('items',i.id,{rid:nr,pid:'',aid:'',ph:''},'update'));
+  save('projets',id,null,'delete');
+  ui.sheet={type:'role',id:nr};ui.pjTab='fiche';
+}
 function pjCodeBlock(p,id){
   const ed=ui.codeEdit===id,ms=isMs(p);let h='<label class="lab">Code '+(ms?'de la mission':'du projet')+'</label>';
   if(!p.code&&!ed)return h+'<div class="cdl"><span class="opt-l">Pas encore de code</span><button type="button" class="btn" data-act="pj-code-auto" data-id="'+id+'">Attribuer '+esc(pjNextCode(ms))+'</button></div>';
@@ -3941,6 +4042,7 @@ function sheetRole(){
   h+=roLinked(id);
   h+=rvSuivi(id,r);
   h+=rpTaskBlock('role',id);
+  h+=xfBlock('role',id);
   h+='<div class="btns" style="margin-top:14px">'+(ui.confirmDel==='rp'+id?'<button class="btn danger" data-act="rp-del-yes" data-k="role" data-id="'+id+'">Confirmer la suppression</button>':'<button class="btn" data-act="rp-del" data-id="'+id+'">Supprimer cette fonction</button>')+'</div></div>';
   return h;
 }
@@ -4015,6 +4117,7 @@ function pjFiche(p,id){
   h+='<form class="qa" data-submit="pjpadd" data-id="'+id+'" style="margin-top:8px"><div class="fgrid"><div><input class="in" id="pj-pn" data-draft="pj-pn" value="'+esc(dv('pj-pn'))+'" placeholder="Nom ou structure" autocomplete="off" aria-label="Nom"></div><div><input class="in" id="pj-pr" data-draft="pj-pr" value="'+esc(dv('pj-pr'))+'" placeholder="Fonction" autocomplete="off" aria-label="Fonction"></div></div><button class="btn wide" type="submit" style="margin-top:6px">Ajouter</button></form>';
   h+='<div class="sec-h2"><h4>Budget</h4><span class="aux">FCFA</span></div><div class="fgrid"><div>'+pjIn('bp',id,p,'Prévu','0','n')+'</div><div>'+pjIn('bd',id,p,'Dépensé','0','n')+'</div></div>';
   if(Number(p.bp)>0)h+='<p class="hint">'+pct((Number(p.bd)||0)/Number(p.bp))+' % du budget dépensé.</p>';
+  h+=xfBlock('projet',id);
   h+='<div class="btns" style="margin-top:14px">'+(ui.confirmDel==='rp'+id?'<button class="btn danger" data-act="rp-del-yes" data-k="projet" data-id="'+id+'">Confirmer la suppression</button>':'<button class="btn" data-act="rp-del" data-id="'+id+'">Supprimer '+(isMs(p)?'cette mission':'ce projet')+'</button>')+'</div>';
   return h;
 }
@@ -7965,7 +8068,7 @@ function buildSheets(prev){
 }
 function sheetHtml(){
   const t=ui.sheet.type;
-  return t==='pad'?sheetPad():t==='conv'?sheetConv():t==='crs'?sheetCrs():t==='nfin'?sheetNfin():t==='sdtf'?sheetSdtF():t==='sdtrun'?sheetSdtRun():t==='sdtev'?sheetSdtEv():t==='newtk'?sheetNewTk():t==='prio'?sheetPrio():t==='rvhub'?sheetRvHub():t==='tmend'?sheetTmEnd():t==='avanc'?sheetAv():t==='pwk'?sheetPwk():t==='tmask'?sheetTmAsk():t==='rvsum'?sheetRvSum():t==='rvfiche'?sheetRvFiche():t==='rvodj'?sheetRvOdj():t==='rvcr'?sheetRvCr():t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='osv'?sheetOsv():t==='osvr'?sheetOsvR():t==='svnext'?sheetSvNext():t==='tki'?sheetTki():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='inbox'?sheetInbox():t==='aff'?sheetAff():t==='rpnew'?sheetRpNew():t==='role'?sheetRole():t==='projet'?sheetProjet():t==='act'?sheetAct():t==='ph'?sheetPh():t==='pobj'?sheetPobj():t==='prev'?sheetPrev():t==='habit'?sheetHabit():t==='trip'?sheetTrip():t==='chal'?sheetChal():t==='chbil'?sheetChBil():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='jalon-new'?sheetJalonNew():t==='pluri-ext'?sheetPluriExt():t==='pluri-att'?sheetPluriAtt():t==='plan'?sheetPlan():t==='rit'?sheetRit():t==='ld'?sheetLd():t==='tb'?sheetTb():t==='next'?sheetNext():t==='aft'?sheetAft():t==='rrev'?sheetRrev():t==='rvl'?sheetRvl():t==='rdvlot'?sheetRdvLot():t==='ibmulti'?sheetIbMulti():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='cb'?sheetCb():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
+  return t==='xf'?sheetXf():t==='pad'?sheetPad():t==='conv'?sheetConv():t==='crs'?sheetCrs():t==='nfin'?sheetNfin():t==='sdtf'?sheetSdtF():t==='sdtrun'?sheetSdtRun():t==='sdtev'?sheetSdtEv():t==='newtk'?sheetNewTk():t==='prio'?sheetPrio():t==='rvhub'?sheetRvHub():t==='tmend'?sheetTmEnd():t==='avanc'?sheetAv():t==='pwk'?sheetPwk():t==='tmask'?sheetTmAsk():t==='rvsum'?sheetRvSum():t==='rvfiche'?sheetRvFiche():t==='rvodj'?sheetRvOdj():t==='rvcr'?sheetRvCr():t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='osv'?sheetOsv():t==='osvr'?sheetOsvR():t==='svnext'?sheetSvNext():t==='tki'?sheetTki():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='inbox'?sheetInbox():t==='aff'?sheetAff():t==='rpnew'?sheetRpNew():t==='role'?sheetRole():t==='projet'?sheetProjet():t==='act'?sheetAct():t==='ph'?sheetPh():t==='pobj'?sheetPobj():t==='prev'?sheetPrev():t==='habit'?sheetHabit():t==='trip'?sheetTrip():t==='chal'?sheetChal():t==='chbil'?sheetChBil():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='jalon-new'?sheetJalonNew():t==='pluri-ext'?sheetPluriExt():t==='pluri-att'?sheetPluriAtt():t==='plan'?sheetPlan():t==='rit'?sheetRit():t==='ld'?sheetLd():t==='tb'?sheetTb():t==='next'?sheetNext():t==='aft'?sheetAft():t==='rrev'?sheetRrev():t==='rvl'?sheetRvl():t==='rdvlot'?sheetRdvLot():t==='ibmulti'?sheetIbMulti():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='cb'?sheetCb():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
 }
 
 // ---------- rendu ----------
@@ -8147,7 +8250,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='193';
+const APP_VER='195';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -8350,6 +8453,9 @@ const handlers={
   'it-unpar':b=>{save('items',b.dataset.id,{parentId:''},'update');},
   'it-ctx':b=>{save('items',b.dataset.id,{ctx:b.dataset.v||''},'update');},
   'rp-del':b=>{ui.confirmDel='rp'+b.dataset.id;render();},
+  'xf-open':b=>{ui.xfBack=ui.sheet;ui.sheet={type:'xf',k:b.dataset.k,id:b.dataset.id,to:b.dataset.to};ui.confirmDel=null;render();},
+  'xf-no':()=>{ui.sheet=ui.xfBack||null;ui.xfBack=null;render();},
+  'xf-yes':()=>{const s=ui.sheet;if(!s||s.type!=='xf')return;const t=s.to,n=(s.k==='role'?mem.roles[s.id]:mem.projets[s.id])||{};xfDo(s.k,s.id,t);ui.xfBack=null;ui.confirmDel=null;ui.tkSel=null;render();toast('« '+trunc(n.title||'',28)+' » est devenu'+(t==='role'?'e une fonction':t==='mission'?'e une mission':' un projet')+'.');},
   'rp-del-yes':b=>{save(b.dataset.k==='role'?'roles':'projets',b.dataset.id,null,'delete');ui.sheet=null;ui.page=null;ui.confirmDel=null;render();toast('Supprimé.');},
   'rdv-del':()=>{ui.confirmDel='rdv';render();},
   'rdv-del-yes':async()=>{
