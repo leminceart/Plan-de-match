@@ -4196,6 +4196,32 @@ function sheetProjet(){
   h+=tab==='plan'?pjPlan(p,id):pjFiche(p,id);
   return h+'</div>';
 }
+// rattacher des tâches qui existent déjà à une activité (ou à un livrable de mission)
+function actLkCands(pid,aid){
+  const out=[];
+  items.forEach(i=>{
+    if(i.level!=='day'||i.dropped||i.done)return;
+    if(i.sup&&byId.get(i.sup)&&byId.get(i.sup).level==='day')return;
+    if(i.pid===pid&&(i.aid||'')===aid)return;
+    const r=rpOf(i),sub=[];let g=2;
+    if(i.pid===pid){g=i.aid?1:0;const A=mem.projets[pid]&&pjAct(Object.assign({id:pid},mem.projets[pid])).find(x=>x.id===i.aid);sub.push(i.aid&&A?'Dans « '+trunc(A.t,28)+' »':'Même projet, sans activité');}
+    else if(r)sub.push(rpLab(r)+' · '+trunc(r.e.title||'',30));
+    else{g=1;sub.push(i.parentId?'Rattachée à un objectif':'À dispatcher');}
+    sub.push(ISO.test(i.period||'')?fmtDate(i.period):'Sans jour');
+    out.push({id:i.id,title:i.title,sub:sub.join(' · '),g:g,per:ISO.test(i.period||'')?i.period:'9999'});
+  });
+  return out.sort((x,y)=>x.g-y.g||x.per.localeCompare(y.per)||x.title.localeCompare(y.title)).slice(0,120);
+}
+function actLkSec(pid,aid,p){
+  const ms=isMs(p),w=ms?'ce livrable':'cette activité',open=ui.actLk===aid;
+  let h='<div class="btns" style="margin-top:8px"><button type="button" class="btn" data-act="act-lk-open" data-id="'+aid+'" aria-expanded="'+open+'">'+(open?'Fermer la liste':'Rattacher des tâches existantes')+'</button></div>';
+  if(open){
+    const L=actLkCands(pid,aid);
+    h+='<p class="hint" style="margin-top:8px">Choisis les tâches à rattacher à '+w+'. Une tâche déjà rangée ailleurs est déplacée ici.</p>';
+    h+=L.length?lkBox('actlk',L.length)+'<div class="lkl" data-lkl="actlk" role="list">'+L.map(x=>'<button type="button" class="lko" data-act="act-lk-add" data-id="'+x.id+'" data-pid="'+pid+'" data-a="'+aid+'"><span class="lkt"><b>'+esc(x.title)+'</b><small>'+esc(x.sub)+'</small></span></button>').join('')+'</div>':'<p class="hint">Aucune autre tâche à rattacher.</p>';
+  }
+  return h;
+}
 function actTaskRows(pid,aid,flt){
   const T=pjTasksAll(pid).filter(flt||(i=>(i.aid||'')===aid)).sort(ord),top=T.filter(i=>!i.sup||!T.some(x=>x.id===i.sup));
   const row=(i,sub)=>{const ss=T.filter(x=>x.sup===i.id),d=ss.filter(x=>x.done).length,m=[];if(i.period&&ISO.test(i.period))m.push(esc(fmtDate(i.period)));if(ss.length)m.push(d+'/'+ss.length+' sous-tâche'+(ss.length>1?'s':''));const on=!!(ui.tkSel&&ui.tkSel.id===i.id&&ui.tkSel.sh);return '<div class="act sq'+(sub?' sub':'')+(i.done?' is-done':'')+(on?' tkq-on':'')+'"><button class="chk" data-act="toggle" data-id="'+i.id+'" aria-pressed="'+!!i.done+'" aria-label="'+(i.done?'Marquer non fait':'Marquer fait')+'"></button><button class="atx" data-act="pj-open-task" data-id="'+i.id+'" data-pid="'+pid+'" data-a="'+aid+'"><span class="t">'+esc(i.title)+'</span>'+(m.length?'<span class="m">'+m.join(' · ')+'</span>':'')+'</button><button type="button" class="tkqb'+(on?' on':'')+'" data-act="tk-sel" data-id="'+i.id+'" aria-pressed="'+on+'" aria-label="Dates et rattachement : '+esc(i.title)+'">'+ico('cal')+'</button></div>';};
@@ -4242,6 +4268,7 @@ function sheetAct0(){
   }else h+='<p class="hint" style="margin-top:8px">Ces tâches appartiennent au projet mais à aucune activité. Ouvre-en une et choisis son activité.</p>';
   h+='<div class="sec-h2"><h4>Tâches</h4><span class="aux">'+TR.n+'</span></div>'+(TR.n?'<div class="panel">'+TR.h+'</div>':'<p class="hint">Aucune tâche pour l’instant.</p>');
   if(a)h+='<form class="qa" data-submit="acttask" data-pid="'+pid+'" data-a="'+id+'" style="margin-top:8px"><div class="mf"><input class="in" id="act-new" data-draft="act-new" value="'+esc(dv('act-new'))+'" placeholder="Nouvelle tâche pour cette activité…" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle tâche">'+micBtn('act-new')+'</div><button class="btn primary" type="submit">Ajouter la tâche</button></form>';
+  if(a)h+=actLkSec(pid,id,p);
   if(a)h+='<div class="btns" style="margin-top:14px">'+(ui.confirmDel==='ac'+id?'<button class="btn danger" data-act="act-del-yes" data-pid="'+pid+'" data-id="'+id+'">Confirmer la suppression</button>':'<button class="btn" data-act="act-del" data-id="'+id+'">Supprimer cette activité</button>')+'</div>';
   return h+tkQBar('sheet')+'</div>';
 }
@@ -8250,7 +8277,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='195';
+const APP_VER='196';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -10006,6 +10033,11 @@ Object.assign(handlers,{
   'act-open':b=>{ui.sheet={type:'act',pid:b.dataset.pid,id:b.dataset.a||''};ui.confirmDel=null;ui.back=null;render();},
   'act-back':b=>{ui.sheet={type:'projet',id:b.dataset.id};ui.pjTab='plan';ui.confirmDel=null;ui.back=null;render();},
   'act-st':b=>{pjUp(b.dataset.pid,'act',b.dataset.id,{st:b.dataset.v});},
+  'act-lk-open':b=>{ui.actLk=ui.actLk===b.dataset.id?null:b.dataset.id;render();if(ui.actLk)setTimeout(()=>{const e=document.querySelector('[data-lkl="actlk"]');if(e&&e.scrollIntoView)e.scrollIntoView({block:'nearest'});},40);},
+  'act-lk-add':b=>{const id=b.dataset.id,pid=b.dataset.pid,a=b.dataset.a,it=byId.get(id);if(!it)return;
+    handlers['rp-link']({dataset:{id:id,v:'p:'+pid}});
+    const up={pid:pid,aid:a,ph:''};save('items',id,up,'update');items.filter(x=>x.sup===id).forEach(x=>save('items',x.id,up,'update'));
+    toast('« '+trunc(it.title,28)+' » rattachée.');render();},
   'act-obj':b=>{pjUp(b.dataset.pid,'act',b.dataset.id,{oid:b.dataset.v});},
   'act-del':b=>{ui.confirmDel='ac'+b.dataset.id;render();},
   'act-del-yes':b=>{const p=mem.projets[b.dataset.pid];if(!p)return;pjTasksAll(b.dataset.pid).filter(i=>i.aid===b.dataset.id).forEach(i=>save('items',i.id,{aid:''},'update'));rpSet('projets',b.dataset.pid,'act',pjAct(p).filter(a=>a.id!==b.dataset.id));ui.sheet={type:'projet',id:b.dataset.pid};ui.pjTab='plan';ui.confirmDel=null;render();toast('Activité supprimée.');},
@@ -11502,6 +11534,12 @@ Object.assign(handlers,{
     const id=b.dataset.id,it=tmObj(id);if(!it||it.done)return;const o=ui.tmr;ui.tmDrop=false;
     if(o&&o.id===id){if(o.run)tmrSet(Object.assign({},o,{acc:tmrMs(),t0:0,run:false}));else tmrSet(Object.assign({},o,{acc:o.acc,t0:Date.now(),run:true}));render();return;}
     if(tmrPz().some(x=>x.id===id)){handlers['tmr-res']({dataset:{id:id}});return;}
+    // tâche liée à une session de travail du jour : le minuteur lance la session elle-même
+    if(!it.rv&&it.rvl&&it.period===dstr(new Date())){const ev=rvEvOf(it);
+      if(ev&&sdtIs(ev)){const key=rvKey(it.period,ev),sid='rv:'+key;
+        toast('Session de travail lancée avec « '+trunc(it.title,28)+' ».');
+        if(o&&o.id===sid){if(!o.run)handlers['tmr-play']({dataset:{id:sid}});ui.sheet={type:'sdtrun'};render();return;}
+        handlers['rv-play']({dataset:{d:it.period,k:key}});return;}}
     if(o&&o.run){ui.sheet={type:'tmask',next:{id:id}};render();return;}
     tmrStart({id:id});
   },
