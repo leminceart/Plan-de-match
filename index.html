@@ -4783,6 +4783,8 @@ function sheetSdtF(){
   if(S.ev){
     h+='<div class="sdsub">'+ico('target')+'Bilan</div><div class="sdkp"><div><b>'+(S.c?S.c+'/5':'–')+'</b><small>Concentration</small></div><div><b>'+fmtMin(S.m||0)+'</b><small>Effectives</small></div><div><b>'+(S.n||0)+'</b><small>Interruptions</small></div></div>';
     h+='<p class="hint">Intention : '+(S.o==='y'?'atteinte':S.o==='p'?'atteinte en partie':S.o==='n'?'non atteinte':'non évaluée')+'.</p>';
+    h+='<div class="btns2" style="margin-top:6px"><button type="button" class="btn" data-act="sdt-fix-open" data-k="'+esc(P.k)+'" aria-expanded="'+(ui.sdtFix===P.k)+'">'+(ui.sdtFix===P.k?'Annuler la correction':'Corriger la durée effective')+'</button></div>';
+    if(ui.sdtFix===P.k)h+='<form data-submit="sdtfix" data-k="'+esc(P.k)+'" style="margin-top:8px"><label class="lab" for="sdf-m">Durée réellement travaillée</label><div style="display:flex;gap:8px;align-items:stretch;flex-wrap:wrap"><input class="in" id="sdf-m" style="flex:1 1 150px;min-width:0" placeholder="Ex. 1h30, 90 ou 2h" autocomplete="off" enterkeyhint="done" value="'+esc(S.m?fmtMin(S.m):'')+'"><button type="submit" class="btn" style="flex:0 0 auto;white-space:nowrap;text-transform:none;letter-spacing:normal;font-variant:normal">Enregistrer la durée</button></div><p class="hint">Le minuteur avait compté '+esc(fmtMin(S.m||0))+'. La durée corrigée remplace celle-ci dans le bilan et dans le temps passé sur les tâches de la séance.</p></form>';
   }
   if(!e.pending)h+='<div class="btns2" style="margin-top:10px"><button type="button" class="btn" data-act="crs-sess" data-d="'+esc(P.d)+'" data-k="'+esc(P.k)+'">'+(noteList().some(n=>n.cr&&n.cr.kind==='s'&&n.cr.key===P.k)?'Compte rendu de la séance':'Rédiger le compte rendu')+'</button></div>';
   if(pv&&pv.k&&(sdtMap()[pv.k]||{}).l)h+='<p class="hint">Note de la session précédente : « '+esc(sdtMap()[pv.k].l)+' »</p>';
@@ -4805,9 +4807,10 @@ function sheetSdtRun(){
 function sheetSdtEv(){
   const o=ui.tmr,E=ui.sdev;
   if(!o||!E)return head('Session de travail','Évaluer')+'<p class="hint">Aucune session à évaluer.</p></div>';
-  const mc=Math.max(1,Math.ceil(tmrMs()/60000)),e=agendaFor(o.day).find(x=>rvKey(o.day,x)===o.key),T=e?rvTasks(o.day,e):[],dn=T.filter(i=>i.done).length;
+  const mc0=Math.max(1,Math.ceil(tmrMs()/60000)),fxm=parseDurMin(ui.draft['sd-m']),mc=fxm>0?fxm:mc0,e=agendaFor(o.day).find(x=>rvKey(o.day,x)===o.key),T=e?rvTasks(o.day,e):[],dn=T.filter(i=>i.done).length;
   let h=sdtHead('Session de travail','Évaluer la session','sdt-ev-save');
   h+='<h3 class="sdh">Séance terminée</h3><p class="hint" style="margin-top:0">'+fmtMin(mc)+' effectives'+(o.est>0?' sur '+fmtMin(o.est)+' prévues':'')+'.</p>';
+  h+='<label class="lab" for="sd-m">Durée réellement travaillée <span class="opt-l">(si le minuteur s’est trompé)</span></label><input class="in" id="sd-m" data-draft="sd-m" value="'+esc(dv('sd-m'))+'" placeholder="Le minuteur a compté '+esc(fmtMin(mc0))+' — ex. 1h30" autocomplete="off">';
   h+='<div class="sdsub">'+ico('target')+'Concentration</div><div class="sdrt" role="group" aria-label="Concentration de 1 à 5">'+[1,2,3,4,5].map(k=>'<button type="button" data-act="sdt-ev" data-k="c" data-v="'+k+'" aria-pressed="'+(E.c===k)+'" aria-label="'+k+' sur 5"><i class="'+(E.c>=k?'on':'')+'"></i></button>').join('')+'</div>';
   h+='<div class="sdsub">'+ico('flag')+'Intention atteinte</div><div class="sdopt" role="group" aria-label="Intention atteinte">'
     +[['y','ck','Oui'],['p','gauge','En partie'],['n','x','Non']].map(x=>'<button type="button" class="sdib big'+(E.o===x[0]?' on':'')+'" data-act="sdt-ev" data-k="o" data-v="'+x[0]+'" aria-pressed="'+(E.o===x[0])+'" aria-label="'+x[2]+'" title="'+x[2]+'">'+ico(x[1])+'</button>').join('')+'</div>';
@@ -8095,7 +8098,7 @@ function buildSheets(prev){
 }
 function sheetHtml(){
   const t=ui.sheet.type;
-  return t==='xf'?sheetXf():t==='pad'?sheetPad():t==='conv'?sheetConv():t==='crs'?sheetCrs():t==='nfin'?sheetNfin():t==='sdtf'?sheetSdtF():t==='sdtrun'?sheetSdtRun():t==='sdtev'?sheetSdtEv():t==='newtk'?sheetNewTk():t==='prio'?sheetPrio():t==='rvhub'?sheetRvHub():t==='tmend'?sheetTmEnd():t==='avanc'?sheetAv():t==='pwk'?sheetPwk():t==='tmask'?sheetTmAsk():t==='rvsum'?sheetRvSum():t==='rvfiche'?sheetRvFiche():t==='rvodj'?sheetRvOdj():t==='rvcr'?sheetRvCr():t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='osv'?sheetOsv():t==='osvr'?sheetOsvR():t==='svnext'?sheetSvNext():t==='tki'?sheetTki():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='inbox'?sheetInbox():t==='aff'?sheetAff():t==='rpnew'?sheetRpNew():t==='role'?sheetRole():t==='projet'?sheetProjet():t==='act'?sheetAct():t==='ph'?sheetPh():t==='pobj'?sheetPobj():t==='prev'?sheetPrev():t==='habit'?sheetHabit():t==='trip'?sheetTrip():t==='chal'?sheetChal():t==='chbil'?sheetChBil():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='jalon-new'?sheetJalonNew():t==='pluri-ext'?sheetPluriExt():t==='pluri-att'?sheetPluriAtt():t==='plan'?sheetPlan():t==='rit'?sheetRit():t==='ld'?sheetLd():t==='tb'?sheetTb():t==='next'?sheetNext():t==='aft'?sheetAft():t==='rrev'?sheetRrev():t==='rvl'?sheetRvl():t==='rdvlot'?sheetRdvLot():t==='ibmulti'?sheetIbMulti():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='cb'?sheetCb():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
+  return t==='xf'?sheetXf():t==='pad'?sheetPad():t==='conv'?sheetConv():t==='crs'?sheetCrs():t==='nfin'?sheetNfin():t==='sdtf'?sheetSdtF():t==='sdtrun'?sheetSdtRun():t==='sdtev'?sheetSdtEv():t==='nxt'?sheetNxt():t==='newtk'?sheetNewTk():t==='prio'?sheetPrio():t==='rvhub'?sheetRvHub():t==='tmend'?sheetTmEnd():t==='avanc'?sheetAv():t==='pwk'?sheetPwk():t==='tmask'?sheetTmAsk():t==='rvsum'?sheetRvSum():t==='rvfiche'?sheetRvFiche():t==='rvodj'?sheetRvOdj():t==='rvcr'?sheetRvCr():t==='cal'?sheetCal():t==='search'?sheetSearch():t==='sv'?sheetSv():t==='osv'?sheetOsv():t==='osvr'?sheetOsvR():t==='svnext'?sheetSvNext():t==='tki'?sheetTki():t==='day'?sheetDay():t==='cd'?sheetCd():t==='cdadd'?sheetCdAdd():t==='notes'?sheetNotes():t==='inbox'?sheetInbox():t==='aff'?sheetAff():t==='rpnew'?sheetRpNew():t==='role'?sheetRole():t==='projet'?sheetProjet():t==='act'?sheetAct():t==='ph'?sheetPh():t==='pobj'?sheetPobj():t==='prev'?sheetPrev():t==='habit'?sheetHabit():t==='trip'?sheetTrip():t==='chal'?sheetChal():t==='chbil'?sheetChBil():t==='rdv'?sheetRdv():t==='item'?sheetItem():t==='new'?sheetNew():t==='pluri-new'?sheetPluriNew():t==='jalon-new'?sheetJalonNew():t==='pluri-ext'?sheetPluriExt():t==='pluri-att'?sheetPluriAtt():t==='plan'?sheetPlan():t==='rit'?sheetRit():t==='ld'?sheetLd():t==='tb'?sheetTb():t==='next'?sheetNext():t==='aft'?sheetAft():t==='rrev'?sheetRrev():t==='rvl'?sheetRvl():t==='rdvlot'?sheetRdvLot():t==='ibmulti'?sheetIbMulti():t==='decline'?sheetDecline():t==='profile'?sheetProfile():t==='cb'?sheetCb():t==='win'?sheetWin():t==='bud'?sheetBud():t==='models'?sheetModels():t==='agenda'?sheetAgenda():t==='model'?sheetModel():sheetQuotas();
 }
 
 // ---------- rendu ----------
@@ -8277,7 +8280,7 @@ function openNew(level,period,parent){
   ui.newCat='tache';ui.sheet={type:'new',level:level,period:period,parent:parent||null};render();
   setTimeout(()=>{const e=document.getElementById('new-title');if(e)e.focus();},60);
 }
-const APP_VER='196';
+const APP_VER='198';
 const handlers={
   'rdv-new-day':b=>{ui.rdvNt=null;ui.rdvConf=false;const d=b.dataset.d,f=rdvDefaults(),back=ui.sheet&&ui.sheet.type==='day'?ui.sheet:null;if(d!==dstr(new Date())||f.date!==d){f.s='09:00';f.e='10:00';}f.date=d;ui.rdvMsg='';ui.confirmDel=null;ui.sheet={type:'rdv',gid:null,cal:'primary',f:f,back:back};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
   'rdv-new':()=>{ui.rdvMsg='';ui.confirmDel=null;ui.rdvNt=null;ui.rdvConf=false;ui.sheet={type:'rdv',gid:null,cal:'primary',f:rdvDefaults()};render();setTimeout(()=>{const e=document.getElementById('rv-title');if(e)e.focus();},60);},
@@ -8481,6 +8484,8 @@ const handlers={
   'it-ctx':b=>{save('items',b.dataset.id,{ctx:b.dataset.v||''},'update');},
   'rp-del':b=>{ui.confirmDel='rp'+b.dataset.id;render();},
   'xf-open':b=>{ui.xfBack=ui.sheet;ui.sheet={type:'xf',k:b.dataset.k,id:b.dataset.id,to:b.dataset.to};ui.confirmDel=null;render();},
+  'sdt-fix-open':b=>{ui.sdtFix=ui.sdtFix===b.dataset.k?null:b.dataset.k;render();if(ui.sdtFix)setTimeout(()=>{const e=document.getElementById('sdf-m');if(e){e.scrollIntoView({block:'nearest'});e.focus();}},40);},
+  'nxt-no':()=>{const s0=ui.sheet;ui.sheet=(s0&&s0.back)||null;render();},
   'xf-no':()=>{ui.sheet=ui.xfBack||null;ui.xfBack=null;render();},
   'xf-yes':()=>{const s=ui.sheet;if(!s||s.type!=='xf')return;const t=s.to,n=(s.k==='role'?mem.roles[s.id]:mem.projets[s.id])||{};xfDo(s.k,s.id,t);ui.xfBack=null;ui.confirmDel=null;ui.tkSel=null;render();toast('« '+trunc(n.title||'',28)+' » est devenu'+(t==='role'?'e une fonction':t==='mission'?'e une mission':' un projet')+'.');},
   'rp-del-yes':b=>{save(b.dataset.k==='role'?'roles':'projets',b.dataset.id,null,'delete');ui.sheet=null;ui.page=null;ui.confirmDel=null;render();toast('Supprimé.');},
@@ -10082,6 +10087,19 @@ Object.assign(submits,{
   phaj:f=>{const pid=f.dataset.pid,p=mem.projets[pid],t=(ui.draft['ph-mt']||'').trim();if(!p)return;if(!t){toast('Donne un nom au jalon.');return;}const d=ui.draft['ph-md']||'';rpSet('projets',pid,'jal',(p.jal||[]).concat([{id:newId('j'),t:t,d:ISO.test(d)?d:'',ok:false,ph:f.dataset.id}]));ui.draft['ph-mt']='';ui.draft['ph-md']='';},
   phat:f=>{const t=(ui.draft['ph-new']||'').trim();if(!t){toast('Écris la tâche.');return;}addItem({title:t,level:'day',period:'backlog',cat:'tache',extra:{pid:f.dataset.pid,aid:'',ph:f.dataset.id}});ui.draft['ph-new']='';if(!db)render();},
   pjpadd:f=>{const id=f.dataset.id,p=mem.projets[id],n=(ui.draft['pj-pn']||'').trim();if(!p)return;if(!n){toast('Écris le nom.');return;}rpSet('projets',id,'par',pjPar(p).concat([{id:newId('q'),n:n,r:(ui.draft['pj-pr']||'').trim()}]));ui.draft['pj-pn']='';ui.draft['pj-pr']='';},
+  sdtfix:f=>{const k=f.dataset.k,S=sdtMap()[k];if(!S)return;const nm=parseDurMin((document.getElementById('sdf-m')||{}).value||'');
+    if(!nm){toast('Écris une durée, par exemple 1h30.');return;}
+    const old=Number(S.m)||0,pr=Object.assign({},profile()),sm=Object.assign({},sdtMap());
+    sm[k]=Object.assign({},sm[k],{m:nm,fx:1});pr.sdt=sm;
+    if(pr.rvs&&pr.rvs[k]){const rv=Object.assign({},pr.rvs);rv[k]=Object.assign({},rv[k],{m:nm});pr.rvs=rv;}
+    save('profile','me',pr,'set');
+    if(old>0)items.forEach(i=>{if(!Array.isArray(i.pts)||!i.pts.some(x=>x&&x.k===k))return;save('items',i.id,{pts:i.pts.map(x=>x&&x.k===k?Object.assign({},x,{m:Math.max(1,Math.round((Number(x.m)||0)*nm/old))}):x)},'update');});
+    ui.sdtFix=null;render();toast('Durée effective corrigée : '+fmtMin(nm)+'.');},
+  nxtgo:f=>{const s0=ui.sheet;if(!s0||s0.type!=='nxt')return;const src=byId.get(s0.id),t=((document.getElementById('nxt-t')||{}).value||'').trim(),d=(document.getElementById('nxt-d')||{}).value||'';
+    if(!t){toast('Écris la tâche suivante.');return;}
+    const ex={after:src?src.id:''};if(src)['pid','rid','cid','aid','ph','ctx'].forEach(k=>{if(src[k])ex[k]=src[k];});
+    addItem({title:t,level:'day',period:ISO.test(d)?d:'backlog',cat:(src&&src.cat)||'tache',extra:ex});
+    ui.sheet=s0.back||null;render();toast('Tâche suivante créée'+(ISO.test(d)?' pour le '+fmtDate(d)+'.':', sans jour.'));},
   acttask:f=>{const t=(ui.draft['act-new']||'').trim();if(!t){toast('Écris la tâche.');return;}addItem({title:t,level:'day',period:'backlog',cat:'tache',extra:{pid:f.dataset.pid,aid:f.dataset.a||''}});ui.draft['act-new']='';if(!db)render();},
   subtask:f=>{const par=byId.get(f.dataset.id),t=(ui.draft['sub-new']||'').trim();if(!par)return;if(!t){toast('Écris la sous-tâche.');return;}addItem({title:t,level:'day',period:par.period&&ISO.test(par.period)?par.period:'backlog',cat:'tache',extra:{pid:par.pid,aid:par.aid||'',sup:par.id}});if(par.done)save('items',par.id,{done:false,doneAt:null},'update');ui.draft['sub-new']='';if(!db)render();}
 });
@@ -11467,6 +11485,21 @@ function avPaint(pc){
   const sv=q('[data-avsave]');if(sv)sv.textContent=pc>=100?'Marquer comme faite':'Enregistrer l’avancement';
   const rs=q('[data-avrest]');if(rs){const d=+rs.dataset.dur||0;rs.textContent=fmtMin(Math.round(d*(1-pc/100)));}
 }
+// tâche suivante : proposée à la clôture d'une tâche
+function sheetNxt(){
+  const s0=ui.sheet,it=byId.get(s0.id);
+  if(!it)return head('Tâche suivante','Tâche suivante')+'<p class="hint">Tâche introuvable.</p></div>';
+  const r=rpOf(it),p=it.pid&&mem.projets[it.pid]?Object.assign({id:it.pid},mem.projets[it.pid]):null,a=p&&it.aid?pjAct(p).find(x=>x.id===it.aid):null,w=[];
+  if(r)w.push(rpLab(r)+' · '+trunc(r.e.title||'',34));
+  if(a)w.push((isMs(p)?'Livrable':'Activité')+' · '+trunc(a.t,34));
+  const dv=s0.d||'';
+  return head('Tâche suivante','Créer la tâche suivante ?')+'<h3>Créer la tâche suivante ?</h3><p class="hint" style="margin-top:0">« '+esc(trunc(it.title,46))+' » est clôturée. La suite se range au même endroit'+(w.length?' :':'.')+'</p>'
+   +(w.length?'<div class="panel" style="padding:10px 12px;margin-bottom:12px">'+w.map(x=>'<div>'+esc(x)+'</div>').join('')+'</div>':'')
+   +'<form data-submit="nxtgo"><label class="lab" for="nxt-t">Titre de la tâche suivante</label><input class="in" id="nxt-t" value="'+esc(s0.t||'')+'" placeholder="Que reste-t-il à faire ensuite ?" autocomplete="off" enterkeyhint="done">'
+   +'<label class="lab" for="nxt-d">Date prévue <span class="opt-l">(facultatif)</span></label><input class="in" id="nxt-d" type="date" value="'+esc(dv)+'" min="'+esc(ISO.test(it.period||'')?it.period:'')+'">'
+   +'<p class="hint">Laisse vide pour la planifier plus tard, avec le bouton calendrier de la tâche.</p>'
+   +'<div class="chbl" style="margin-top:14px"><button type="submit" class="btn primary wide">Créer la suite</button><button type="button" class="btn wide" data-act="nxt-no" style="margin-top:8px">Non merci</button></div></form></div>';
+}
 function sheetAv(){
   const s0=ui.sheet,it=byId.get(s0.id);
   if(!it)return head('Avancement','Avancement')+'<p class="hint">Tâche introuvable.</p></div>';
@@ -11485,7 +11518,7 @@ Object.assign(handlers,{
   'av-save':()=>{
     const s0=ui.sheet;if(!s0||s0.type!=='avanc')return;const it=byId.get(s0.id);if(!it){ui.sheet=null;render();return;}if(s0.clo&&s0.m!=='p')s0.pc=100;
     const v=Math.max(0,Math.min(100,Math.round(s0.pc||0))),was=avPc(it),wasDone=!!it.done,ppc=it.pc;ui.sheet=s0.back||null;
-    if(v>=100){if(!wasDone)handlers.toggle({dataset:{id:it.id},now:true});else render();return;}
+    if(v>=100){if(!wasDone){handlers.toggle({dataset:{id:it.id},now:true});if(it.level==='day'&&!it.sup){ui.sheet={type:'nxt',id:it.id,back:s0.back||null};render();}}else render();return;}
     if(wasDone)handlers.toggle({dataset:{id:it.id},now:true});
     save('items',it.id,{pc:v},'update');render();
     toast(v===0?'Avancement remis à 0 %.':'Avancement : '+v+' %.'+(it.dur>0?' Reste environ '+fmtMin(Math.round(it.dur*(1-v/100)))+'.':''),{fn:()=>save('items',it.id,{pc:wasDone?0:(ppc===undefined?0:ppc)},'update')});
@@ -11667,7 +11700,7 @@ Object.assign(handlers,{
     const o=ui.tmr;if(!o)return;ui.tmDrop=false;
     if(o.run)tmrSet(Object.assign({},o,{acc:tmrMs(),t0:0,run:false}));
     if(tmrMs()<60000){const o2=ui.tmr;tmrAfter();ui.sheet=null;render();toast('Moins d’une minute : rien à enregistrer.',{label:'Saisir le temps',fn:()=>tmrReopen(o2)});return;}
-    ui.sdev={c:0,o:'',n:Number(o.ni)||0};ui.draft['sd-l']='';ui.sheet={type:'sdtev'};render();
+    ui.sdev={c:0,o:'',n:Number(o.ni)||0};ui.draft['sd-l']='';ui.draft['sd-m']='';ui.sheet={type:'sdtev'};render();
   },
   'sdt-ev':b=>{
     const E=ui.sdev;if(!E)return;const k=b.dataset.k,v=b.dataset.v;
@@ -11676,7 +11709,7 @@ Object.assign(handlers,{
   },
   'sdt-ev-save':()=>{
     const o=ui.tmr,E=ui.sdev;if(!o||!E)return;
-    const mc=Math.max(1,Math.ceil(tmrMs()/60000)),e=agendaFor(o.day).find(x=>rvKey(o.day,x)===o.key),T=e?rvTasks(o.day,e):[];
+    const mc0=Math.max(1,Math.ceil(tmrMs()/60000)),fxm=parseDurMin(ui.draft['sd-m']),mc=fxm>0?fxm:mc0,e=agendaFor(o.day).find(x=>rvKey(o.day,x)===o.key),T=e?rvTasks(o.day,e):[];
     const l=String(ui.draft['sd-l']||'').trim();
     rvSesSave(o,mc);
     sdtPut(o.key,{d:o.day,s:o.s,e:o.e,ev:1,c:E.c||0,o:E.o||'',n:E.n||0,m:mc,t:T.filter(i=>i.done).length,tp:T.length,l:l,a:o.at0,ts:Date.now()});
